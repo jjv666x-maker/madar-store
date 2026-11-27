@@ -408,3 +408,141 @@
 .btn-follow-store{background:var(--primary);color:#fff;border:none;padding:10px 30px;border-radius:20px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 20px;width:max-content;cursor:pointer}
 .store-info-card{background:#fff;border-radius:15px;padding:15px;margin:15px;border:1px solid #eee}.store-info-tabs{display:flex;justify-content:space-between;border-bottom:1px solid #eee;margin-bottom:15px}.store-info-tab{padding-bottom:10px;font-weight:700;font-size:14px;color:var(--text-gray);border-bottom:2px solid transparent;cursor:pointer}.store-info-tab.active{color:var(--primary);border-bottom-color:var(--primary)}.store-info-text{font-size:13px;color:var(--text-gray);line-height:1.6;margin-bottom:15px}.store-info-row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:10px}.btn-contact-store{width:100%;border:1px solid var(--primary);color:var(--primary);background:transparent;padding:12px;border-radius:10px;font-weight:700;display:flex;justify-content:center;align-items:center;gap:8px;cursor:pointer}
 @media(max-width:380px){.store-cat-btn{width:52px}.store-categories-nav{gap:6px}.store-cat-btn span{font-size:11px}}
+
+/* ================= 1. صفحة العروض ================= */
+.offers-header {
+    background: var(--primary);
+    padding: 20px 15px;
+    color: white;
+    text-align: center;
+    position: relative;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+.offers-header h1 { font-size: 20px; font-weight: 800; }
+.offers-header .badge-new {
+    position: absolute; top: 20px; left: 15px;
+    background: white; color: var(--primary);
+    padding: 3px 10px; border-radius: 15px; font-size: 11px; font-weight: 700;
+}
+.offers-header .back-btn {
+    position: absolute; top: 20px; right: 15px;
+    color: white; font-size: 20px; cursor: pointer;
+}
+.offers-content { padding: 20px 15px; }
+.offers-title { font-size: 24px; font-weight: 800; margin-bottom: 5px; color: var(--text-dark); text-align: right; }
+.offers-subtitle { font-size: 13px; color: var(--text-gray); margin-bottom: 20px; text-align: right; }
+.offer-card { background: white; border: 2px dashed var(--primary); border-radius: 15px; padding: 20px; margin-bottom: 20px; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.offer-card-top { display: flex; gap: 15px; align-items: center; margin-bottom: 15px; }
+.offer-discount-circle { width: 70px; height: 70px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 800; flex-shrink: 0; }
+.offer-info h3 { font-size: 18px; font-weight: 800; margin-bottom: 5px; color: var(--text-dark); }
+.offer-info p { font-size: 12px; color: var(--text-gray); line-height: 1.4; }
+.offer-code-box { border: 1px dashed #777; border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; background: #fafafa; }
+.offer-code-box span { font-size: 14px; font-weight: 700; color: var(--text-dark); letter-spacing: 1px; }
+.offer-code-box i { color: var(--text-gray); cursor: pointer; }
+.offer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.offer-timer { display: flex; align-items: center; gap: 5px; color: var(--text-gray); font-size: 12px; }
+.offer-timer i { color: var(--primary); font-size: 16px; }
+.btn-claim { background: var(--primary); color: white; border: none; padding: 10px 30px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+
+/* ================= 2. صفحة التتبع المباشر ================= */
+.tracking-header { background: var(--primary); padding: 20px 15px; color: white; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; position: relative; }
+.tracking-header h1 { font-size: 20px; font-weight: 800; }
+.tracking-header p { font-size: 12px; opacity: 0.9; margin-top: 5px; }
+.tracking-header .back-btn, .tracking-header .refresh-btn { position: absolute; top: 20px; font-size: 20px; cursor: pointer; }
+.tracking-header .back-btn { right: 15px; }
+.tracking-header .refresh-btn { left: 15px; }
+.tracking-map-container { position: relative; height: 400px; background: #e5e3df; }
+.tracking-map-container img { width: 100%; height: 100%; object-fit: cover; }
+.map-marker-user { position: absolute; top: 30%; right: 30%; background: var(--primary); color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+.map-marker-driver { position: absolute; bottom: 20%; left: 20%; background: white; color: var(--primary); padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+.map-controls { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; }
+.map-controls button { width: 40px; height: 40px; background: white; border: none; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 18px; cursor: pointer; color: var(--text-dark); }
+.driver-bottom-card { background: white; border-top-left-radius: 30px; border-top-right-radius: 30px; padding: 20px; position: absolute; bottom: 0; left: 0; right: 0; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); z-index: 10; }
+.driver-bottom-card .logo { text-align: center; margin-bottom: 15px; font-weight: 800; color: var(--text-gray); }
+.driver-profile { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+.driver-profile img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+.driver-profile-info h3 { font-size: 18px; margin-bottom: 3px; }
+.driver-profile-info p { font-size: 12px; color: var(--text-gray); }
+.driver-eta { background: #f8f9fa; padding: 15px; border-radius: 15px; margin-bottom: 15px; }
+.driver-eta h4 { font-size: 16px; margin-bottom: 5px; }
+.driver-eta p { font-size: 13px; color: var(--text-gray); }
+.driver-actions-row { display: flex; gap: 10px; }
+.driver-actions-row button { flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 15px; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; }
+.btn-call-driver { background: white; border: 1.5px solid var(--primary); color: var(--primary); }
+.btn-chat-driver { background: var(--primary); border: none; color: white; }
+.driver-note { text-align: center; font-size: 11px; color: var(--text-gray); margin-top: 15px; }
+
+/* ================= 3. صفحة النقاط والمكافآت ================= */
+.rewards-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: white; border-bottom: 1px solid #eee; }
+.rewards-header h1 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.rewards-header .badge-new { background: var(--primary-light); color: var(--primary); padding: 3px 10px; border-radius: 15px; font-size: 11px; font-weight: 700; }
+.rewards-content { padding: 15px; }
+.rewards-main-card { background: linear-gradient(135deg, #ff8c00, #ff6b00); border-radius: 20px; padding: 25px; color: white; position: relative; overflow: hidden; margin-bottom: 25px; box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2); }
+.rewards-main-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); }
+.rewards-main-card h2 { font-size: 36px; font-weight: 900; margin-bottom: 5px; }
+.rewards-main-card p { font-size: 14px; opacity: 0.9; }
+.rewards-main-card .icon-coin { position: absolute; top: 20px; left: 20px; font-size: 40px; color: #ffd700; opacity: 0.8; }
+.rewards-main-card .icon-star { position: absolute; bottom: 20px; left: 20px; font-size: 30px; opacity: 0.5; }
+.rewards-progress-text { text-align: center; font-size: 14px; font-weight: 700; margin-bottom: 15px; color: var(--text-dark); }
+.rewards-progress-bar { height: 10px; background: #eee; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.rewards-progress-fill { height: 100%; background: var(--primary); width: 62.5%; border-radius: 10px; }
+.rewards-progress-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text-gray); margin-bottom: 30px; }
+.rewards-section-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; text-align: center; }
+.reward-item-card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid #f0f0f0; }
+.reward-icon { width: 60px; height: 60px; background: #fff3e0; color: var(--primary); border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 24px; flex-shrink: 0; }
+.reward-info { flex: 1; }
+.reward-info h3 { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+.reward-info p { font-size: 12px; color: var(--text-gray); margin-bottom: 8px; }
+.reward-cost { display: inline-flex; align-items: center; gap: 5px; background: #fff8e1; color: #f57f17; padding: 3px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+.btn-redeem { background: var(--primary); color: white; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
+
+/* ================= 4. صفحة الدردشة ================= */
+.chat-header { background: white; padding: 15px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #eee; }
+.chat-header .back-btn { font-size: 20px; color: var(--text-dark); cursor: pointer; }
+.chat-store-info { display: flex; align-items: center; gap: 10px; flex: 1; }
+.chat-store-info img { width: 40px; height: 40px; border-radius: 50%; }
+.chat-store-info h3 { font-size: 15px; margin-bottom: 2px; }
+.chat-store-info p { font-size: 11px; color: #28a745; }
+.chat-header-actions { display: flex; gap: 15px; font-size: 18px; color: var(--text-dark); }
+.chat-bg { background: #e5ddd5; height: calc(100vh - 130px); overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.chat-bubble { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.4; position: relative; }
+.chat-bubble-received { background: white; align-self: flex-start; border-top-right-radius: 0; }
+.chat-bubble-sent { background: #dcf8c6; align-self: flex-end; border-top-left-radius: 0; }
+.chat-time { font-size: 10px; color: #999; margin-top: 5px; text-align: left; display: block; }
+.chat-product-card { background: white; border-radius: 10px; padding: 10px; margin-top: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.chat-product-card img { width: 60px; height: 60px; object-fit: contain; margin-bottom: 10px; }
+.chat-product-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.chat-product-card p { font-size: 12px; color: var(--text-gray); }
+.chat-product-status { background: #e8f5e9; color: #2e7d32; padding: 5px 10px; border-radius: 5px; font-size: 11px; font-weight: 700; display: inline-block; margin-top: 10px; }
+.chat-input-area { background: white; padding: 10px 15px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #eee; }
+.chat-input-area input { flex: 1; border: none; background: #f0f0f0; padding: 12px 15px; border-radius: 20px; outline: none; font-size: 14px; }
+.chat-input-area button { background: var(--primary); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer; }
+.chat-attach { color: #777; font-size: 20px; cursor: pointer; }
+
+/* ================= 5. صفحة التقييمات والمراجعات ================= */
+.reviews-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: white; border-bottom: 1px solid #eee; }
+.reviews-header h1 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.reviews-content { padding: 15px; background: #f8f9fa; min-height: calc(100vh - 60px); }
+.reviews-summary-card { background: white; border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 20px; }
+.reviews-summary-card h2 { font-size: 36px; font-weight: 900; color: var(--text-dark); display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 5px; }
+.reviews-summary-card .stars { color: #ffc107; font-size: 20px; display: flex; justify-content: center; gap: 3px; }
+.reviews-summary-card p { font-size: 13px; color: var(--text-gray); margin-bottom: 15px; }
+.rating-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; font-size: 12px; color: var(--text-gray); }
+.rating-bar-bg { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+.rating-bar-fill { height: 100%; background: var(--primary); border-radius: 4px; }
+.write-review-card { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 20px; }
+.write-review-card h3 { font-size: 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.write-review-card textarea { width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 15px; height: 80px; resize: none; margin-bottom: 15px; font-family: inherit; outline: none; }
+.btn-submit-review { background: var(--primary); color: white; border: none; width: 100%; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.review-list-card { background: white; border-radius: 15px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 15px; }
+.review-user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.review-user-info img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.review-user-info h4 { font-size: 14px; margin-bottom: 2px; }
+.review-user-info .stars { color: #ffc107; font-size: 12px; }
+.review-text { font-size: 13px; color: var(--text-gray); line-height: 1.5; }
+.review-footer { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: #999; }
+.review-footer i { cursor: pointer; }
+
+/* واضح أن هذه الصفحات تعرض محتوى تجريبياً فقط */
+.feature-demo-note { margin: 10px 15px; padding: 7px 10px; border-radius: 8px; background: #fff4d6; color: #7a4b00; font-size: 12px; text-align: center; }

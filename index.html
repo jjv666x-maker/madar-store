@@ -599,6 +599,10 @@ input:checked + .slider:before { transform: translateX(20px); }
 
         <main class="content">
             <p style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">معاينة اختبار فقط: المنتجات والأسعار والتقييمات تجريبية؛ لا يوجد بيع أو دفع أو توصيل.</p>
+            <div style="display:flex;gap:10px;margin:0 0 14px;">
+                <button type="button" onclick="navigateTo('page-offers')" style="flex:1;padding:10px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;">العروض</button>
+                <button type="button" onclick="navigateTo('page-rewards')" style="flex:1;padding:10px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;">النقاط والمكافآت</button>
+            </div>
             <!-- الفئات -->
             <div class="section-title">
                 <h2>الفئات</h2>
@@ -749,6 +753,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                 <span><i class="fa-solid fa-shield-halved"></i> ضمان سنة</span>
             </div>
             
+            <button type="button" onclick="navigateTo('page-reviews')" style="width:100%;margin:14px 0;padding:11px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;">التقييمات والمراجعات (معاينة)</button>
             <div class="action-buttons">
                 <button class="btn-add-cart" id="addToCartBtn" onclick="addToCart('سماعات لاسلكية', 60055, 1)">
                     <i class="fa-solid fa-cart-plus"></i> أضف إلى السلة
@@ -798,6 +803,8 @@ input:checked + .slider:before { transform: translateX(20px); }
             <button><i class="fa-regular fa-bell"></i></button>
         </header>
         <main class="content">
+            <div class="feature-demo-note">التتبع المباشر أدناه واجهة توضيحية فقط؛ لا توجد بيانات سائق أو موقع حي.</div>
+            <button type="button" onclick="navigateTo('page-live-tracking')" style="width:100%;padding:12px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;margin:0 0 16px;">معاينة التتبع المباشر</button>
             <div id="trackingNoOrderMessage" style="text-align:center;margin-top:45px;color:#777;">
                 <i class="fa-solid fa-box-open" style="font-size:44px;color:#ccc;margin-bottom:15px;"></i>
                 <h3>لا يوجد طلب اختبار محفوظ</h3>
@@ -1034,6 +1041,97 @@ input:checked + .slider:before { transform: translateX(20px); }
     </div>
 
     <!-- ================= شريط التنقل السفلي الثابت ================= -->
+    <!-- ================= 1. صفحة العروض (محتوى توضيحي) ================= -->
+    <div id="page-offers" class="page">
+        <header class="offers-header">
+            <div class="badge-new">جديد<br>ميزة جديدة</div>
+            <div class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-chevron-right"></i></div>
+            <h1>العروض</h1>
+        </header>
+        <div class="feature-demo-note">معاينة توضيحية: الأكواد والخصومات والمدة غير فعلية ولا تُسترد.</div>
+        <main class="offers-content">
+            <h2 class="offers-title">كوبونات وخصومات</h2>
+            <p class="offers-subtitle">استخدم الكوبونات واحصل على خصومات حصرية</p>
+            <div class="offer-card">
+                <div class="offer-card-top"><div class="offer-discount-circle">20%</div><div class="offer-info"><h3>خصم 20%</h3><p>على جميع الطلبات | عند الشراء بقيمة 100 د.إ أو أكثر</p></div></div>
+                <div class="offer-code-box"><span>الكود: MADAR20</span><i class="fa-regular fa-copy"></i></div>
+                <div class="offer-bottom"><div class="offer-timer"><i class="fa-regular fa-clock"></i> ينتهي خلال 02:14:35</div><button class="btn-claim" type="button">استرداد</button></div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-card-top"><div class="offer-discount-circle"><i class="fa-solid fa-truck-fast"></i></div><div class="offer-info"><h3>توصيل مجاني</h3><p>توصيل مجاني لجميع الطلبات | بدون حد أدنى</p></div></div>
+                <div class="offer-code-box"><span>الكود: FREEDEL</span><i class="fa-regular fa-copy"></i></div>
+                <div class="offer-bottom"><div class="offer-timer"><i class="fa-regular fa-clock"></i> ينتهي خلال 1 يوم 05:22</div><button class="btn-claim" type="button">استرداد</button></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= 2. صفحة التتبع المباشر (واجهة توضيحية) ================= -->
+    <div id="page-live-tracking" class="page">
+        <header class="tracking-header">
+            <div class="back-btn" onclick="navigateTo('page-tracking')"><i class="fa-solid fa-arrow-right"></i></div>
+            <h1>تتبع مباشر <br><span style="font-size:12px;font-weight:400;">LIVE TRACKING • ميزة جديدة</span></h1>
+            <div class="refresh-btn"><i class="fa-solid fa-rotate-right"></i></div>
+        </header>
+        <div class="feature-demo-note">هذه خريطة وبيانات سائق ثابتة للعرض فقط؛ لا يوجد تتبع حي أو اتصال فعلي.</div>
+        <div class="tracking-map-container">
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&amp;q=80" alt="خريطة توضيحية">
+            <div class="map-marker-user"><i class="fa-solid fa-location-dot"></i> وجهتك</div>
+            <div class="map-marker-driver"><i class="fa-solid fa-motorcycle"></i> السائق • يتحرك الآن</div>
+            <div class="map-controls"><button type="button"><i class="fa-solid fa-plus"></i></button><button type="button"><i class="fa-solid fa-minus"></i></button><button type="button" style="margin-top:10px;color:var(--primary);"><i class="fa-solid fa-crosshairs"></i></button></div>
+            <div class="driver-bottom-card">
+                <div class="logo"><i class="fa-solid fa-motorcycle"></i> MADAR</div>
+                <div class="driver-profile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&amp;q=80" alt="صورة توضيحية"><div class="driver-profile-info"><h3>خالد</h3><p>⭐ 4.8 • تقييم 4 الآن</p></div></div>
+                <div class="driver-eta"><h4><i class="fa-regular fa-clock"></i> الوصول خلال 12 دقيقة</h4><p>المسافة المتبقية 2.3 كم في الطريق الآن</p></div>
+                <div class="driver-actions-row"><button class="btn-call-driver" type="button"><i class="fa-solid fa-phone"></i> اتصال</button><button class="btn-chat-driver" type="button" onclick="navigateTo('page-chat')"><i class="fa-solid fa-comment-dots"></i> محادثة</button></div>
+                <p class="driver-note">يمكنك التواصل مع السائق لأي استفسار</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 3. صفحة النقاط والمكافآت (بيانات توضيحية) ================= -->
+    <div id="page-rewards" class="page">
+        <header class="rewards-header"><div style="font-size:20px;cursor:pointer;" onclick="navigateTo('page-home')"><i class="fa-solid fa-chevron-right"></i></div><h1><span class="badge-new">ميزة جديدة</span> نقاط و المكافآت</h1><div style="width:20px;"></div></header>
+        <div class="feature-demo-note">الرصيد والمكافآت المعروضة أمثلة فقط؛ لا يوجد حساب نقاط أو استبدال فعلي.</div>
+        <main class="rewards-content">
+            <div class="rewards-main-card"><i class="fa-solid fa-coins icon-coin"></i><i class="fa-regular fa-star icon-star"></i><h2>1250 نقطة</h2><p>رصيد نقاطك الحالي</p></div>
+            <h3 class="rewards-progress-text">التقدم نحو المكافأة التالية</h3><div class="rewards-progress-bar"><div class="rewards-progress-fill"></div></div>
+            <div class="rewards-progress-labels"><span style="color:var(--primary);">1250 نقطة</span><span>2000 نقطة</span></div>
+            <h3 class="rewards-section-title">المكافآت المتاحة</h3>
+            <div class="reward-item-card"><div class="reward-icon"><i class="fa-solid fa-truck"></i></div><div class="reward-info"><h3>توصيل مجاني</h3><p>استمتع بتوصيل مجاني على طلبك القادم</p><div class="reward-cost"><i class="fa-solid fa-coins"></i> 500 نقطة</div></div><button class="btn-redeem" type="button">استبدال</button></div>
+            <div class="reward-item-card"><div class="reward-icon"><i class="fa-solid fa-percent"></i></div><div class="reward-info"><h3>خصم 10%</h3><p>خصم 10% على مشترياتك القادمة</p><div class="reward-cost"><i class="fa-solid fa-coins"></i> 1000 نقطة</div></div><button class="btn-redeem" type="button">استبدال</button></div>
+        </main>
+    </div>
+
+    <!-- ================= 4. صفحة الدردشة (واجهة توضيحية فقط) ================= -->
+    <div id="page-chat" class="page">
+        <header class="chat-header"><div class="back-btn" onclick="navigateTo('page-live-tracking')"><i class="fa-solid fa-chevron-right"></i></div><div class="chat-store-info"><img src="https://placehold.co/40x40" alt="أيقونة توضيحية"><div><h3>متجر MADAR</h3><p>متصل الآن • Online</p></div></div><div class="chat-header-actions"><i class="fa-solid fa-phone"></i><i class="fa-solid fa-ellipsis-vertical"></i></div></header>
+        <div class="feature-demo-note">المحادثة والرسائل المعروضة تجريبية؛ الإرسال والاتصال غير موصولين.</div>
+        <div class="chat-bg">
+            <div class="chat-bubble chat-bubble-received">مرحباً! أهلاً بك في متجر MADAR. كيف يمكنني مساعدتك اليوم؟<span class="chat-time">10:07 • تم القراءة</span></div>
+            <div class="chat-bubble chat-bubble-sent">مرحباً، أريد الاستفسار عن طلب #12458<span class="chat-time">10:08 • تم الإرسال</span></div>
+            <div class="chat-bubble chat-bubble-received">بالطبع! طلبك جاهز للشحن وسنتابع معك الآن ✨<div class="chat-product-card"><img src="https://placehold.co/60x60" alt="منتج توضيحي"><h4>سماعات — MADAR Pro لون أسود</h4><p>الكمية: 1 • السعر: 249 ر.س</p><span class="chat-product-status"><i class="fa-solid fa-check-circle"></i> تم تأكيد الطلب</span></div><span class="chat-time">10:08</span></div>
+            <div class="chat-bubble chat-bubble-sent">ممتاز، متى سيكون التسليم المتوقع؟<span class="chat-time">10:09</span></div>
+            <div class="chat-bubble chat-bubble-received">التسليم خلال 24-48 ساعة إلى الرياض. سنرسل رقم التتبع عند الشحن 🚚<span class="chat-time">10:09</span></div>
+        </div>
+        <div class="chat-input-area"><i class="fa-solid fa-paperclip chat-attach"></i><i class="fa-regular fa-face-smile chat-attach"></i><input type="text" placeholder="اكتب رسالتك..." aria-label="رسالة توضيحية"><button type="button" aria-label="إرسال غير مفعل"><i class="fa-solid fa-paper-plane"></i></button></div>
+    </div>
+
+    <!-- ================= 5. صفحة التقييمات (بيانات توضيحية) ================= -->
+    <div id="page-reviews" class="page">
+        <header class="reviews-header"><div style="font-size:20px;cursor:pointer;" onclick="navigateTo('page-product')"><i class="fa-solid fa-chevron-right"></i></div><h1><span style="background:var(--primary);color:white;padding:2px 8px;border-radius:5px;font-size:12px;margin-left:10px;">جديد</span> التقييمات والمراجعات</h1><div style="width:20px;"></div></header>
+        <div class="feature-demo-note">التقييمات والأسماء والأرقام أدناه نماذج توضيحية؛ لا تُرسل مراجعتك من هذه الصفحة.</div>
+        <main class="reviews-content">
+            <div class="reviews-summary-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;"><div style="display:flex;align-items:center;gap:10px;"><div style="background:var(--primary);color:white;width:30px;height:30px;border-radius:8px;display:flex;justify-content:center;align-items:center;"><i class="fa-solid fa-location-dot"></i></div><span style="font-weight:900;font-size:20px;">MADAR</span></div></div>
+                <h2>4.8 <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span></h2><p>1,246 تقييم • 4.8 من 5</p>
+                <div class="rating-bar-row"><span>5 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:78%;"></div></div><span>78%</span></div><div class="rating-bar-row"><span>4 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:15%;"></div></div><span>15%</span></div><div class="rating-bar-row"><span>3 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:5%;"></div></div><span>5%</span></div><div class="rating-bar-row"><span>1 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:1%;"></div></div><span>1%</span></div>
+            </div>
+            <div class="write-review-card"><h3>اكتب مراجعتك: <span style="color:#ffc107;font-size:20px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span></h3><textarea placeholder="اكتب مراجعتك هنا..."></textarea><button class="btn-submit-review" type="button">إرسال</button></div>
+            <h3 style="font-size:16px;margin-bottom:15px;display:flex;justify-content:space-between;"><span>آراء العملاء</span><span style="color:var(--text-gray);font-size:13px;font-weight:400;">1,246 مراجعة</span></h3>
+            <div class="review-list-card"><div class="review-user-info"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&amp;q=80" alt="صورة توضيحية"><div><h4>سارة العلي</h4><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div></div><p class="review-text">منتج ممتاز وجودة عالية، التوصيل كان سريع والتغليف مرتب. أنصح فيه بقوة!</p><div class="review-footer"><span>منذ يومين</span><span><i class="fa-regular fa-thumbs-up"></i> 24 مفيد</span></div></div>
+            <div class="review-list-card"><div class="review-user-info"><img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&amp;q=80" alt="صورة توضيحية"><div><h4>خالد المطيري</h4><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div></div><p class="review-text">تجربة جيدة بشكل عام، المنتج مطابق للوصف لكن أتمنى تحسين التطبيق يكون أسرع.</p><div class="review-footer"><span>منذ 5 أيام</span><span><i class="fa-regular fa-thumbs-up"></i> 12 مفيد</span></div></div>
+        </main>
+    </div>
+
     <nav class="bottom-nav" id="bottomNav">
         <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('page-home'); setActiveNav(this);">
             <i class="fa-solid fa-house"></i>
@@ -1188,7 +1286,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 
             // إخفاء شريط التنقل السفلي في صفحات معينة (مثل صفحة المنتج والسلة)
             const bottomNav = document.getElementById('bottomNav');
-            if (['page-home', 'page-stores', 'page-store-details', 'page-store-products', 'page-store-search', 'page-store-info', 'page-account', 'page-tracking'].includes(pageId)) {
+            if (['page-home', 'page-stores', 'page-store-details', 'page-store-products', 'page-store-search', 'page-store-info', 'page-account', 'page-tracking', 'page-offers', 'page-rewards'].includes(pageId)) {
                 bottomNav.style.display = 'flex';
             } else {
                 bottomNav.style.display = 'none';

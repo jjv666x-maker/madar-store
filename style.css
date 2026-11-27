@@ -1056,3 +1056,154 @@
     font-weight: 700; line-height: 1.7; text-align: right;
 }
 .login-demo-note i { margin-left: 5px; }
+
+/* ================= رحلة التاجر — واجهات معاينة مستقلة ================= */
+.merchant-flow-page { padding-bottom: 24px; background: #f8f9fa; min-height: 100vh; }
+.merchant-flow-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; background:#fff; border-bottom:1px solid #edf0f2; }
+.merchant-flow-header button { border:0; background:transparent; color:#555; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.merchant-flow-header span { color:var(--primary); font-weight:900; }
+.merchant-flow-main { width:min(100%, 520px); margin:0 auto; padding:24px 20px 36px; }
+.merchant-flow-logo { display:flex; justify-content:center; align-items:center; gap:8px; color:var(--primary); font-size:25px; font-weight:900; margin:5px 0 18px; }
+.merchant-flow-logo i { font-size:27px; }
+.merchant-flow-main h1 { text-align:center; color:var(--text-dark); font-size:24px; font-weight:900; margin:0 0 7px; }
+.merchant-flow-subtitle { text-align:center; color:var(--text-gray); font-size:14px; line-height:1.7; margin:0 0 20px; }
+.merchant-flow-notice { display:flex; align-items:flex-start; gap:10px; padding:13px 14px; margin:18px 0 22px; border-radius:14px; background:#fff5d9; color:#7c5722; font-size:13px; font-weight:700; line-height:1.6; }
+.merchant-flow-notice i { flex:0 0 auto; margin-top:3px; }
+.merchant-flow-form { margin-top:20px; }
+.merchant-flow-field { margin:0 0 16px; text-align:right; }
+.merchant-flow-field label { display:block; color:var(--text-dark); font-size:14px; font-weight:800; margin:0 0 8px; }
+.merchant-flow-field input,.merchant-flow-field select { width:100%; min-height:50px; padding:13px 14px; border:1px solid #dfe3e7; border-radius:12px; outline:none; background:#fff; color:var(--text-dark); font:inherit; font-size:15px; }
+.merchant-flow-field input:focus,.merchant-flow-field select:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(255,107,0,.1); }
+.merchant-flow-input { position:relative; }
+.merchant-flow-input input { padding-left:46px; }
+.merchant-flow-input > i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#858b91; pointer-events:none; }
+.merchant-flow-options { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:3px 0 20px; font-size:13px; }
+.merchant-flow-options label { display:flex; align-items:center; gap:6px; color:#555; }
+.merchant-flow-options input,.merchant-flow-terms input { accent-color:var(--primary); }
+.merchant-flow-options button,.merchant-flow-secondary-link { border:0; background:transparent; color:var(--primary); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+.merchant-flow-primary { display:block; width:100%; min-height:50px; border:0; border-radius:12px; background:var(--primary); color:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(255,107,0,.18); }
+.merchant-flow-primary:active { transform:scale(.99); }
+.merchant-flow-divider { display:flex; align-items:center; gap:12px; color:#888; font-size:13px; margin:22px 0 16px; }
+.merchant-flow-divider::before,.merchant-flow-divider::after { content:""; flex:1; height:1px; background:#dfe3e7; }
+.merchant-flow-social { display:flex; gap:10px; }
+.merchant-flow-social button { flex:1; min-height:46px; border:1px solid #dfe3e7; border-radius:11px; background:#fff; color:#555; font:inherit; font-weight:700; cursor:pointer; }
+.merchant-flow-register-link { margin:24px 0 0; text-align:center; color:#555; font-size:14px; }
+.merchant-flow-register-link button { padding:0; border:0; background:none; color:var(--primary); text-decoration:underline; font:inherit; font-weight:800; cursor:pointer; }
+.merchant-flow-steps { display:flex; align-items:center; justify-content:center; gap:9px; margin:6px 0 28px; }
+.merchant-flow-steps span { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:#e9ecef; color:#777; font-size:14px; font-weight:800; }
+.merchant-flow-steps span.active { background:var(--primary); color:#fff; }
+.merchant-flow-steps span.done { background:#28a745; color:#fff; }
+.merchant-flow-steps > i { width:30px; height:2px; background:#dfe3e7; }
+.merchant-flow-secondary-link { display:block; margin:17px auto 0; text-align:center; }
+.merchant-flow-code { display:flex; justify-content:center; gap:12px; margin:26px 0; }
+.merchant-flow-code input { width:52px; height:58px; border:1px solid #dfe3e7; border-radius:12px; background:#fff; text-align:center; font:inherit; font-size:22px; }
+.merchant-flow-progress { height:6px; overflow:hidden; border-radius:8px; background:#e9ecef; margin:0 0 12px; }
+.merchant-flow-progress span { display:block; height:100%; background:var(--primary); border-radius:inherit; }
+.merchant-flow-progress-labels { display:flex; justify-content:space-between; gap:8px; margin:0 0 24px; color:#888; font-size:11px; }
+.merchant-flow-progress-labels b { color:var(--primary); }
+.merchant-flow-upload { display:flex; align-items:center; gap:12px; padding:14px; margin-bottom:12px; border:1px dashed #cdd2d7; border-radius:13px; background:#fff; }
+.merchant-flow-upload > i { color:var(--primary); font-size:20px; }
+.merchant-flow-upload div { flex:1; display:flex; flex-direction:column; gap:4px; }
+.merchant-flow-upload b { color:#333; font-size:14px; }
+.merchant-flow-upload small { color:#858b91; font-size:11px; }
+.merchant-flow-upload button { border:0; background:transparent; color:#8b8f93; font:inherit; font-size:11px; font-weight:800; }
+.merchant-flow-summary { padding:6px 14px; margin:20px 0; border-radius:14px; background:#fff; border:1px solid #eceff1; }
+.merchant-flow-summary div { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #edf0f2; font-size:13px; }
+.merchant-flow-summary div:last-child { border-bottom:0; }
+.merchant-flow-summary span { color:#777; }
+.merchant-flow-summary b { color:#555; }
+.merchant-flow-terms { display:flex; align-items:center; gap:8px; margin:18px 0; color:#777; font-size:12px; }
+@media (max-width: 360px) { .merchant-flow-main { padding-right:16px; padding-left:16px; } .merchant-flow-code { gap:8px; } .merchant-flow-code input { width:46px; } }
+
+/* Merchant registration visual reference: documents and review only. */
+.merchant-flow-register-main { padding-top: 14px; }
+.merchant-flow-register-kicker {
+    width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 5px 13px;
+    border-radius: 999px; background: #f37021; color: #fff; font-size: 12px;
+    font-weight: 700; text-align: center;
+}
+.merchant-flow-main h1.merchant-flow-register-title {
+    margin: 0 0 22px; text-align: right; color: #171717; font-size: 28px;
+}
+.merchant-flow-register-main .merchant-flow-progress { height: 7px; margin-bottom: 24px; }
+.merchant-flow-register-main .merchant-flow-progress span { background: #aaa; }
+.merchant-flow-signup-steps {
+    position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start; margin: 0 0 34px; text-align: center;
+}
+.merchant-flow-signup-steps::before {
+    content: ""; position: absolute; top: 31px; right: 16%; left: 16%; height: 2px;
+    background: #e4e4e4;
+}
+.merchant-flow-signup-steps > div { position: relative; z-index: 1; display: flex; align-items: center; flex-direction: column; gap: 8px; min-width: 0; }
+.merchant-flow-signup-steps > div > span {
+    width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: #b8b8b8; color: #fff; font-size: 25px; font-weight: 900;
+    border: 4px solid #f8f9fa;
+}
+.merchant-flow-signup-steps > div.is-active > span { background: #f37021; }
+.merchant-flow-signup-steps > div.is-done > span { background: #25b979; }
+.merchant-flow-signup-steps b { color: #555; font-size: 13px; line-height: 1.35; }
+.merchant-flow-signup-steps .is-active b { color: #d66b13; }
+.merchant-flow-signup-steps small { color: #888; font-size: 11px; }
+.merchant-flow-section-title { margin: 0 0 16px; color: #161616; font-size: 20px; font-weight: 900; }
+.merchant-flow-upload-list { display: grid; gap: 12px; }
+.merchant-flow-upload-card {
+    min-height: 112px; display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center;
+    gap: 12px; padding: 16px; border: 1px solid #d1d1d1; border-radius: 19px;
+    background: #ebedef; text-align: right;
+}
+.merchant-flow-upload-icon {
+    grid-column: 1; grid-row: 1 / span 2; width: 48px; height: 48px; display: flex;
+    align-items: center; justify-content: center; border-radius: 50%; background: #fff0e4;
+    color: #e97916; font-size: 20px;
+}
+.merchant-flow-upload-card > div { grid-column: 2; grid-row: 1 / span 2; }
+.merchant-flow-upload-card h3 { margin: 0 0 5px; color: #171717; font-size: 17px; font-weight: 900; }
+.merchant-flow-upload-card p { margin: 0; color: #666; font-size: 13px; }
+.merchant-flow-upload-card button {
+    grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 8px;
+    width: 100%; min-height: 36px; border: 1px solid #d3d5d7; border-radius: 10px;
+    background: rgba(255,255,255,.58); color: #777; font: inherit; font-size: 12px; font-weight: 800;
+}
+.merchant-flow-upload-note {
+    display: flex; align-items: flex-start; gap: 9px; margin: 16px 0 18px; padding: 11px 12px;
+    border: 1px solid #d69a46; border-radius: 10px; color: #6f552e; background: #fffaf0;
+    font-size: 12px; font-weight: 700; line-height: 1.65;
+}
+.merchant-flow-upload-note > i { color: #c78124; flex: 0 0 auto; margin-top: 3px; }
+.merchant-flow-step-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.merchant-flow-back-button {
+    min-height: 52px; border: 1px solid #d0d0d0; border-radius: 12px; background: #fff;
+    color: #222; font: inherit; font-size: 16px; font-weight: 800;
+}
+.merchant-flow-step-actions .merchant-flow-primary { min-height: 52px; font-size: 15px; }
+.merchant-flow-review-card {
+    padding: 14px 16px; margin: 0 0 14px; border-radius: 16px; background: #ebedef;
+}
+.merchant-flow-review-card h3 { margin: 0 0 9px; font-size: 18px; font-weight: 900; color: #171717; }
+.merchant-flow-review-card dl { margin: 0; }
+.merchant-flow-review-card dl > div,
+.merchant-flow-doc-status > div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.9); font-size: 13px;
+}
+.merchant-flow-review-card dl > div:last-child,
+.merchant-flow-doc-status > div:last-child { border-bottom: 0; }
+.merchant-flow-review-card dt { color: #555; font-weight: 700; }
+.merchant-flow-review-card dd { margin: 0; color: #222; font-weight: 800; overflow-wrap: anywhere; text-align: left; }
+.merchant-flow-doc-status > div b { color: #777; font-size: 12px; }
+.merchant-flow-terms { margin: 15px 0; color: #666; font-size: 12px; }
+.merchant-flow-terms input { width: 18px; height: 18px; flex: 0 0 auto; }
+.merchant-flow-primary.is-unavailable { background: #a8a8a8; box-shadow: none; cursor: not-allowed; }
+@media (max-width: 380px) {
+    .merchant-flow-register-main { padding-left: 16px; padding-right: 16px; }
+    .merchant-flow-signup-steps > div > span { width: 56px; height: 56px; font-size: 22px; }
+    .merchant-flow-signup-steps::before { top: 27px; }
+    .merchant-flow-signup-steps b { font-size: 11px; }
+    .merchant-flow-upload-card { grid-template-columns: 45px minmax(0,1fr); gap: 9px; padding: 13px; }
+    .merchant-flow-upload-icon { width: 42px; height: 42px; }
+    .merchant-flow-upload-card h3 { font-size: 15px; }
+    .merchant-flow-step-actions { gap: 8px; }
+}
+.merchant-flow-signup-steps > div.is-done > span { background: #25b979; }

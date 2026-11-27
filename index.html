@@ -1385,7 +1385,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                         <div class="role-card-text"><h3 id="role-merchant-title">تاجر</h3><p>بيع منتجاتك</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
                     </div>
-                    <button class="role-btn-action btn-outline" type="button" onclick="showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')">دخول كتاجر</button>
+                    <button class="role-btn-action btn-outline" type="button" onclick="navigateTo('page-merchant-login')">دخول كتاجر</button>
                 </section>
 
                 <section class="role-card-item inactive" aria-labelledby="role-owner-title">
@@ -1440,6 +1440,150 @@ input:checked + .slider:before { transform: translateX(20px); }
             </div>
             <div class="login-footer"><span id="customer-auth-prompt">ليس لديك حساب؟</span><br><button type="button" class="role-inline-link" id="customer-auth-mode-toggle" onclick="toggleCustomerAuthMode()">أنشئ حسابًا جديدًا</button><br><button type="button" class="role-inline-link" onclick="navigateTo('page-role-selection')">العودة لاختيار نوع الحساب</button></div>
             <div class="login-security-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> يتم التحقق عبر حسابات قاعدة MADAR عند تفعيل SMS.</div>
+        </main>
+    </div>
+
+    <!-- رحلة التاجر — شاشات معاينة فقط، بلا مصادقة أو إرسال بيانات -->
+    <div id="page-merchant-login" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> اختيار نوع الحساب</button><span>MADAR</span></header>
+        <main class="merchant-flow-main">
+            <div class="merchant-flow-logo"><i class="fa-solid fa-store" aria-hidden="true"></i> MADAR</div>
+            <h1>تسجيل دخول التاجر</h1>
+            <p class="merchant-flow-subtitle">مرحباً بعودتك! ادخل لإدارة متجرك.</p>
+            <div class="merchant-flow-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>معاينة واجهة فقط؛ تسجيل دخول التاجر والتسجيل واستعادة كلمة المرور غير متاحة بعد، ولن تُرسل بيانات أو رموز.</span></div>
+            <form class="merchant-flow-form" onsubmit="event.preventDefault(); showToast('لم يتم تسجيل الدخول؛ خدمة حسابات التاجر غير مفعّلة.');">
+                <div class="merchant-flow-field"><label for="merchant-phone">رقم هاتف المتجر</label><div class="merchant-flow-input"><i class="fa-solid fa-phone" aria-hidden="true"></i><input id="merchant-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="أدخل رقم هاتف المتجر"></div></div>
+                <div class="merchant-flow-field"><label for="merchant-password">كلمة السر</label><div class="merchant-flow-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="merchant-password" type="password" autocomplete="current-password" placeholder="أدخل كلمة السر"></div></div>
+                <div class="merchant-flow-options"><label><input type="checkbox"> <span>تذكرني</span></label><button type="button" onclick="navigateTo('page-forgot-pass-1')">نسيت كلمة السر؟</button></div>
+                <button class="merchant-flow-primary" type="submit">دخول المتجر</button>
+            </form>
+            <div class="merchant-flow-divider"><span>أو دخول عبر</span></div>
+            <div class="merchant-flow-social"><button type="button" onclick="showToast('الدخول الاجتماعي للتاجر غير مفعّل.')"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button><button type="button" onclick="showToast('الدخول الاجتماعي للتاجر غير مفعّل.')"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook</button></div>
+            <p class="merchant-flow-register-link">ليس لديك متجر؟ <button type="button" onclick="navigateTo('page-merchant-register-1')">معاينة إنشاء حساب تاجر</button></p>
+        </main>
+    </div>
+
+    <div id="page-forgot-pass-1" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-merchant-login')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> رجوع</button><span>استعادة كلمة السر</span></header>
+        <main class="merchant-flow-main">
+            <div class="merchant-flow-steps"><span class="active">١</span><i></i><span>٢</span><i></i><span>٣</span></div>
+            <h1>استعادة كلمة السر</h1><p class="merchant-flow-subtitle">أدخل رقم الهاتف المرتبط بالمتجر.</p>
+            <div class="merchant-flow-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>الاستعادة غير متاحة حالياً؛ لم يُرسل رمز. الزر التالي يعرض شكل الخطوة فقط.</span></div>
+            <div class="merchant-flow-field"><label for="merchant-recovery-phone">رقم هاتف المتجر</label><div class="merchant-flow-input"><i class="fa-solid fa-phone" aria-hidden="true"></i><input id="merchant-recovery-phone" type="tel" inputmode="tel" placeholder="أدخل رقم الهاتف"></div></div>
+            <button class="merchant-flow-primary" type="button" onclick="navigateTo('page-forgot-pass-2')">معاينة خطوة رمز التحقق</button>
+            <button class="merchant-flow-secondary-link" type="button" onclick="navigateTo('page-merchant-login')">العودة لتسجيل الدخول</button>
+        </main>
+    </div>
+
+    <div id="page-forgot-pass-2" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-forgot-pass-1')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> رجوع</button><span>رمز التحقق</span></header>
+        <main class="merchant-flow-main">
+            <div class="merchant-flow-steps"><span class="done"><i class="fa-solid fa-check"></i></span><i></i><span class="active">٢</span><i></i><span>٣</span></div>
+            <h1>أدخل رمز التحقق</h1><p class="merchant-flow-subtitle">لن يصلك رمز في هذه المعاينة.</p>
+            <div class="merchant-flow-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>هذه شاشة توضيحية فقط؛ لا يوجد OTP مرسل أو تحقق فعلي.</span></div>
+            <div class="merchant-flow-code" aria-label="حقول رمز توضيحية"><input aria-label="الخانة الأولى" inputmode="numeric" maxlength="1"><input aria-label="الخانة الثانية" inputmode="numeric" maxlength="1"><input aria-label="الخانة الثالثة" inputmode="numeric" maxlength="1"><input aria-label="الخانة الرابعة" inputmode="numeric" maxlength="1"></div>
+            <button class="merchant-flow-primary" type="button" onclick="navigateTo('page-forgot-pass-3')">معاينة خطوة كلمة المرور الجديدة</button>
+            <button class="merchant-flow-secondary-link" type="button" onclick="showToast('لم يُرسل رمز؛ لا يمكن إعادة إرساله في المعاينة.')">إعادة إرسال الرمز — غير متاح</button>
+        </main>
+    </div>
+
+    <div id="page-forgot-pass-3" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-forgot-pass-2')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> رجوع</button><span>كلمة سر جديدة</span></header>
+        <main class="merchant-flow-main">
+            <div class="merchant-flow-steps"><span class="done"><i class="fa-solid fa-check"></i></span><i></i><span class="done"><i class="fa-solid fa-check"></i></span><i></i><span class="active">٣</span></div>
+            <h1>أنشئ كلمة سر جديدة</h1>
+            <div class="merchant-flow-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>تغيير كلمة السر غير متصل بخدمة الحسابات؛ لن تُحفظ أي كلمة سر.</span></div>
+            <div class="merchant-flow-field"><label for="merchant-new-password">كلمة السر الجديدة</label><div class="merchant-flow-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="merchant-new-password" type="password" autocomplete="new-password" placeholder="أدخل كلمة سر جديدة"></div></div>
+            <div class="merchant-flow-field"><label for="merchant-new-password-confirm">تأكيد كلمة السر</label><div class="merchant-flow-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="merchant-new-password-confirm" type="password" autocomplete="new-password" placeholder="أعد إدخال كلمة السر"></div></div>
+            <button class="merchant-flow-primary" type="button" onclick="showToast('لم تُحفظ كلمة السر؛ خدمة الاستعادة غير مفعّلة.')">حفظ كلمة السر — غير متاح</button>
+            <button class="merchant-flow-secondary-link" type="button" onclick="navigateTo('page-merchant-login')">العودة لتسجيل الدخول</button>
+        </main>
+    </div>
+
+    <div id="page-merchant-register-1" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-merchant-login')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> رجوع</button><span>إنشاء حساب تاجر</span></header>
+        <main class="merchant-flow-main">
+            <div class="merchant-flow-progress"><span style="width:33%"></span></div><div class="merchant-flow-progress-labels"><b>معلومات المتجر</b><span>المستندات</span><span>تأكيد</span></div>
+            <h1>معلومات المتجر</h1><p class="merchant-flow-subtitle">أدخل التفاصيل المطلوبة — لا تُحفظ في هذه المعاينة.</p>
+            <div class="merchant-flow-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>التسجيل غير متاح بعد؛ هذه الخطوات للتصميم فقط ولا تنشئ متجراً أو حساباً.</span></div>
+            <div class="merchant-flow-field"><label for="merchant-store-name">اسم المتجر</label><input id="merchant-store-name" type="text" placeholder="أدخل اسم المتجر"></div>
+            <div class="merchant-flow-field"><label for="merchant-owner-name">اسم صاحب المتجر</label><input id="merchant-owner-name" type="text" placeholder="أدخل اسم صاحب المتجر"></div>
+            <div class="merchant-flow-field"><label for="merchant-register-phone">رقم الهاتف</label><input id="merchant-register-phone" type="tel" placeholder="أدخل رقم الهاتف"></div>
+            <div class="merchant-flow-field"><label for="merchant-city">المدينة</label><select id="merchant-city"><option value="">اختر المدينة</option><option>الموصل</option><option>بغداد</option></select></div>
+            <div class="merchant-flow-field"><label for="merchant-category">نوع المتجر</label><select id="merchant-category"><option value="">اختر نوع المتجر</option><option>عطور</option><option>ملابس</option><option>أخرى</option></select></div>
+            <button class="merchant-flow-primary" type="button" onclick="openMerchantDocumentsPreview()">التالي — معاينة فقط</button>
+        </main>
+    </div>
+
+    <div id="page-merchant-register-2" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-merchant-register-1')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> السابق</button><span>MADAR</span></header>
+        <main class="merchant-flow-main merchant-flow-register-main">
+            <div class="merchant-flow-register-kicker">إنشاء حساب تاجر · ابدأ البيع في MADAR</div>
+            <h1 class="merchant-flow-register-title">إنشاء حساب تاجر</h1>
+            <div class="merchant-flow-progress"><span style="width:66%"></span></div>
+            <div class="merchant-flow-signup-steps" aria-label="خطوة 2 من 3">
+                <div id="merchant-register-info-step"><span>1</span><b>معلومات المتجر</b><small id="merchant-register-info-state">لم تُكتمل</small></div>
+                <div class="is-active"><span>2</span><b>المستندات</b></div>
+                <div><span>3</span><b>تأكيد</b></div>
+            </div>
+            <h2 class="merchant-flow-section-title">المستندات المطلوبة</h2>
+            <div class="merchant-flow-upload-list">
+                <article class="merchant-flow-upload-card">
+                    <span class="merchant-flow-upload-icon"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></span>
+                    <div><h3>صورة هوية التاجر</h3><p>صورة واضحة للهوية</p></div>
+                    <button type="button" aria-label="رفع صورة الهوية — غير متاح" onclick="showToast('رفع المستندات غير متاح في المعاينة؛ لم يتم اختيار أو إرسال ملف.')"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>رفع غير متاح</span></button>
+                </article>
+                <article class="merchant-flow-upload-card">
+                    <span class="merchant-flow-upload-icon"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></span>
+                    <div><h3>صورة واجهة المتجر</h3><p>صورة واضحة للواجهة</p></div>
+                    <button type="button" aria-label="رفع صورة الواجهة — غير متاح" onclick="showToast('رفع المستندات غير متاح في المعاينة؛ لم يتم اختيار أو إرسال ملف.')"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>رفع غير متاح</span></button>
+                </article>
+                <article class="merchant-flow-upload-card">
+                    <span class="merchant-flow-upload-icon"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i></span>
+                    <div><h3>صورة إجازة المحل</h3><p>اختياري — إن وُجدت</p></div>
+                    <button type="button" aria-label="رفع إجازة المحل — غير متاح" onclick="showToast('رفع المستندات غير متاح في المعاينة؛ لم يتم اختيار أو إرسال ملف.')"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>رفع غير متاح</span></button>
+                </article>
+            </div>
+            <div class="merchant-flow-upload-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>ملاحظة: يجب أن تكون الصور واضحة وغير مقصوصة. رفع الملفات غير متاح في هذه المعاينة.</span></div>
+            <div class="merchant-flow-step-actions">
+                <button class="merchant-flow-back-button" type="button" onclick="navigateTo('page-merchant-register-1')">السابق</button>
+                <button class="merchant-flow-primary" type="button" onclick="prepareMerchantReviewPreview(); navigateTo('page-merchant-register-3')">التالي — معاينة التأكيد</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="page-merchant-register-3" class="page merchant-flow-page">
+        <header class="merchant-flow-header"><button type="button" onclick="navigateTo('page-merchant-register-2')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> السابق</button><span>MADAR</span></header>
+        <main class="merchant-flow-main merchant-flow-register-main">
+            <div class="merchant-flow-register-kicker">إنشاء حساب تاجر · ابدأ البيع في MADAR</div>
+            <h1 class="merchant-flow-register-title">إنشاء حساب تاجر</h1>
+            <div class="merchant-flow-progress"><span style="width:100%"></span></div>
+            <div class="merchant-flow-signup-steps" aria-label="خطوة 3 من 3">
+                <div id="merchant-review-info-step"><span>1</span><b>معلومات المتجر</b><small id="merchant-review-info-state">لم تُكتمل</small></div>
+                <div><span>2</span><b>المستندات</b><small>لم تُرفع</small></div>
+                <div class="is-active"><span>3</span><b>تأكيد الآن</b></div>
+            </div>
+            <h2 class="merchant-flow-section-title">راجع البيانات قبل الإرسال</h2>
+            <section class="merchant-flow-review-card" aria-labelledby="merchant-review-title">
+                <h3 id="merchant-review-title">ملخص بيانات المتجر</h3>
+                <dl>
+                    <div><dt>اسم المتجر</dt><dd id="merchant-review-store">لم يُدخل</dd></div>
+                    <div><dt>صاحب المتجر</dt><dd id="merchant-review-owner">لم يُدخل</dd></div>
+                    <div><dt>رقم الهاتف</dt><dd id="merchant-review-phone">لم يُدخل</dd></div>
+                    <div><dt>المدينة</dt><dd id="merchant-review-city">لم تُحدد</dd></div>
+                    <div><dt>نوع المتجر</dt><dd id="merchant-review-category">لم يُحدد</dd></div>
+                </dl>
+            </section>
+            <section class="merchant-flow-review-card merchant-flow-doc-status" aria-label="حالة المستندات">
+                <h3>حالة المستندات</h3>
+                <div><span>هوية التاجر</span><b>لم تُرفع</b></div>
+                <div><span>واجهة المتجر</span><b>لم تُرفع</b></div>
+                <div><span>إجازة المحل — اختياري</span><b>لم تُرفع</b></div>
+            </section>
+            <label class="merchant-flow-terms"><input type="checkbox" disabled><span>الموافقة على الشروط غير متاحة في المعاينة.</span></label>
+            <div class="merchant-flow-upload-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>هذه معاينة فقط؛ لا يُحفظ الطلب ولا يُرسل للمراجعة، ولا توجد مدة مراجعة أو عمولة مؤكدة هنا.</span></div>
+            <button class="merchant-flow-primary is-unavailable" type="button" onclick="showToast('لم يُرسل أي طلب؛ التسجيل الفعلي غير متاح في المعاينة.')">إرسال الطلب — غير متاح</button>
+            <button class="merchant-flow-secondary-link" type="button" onclick="navigateTo('page-merchant-register-2')">العودة إلى المستندات</button>
         </main>
     </div>
 
@@ -1702,6 +1846,47 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         // دالة التنقل بين الصفحات
+        function merchantInformationIsComplete() {
+            return ['merchant-store-name', 'merchant-owner-name', 'merchant-register-phone', 'merchant-city', 'merchant-category']
+                .every(id => {
+                    const field = document.getElementById(id);
+                    return Boolean(field && field.value.trim());
+                });
+        }
+
+        function updateMerchantPreviewStep(id, stateId) {
+            const step = document.getElementById(id);
+            const state = document.getElementById(stateId);
+            if (!step || !state) return;
+            const complete = merchantInformationIsComplete();
+            step.classList.toggle('is-done', complete);
+            step.querySelector('span').innerHTML = complete
+                ? '<i class="fa-solid fa-check" aria-hidden="true"></i>'
+                : '1';
+            state.textContent = complete ? 'مُدخلة محليًا' : 'لم تُكتمل';
+        }
+
+        function openMerchantDocumentsPreview() {
+            updateMerchantPreviewStep('merchant-register-info-step', 'merchant-register-info-state');
+            navigateTo('page-merchant-register-2');
+        }
+
+        function prepareMerchantReviewPreview() {
+            updateMerchantPreviewStep('merchant-review-info-step', 'merchant-review-info-state');
+            const fields = {
+                'merchant-review-store': ['merchant-store-name', 'لم يُدخل'],
+                'merchant-review-owner': ['merchant-owner-name', 'لم يُدخل'],
+                'merchant-review-phone': ['merchant-register-phone', 'لم يُدخل'],
+                'merchant-review-city': ['merchant-city', 'لم تُحدد'],
+                'merchant-review-category': ['merchant-category', 'لم يُحدد']
+            };
+            Object.entries(fields).forEach(([targetId, [sourceId, emptyText]]) => {
+                const source = document.getElementById(sourceId);
+                const target = document.getElementById(targetId);
+                if (source && target) target.textContent = source.value.trim() || emptyText;
+            });
+        }
+
         function navigateTo(pageId) {
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');

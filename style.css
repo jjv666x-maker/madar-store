@@ -947,3 +947,5 @@
   .delivery-demo-page .driver-main-card { padding:14px 12px; }
   .delivery-demo-page .rating-tag,.delivery-demo-page .tip-option { padding:7px 9px; }
 }
+.delivery-demo-page .btn-cancel-report { flex:1; appearance:none; border:1px solid var(--primary); background:#fff; color:var(--primary); border-radius:10px; cursor:pointer; }
+.delivery-demo-page .btn-submit-report { flex:2; appearance:none; border:0; background:var(--primary); color:#fff; border-radius:10px; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:8px; }

@@ -1351,29 +1351,54 @@ input:checked + .slider:before { transform: translateX(20px); }
         <main class="product-status-content"><div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> حالة المنتج والتواريخ أدناه أمثلة فقط؛ المنتج غير منشور ولا يظهر للعملاء.</div><div class="status-header-title"><h2>حالة المنتج — مثال</h2></div><div class="product-summary-card"><div class="info"><h3>لوحة مفاتيح — مثال</h3><div class="price">249 ر.س <span>إلكترونيات — مثال</span></div></div><img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=150&amp;q=80" alt="صورة مثال للوحة مفاتيح"></div><section class="status-timeline-card"><h3>تتبع توضيحي لحالة المنتج</h3><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>إرسال — مثال</h4><p>مرحلة افتراضية • 10 أكتوبر 2024 — مثال</p></div></div><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>مراجعة — مثال</h4><p>تسلسل توضيحي فقط • 10 أكتوبر 2024</p></div></div><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>موافقة — مثال</h4><p>لا يوجد قرار فعلي • 10 أكتوبر 2024</p></div></div><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>نشر — غير حقيقي</h4><p>المنتج غير منشور • التاريخ مثال</p></div></div></section><div class="success-message-box"><i class="fa-solid fa-circle-info"></i><div class="text"><h4>معاينة حالة فقط</h4><p>لم يُنشر المنتج ولم تُسجل حالة فعلية.</p></div></div><div class="status-action-buttons"><button class="btn-stop-publish" type="button" onclick="showToast('الإيقاف غير متاح؛ لا يوجد منتج منشور.')">إيقاف النشر — غير متاح</button><button class="btn-edit-resend" type="button" onclick="navigateTo('page-edit-product')">معاينة التعديل</button></div></main>
     </div>
 
-    <!-- شاشتا اختيار نوع الحساب وتسجيل دخول الزبون — معاينة فقط -->
-    <div id="page-role-selection" class="page">
-        <main class="role-selection-content">
-            <button class="role-back-link" type="button" onclick="replayIntro()" aria-label="العودة إلى المقدمة"><i class="fa-solid fa-arrow-right"></i> العودة للمقدمة</button>
-            <div class="role-logo"><i class="fa-solid fa-shop" aria-hidden="true"></i><span>MADAR</span></div>
-            <h1 class="role-title">أهلاً بك في MADAR</h1>
-            <p class="role-subtitle">اختر نوع حسابك للدخول</p>
-            <p class="role-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> دخول الهاتف يحتاج إعداد SMS في قاعدة MADAR؛ دخول التاجر والمالك غير متاح في هذه المعاينة.</p>
+    <!-- شاشة اختيار نوع الحساب بعد المقدمة -->
+    <div id="page-role-selection" class="page role-screen-page">
+        <div class="role-page-wrapper">
+            <div class="role-top-bar">
+                <button type="button" onclick="replayIntro()" aria-label="العودة إلى المقدمة">
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة
+                </button>
+            </div>
 
-            <div class="role-card active" role="button" tabindex="0" onclick="navigateTo('page-customer-login')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-customer-login')}">
-                <div class="role-card-info"><h3>زبون</h3><p>تسوق واطلب</p></div>
-                <div class="role-icon-circle" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></div>
+            <header class="role-header">
+                <div class="role-logo-text"><span>MADAR</span><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+                <h1 class="role-welcome-title">أهلاً بك في MADAR</h1>
+                <p class="role-welcome-subtitle">اختر نوع حسابك للدخول</p>
+            </header>
+
+            <div class="role-alert-box" role="note">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <div>هذه معاينة للواجهات؛ دخول الهاتف يتطلب إعداد SMS، ودخول التاجر والمالك غير متاح حالياً.</div>
             </div>
-            <div class="role-card role-card-unavailable" role="button" tabindex="0" aria-label="تاجر — تسجيل الدخول غير متاح في المعاينة" onclick="showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')}">
-                <div class="role-card-info"><h3>تاجر</h3><p>بيع منتجاتك</p></div>
-                <div class="role-icon-circle" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+
+            <div class="role-cards-container">
+                <section class="role-card-item active-customer" aria-labelledby="role-customer-title">
+                    <div class="role-card-content">
+                        <div class="role-card-text"><h3 id="role-customer-title">زبون</h3><p>تسوق واطلب</p></div>
+                        <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></div>
+                    </div>
+                    <button class="role-btn-action btn-solid" type="button" onclick="navigateTo('page-customer-login')">دخول كزبون</button>
+                </section>
+
+                <section class="role-card-item inactive" aria-labelledby="role-merchant-title">
+                    <div class="role-card-content">
+                        <div class="role-card-text"><h3 id="role-merchant-title">تاجر</h3><p>بيع منتجاتك</p></div>
+                        <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+                    </div>
+                    <button class="role-btn-action btn-outline" type="button" onclick="showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')">دخول كتاجر</button>
+                </section>
+
+                <section class="role-card-item inactive" aria-labelledby="role-owner-title">
+                    <div class="role-card-content">
+                        <div class="role-card-text"><h3 id="role-owner-title">مالك التطبيق</h3><p>إدارة MADAR</p></div>
+                        <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
+                    </div>
+                    <button class="role-btn-action btn-outline" type="button" onclick="showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')">دخول كمالك</button>
+                </section>
             </div>
-            <div class="role-card role-card-unavailable" role="button" tabindex="0" aria-label="مالك التطبيق — تسجيل الدخول غير متاح في المعاينة" onclick="showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')}">
-                <div class="role-card-info"><h3>مالك التطبيق</h3><p>إدارة MADAR</p></div>
-                <div class="role-icon-circle" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
-            </div>
-            <div class="role-footer">ليس لديك حساب؟ <button type="button" class="role-inline-link" onclick="showToast('إنشاء الحساب غير مفعّل في هذه المعاينة.')">أنشئ حسابًا جديدًا.</button></div>
-        </main>
+
+            <div class="role-footer-text">ليس لديك حساب؟ <button type="button" onclick="navigateTo('page-customer-login'); if(document.getElementById('login-title').textContent==='تسجيل الدخول') toggleCustomerAuthMode();">أنشئ حساباً جديداً.</button></div>
+        </div>
     </div>
 
     <div id="page-customer-login" class="page">

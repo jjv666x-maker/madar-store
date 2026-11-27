@@ -699,6 +699,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                         <span class="order-price" id="trackingOrderPrice">—</span>
                     </div>
                     <p class="order-date" id="trackingOrderDate">—</p>
+                    <p class="order-date" id="trackingOrderStatus">الحالة: —</p>
                     <p style="margin-top:12px;color:#7a4b00;font-weight:700;">سجل اختبار فقط — لا دفع أو توصيل حقيقي.</p>
                 </div>
                 <h3 style="margin:18px 0 10px;">المنتجات المحفوظة</h3>
@@ -1137,6 +1138,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             document.getElementById('trackingOrderDetails').style.display = 'block';
             document.getElementById('trackingOrderNumber').textContent = order.order_number;
             document.getElementById('trackingOrderPrice').textContent = formatIQD(order.total_price);
+            document.getElementById('trackingOrderStatus').textContent = `الحالة: ${order.status === 'TEST' ? 'اختبار فقط' : 'غير معروف'}`;
             const createdAt = order.created_at ? new Date(order.created_at) : new Date();
             const dateText = createdAt.toLocaleString('ar-IQ', { dateStyle: 'medium', timeStyle: 'short' });
             document.getElementById('trackingOrderDate').textContent = `حُفظ للاختبار في ${dateText}`;
@@ -1181,7 +1183,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                 const { data, error } = await supabaseClient.functions.invoke('get-test-order', {
                     body: { tracking_token: token }
                 });
-                if (error || !data || !data.order_number) {
+                if (error || !data || !data.order_number || data.status !== 'TEST') {
                     throw error || new Error('لم يصل سجل اختبار صالح.');
                 }
                 showTestOrder(data);
@@ -1236,7 +1238,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                         items: requestedItems
                     }
                 });
-                if (error || !data || !data.order_number || !data.tracking_token) {
+                if (error || !data || !data.order_number || data.status !== 'TEST' || !data.tracking_token) {
                     throw error || new Error('لم يصل تأكيد صالح من خدمة الاختبار.');
                 }
                 let tokenSaved = false;

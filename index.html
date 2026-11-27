@@ -359,37 +359,104 @@ body {
 .btn-logout:hover { background: #fff5f5; }
 
 /* --- واجهات حسابي فقط --- */
-.account-content { padding-top: 16px; }
-.account-demo-note { display:flex; align-items:flex-start; gap:9px; background:#fff4d6; color:#765000; border:1px solid #f2dfaa; border-radius:12px; padding:11px 13px; margin-bottom:16px; font-size:13px; line-height:1.55; }
-.account-demo-note i { margin-top:3px; }
-.account-profile-card { display:flex; align-items:center; gap:14px; padding:19px; margin-bottom:23px; border-radius:18px; color:#fff; background:linear-gradient(135deg,var(--primary),#ff9800); box-shadow:0 8px 20px rgba(255,107,0,.16); }
-.account-profile-card h3,.account-profile-summary h3 { margin-bottom:4px; font-size:17px; }
-.account-profile-card p,.account-profile-summary p { margin-bottom:8px; font-size:12px; opacity:.9; }
-.account-avatar { flex:none; width:58px; height:58px; display:flex; justify-content:center; align-items:center; border-radius:50%; background:#fff; color:var(--primary); font-size:23px; }
-.account-demo-badge { display:inline-block; padding:3px 9px; border-radius:20px; background:#fff; color:#a74b00; font-size:11px; font-weight:700; }
-.account-section-title { margin:12px 2px; font-size:16px; }
-.account-menu-item { width:100%; display:flex; align-items:center; gap:12px; padding:13px; margin-bottom:10px; text-align:right; border:1px solid #f0f0f0; border-radius:15px; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.035); cursor:pointer; font:inherit; }
-.account-menu-item:active { transform:scale(.99); }
-.account-menu-icon { flex:none; width:43px; height:43px; display:flex; justify-content:center; align-items:center; border-radius:12px; background:var(--primary-light); color:var(--primary); font-size:18px; }
-.account-menu-text { flex:1; display:flex; flex-direction:column; gap:4px; }
-.account-menu-text strong { font-size:14px; }
-.account-menu-text small { color:var(--text-gray); font-size:11px; font-weight:400; }
-.account-chevron { color:#bbb; font-size:12px; }
-.account-empty-state { padding:25px 18px; margin-top:10px; text-align:center; border-radius:16px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.04); }
-.account-empty-icon { width:62px; height:62px; display:flex; align-items:center; justify-content:center; margin:0 auto 13px; border-radius:50%; background:var(--primary-light); color:var(--primary); font-size:25px; }
-.account-empty-state h3 { margin-bottom:9px; font-size:16px; }
-.account-empty-state p { margin:0 auto 17px; max-width:310px; color:var(--text-gray); font-size:13px; line-height:1.7; }
-.account-primary-button,.account-secondary-button { width:100%; padding:12px 15px; border-radius:12px; font:inherit; font-weight:700; cursor:pointer; }
-.account-primary-button { border:0; color:#fff; background:var(--primary); }
-.account-secondary-button { margin-top:9px; border:1px solid #eee; color:var(--text-dark); background:#fff; }
-.account-profile-summary { display:flex; align-items:center; gap:13px; padding:18px; margin-bottom:14px; border-radius:15px; background:#fff; }
-.account-profile-summary p { margin-bottom:0; color:var(--text-gray); }
-.account-settings-list { overflow:hidden; border-radius:15px; background:#fff; }
-.account-setting-row { display:flex; align-items:center; gap:12px; padding:15px; border-bottom:1px solid #f1f1f1; font-size:14px; }
-.account-setting-row:last-child { border-bottom:0; }
-.account-setting-row>i { width:22px; color:var(--primary); text-align:center; }
-.account-setting-row span { flex:1; }
-.account-setting-row small { color:var(--text-gray); font-size:11px; }
+.account-content{padding:14px 15px 24px}
+.account-page-header{border-top:7px solid var(--primary);min-height:66px}
+.account-header-gear{background:none!important;border:0!important;font-size:21px!important;color:#242424!important}
+.account-header-back{font-size:22px!important}
+.account-demo-note{display:flex;align-items:center;gap:8px;padding:9px 12px;margin:0 0 13px;border:1px solid #f3e2b6;border-radius:12px;background:#fff5d8;color:#765000;font-size:12px;line-height:1.5}
+.account-demo-note i{font-size:14px;flex:none}
+.account-profile-card{display:flex;align-items:center;gap:14px;padding:17px 18px;margin-bottom:17px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#ff6b00,#ff9800);box-shadow:0 7px 17px rgba(255,107,0,.18)}
+.account-profile-card h3{font-size:17px;margin-bottom:3px}
+.account-profile-card p{font-size:12px;opacity:.96;margin-bottom:8px}
+.account-avatar{width:62px;height:62px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:var(--primary);font-size:26px;font-weight:800}
+.account-demo-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;background:#fff1d5;color:#a64c00;font-size:11px;font-weight:800}
+.account-menu-list{overflow:hidden;border:1px solid #f0f0f0;border-radius:15px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.045)}
+.account-menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;text-align:right;border:0;border-bottom:1px solid #eee;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.account-menu-item:last-child{border-bottom:0}
+.account-menu-icon{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--primary-light);color:var(--primary);font-size:20px}
+.account-menu-text{flex:1}
+.account-menu-text strong{display:block;margin-bottom:3px;font-size:14px}
+.account-menu-text small{display:block;color:var(--text-gray);font-size:11px;line-height:1.4}
+.account-chevron{color:#bbb;font-size:12px}
+.account-logout{width:100%;margin-top:15px;padding:13px;border:1.5px solid #ffb7b7;border-radius:14px;background:#fff;color:#dc3545;font-family:inherit;font-size:15px;font-weight:700;cursor:default}
+.account-section-title{display:flex;align-items:center;justify-content:space-between;margin:13px 2px;font-size:16px}
+.account-tabs{display:flex;gap:7px;overflow:hidden;margin-bottom:13px}
+.account-tab{flex:1;text-align:center;white-space:nowrap;padding:10px 6px;border-radius:22px;background:#f1f2f4;color:#555;font-size:12px;font-weight:700}
+.account-tab.active{background:var(--primary);color:#fff}
+.account-order-card{padding:12px;margin-bottom:11px;border:1px solid #e9e9e9;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.account-order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.account-order-head strong{font-size:14px}
+.account-order-date{display:flex;align-items:center;gap:5px;margin-top:5px;color:var(--text-gray);font-size:11px}
+.account-status{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}
+.account-status.delivered{background:#e5f7e7;color:#208d40}
+.account-status.processing{background:#e5f1ff;color:#2776c8}
+.account-status.cancelled{background:#eceef0;color:#555}
+.account-order-body{display:flex;align-items:center;gap:12px}
+.account-order-img{width:76px;height:76px;flex:none;object-fit:cover;border-radius:11px;border:1px solid #eee;background:#fafafa}
+.account-order-info{flex:1;min-width:0}
+.account-order-info h4{font-size:13px;line-height:1.5;margin-bottom:5px}
+.account-order-price{color:var(--primary);font-size:15px;font-weight:800}
+.account-detail-link{display:inline-flex;margin-top:7px;padding:6px 11px;border-radius:20px;background:#fff1df;color:#bd5700;font-size:11px;font-weight:800;text-decoration:none}
+.account-detail-banner{display:flex;align-items:center;gap:10px;padding:15px;margin-bottom:14px;border-radius:15px;background:#e4f7e7;color:#16883b}
+.account-detail-banner i{font-size:22px}
+.account-detail-banner strong{display:block;font-size:16px}
+.account-detail-banner small{display:block;margin-top:3px;color:#28633a;font-size:11px}
+.account-detail-box,.account-product-box,.account-summary-box{padding:13px 15px;margin-bottom:12px;border:1px solid #eee;border-radius:15px;background:#fff}
+.account-detail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f1f1f1;font-size:13px}
+.account-detail-row:last-child{border-bottom:0}
+.account-detail-row span:first-child{color:var(--text-gray)}
+.account-detail-row strong{font-size:13px}
+.account-product-row{display:flex;align-items:center;gap:12px}
+.account-product-row img{width:75px;height:75px;object-fit:cover;border:1px solid #eee;border-radius:12px}
+.account-product-row h4{font-size:13px;margin-bottom:5px}
+.account-product-row p{font-size:11px;color:var(--text-gray);margin-bottom:5px}
+.account-product-row strong{color:var(--primary);font-size:15px}
+.account-block-title{margin:8px 2px 9px;font-size:15px}
+.account-summary-box .account-detail-row:last-child{color:var(--primary);font-weight:800;font-size:15px}
+.account-outline-button{width:100%;padding:11px;border:1.5px solid var(--primary);border-radius:13px;background:#fff;color:var(--primary);font-family:inherit;font-size:14px;font-weight:700}
+.account-disclaimer{margin:10px 2px 0;color:#866d40;font-size:10px;line-height:1.5;text-align:center}
+.account-add-button{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;padding:11px;margin-bottom:13px;border:1.5px solid var(--primary);border-radius:13px;background:#fff;color:var(--primary);font-size:14px;font-weight:800}
+.account-address-card{display:flex;align-items:flex-start;gap:12px;padding:14px;margin-bottom:11px;border:1px solid #eee;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.account-address-icon,.account-wallet-icon{width:43px;height:43px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff1df;color:var(--primary);font-size:18px}
+.account-address-info{flex:1}
+.account-address-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.account-address-head strong{font-size:13px}
+.account-address-info p{color:#666;font-size:12px;line-height:1.65}
+.account-address-actions{display:flex;gap:14px;color:#b65a12;font-size:13px;margin-top:9px}
+.account-address-actions span:last-child{color:#cc4646}
+.account-default-tag{padding:3px 8px;border-radius:13px;background:#ffab18;color:#fff;font-size:10px;font-weight:800}
+.account-work-tag{padding:3px 8px;border-radius:13px;background:#e9eaec;color:#555;font-size:10px;font-weight:800}
+.account-info-box{padding:11px 13px;border-radius:12px;background:#eaf4ff;color:#2871b6;font-size:12px;line-height:1.5}
+.account-wallet-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;margin-bottom:17px;border:1px solid #eee;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.account-wallet-main{display:flex;align-items:center;gap:12px}
+.account-wallet-main strong{display:block;font-size:14px}
+.account-wallet-main small{display:block;margin:3px 0;color:var(--text-gray);font-size:11px}
+.account-wallet-main b{color:var(--primary);font-size:16px}
+.account-wallet-button{padding:9px 12px;border:0;border-radius:11px;background:var(--primary);color:#fff;font-size:12px;font-weight:800;opacity:.7}
+.account-payment-list{overflow:hidden;border:1px solid #eee;border-radius:14px;background:#fff}
+.account-payment-row{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid #eee;font-size:13px;font-weight:700}
+.account-payment-row:last-child{border-bottom:0}
+.account-radio{width:20px;height:20px;border:2px solid #c5c5c5;border-radius:50%;flex:none}
+.account-radio.selected{border-color:#ff7a00;box-shadow:inset 0 0 0 4px #fff;background:#ff7a00}
+.account-method-icon{margin-right:auto;color:#278bc7;font-size:18px}
+.account-payment-note{display:flex;align-items:center;gap:7px;padding:12px;margin-top:14px;border-radius:12px;background:#fff1d9;color:#a66013;font-size:11px}
+.account-premium-card{position:relative;overflow:hidden;min-height:173px;padding:22px 18px;margin-bottom:15px;border-radius:18px;background:linear-gradient(145deg,#17130e,#47300d 58%,#17130e);color:#f8d873;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.account-premium-crown{font-size:27px;color:#ffd36d;margin-bottom:6px}
+.account-premium-card strong{display:block;font-size:19px}
+.account-premium-card p{margin-top:5px;color:#ffe4a4;font-size:12px}
+.account-profile-large-avatar{display:flex;align-items:center;justify-content:center;width:78px;height:78px;margin:-47px auto 8px;border:5px solid #fff;border-radius:50%;background:#fff1df;color:var(--primary);font-size:30px;font-weight:800;position:relative}
+.account-profile-heading{text-align:center;margin-bottom:14px}
+.account-profile-heading strong{display:block;font-size:16px}
+.account-profile-heading small{display:block;margin-top:4px;color:var(--text-gray);font-size:11px}
+.account-settings-list{overflow:hidden;border:1px solid #eee;border-radius:14px;background:#fff}
+.account-setting-row{display:flex;align-items:center;gap:12px;padding:14px 13px;border-bottom:1px solid #eee;color:#333;font-size:13px}
+.account-setting-row:last-child{border-bottom:0}
+.account-setting-row>i{width:22px;color:var(--primary);font-size:17px;text-align:center}
+.account-setting-row span{flex:1}
+.account-setting-row .chevron{color:#aaa;font-size:11px}
+.account-nonfunctional{opacity:.92}
+.account-content button[disabled]{cursor:default}
+@media (max-width:380px){.account-order-img{width:66px;height:66px}.account-order-card{padding:10px}.account-content{padding-left:12px;padding-right:12px}}
 
 /* --- شريط التنقل السفلي --- */
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: white; display: flex; justify-content: space-around; align-items: center; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); border-top-left-radius: 20px; border-top-right-radius: 20px; z-index: 1000; }
@@ -747,90 +814,84 @@ input:checked + .slider:before { transform: translateX(20px); }
         </main>
     </div>
 
-    <!-- ================= حسابي: واجهة معاينة دون بيانات شخصية ================= -->
+    <!-- ================= حسابي: شاشات عرض توضيحية ================= -->
     <div id="page-account" class="page">
-        <header class="page-header">
-            <button class="back-btn" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
+        <header class="page-header account-page-header">
+            <button class="account-header-back" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
             <h2>حسابي</h2>
-            <button onclick="navigateTo('page-account-profile')" aria-label="الملف الشخصي"><i class="fa-solid fa-user-gear"></i></button>
+            <button class="account-header-gear" onclick="navigateTo('page-account-profile')" aria-label="الملف الشخصي"><i class="fa-solid fa-gear"></i></button>
         </header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>واجهة حساب تجريبية — لا تعرض أو تحفظ بيانات شخصية.</span></div>
-            <section class="account-profile-card">
-                <div class="account-avatar" aria-hidden="true"><i class="fa-regular fa-user"></i></div>
-                <div><h3>زائر المعاينة</h3><p>لا يوجد حساب مستخدم مرتبط بهذه النسخة.</p><span class="account-demo-badge">عرض تجريبي</span></div>
+            <section class="account-profile-card" role="link" tabindex="0" onclick="navigateTo('page-account-profile')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-account-profile')}">
+                <div class="account-avatar" aria-hidden="true">م</div>
+                <div><span class="account-demo-badge"><i class="fa-solid fa-crown"></i> عضو مميز — مثال</span><h3 style="margin-top:8px">اسم تجريبي</h3><p>example@demo.test</p></div>
             </section>
-            <h3 class="account-section-title">إدارة الحساب</h3>
-            <button class="account-menu-item" onclick="navigateTo('page-account-orders')">
-                <span class="account-menu-icon"><i class="fa-solid fa-bag-shopping"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>حالة الاختبار وسجل الطلبات المرتبطة بحسابك</small></span><i class="fa-solid fa-chevron-left account-chevron"></i>
-            </button>
-            <button class="account-menu-item" onclick="navigateTo('page-account-addresses')">
-                <span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>لا توجد عناوين محفوظة في المعاينة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i>
-            </button>
-            <button class="account-menu-item" onclick="navigateTo('page-account-payments')">
-                <span class="account-menu-icon"><i class="fa-regular fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>الدفع غير مفعّل في هذه النسخة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i>
-            </button>
-            <button class="account-menu-item" onclick="navigateTo('page-account-profile')">
-                <span class="account-menu-icon"><i class="fa-regular fa-id-card"></i></span><span class="account-menu-text"><strong>الملف الشخصي</strong><small>إدارة بيانات الحساب بعد ربط تسجيل الدخول</small></span><i class="fa-solid fa-chevron-left account-chevron"></i>
-            </button>
+            <div class="account-menu-list">
+                <button class="account-menu-item" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>تتبع الطلبات وسجل المشتريات — أمثلة فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>عناوين توضيحية غير محفوظة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" onclick="navigateTo('page-account-favorites')"><span class="account-menu-icon"><i class="fa-solid fa-heart"></i></span><span class="account-menu-text"><strong>المفضلة</strong><small>واجهة عرض فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+            </div>
+            <button class="account-logout" disabled><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج — غير متاح بالمعاينة</button>
         </main>
     </div>
 
     <div id="page-account-orders" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>طلباتي</h2><span></span></header>
+        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>طلباتي</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-flask"></i><span>المعروض هنا تجريبي؛ لا توجد طلبات شراء فعلية مرتبطة بحساب مستخدم.</span></div>
-            <section class="account-empty-state">
-                <div class="account-empty-icon"><i class="fa-solid fa-box-open"></i></div>
-                <h3>سجل الطلبات غير مرتبط بحساب بعد</h3>
-                <p>طلب TEST المستخدم لاختبار قاعدة البيانات يظهر في صفحة التتبع، ولا يمثل شراءً أو توصيلًا حقيقيًا.</p>
-                <button class="account-primary-button" onclick="navigateTo('page-tracking')"><i class="fa-solid fa-truck-fast"></i> عرض تتبع الاختبار</button>
-                <button class="account-secondary-button" onclick="navigateTo('page-account-order-details')">تفاصيل سجل الاختبار</button>
-            </section>
+            <div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>الطلبات الثلاثة التالية أمثلة مرئية فقط، وليست مشتريات أو توصيلات حقيقية.</span></div>
+            <div class="account-tabs"><span class="account-tab active">جميع الطلبات</span><span class="account-tab">قيد المعالجة</span><span class="account-tab">تم التوصيل</span></div>
+            <article class="account-order-card"><div class="account-order-head"><div><strong>طلب توضيحي #10045</strong><div class="account-order-date">2026/11/18 <i class="fa-regular fa-calendar"></i></div></div><span class="account-status delivered"><i class="fa-solid fa-circle-check"></i> مثال: تم التوصيل</span></div><div class="account-order-body"><img class="account-order-img" src="./images/account-mask.jpg" alt="صورة توضيحية لقناع طبي"><div class="account-order-info"><h4>كمامات طبية عالية الجودة</h4><div class="account-order-price">65,000 د.ع</div><a class="account-detail-link" href="javascript:void(0)" onclick="navigateTo('page-account-order-details')">عرض التفاصيل</a></div></div></article>
+            <article class="account-order-card"><div class="account-order-head"><div><strong>طلب توضيحي #10044</strong><div class="account-order-date">2026/11/17 <i class="fa-regular fa-calendar"></i></div></div><span class="account-status processing"><i class="fa-solid fa-spinner"></i> مثال: قيد المعالجة</span></div><div class="account-order-body"><img class="account-order-img" src="./images/account-gloves.jpg" alt="صورة توضيحية لقفازات طبية"><div class="account-order-info"><h4>قفازات طبية</h4><div class="account-order-price">48,000 د.ع</div><a class="account-detail-link" href="javascript:void(0)" onclick="navigateTo('page-account-order-details')">عرض التفاصيل</a></div></div></article>
+            <article class="account-order-card"><div class="account-order-head"><div><strong>طلب توضيحي #10043</strong><div class="account-order-date">2026/11/15 <i class="fa-regular fa-calendar"></i></div></div><span class="account-status cancelled"><i class="fa-solid fa-circle-xmark"></i> مثال: ملغي</span></div><div class="account-order-body"><img class="account-order-img" src="./images/account-sanitizer.jpg" alt="صورة توضيحية لعبوة معقم"><div class="account-order-info"><h4>معقم يدين</h4><div class="account-order-price">32,000 د.ع</div><a class="account-detail-link" href="javascript:void(0)" onclick="navigateTo('page-account-order-details')">عرض التفاصيل</a></div></div></article>
         </main>
     </div>
 
     <div id="page-account-order-details" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account-orders')" aria-label="العودة إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل الطلب</h2><span></span></header>
+        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account-orders')" aria-label="العودة إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل الطلب</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-triangle-exclamation"></i><span>هذا توضيح لسجل الاختبار فقط، وليس فاتورة أو تأكيد شراء.</span></div>
-            <section class="account-empty-state">
-                <div class="account-empty-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-                <h3>طلب الاختبار ليس طلب عميل</h3>
-                <p>استخدم صفحة تتبع الاختبار لعرض السجل التجريبي المحفوظ. لا توجد بيانات توصيل أو دفع حقيقية.</p>
-                <button class="account-primary-button" onclick="navigateTo('page-tracking')"><i class="fa-solid fa-arrow-up-right-from-square"></i> فتح صفحة التتبع</button>
-            </section>
+            <div class="account-detail-banner"><i class="fa-solid fa-circle-check"></i><div><strong>مثال: تم التوصيل بنجاح</strong><small>حالة توضيحية — لم يحدث توصيل فعلي</small></div></div>
+            <section class="account-detail-box"><div class="account-detail-row"><span>رقم الطلب</span><strong>#10045 (مثال)</strong></div><div class="account-detail-row"><span>تاريخ الطلب</span><strong>2026/11/18 (مثال)</strong></div><div class="account-detail-row"><span>حالة الطلب</span><strong class="account-status delivered">مثال: تم التوصيل</strong></div></section>
+            <h3 class="account-block-title">المنتجات — مثال</h3><section class="account-product-box"><div class="account-product-row"><img src="./images/account-mask.jpg" alt="صورة توضيحية لقناع طبي"><div><h4>كمامات طبية عالية الجودة</h4><p>الكمية: 1 (مثال)</p><strong>65,000 د.ع</strong></div></div></section>
+            <h3 class="account-block-title">ملخص الطلب — مثال</h3><section class="account-summary-box"><div class="account-detail-row"><span>المجموع الفرعي</span><strong>65,000 د.ع</strong></div><div class="account-detail-row"><span>رسوم التوصيل</span><strong>0 د.ع</strong></div><div class="account-detail-row"><span>المجموع الكلي</span><strong>65,000 د.ع</strong></div></section>
+            <button class="account-outline-button" disabled><i class="fa-solid fa-truck-fast"></i> تتبع الطلب — غير مرتبط</button><p class="account-disclaimer">كل الأرقام والحالات في هذه الصفحة للعرض فقط ولا تمثل طلب عميل.</p>
         </main>
     </div>
 
     <div id="page-account-addresses" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><span></span></header>
+        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>لا تُخزَّن عناوين في نسخة المعاينة.</span></div>
-            <section class="account-empty-state"><div class="account-empty-icon"><i class="fa-solid fa-location-dot"></i></div><h3>لا توجد عناوين محفوظة</h3><p>سيظهر عنوانك هنا بعد توفير حساب آمن وميزة حفظ العناوين.</p></section>
+            <button class="account-add-button" disabled><i class="fa-solid fa-plus"></i> إضافة عنوان جديد — غير متاح</button>
+            <article class="account-address-card"><div class="account-address-icon"><i class="fa-solid fa-house"></i></div><div class="account-address-info"><div class="account-address-head"><strong>المنزل — مثال</strong><span class="account-default-tag">نموذج</span></div><p>الموصل — وادي حجر<br>شارع الرئيسي، قرب الجامعة</p><div class="account-address-actions"><span><i class="fa-solid fa-pen"></i> تعديل (عرض)</span><span><i class="fa-solid fa-trash"></i> حذف (عرض)</span></div></div></article>
+            <article class="account-address-card"><div class="account-address-icon"><i class="fa-solid fa-briefcase"></i></div><div class="account-address-info"><div class="account-address-head"><strong>العمل — مثال</strong><span class="account-work-tag">نموذج</span></div><p>الموصل — حي الوحدة<br>شارع الاستقلال</p><div class="account-address-actions"><span><i class="fa-solid fa-pen"></i> تعديل (عرض)</span><span><i class="fa-solid fa-trash"></i> حذف (عرض)</span></div></div></article>
+            <div class="account-info-box"><i class="fa-solid fa-circle-info"></i> هذه عناوين المثال الظاهرة في الصورة المرجعية؛ ليست عناوين محفوظة أو معتمدة للتوصيل.</div>
         </main>
     </div>
 
     <div id="page-account-payments" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>طرق الدفع</h2><span></span></header>
+        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>طرق الدفع</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-triangle-exclamation"></i><span>لا تحفظ هذه المعاينة بطاقات أو بيانات دفع، ولا تنفّذ مدفوعات.</span></div>
-            <section class="account-empty-state"><div class="account-empty-icon"><i class="fa-regular fa-credit-card"></i></div><h3>الدفع غير مفعّل</h3><p>خيارات الدفع في النموذج المرجعي شكلية فقط. يلزم إعداد بوابة دفع آمنة قبل قبول أي مبلغ.</p></section>
+            <section class="account-wallet-card"><div class="account-wallet-main"><div class="account-wallet-icon"><i class="fa-solid fa-wallet"></i></div><div><strong>محفظة مدار — مثال توضيحي</strong><small>رصيد افتراضي للعرض فقط — لا توجد أموال فعلية</small><b>25,000 د.ع</b></div></div><button class="account-wallet-button" disabled>شحن المحفظة</button></section>
+            <h3 class="account-block-title">طرق الدفع المتاحة في النموذج</h3>
+            <div class="account-payment-list"><div class="account-payment-row"><span class="account-radio"></span><span>مدى</span><i class="account-method-icon fa-solid fa-credit-card"></i></div><div class="account-payment-row"><span class="account-radio"></span><span>Apple Pay</span><i class="account-method-icon fa-brands fa-apple-pay"></i></div><div class="account-payment-row"><span class="account-radio selected"></span><span>الدفع عند الاستلام</span><i class="account-method-icon fa-solid fa-money-bill-wave"></i></div></div>
+            <div class="account-payment-note"><i class="fa-solid fa-circle-info"></i> الرصيد والخيارات أعلاه أمثلة فقط؛ لا توجد أموال فعلية أو بوابة دفع مفعّلة.</div>
         </main>
     </div>
 
     <div id="page-account-profile" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>الملف الشخصي</h2><span></span></header>
+        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>ملفك الشخصي</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>لا توجد بيانات اسم أو بريد أو هاتف محفوظة في هذه المعاينة.</span></div>
-            <section class="account-profile-summary"><div class="account-avatar"><i class="fa-regular fa-user"></i></div><div><h3>ملف تجريبي فارغ</h3><p>سجّل الدخول بعد إعداد خدمة حسابات آمنة.</p></div></section>
-            <div class="account-settings-list">
-                <div class="account-setting-row"><i class="fa-regular fa-user"></i><span>معلومات الحساب</span><small>غير متاحة</small></div>
-                <div class="account-setting-row"><i class="fa-solid fa-lock"></i><span>كلمة المرور</span><small>غير مفعّلة</small></div>
-                <div class="account-setting-row"><i class="fa-regular fa-bell"></i><span>الإشعارات</span><small>غير مفعّلة</small></div>
-                <div class="account-setting-row"><i class="fa-regular fa-life-ring"></i><span>المساعدة والدعم</span><small>قريبًا</small></div>
-            </div>
+            <section class="account-premium-card"><div class="account-premium-crown"><i class="fa-solid fa-crown"></i></div><strong>عضو مميز — تصميم توضيحي</strong><p>مزايا الحساب غير مفعّلة في هذه المعاينة</p></section>
+            <div class="account-profile-large-avatar">م</div>
+            <div class="account-profile-heading"><strong>اسم تجريبي</strong><small>example@demo.test · لا يوجد حساب مرتبط</small></div>
+            <div class="account-settings-list"><div class="account-setting-row"><i class="fa-solid fa-user"></i><span>معلومات الحساب</span><small>عرض فقط</small><i class="chevron fa-solid fa-chevron-left"></i></div><div class="account-setting-row"><i class="fa-solid fa-lock"></i><span>تغيير كلمة المرور</span><small>غير متاح</small><i class="chevron fa-solid fa-chevron-left"></i></div><div class="account-setting-row"><i class="fa-solid fa-bell"></i><span>الإشعارات</span><small>غير مفعّلة</small><i class="chevron fa-solid fa-chevron-left"></i></div><div class="account-setting-row"><i class="fa-solid fa-headset"></i><span>المساعدة والدعم</span><small>عرض فقط</small><i class="chevron fa-solid fa-chevron-left"></i></div></div>
+            <p class="account-disclaimer">الاسم والبريد والعضوية هنا عناصر توضيحية، وليست بيانات حساب حقيقي.</p>
         </main>
+    </div>
+
+    <div id="page-account-favorites" class="page">
+        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>المفضلة</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
+        <main class="content account-content"><div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>المفضلة غير مرتبطة بحساب؛ هذه صفحة توضيحية فقط.</span></div><section class="account-detail-box" style="text-align:center;padding:28px"><i class="fa-solid fa-heart" style="font-size:28px;color:var(--primary)"></i><h3 style="margin-top:10px">لا توجد عناصر محفوظة</h3></section></main>
     </div>
 
     <!-- ================= شريط التنقل السفلي الثابت ================= -->

@@ -1137,19 +1137,63 @@ input:checked + .slider:before { transform: translateX(20px); }
     <div id="page-sell-start" class="page seller-page">
         <header class="sell-start-header">
             <div class="logo-icon"><i class="fa-solid fa-layer-group"></i> MADAR</div>
-            <button type="button" class="seller-icon-button" onclick="showToast('التنبيهات غير متاحة في المعاينة التجريبية.')" aria-label="التنبيهات"><i class="fa-regular fa-bell"></i></button>
+            <button type="button" class="seller-icon-button" onclick="showToast('التنبيهات غير متاحة في هذه المعاينة.')" aria-label="التنبيهات"><i class="fa-regular fa-bell"></i></button>
         </header>
-        <main class="sell-start-content">
-            <div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> معاينة تجريبية فقط؛ لا يوجد تسجيل بائع أو نشر متجر فعلي.</div>
+        <main class="sell-start-content sell-portal-content">
+            <div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> معاينة واجهات البائع فقط؛ لا يوجد إنشاء متجر أو رصيد أو مبيعات حقيقية، وكل الأرقام أدناه أمثلة.</div>
             <div class="sell-hero-banner">
-                <h2>ابدأ البيع على مدار</h2>
-                <p>حول منتجاتك إلى دخل حقيقي</p>
-                <button class="btn-start-store" type="button" onclick="navigateTo('page-add-product')">المتابعة لإنشاء المتجر</button>
+                <h2>ابدأ البيع على مدار</h2><p>معاينة رحلة البائع على منصة مدار</p>
+                <button class="btn-start-store" type="button" onclick="navigateTo('page-create-store')">المتابعة لإنشاء المتجر</button>
             </div>
-            <div class="sell-feature-card"><h3>وصل إلى آلاف الزبائن</h3><div class="sell-feature-icon"><i class="fa-solid fa-bullhorn"></i></div></div>
-            <div class="sell-feature-card"><h3>استلم أرباحك بسرعة</h3><div class="sell-feature-icon"><i class="fa-solid fa-money-bill-wave"></i></div></div>
-            <div class="sell-feature-card"><h3>أدر متجرك بسهولة</h3><div class="sell-feature-icon"><i class="fa-solid fa-gear"></i></div></div>
+            <button type="button" class="sell-feature-card" onclick="navigateTo('page-growth')"><h3>وصل إلى آلاف الزبائن</h3><span class="sell-feature-icon"><i class="fa-solid fa-bullhorn"></i></span></button>
+            <button type="button" class="sell-feature-card" onclick="navigateTo('page-withdraw')"><h3>استلم أرباحك بسرعة</h3><span class="sell-feature-icon"><i class="fa-solid fa-money-bill-wave"></i></span></button>
+            <button type="button" class="sell-feature-card" onclick="navigateTo('page-manage-store')"><h3>أدر متجرك بسهولة</h3><span class="sell-feature-icon"><i class="fa-solid fa-gear"></i></span></button>
             <button class="seller-secondary-link" type="button" onclick="navigateTo('page-seller-dashboard')">معاينة لوحة تحكم البائع <i class="fa-solid fa-arrow-left"></i></button>
+        </main>
+    </div>
+
+    <div id="page-create-store" class="page seller-page seller-new-page">
+        <header class="create-store-header"><button type="button" class="seller-back-icon" onclick="navigateTo('page-sell-start')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><span>إنشاء المتجر — معاينة</span><span aria-hidden="true"></span></header>
+        <main class="create-store-content">
+            <div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> نموذج تجريبي؛ لا تُرفع الملفات ولا تُحفظ بيانات المتجر أو تُنشأ حسابات.</div>
+            <div class="store-logo-upload" role="button" tabindex="0" onclick="showToast('رفع الشعار غير متاح في المعاينة.')"><i class="fa-solid fa-camera"></i><span class="plus-icon"><i class="fa-solid fa-plus"></i></span></div><p class="upload-text">تحميل شعار المتجر — غير متاح تجريبيًا</p>
+            <label class="store-form-card"><span>اسم المتجر</span><input type="text" placeholder="أدخل اسم المتجر" autocomplete="off"></label>
+            <label class="store-form-card"><span>رقم الجوال</span><input type="tel" placeholder="أدخل رقم الجوال" autocomplete="off"></label>
+            <label class="store-form-card"><span>عنوان المتجر</span><input type="text" placeholder="أدخل عنوان المتجر" autocomplete="off"></label>
+            <label class="store-form-card"><span>اختيار الفئة</span><select><option>اختر فئة المتجر</option><option>إلكترونيات</option><option>ملابس</option><option>أدوات منزلية</option></select></label>
+            <label class="store-form-card store-description-card"><span>وصف المتجر</span><textarea placeholder="أدخل وصف المتجر..."></textarea></label>
+            <div class="store-form-card toggle-card"><span>توصيل سريع — اختيار توضيحي</span><label class="switch-large"><input type="checkbox" aria-label="توصيل سريع تجريبي"><span class="slider-large"></span></label></div>
+            <button class="btn-create-store" type="button" onclick="showToast('هذه معاينة فقط؛ لم يُنشأ متجر ولم تُحفظ البيانات.')">إنشاء المتجر — معاينة فقط</button>
+        </main>
+    </div>
+
+    <div id="page-growth" class="page seller-page seller-new-page">
+        <header class="seller-subpage-header"><span class="seller-wordmark">MADAR <small>معاينة البائع</small></span><button type="button" onclick="showToast('التنبيهات غير متاحة في المعاينة.')" aria-label="التنبيهات"><i class="fa-regular fa-bell"></i></button><button type="button" onclick="navigateTo('page-sell-start')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button></header>
+        <main class="growth-content">
+            <div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> جميع الإحصاءات والرسم أدناه أمثلة توضيحية وليست بيانات فعلية عن المنصة أو متجر.</div>
+            <h2 class="growth-title">وصل إلى آلاف الزبائن</h2>
+            <section class="growth-main-card"><div class="growth-main-top"><div><h2>12,450 <span>زبون — مثال</span></h2><p>رقم توضيحي تجريبي، وليس وصولًا موثقًا</p></div><div class="growth-icon-users"><i class="fa-solid fa-users"></i></div></div>
+                <div class="growth-stats-row"><div class="growth-stat-box"><div class="info"><h4>مشاهدات — مثال</h4><h3>45K</h3><p>زيادة توضيحية 18%</p></div><div class="icon"><i class="fa-solid fa-eye"></i></div></div><div class="growth-stat-box"><div class="info"><h4>طلبات — مثال</h4><h3>1,240</h3><p>زيادة توضيحية 12%</p></div><div class="icon"><i class="fa-solid fa-clipboard-list"></i></div></div></div>
+            </section>
+            <section class="growth-chart-card"><h3>نمو المشاهدات والطلبات — رسم توضيحي</h3><div class="chart-container"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-label="رسم تجريبي"><path d="M0,40 Q10,30 20,35 T40,20 T60,30 T80,10 T100,20" fill="none" stroke="var(--primary)" stroke-width="2"/><circle cx="20" cy="35" r="2" fill="white" stroke="var(--primary)"/><circle cx="40" cy="20" r="2" fill="white" stroke="var(--primary)"/><circle cx="60" cy="30" r="2" fill="white" stroke="var(--primary)"/><circle cx="80" cy="10" r="2" fill="white" stroke="var(--primary)"/></svg><div class="chart-labels"><span>يونيو</span><span>يوليو</span><span>أغسطس</span><span>سبتمبر</span><span>أكتوبر</span><span>نوفمبر</span></div></div></section>
+            <section class="growth-tips-card"><h3>أفكار عامة لزيادة المبيعات</h3><div class="tip-item"><span class="tip-icon"><i class="fa-solid fa-check"></i></span><div class="tip-text"><h4>خصومات</h4><p>مثال توضيحي: تقديم عروض موسمية.</p></div></div><div class="tip-item"><span class="tip-icon"><i class="fa-solid fa-check"></i></span><div class="tip-text"><h4>إعلانات</h4><p>مثال توضيحي: الوصول إلى جمهور أوسع.</p></div></div><div class="tip-item"><span class="tip-icon"><i class="fa-solid fa-check"></i></span><div class="tip-text"><h4>منتجات مميزة</h4><p>مثال توضيحي: إبراز منتجات رائجة.</p></div></div><button class="btn-promote" type="button" onclick="showToast('الترويج غير متاح؛ لم تُنشأ حملة أو يُنفق أي مبلغ.')">روّج لمتجرك — غير متاح تجريبيًا</button></section>
+        </main>
+    </div>
+
+    <div id="page-withdraw" class="page seller-page seller-new-page">
+        <header class="seller-subpage-header"><span class="seller-wordmark">MADAR <small>معاينة البائع</small></span><button type="button" onclick="showToast('التنبيهات غير متاحة في المعاينة.')" aria-label="التنبيهات"><i class="fa-regular fa-bell"></i></button><button type="button" onclick="navigateTo('page-sell-start')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button></header>
+        <main class="withdraw-content"><div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> الرصيد والمعاملة وطرق السحب أمثلة فقط؛ لا يوجد رصيد أو تحويل مالي حقيقي.</div><h2 class="withdraw-title">استلم أرباحك بسرعة</h2>
+            <section class="withdraw-balance-card"><div class="badge">رصيد تجريبي — مثال</div><h2>850,000 د.ع <small>مثال</small></h2><button class="btn-withdraw-now" type="button" onclick="showToast('السحب غير متاح؛ لم يُرسل أي طلب تحويل.')">سحب الأرباح — غير متاح</button></section>
+            <h3 class="section-title-right">معاملة تجريبية</h3><div class="recent-transaction"><div class="info"><h4>طلب #1234 — مثال</h4><p>تحويل افتراضي +120,000 د.ع</p></div><span class="icon-check"><i class="fa-solid fa-check"></i></span></div>
+            <h3 class="section-title-right">طرق السحب — أمثلة فقط</h3><div class="withdraw-method-card"><div class="info"><h4>زين كاش</h4><p>خيار توضيحي غير مربوط</p></div><span class="icon-circle"><i class="fa-solid fa-wallet"></i></span></div><div class="withdraw-method-card"><div class="info"><h4>ماستر كارد</h4><p>خيار توضيحي غير مربوط</p></div><span class="icon-circle"><i class="fa-solid fa-credit-card"></i></span></div><div class="withdraw-method-card"><div class="info"><h4>تحويل بنكي</h4><p>خيار توضيحي غير مربوط</p></div><span class="icon-circle"><i class="fa-solid fa-building-columns"></i></span></div>
+        </main>
+    </div>
+
+    <div id="page-manage-store" class="page seller-page seller-new-page">
+        <header class="seller-subpage-header"><span class="seller-wordmark">MADAR <small>معاينة البائع</small></span><button type="button" onclick="showToast('التنبيهات غير متاحة في المعاينة.')" aria-label="التنبيهات"><i class="fa-regular fa-bell"></i></button><button type="button" onclick="navigateTo('page-sell-start')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button></header>
+        <main class="manage-store-content"><div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> كل التقييمات والأرقام والأقسام هنا تجريبية؛ لا توجد إدارة متجر فعلية.</div><div class="manage-title"><h2>أدر متجرك بسهولة</h2><p>واجهة إدارة توضيحية فقط</p></div>
+            <div class="manage-stats-row"><div class="manage-stat-box"><span class="icon-circle"><i class="fa-solid fa-star"></i></span><h4>تقييم — مثال</h4><h3>4.8</h3></div><div class="manage-stat-box"><span class="icon-circle"><i class="fa-solid fa-clipboard-list"></i></span><h4>طلبات اليوم — مثال</h4><h3>12</h3></div><div class="manage-stat-box"><span class="icon-circle"><i class="fa-solid fa-box-open"></i></span><h4>منتجات — مثال</h4><h3>24</h3></div></div>
+            <h3 class="section-title-right">إدارة المتجر — معاينة</h3><button class="manage-list-card" type="button" onclick="navigateTo('page-add-product')"><h3>إضافة منتج جديد</h3><span class="icon-circle"><i class="fa-solid fa-plus"></i></span></button><button class="manage-list-card" type="button" onclick="navigateTo('page-my-products')"><h3>إدارة المنتجات</h3><span class="icon-circle"><i class="fa-solid fa-box"></i></span></button><button class="manage-list-card" type="button" onclick="navigateTo('page-seller-dashboard')"><h3>إدارة الطلبات — أمثلة</h3><span class="icon-circle"><i class="fa-solid fa-clipboard-list"></i></span></button><button class="manage-list-card" type="button" onclick="showToast('إعدادات المتجر غير متاحة في المعاينة.')"><h3>إعدادات المتجر — غير متاحة</h3><span class="icon-circle"><i class="fa-solid fa-gear"></i></span></button><button class="manage-list-card" type="button" onclick="showToast('إشعارات البائع غير متاحة في المعاينة.')"><h3>الإشعارات — غير متاحة</h3><span class="icon-circle"><i class="fa-regular fa-bell"></i></span></button><button class="btn-publish-bottom" type="button" onclick="navigateTo('page-add-product')"><i class="fa-solid fa-plus"></i> نشر منتج — معاينة فقط</button>
         </main>
     </div>
 
@@ -1367,7 +1411,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 
             // إخفاء شريط التنقل السفلي في صفحات معينة (مثل صفحة المنتج والسلة)
             const bottomNav = document.getElementById('bottomNav');
-            if (['page-home', 'page-stores', 'page-store-details', 'page-store-products', 'page-store-search', 'page-store-info', 'page-account', 'page-tracking', 'page-offers', 'page-rewards', 'page-seller-dashboard', 'page-my-products'].includes(pageId)) {
+            if (['page-home', 'page-stores', 'page-account', 'page-account-main', 'page-tracking', 'page-sell-start'].includes(pageId)) {
                 bottomNav.style.display = 'flex';
             } else {
                 bottomNav.style.display = 'none';

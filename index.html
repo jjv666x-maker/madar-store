@@ -567,7 +567,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=seller-management-pages-20261127">
+    <link rel="stylesheet" href="./style.css?v=delivery-flow-demo-20261127">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -1071,20 +1071,20 @@ input:checked + .slider:before { transform: translateX(20px); }
         <header class="tracking-header">
             <div class="back-btn" onclick="navigateTo('page-tracking')"><i class="fa-solid fa-arrow-right"></i></div>
             <h1>تتبع مباشر <br><span style="font-size:12px;font-weight:400;">LIVE TRACKING • ميزة جديدة</span></h1>
-            <div class="refresh-btn"><i class="fa-solid fa-rotate-right"></i></div>
+            <button class="refresh-btn" type="button" onclick="showToast('هذه معاينة ثابتة؛ لا توجد بيانات حية لتحديثها.')" aria-label="تحديث توضيحي"><i class="fa-solid fa-rotate-right"></i></button>
         </header>
         <div class="feature-demo-note">هذه خريطة وبيانات سائق ثابتة للعرض فقط؛ لا يوجد تتبع حي أو اتصال فعلي.</div>
         <div class="tracking-map-container">
             <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&amp;q=80" alt="خريطة توضيحية">
             <div class="map-marker-user"><i class="fa-solid fa-location-dot"></i> وجهتك</div>
             <div class="map-marker-driver"><i class="fa-solid fa-motorcycle"></i> السائق • يتحرك الآن</div>
-            <div class="map-controls"><button type="button"><i class="fa-solid fa-plus"></i></button><button type="button"><i class="fa-solid fa-minus"></i></button><button type="button" style="margin-top:10px;color:var(--primary);"><i class="fa-solid fa-crosshairs"></i></button></div>
+            <div class="map-controls"><button type="button" onclick="showToast('الخريطة للتوضيح فقط؛ التحكم غير متاح.')"><i class="fa-solid fa-plus"></i></button><button type="button" onclick="showToast('الخريطة للتوضيح فقط؛ التحكم غير متاح.')"><i class="fa-solid fa-minus"></i></button><button type="button" style="margin-top:10px;color:var(--primary);" onclick="showToast('لا تتم مشاركة موقعك في هذه المعاينة.')"><i class="fa-solid fa-crosshairs"></i></button></div>
             <div class="driver-bottom-card">
                 <div class="logo"><i class="fa-solid fa-motorcycle"></i> MADAR</div>
                 <div class="driver-profile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&amp;q=80" alt="صورة توضيحية"><div class="driver-profile-info"><h3>خالد</h3><p>⭐ 4.8 • تقييم 4 الآن</p></div></div>
                 <div class="driver-eta"><h4><i class="fa-regular fa-clock"></i> الوصول خلال 12 دقيقة</h4><p>المسافة المتبقية 2.3 كم في الطريق الآن</p></div>
-                <div class="driver-actions-row"><button class="btn-call-driver" type="button"><i class="fa-solid fa-phone"></i> اتصال</button><button class="btn-chat-driver" type="button" onclick="navigateTo('page-chat')"><i class="fa-solid fa-comment-dots"></i> محادثة</button></div>
-                <p class="driver-note">يمكنك التواصل مع السائق لأي استفسار</p>
+                <div class="driver-actions-row"><button class="btn-call-driver" type="button" onclick="showToast('الاتصال بالسائق غير متاح في المعاينة.')"><i class="fa-solid fa-phone"></i> اتصال — غير متاح</button><button class="btn-chat-driver" type="button" onclick="navigateTo('page-chat')"><i class="fa-solid fa-comment-dots"></i> محادثة توضيحية</button></div><div class="delivery-nav-row"><button type="button" onclick="navigateTo('page-driver-details')">تفاصيل السائق</button><button type="button" onclick="navigateTo('page-confirm-receipt')">معاينة تأكيد الاستلام</button></div>
+                <p class="driver-note">الاسم والمسافة والوقت أمثلة؛ لا يوجد سائق أو تواصل فعلي.</p>
             </div>
         </div>
     </div>
@@ -1104,17 +1104,16 @@ input:checked + .slider:before { transform: translateX(20px); }
     </div>
 
     <!-- ================= 4. صفحة الدردشة (واجهة توضيحية فقط) ================= -->
-    <div id="page-chat" class="page">
-        <header class="chat-header"><div class="back-btn" onclick="navigateTo('page-live-tracking')"><i class="fa-solid fa-chevron-right"></i></div><div class="chat-store-info"><img src="https://placehold.co/40x40" alt="أيقونة توضيحية"><div><h3>متجر MADAR</h3><p>متصل الآن • Online</p></div></div><div class="chat-header-actions"><i class="fa-solid fa-phone"></i><i class="fa-solid fa-ellipsis-vertical"></i></div></header>
-        <div class="feature-demo-note">المحادثة والرسائل المعروضة تجريبية؛ الإرسال والاتصال غير موصولين.</div>
+    <div id="page-chat" class="page delivery-demo-page">
+        <header class="chat-header"><button class="back-btn" type="button" onclick="navigateTo('page-live-tracking')" aria-label="رجوع للخريطة"><i class="fa-solid fa-chevron-right"></i></button><div class="chat-store-info"><img src="https://placehold.co/40x40" alt="أيقونة توضيحية"><div><h3>محادثة السائق — مثال</h3><p style="color:#8a4b00">معاينة فقط • غير متصل</p></div></div><div class="chat-header-actions"><button type="button" onclick="showToast('الاتصال غير متاح في المعاينة.')" aria-label="اتصال غير متاح"><i class="fa-solid fa-phone"></i></button><button type="button" onclick="navigateTo('page-driver-details')" aria-label="تفاصيل السائق"><i class="fa-solid fa-user"></i></button></div></header>
+        <div class="feature-demo-note">هذه محادثة نموذجية وليست مع سائق حقيقي؛ لا تُرسل الرسائل أو الموقع من هنا.</div>
+        <div class="delivery-chat-actions"><button type="button" onclick="navigateTo('page-live-tracking')">العودة للخريطة التوضيحية</button><button type="button" onclick="navigateTo('page-confirm-receipt')">معاينة تأكيد الاستلام</button></div>
         <div class="chat-bg">
-            <div class="chat-bubble chat-bubble-received">مرحباً! أهلاً بك في متجر MADAR. كيف يمكنني مساعدتك اليوم؟<span class="chat-time">10:07 • تم القراءة</span></div>
-            <div class="chat-bubble chat-bubble-sent">مرحباً، أريد الاستفسار عن طلب #12458<span class="chat-time">10:08 • تم الإرسال</span></div>
-            <div class="chat-bubble chat-bubble-received">بالطبع! طلبك جاهز للشحن وسنتابع معك الآن ✨<div class="chat-product-card"><img src="https://placehold.co/60x60" alt="منتج توضيحي"><h4>سماعات — MADAR Pro لون أسود</h4><p>الكمية: 1 • السعر: 249 ر.س</p><span class="chat-product-status"><i class="fa-solid fa-check-circle"></i> تم تأكيد الطلب</span></div><span class="chat-time">10:08</span></div>
-            <div class="chat-bubble chat-bubble-sent">ممتاز، متى سيكون التسليم المتوقع؟<span class="chat-time">10:09</span></div>
-            <div class="chat-bubble chat-bubble-received">التسليم خلال 24-48 ساعة إلى الرياض. سنرسل رقم التتبع عند الشحن 🚚<span class="chat-time">10:09</span></div>
+            <div class="chat-bubble chat-bubble-received">مثال: أنا في الطريق.<span class="chat-time">وقت توضيحي</span></div>
+            <div class="chat-bubble chat-bubble-sent">مثال: شكرًا، هذه معاينة فقط.<span class="chat-time">وقت توضيحي</span></div>
+            <div class="chat-bubble chat-bubble-received">لا توجد رسائل أو تحديثات فعلية مرتبطة بطلب.<span class="chat-time">رسالة نموذجية</span></div>
         </div>
-        <div class="chat-input-area"><i class="fa-solid fa-paperclip chat-attach"></i><i class="fa-regular fa-face-smile chat-attach"></i><input type="text" placeholder="اكتب رسالتك..." aria-label="رسالة توضيحية"><button type="button" aria-label="إرسال غير مفعل"><i class="fa-solid fa-paper-plane"></i></button></div>
+        <div class="chat-input-area"><button type="button" class="chat-attach" onclick="showToast('إرفاق الملفات غير متاح في المعاينة.')" aria-label="مرفقات غير متاحة"><i class="fa-solid fa-paperclip"></i></button><input type="text" placeholder="الإرسال غير متاح في المعاينة" aria-label="إرسال غير متاح" disabled><button type="button" onclick="showToast('لم تُرسل أي رسالة؛ الدردشة تجريبية فقط.')" aria-label="إرسال غير متاح"><i class="fa-solid fa-paper-plane"></i></button></div>
     </div>
 
     <!-- ================= 5. صفحة التقييمات (بيانات توضيحية) ================= -->
@@ -1130,6 +1129,55 @@ input:checked + .slider:before { transform: translateX(20px); }
             <h3 style="font-size:16px;margin-bottom:15px;display:flex;justify-content:space-between;"><span>آراء العملاء</span><span style="color:var(--text-gray);font-size:13px;font-weight:400;">1,246 مراجعة</span></h3>
             <div class="review-list-card"><div class="review-user-info"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&amp;q=80" alt="صورة توضيحية"><div><h4>سارة العلي</h4><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div></div><p class="review-text">منتج ممتاز وجودة عالية، التوصيل كان سريع والتغليف مرتب. أنصح فيه بقوة!</p><div class="review-footer"><span>منذ يومين</span><span><i class="fa-regular fa-thumbs-up"></i> 24 مفيد</span></div></div>
             <div class="review-list-card"><div class="review-user-info"><img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&amp;q=80" alt="صورة توضيحية"><div><h4>خالد المطيري</h4><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div></div><p class="review-text">تجربة جيدة بشكل عام، المنتج مطابق للوصف لكن أتمنى تحسين التطبيق يكون أسرع.</p><div class="review-footer"><span>منذ 5 أيام</span><span><i class="fa-regular fa-thumbs-up"></i> 12 مفيد</span></div></div>
+        </main>
+    </div>
+
+    <!-- ================= مسار التوصيل: شاشات توضيحية فقط ================= -->
+    <div id="page-driver-details" class="page delivery-demo-page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-live-tracking')"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل السائق — مثال</h2><button type="button" onclick="showToast('المعلومات هنا نموذجية وليست لسائق حقيقي.')"><i class="fa-solid fa-circle-info"></i></button></header>
+        <div class="feature-demo-note">بيانات السائق والتقييمات أدناه أمثلة خيالية للواجهة؛ لا توجد خدمة توصيل أو اتصال فعلية.</div>
+        <main class="driver-details-content">
+            <section class="driver-main-card"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&amp;q=80" alt="صورة نموذجية غير مرتبطة بسائق"><span class="demo-pill">مثال توضيحي</span><h2>سائق توضيحي</h2><p>الخبرة والرحلات والتقييم غير متاحة كبيانات حقيقية.</p><div class="driver-tags"><span class="driver-tag"><i class="fa-solid fa-motorcycle"></i> مركبة: مثال فقط</span><span class="driver-tag"><i class="fa-solid fa-id-card"></i> لا توجد بيانات لوحة</span></div><div class="driver-contact-row"><button type="button" class="btn-call-driver" onclick="showToast('لا يوجد رقم اتصال حقيقي.')"><i class="fa-solid fa-phone"></i> اتصال غير متاح</button><button type="button" class="btn-chat-driver" onclick="navigateTo('page-chat')"><i class="fa-solid fa-comment-dots"></i> محادثة توضيحية</button></div></section>
+            <section class="driver-rating-section"><h3>التقييمات — أمثلة</h3><div class="stars">★★★★★</div><p>لا توجد مراجعات حقيقية مرتبطة بهذه المعاينة.</p></section>
+            <div class="delivery-demo-actions"><button class="btn-rate-driver-full" type="button" onclick="navigateTo('page-rate-driver')">معاينة تقييم السائق</button><button class="btn-report-issue-full" type="button" onclick="navigateTo('page-report-issue')"><i class="fa-solid fa-flag"></i> معاينة الإبلاغ عن مشكلة</button><button class="delivery-secondary" type="button" onclick="navigateTo('page-confirm-receipt')">معاينة تأكيد الاستلام</button></div>
+        </main>
+    </div>
+
+    <div id="page-rate-driver" class="page delivery-demo-page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-driver-details')"><i class="fa-solid fa-arrow-right"></i></button><h2>تقييم السائق — معاينة</h2><span></span></header>
+        <main class="rate-driver-content"><div class="feature-demo-note">التقييم والإكرامية لا يُحفظان ولا يُرسلان؛ استخدم الأزرار للتجربة البصرية فقط.</div>
+            <div class="success-delivery-box"><i class="fa-solid fa-circle-info"></i><h3>نموذج تجربة توضيحي</h3><p>لا يعني هذا أن طلبًا سُلّم أو أن السائق حقيقي.</p></div>
+            <div class="rate-driver-card"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&amp;q=80" alt="صورة نموذجية"><h3>سائق توضيحي</h3><p>لا يوجد طلب أو تسليم حقيقي</p></div>
+            <h3 style="font-size:16px;margin-bottom:12px;text-align:center">كيف كانت تجربتك؟ — مثال</h3><div class="rating-stars-large" aria-label="اختيار تقييم توضيحي"><button type="button" data-demo-star="1" aria-label="نجمة واحدة">★</button><button type="button" data-demo-star="2" aria-label="نجمتان">★</button><button type="button" data-demo-star="3" aria-label="ثلاث نجوم">★</button><button type="button" data-demo-star="4" aria-label="أربع نجوم">★</button><button type="button" data-demo-star="5" aria-label="خمس نجوم">★</button></div>
+            <div class="rating-tags"><button type="button" class="rating-tag">محترف — مثال</button><button type="button" class="rating-tag">سريع — مثال</button><button type="button" class="rating-tag">متعاون — مثال</button></div><textarea class="rating-textarea" placeholder="التعليق غير قابل للإرسال في المعاينة" disabled></textarea>
+            <div class="tip-section"><h3>الإكرامية غير مفعّلة</h3><p style="font-size:12px;color:var(--text-gray);text-align:center">لن يتم تحصيل أو إرسال أموال.</p><div class="tip-options"><button type="button" class="tip-option" onclick="showToast('الإكرامية غير متاحة؛ لم يتم دفع أي مبلغ.')">5 د.ع — مثال</button><button type="button" class="tip-option" onclick="showToast('الإكرامية غير متاحة؛ لم يتم دفع أي مبلغ.')">10 د.ع — مثال</button></div></div>
+            <button class="btn-save-orange" type="button" onclick="showToast('لم يُرسل أي تقييم؛ هذه معاينة فقط.')">تجربة زر إرسال التقييم</button><button class="delivery-secondary" type="button" onclick="navigateTo('page-thankyou')">متابعة لمسار الشكر التوضيحي</button>
+        </main>
+    </div>
+
+    <div id="page-report-issue" class="page delivery-demo-page">
+        <header class="tracking-header delivery-report-header"><button class="back-btn" type="button" onclick="navigateTo('page-driver-details')"><i class="fa-solid fa-arrow-right"></i></button><h1>الإبلاغ عن مشكلة — معاينة</h1><button class="refresh-btn" type="button" onclick="showToast('الدعم غير متصل بهذه المعاينة.')"><i class="fa-regular fa-circle-question"></i></button></header>
+        <main class="report-issue-content"><div class="feature-demo-note">هذا النموذج غير متصل بالدعم: البلاغات والصور وطرق التواصل لن تُرسل أو تُحفظ.</div><div class="issue-header-info"><i class="fa-solid fa-circle-info"></i> طلب وسائق وهميان لأغراض العرض فقط</div>
+            <h3 style="font-size:16px;margin-bottom:12px">نوع المشكلة — اختر للمعاينة</h3><div class="issue-type-list"><button class="issue-type-btn active" type="button">تأخر التوصيل — مثال <i class="fa-regular fa-clock"></i></button><button class="issue-type-btn" type="button">منتج تالف — مثال <i class="fa-solid fa-box-open"></i></button><button class="issue-type-btn" type="button">مشكلة أخرى — مثال <i class="fa-solid fa-ellipsis"></i></button></div>
+            <textarea class="issue-textarea" placeholder="الوصف غير قابل للإرسال في المعاينة" disabled></textarea><div class="report-note">لا توجد جهة دعم أو مهلة رد مرتبطة بهذا النموذج.</div><div class="report-actions"><button class="btn-cancel-report" type="button" onclick="navigateTo('page-driver-details')">رجوع</button><button class="btn-submit-report" type="button" onclick="showToast('لم يُرسل أي بلاغ؛ هذه معاينة فقط.')"><i class="fa-solid fa-paper-plane"></i> تجربة زر البلاغ</button></div>
+        </main>
+    </div>
+
+    <div id="page-confirm-receipt" class="page delivery-demo-page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-live-tracking')"><i class="fa-solid fa-arrow-right"></i></button><h2>تأكيد الاستلام — معاينة</h2><span></span></header>
+        <main class="confirm-delivery-content"><div class="feature-demo-note">هذه شاشة شكلية فقط؛ لا تؤكد استلام طلب أو دفع ولا تغيّر حالة طلب.</div><div class="delivery-illustration"><i class="fa-solid fa-box-open"></i></div><h2>مثال: هل استلمت طلبك؟</h2>
+            <div class="driver-delivery-card"><div class="delivery-avatar"><i class="fa-solid fa-motorcycle"></i></div><h3>بيانات التوصيل — مثال</h3><p><i class="fa-regular fa-clock"></i> لا يوجد وقت وصول حقيقي</p></div>
+            <div class="confirm-code-box"><h3>رمز تجريبي غير صالح للتسليم</h3><div class="code-inputs"><span>•</span><span>•</span><span>•</span><span>•</span></div></div>
+            <div class="delivery-items-list"><h3>منتجات افتراضية</h3><div class="delivery-item"><i class="fa-solid fa-circle-info"></i> لا توجد منتجات مرتبطة بطلب حقيقي</div></div>
+            <div class="payment-info-box">لا توجد مدفوعات في هذه المعاينة.</div><button class="btn-confirm-receipt" type="button" onclick="showToast('لم يتم تأكيد أو تغيير أي طلب. هذه معاينة فقط.');navigateTo('page-thankyou')">عرض شاشة الشكر التوضيحية</button><button class="btn-not-received" type="button" onclick="navigateTo('page-report-issue')">معاينة الإبلاغ عن مشكلة</button>
+        </main>
+    </div>
+
+    <div id="page-thankyou" class="page delivery-demo-page">
+        <main class="thankyou-content"><div class="feature-demo-note">شاشة نموذجية فقط — لا يوجد طلب أو استلام أو دفع حقيقي.</div><div class="thankyou-logo">MADAR <i class="fa-solid fa-circle-info"></i></div><div class="thankyou-check"><i class="fa-solid fa-check"></i></div><h1 class="thankyou-title">شكرًا لزيارتك!</h1><p class="thankyou-subtitle">هذه رسالة واجهة توضيحية وليست تأكيد استلام</p><p class="thankyou-order-num">لا يوجد رقم طلب حقيقي</p>
+            <div class="summary-card"><h3>ملخص توضيحي</h3><div class="summary-row"><span>الدفع</span><strong>غير منفذ</strong></div><div class="summary-row"><span>التوصيل</span><strong>لا يوجد تتبع</strong></div><div class="summary-row"><span>التقييم</span><strong>لم يُرسل</strong></div></div>
+            <div class="thankyou-actions"><button class="btn-rate-orange" type="button" onclick="navigateTo('page-rate-driver')">معاينة تقييم السائق</button><button class="btn-track-green" type="button" onclick="navigateTo('page-tracking')">العودة إلى تتبع الاختبار</button><button class="btn-shop-green" type="button" onclick="navigateTo('page-home')">العودة للرئيسية</button></div>
+            <button class="btn-home-return" type="button" onclick="navigateTo('page-home')">العودة للرئيسية</button>
         </main>
     </div>
 
@@ -1812,5 +1860,23 @@ input:checked + .slider:before { transform: translateX(20px); }
         window.addEventListener('load', () => { navigator.serviceWorker.register('./service-worker.js').catch(() => {}); });
       }
     </script>
+<script>
+// Local-only visual affordances for the delivery demo; nothing is saved or sent.
+document.addEventListener('click', function(event) {
+  const star = event.target.closest('[data-demo-star]');
+  if (star) {
+    const value = Number(star.getAttribute('data-demo-star'));
+    document.querySelectorAll('#page-rate-driver [data-demo-star]').forEach(el => {
+      el.classList.toggle('selected', Number(el.getAttribute('data-demo-star')) <= value);
+    });
+  }
+  const tag = event.target.closest('#page-rate-driver .rating-tag');
+  if (tag) tag.classList.toggle('selected');
+  const issue = event.target.closest('#page-report-issue .issue-type-btn');
+  if (issue) {
+    document.querySelectorAll('#page-report-issue .issue-type-btn').forEach(el => el.classList.toggle('active', el === issue));
+  }
+});
+</script>
 </body>
 </html>

@@ -835,3 +835,45 @@
 /* Keep the added product-status route visually consistent with its card. */
 .seller-page .my-product-card .actions-row { flex-wrap: wrap; gap: 8px; }
 .seller-page .my-product-card .seller-status-link { appearance: none; border: 0; background: transparent; padding: 4px 0; font: inherit; text-align: right; cursor: pointer; }
+
+/* مسار التوصيل التوضيحي — أنماط محصورة في الصفحات الجديدة */
+.delivery-demo-page .feature-demo-note { margin:12px 15px; padding:10px 12px; border-radius:10px; background:#fff3e0; color:#7a4300; font-size:12px; line-height:1.65; font-weight:700; }
+.delivery-demo-page .delivery-nav-row,.delivery-demo-page .delivery-chat-actions { display:flex; gap:8px; padding:0 15px 12px; }
+.delivery-demo-page .delivery-nav-row button,.delivery-demo-page .delivery-chat-actions button,.delivery-demo-page .delivery-secondary { flex:1; background:#fff; border:1px solid var(--primary); color:var(--primary); border-radius:10px; padding:11px 8px; font:inherit; font-weight:700; cursor:pointer; }
+.delivery-demo-page .tracking-map-container { height:680px; min-height:620px; }
+.delivery-demo-page .driver-bottom-card { padding:16px; }
+.delivery-demo-page .driver-bottom-card .driver-note { color:#8a4b00; font-weight:700; }
+.delivery-demo-page .driver-actions-row button { font-size:13px; }
+.delivery-demo-page .chat-header-actions button { border:0; background:transparent; color:var(--text-dark); font-size:18px; cursor:pointer; padding:4px; }
+.delivery-demo-page .chat-bg { height:calc(100vh - 255px); min-height:280px; }
+.delivery-demo-page .chat-input-area { position:relative; }
+.delivery-demo-page .chat-input-area input:disabled,.delivery-demo-page textarea:disabled { opacity:.72; cursor:not-allowed; }
+.delivery-demo-page .delivery-demo-actions { display:flex; flex-direction:column; gap:10px; }
+.delivery-demo-page .driver-details-content,.delivery-demo-page .rate-driver-content,.delivery-demo-page .report-issue-content,.delivery-demo-page .confirm-delivery-content { padding-bottom:28px; }
+.delivery-demo-page .demo-pill { display:inline-block; padding:4px 10px; margin-bottom:8px; border-radius:20px; background:#fff3e0; color:#8a4b00; font-size:11px; font-weight:800; }
+.delivery-demo-page .delivery-avatar { width:60px; height:60px; margin:0 0 12px auto; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.2); font-size:28px; }
+.delivery-demo-page .delivery-illustration { height:110px; display:grid; place-items:center; color:var(--primary); font-size:70px; }
+.delivery-demo-page .code-inputs span { width:42px; height:46px; display:grid; place-items:center; border:1px solid #ddd; border-radius:9px; font-size:22px; }
+.delivery-demo-page .rating-stars-large button { border:0; background:transparent; color:#ccc; font-size:34px; cursor:pointer; }
+.delivery-demo-page .rating-stars-large button.selected { color:#ffc107; }
+.delivery-demo-page .rating-tag { font-family:inherit; }
+.delivery-demo-page .rating-tag.selected { background:var(--primary); color:#fff; }
+.delivery-demo-page .tip-options button { font:inherit; }
+.delivery-demo-page .issue-type-btn { width:100%; font-family:inherit; text-align:right; }
+.delivery-demo-page .report-note { line-height:1.6; }
+.delivery-demo-page .delivery-secondary { display:block; width:100%; margin:10px 0 0; }
+.delivery-demo-page .thankyou-content { padding-top:20px; }
+.delivery-demo-page .thankyou-check { border-color:#7c8b91; color:#7c8b91; }
+.delivery-demo-page .thankyou-title { font-size:25px; }
+@media (max-width:380px) {
+  .delivery-demo-page .tracking-map-container { height:720px; }
+  .delivery-demo-page .driver-actions-row { flex-direction:column; }
+  .delivery-demo-page .delivery-nav-row,.delivery-demo-page .delivery-chat-actions { flex-direction:column; }
+  .delivery-demo-page .driver-tags { flex-direction:column; align-items:stretch; }
+  .delivery-demo-page .thankyou-content { padding-left:12px; padding-right:12px; }
+}
+.delivery-demo-page .tracking-header button.back-btn,.delivery-demo-page .tracking-header button.refresh-btn { border:0; background:transparent; color:#fff; }
+.delivery-demo-page .chat-header > .back-btn { border:0; background:transparent; padding:0; }
+.delivery-demo-page .chat-header-actions { align-items:center; }
+.delivery-demo-page .chat-header-actions button { min-width:32px; min-height:32px; }
+.delivery-demo-page .chat-input-area .chat-attach { border:0; background:transparent; padding:4px; }

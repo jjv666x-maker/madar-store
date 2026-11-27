@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MADAR | متجر مدار</title>
+    <!-- استدعاء خط عربي حديث -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root {
+    --primary: #ff6b00;
+    --primary-light: #fff3e0;
+    --text-dark: #333;
+    --text-gray: #777;
+    --bg-color: #f8f9fa;
+    --white: #ffffff;
+    --green: #28a745;
+    --red: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    min-height: 100vh;
+}
+
+/* إدارة الصفحات */
+.page {
+    display: none;
+    padding-bottom: 90px; /* مساحة للشريط السفلي */
+}
+.page.active {
+    display: block;
+    animation: slideUp 0.4s ease-out forwards;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- الهيدر الرئيسي --- */
+.top-header {
+    background: linear-gradient(135deg, var(--primary), #ff9800);
+    padding: 20px 15px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    color: white;
+}
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.logo span {
+    font-size: 12px;
+    font-weight: 400;
+    display: block;
+    margin-top: -5px;
+}
+.header-icons button {
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 18px;
+    margin-left: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.2s;
+}
+.header-icons button:active {
+    transform: scale(0.92);
+}
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* --- شريط البحث --- */
+.search-bar {
+    background: white;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.search-bar i { color: var(--text-gray); margin-left: 10px; }
+.search-bar input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-dark);
+}
+
+/* --- المحتوى العام --- */
+.content { padding: 15px; }
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 15px;
+}
+.section-title h2 { font-size: 18px; font-weight: 700; }
+.section-title a { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 500; }
+
+/* --- الفئات --- */
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+.categories::-webkit-scrollbar { display: none; }
+.cat-item {
+    min-width: 75px;
+    text-align: center;
+    background: white;
+    padding: 15px 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    cursor: pointer;
+    transition: 0.3s;
+}
+.cat-item i { font-size: 24px; color: var(--primary); margin-bottom: 8px; display: block; }
+.cat-item span { font-size: 12px; font-weight: 500; color: var(--text-dark); }
+.cat-item.active { background: var(--primary); color: white; transform: translateY(-2px); }
+.cat-item.active i { color: white; }
+.cat-item.active span { color: white; }
+
+/* --- المتاجر المميزة (أفقي) --- */
+.stores-scroll {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+.stores-scroll::-webkit-scrollbar { display: none; }
+.store-card {
+    min-width: 140px;
+    background: white;
+    border-radius: 15px;
+    padding: 12px 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.store-card:hover { transform: translateY(-3px); }
+.store-card img { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 10px; object-fit: cover; border: 2px solid var(--primary-light); }
+.store-card h4 { font-size: 14px; margin-bottom: 5px; }
+.store-card p { font-size: 11px; color: var(--text-gray); }
+
+/* --- شبكة المنتجات --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.product-card:hover { transform: translateY(-3px); }
+.product-card img { width: 100%; border-radius: 10px; margin-bottom: 10px; height: 120px; object-fit: cover; background: #f9f9f9; }
+.product-card h4 { font-size: 14px; margin-bottom: 8px; }
+.price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.price { color: var(--primary); font-weight: 700; font-size: 16px; }
+.rating { font-size: 12px; color: #ffc107; }
+.rating span { color: var(--text-gray); }
+
+/* --- صفحة المتاجر --- */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.page-header h2 { font-size: 18px; font-weight: 700; }
+.page-header button { background: none; border: none; font-size: 20px; color: var(--text-dark); cursor: pointer; }
+.sub-header { padding: 15px 20px 5px; }
+.sub-header p { color: var(--text-gray); font-size: 14px; }
+.search-bar-container { padding: 10px 20px; background: white; }
+.stores-grid-full { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px 0; }
+.store-full-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+.store-full-card img { width: 100%; height: 100px; object-fit: cover; }
+.store-info { padding: 10px; }
+.store-info h3 { font-size: 14px; margin-bottom: 5px; }
+.store-info p { font-size: 12px; color: var(--text-gray); margin-bottom: 5px; }
+.delivery { display: flex; align-items: center; gap: 5px; font-size: 11px !important; }
+.green { color: var(--green); font-weight: 500; }
+.red { color: var(--red); font-weight: 500; }
+
+/* --- صفحة المنتج --- */
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: transparent;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+.product-header button { background: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; margin-right: 5px; }
+.product-header h2 { color: var(--primary); font-weight: 800; }
+.product-image-container {
+    background: #ffe0b2;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    padding: 70px 20px 40px;
+    text-align: center;
+    position: relative;
+}
+.product-image-container img { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+.dots { display: flex; justify-content: center; gap: 5px; margin-top: 20px; }
+.dots span { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+.dots span.active { background: var(--primary); width: 20px; border-radius: 10px; }
+.product-details { padding: 20px; background: white; border-top-left-radius: 30px; border-top-right-radius: 30px; margin-top: -20px; position: relative; }
+.product-details h1 { font-size: 22px; margin-bottom: 5px; }
+.subtitle { color: var(--text-gray); font-size: 14px; margin-bottom: 20px; }
+.price-rating-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+.price-big { color: var(--primary); font-size: 24px; font-weight: 800; }
+.rating-big { color: #ffc107; font-size: 14px; font-weight: 600; }
+.section-title-detail { font-size: 18px; margin-bottom: 10px; }
+.description { font-size: 14px; color: var(--text-gray); line-height: 1.6; margin-bottom: 20px; }
+.quantity-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.quantity-control { display: flex; align-items: center; gap: 15px; border: 1px solid var(--primary); border-radius: 10px; padding: 5px 15px; }
+.quantity-control button { background: none; border: none; font-size: 20px; color: var(--primary); cursor: pointer; font-weight: bold; }
+.quantity-control input { width: 30px; text-align: center; border: none; font-size: 16px; font-weight: 600; outline: none; }
+.badges { display: flex; gap: 10px; margin-bottom: 20px; }
+.badges span { background: var(--primary-light); color: var(--primary); padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+.action-buttons { display: flex; gap: 10px; }
+.action-buttons button { flex: 1; padding: 15px; border-radius: 15px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; display: flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.2s; }
+.action-buttons button:active { transform: scale(0.97); }
+.btn-add-cart { background: var(--primary-light); color: var(--primary); }
+.btn-buy-now { background: var(--primary); color: white; }
+
+/* --- صفحة السلة --- */
+.cart-item { display: flex; background: white; padding: 15px; border-radius: 15px; margin-bottom: 15px; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.cart-item img { width: 70px; height: 70px; border-radius: 10px; margin-left: 15px; object-fit: cover; }
+.item-details { flex: 1; }
+.item-details h4 { font-size: 15px; margin-bottom: 5px; }
+.item-details p { font-size: 12px; color: var(--text-gray); margin-bottom: 5px; }
+.item-price { color: var(--primary); font-weight: 700; }
+.item-qty { display: flex; align-items: center; gap: 10px; background: #f0f0f0; padding: 5px 10px; border-radius: 20px; }
+.item-qty button { background: none; border: none; font-size: 16px; cursor: pointer; font-weight: bold; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+.order-summary { background: white; padding: 20px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.order-summary h3 { margin-bottom: 15px; font-size: 16px; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--text-gray); font-size: 14px; }
+.summary-row.total { border-top: 1px solid #eee; padding-top: 10px; font-weight: 800; color: var(--text-dark); font-size: 18px; }
+.delivery-address { background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.delivery-address h3 { margin-bottom: 15px; font-size: 16px; }
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; font-size: 12px; color: var(--text-gray); margin-bottom: 5px; }
+.input-with-icon { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 10px; padding: 10px; }
+.input-with-icon i { color: var(--primary); margin-left: 10px; }
+.input-with-icon input { border: none; outline: none; flex: 1; font-family: inherit; font-size: 14px; }
+.save-address { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; font-size: 14px; }
+.btn-confirm { width: 100%; background: var(--green); color: white; border: none; padding: 15px; border-radius: 15px; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: inherit; transition: 0.2s; }
+.btn-confirm:active { transform: scale(0.98); }
+.payment-note { text-align: center; font-size: 12px; color: var(--text-gray); margin-top: 10px; }
+
+/* --- صفحة تتبع الطلب --- */
+.order-card { background: var(--primary-light); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+.order-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.order-info h3 { font-size: 16px; color: var(--text-dark); }
+.order-price { color: var(--primary); font-weight: 800; font-size: 18px; }
+.order-date { font-size: 12px; color: var(--text-gray); }
+.timeline { position: relative; padding-right: 20px; margin-bottom: 20px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.timeline::before { content: ''; position: absolute; right: 34px; top: 30px; bottom: 35px; width: 2px; background: #ddd; z-index: 1; }
+.step { display: flex; align-items: flex-start; margin-bottom: 25px; position: relative; z-index: 2; }
+.step:last-child { margin-bottom: 0; }
+.step-icon { width: 30px; height: 30px; border-radius: 50%; background: #eee; display: flex; justify-content: center; align-items: center; margin-left: 20px; color: #999; font-size: 14px; }
+.step-info h4 { font-size: 14px; margin-bottom: 3px; }
+.step-info p { font-size: 12px; color: var(--text-gray); }
+.step.done .step-icon { background: var(--green); color: white; }
+.step.active .step-icon { background: var(--primary); color: white; box-shadow: 0 0 0 4px var(--primary-light); }
+.driver-card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.driver-info { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.driver-avatar { width: 50px; height: 50px; background: var(--primary-light); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; color: var(--primary); margin-left: 15px; }
+.driver-info h4 { font-size: 15px; margin-bottom: 5px; }
+.driver-info p { font-size: 12px; color: var(--text-gray); }
+.driver-actions { display: flex; gap: 10px; }
+.driver-actions button { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--primary); background: white; color: var(--primary); font-weight: 600; cursor: pointer; font-family: inherit; display: flex; justify-content: center; align-items: center; gap: 5px; transition: 0.2s; }
+.driver-actions .btn-map { background: var(--primary); color: white; }
+
+/* --- صفحة الحساب --- */
+.profile-card { display: flex; align-items: center; background: linear-gradient(135deg, var(--primary), #ff9800); padding: 20px; border-radius: 15px; color: white; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25); }
+.profile-avatar { width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: 800; color: var(--primary); margin-left: 15px; }
+.profile-info h3 { font-size: 18px; margin-bottom: 3px; }
+.profile-info p { font-size: 12px; opacity: 0.9; margin-bottom: 8px; }
+.badge { background: white; color: var(--primary); padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; display: inline-block; }
+.menu-list { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.menu-item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s; }
+.menu-item:hover { background: #fafafa; }
+.menu-item:last-child { border-bottom: none; }
+.menu-icon { width: 40px; height: 40px; background: var(--primary-light); color: var(--primary); border-radius: 10px; display: flex; justify-content: center; align-items: center; margin-left: 15px; font-size: 18px; }
+.menu-text { flex: 1; }
+.menu-text h4 { font-size: 15px; margin-bottom: 3px; }
+.menu-text p { font-size: 12px; color: var(--text-gray); }
+.menu-item > i { color: #ccc; }
+.btn-logout { width: 100%; padding: 15px; background: white; border: 1px solid var(--red); color: var(--red); border-radius: 15px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; font-family: inherit; transition: 0.2s; }
+.btn-logout:hover { background: #fff5f5; }
+
+/* --- شريط التنقل السفلي --- */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: white; display: flex; justify-content: space-around; align-items: center; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); border-top-left-radius: 20px; border-top-right-radius: 20px; z-index: 1000; }
+.nav-item { text-decoration: none; color: var(--text-gray); display: flex; flex-direction: column; align-items: center; font-size: 11px; gap: 5px; cursor: pointer; transition: 0.2s; }
+.nav-item i { font-size: 20px; }
+.nav-item.active { color: var(--primary); font-weight: 700; }
+.add-btn { position: relative; top: -20px; }
+.plus-circle { width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; box-shadow: 0 4px 10px rgba(255, 107, 0, 0.4); border: 4px solid white; transition: transform 0.2s; }
+.add-btn:active .plus-circle { transform: scale(0.92); }
+
+/* --- إضافات --- */
+.switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 20px; }
+.slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--green); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* --- شاشة البداية (Splash Screen) --- */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--primary), #ff9800);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    color: white;
+    transition: opacity 0.5s ease-out, visibility 0.5s;
+}
+
+#splash-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#splash-screen h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    animation: pulse 2s infinite;
+}
+
+#splash-screen p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- تصميم التنبيهات (Toast) --- */
+.toast {
+    position: fixed;
+    bottom: -100px; /* مخفي في البداية */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 9999;
+    opacity: 0;
+}
+.toast.show {
+    bottom: 90px; /* يظهر فوق شريط التنقل */
+    opacity: 1;
+}
+.toast i { color: #4caf50; font-size: 18px; }
+
+/* --- حالة القلب النشط (المفضلة) --- */
+#favBtn.active i {
+    color: #dc3545;
+    font-weight: 900; /* لجعله قلب ممتلئ */
+}
+
+/* --- تنسيق عناصر السلة الديناميكية --- */
+.cart-item {
+    display: flex;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    animation: fadeIn 0.3s ease;
+}
+.cart-item-info { flex: 1; margin-right: 15px; }
+.cart-item-info h4 { font-size: 15px; margin-bottom: 5px; color: var(--text-dark); }
+.cart-item-info .item-price { color: var(--primary); font-weight: 700; font-size: 15px; }
+.cart-item-qty { display: flex; align-items: center; gap: 10px; background: #f0f0f0; padding: 5px 10px; border-radius: 20px; }
+.cart-item-qty button { background: none; border: none; font-size: 16px; cursor: pointer; color: var(--text-dark); }
+.cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
+.remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
+
+
+/* ===== تحسينات الاستجابة وتفاصيل حساب MADAR ===== */
+body { width:100%; max-width:none; min-height:100vh; }
+.page { width:100%; max-width:1180px; margin:0 auto; min-height:100vh; }
+.content { width:100%; }
+.account-content { max-width:900px; margin:0 auto; padding:18px 16px 110px; }
+.account-hero { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px; background:#fff; border-radius:20px; box-shadow:0 5px 22px rgba(25,35,50,.06); }
+.account-user { display:flex; align-items:center; gap:13px; min-width:0; }
+.account-user .profile-info h3 { color:#242424; font-size:18px; margin-bottom:5px; }
+.account-user .profile-info p { color:#777; font-size:12px; overflow-wrap:anywhere; }
+.account-edit,.btn-outline { border:1px solid #ffd4b4; color:var(--primary); background:#fff8f2; padding:10px 12px; border-radius:12px; font-weight:700; white-space:nowrap; cursor:pointer; }
+.member-card { margin:16px 0; padding:20px; border-radius:20px; color:#fff; background:linear-gradient(125deg,#3a2b1d,#9a632b 60%,#d69a4b); box-shadow:0 8px 20px rgba(100,65,30,.16); }
+.member-card-top { display:flex; justify-content:space-between; gap:10px; font-size:12px; align-items:center; }
+.member-card-top i { color:#ffdc9b; margin-left:5px; }
+.member-status { border:1px solid rgba(255,255,255,.35); border-radius:30px; padding:5px 9px; }
+.member-card h3 { margin:18px 0 6px; font-size:20px; }
+.member-card p { color:#f5e9dc; font-size:13px; line-height:1.7; }
+.member-card button { margin-top:14px; padding:9px 13px; border:0; border-radius:10px; background:#fff; color:#79502a; font-weight:800; cursor:pointer; }
+.account-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 22px; }
+.account-stats button { border:1px solid #eee; background:#fff; border-radius:15px; padding:14px 8px; display:flex; flex-direction:column; gap:5px; cursor:pointer; color:#555; }
+.account-stats strong { color:var(--primary); font-size:21px; }
+.account-stats span { font-size:12px; }
+.account-section-title { margin:0 0 10px; font-size:16px; }
+.account-menu { display:grid; gap:9px; }
+.account-menu .menu-item { width:100%; border:1px solid #f0f0f0; background:#fff; text-align:right; display:flex; align-items:center; gap:12px; padding:13px; border-radius:14px; cursor:pointer; color:inherit; }
+.account-menu .menu-text { flex:1; min-width:0; }
+.account-menu .menu-text h4 { font-size:14px; margin-bottom:3px; }
+.account-menu .menu-text p { font-size:11px; color:#888; line-height:1.5; }
+.gold-icon { background:#fff2d8 !important; color:#b47a27 !important; }
+.account-subpage .content { max-width:760px; margin:0 auto; padding:18px 16px 110px; }
+.detail-intro { display:flex; align-items:center; gap:13px; padding:17px; background:#fff3e9; border-radius:16px; margin-bottom:14px; color:#a64c0a; }
+.detail-intro>i { font-size:24px; }
+.detail-intro h3 { color:#333; font-size:17px; margin-bottom:4px; }
+.detail-intro p { color:#777; font-size:12px; }
+.detail-panel { background:#fff; border:1px solid #eee; border-radius:16px; padding:16px; margin-bottom:12px; box-shadow:0 3px 12px rgba(0,0,0,.025); }
+.account-form { display:grid; gap:13px; }
+.account-form label { display:grid; gap:7px; color:#555; font-weight:700; font-size:13px; }
+.account-form input,.account-form textarea { width:100%; padding:12px; border:1px solid #e5e5e5; border-radius:11px; background:#fff; font:inherit; font-size:14px; outline:none; }
+.account-form input:focus,.account-form textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(255,107,0,.09); }
+.account-form .btn-confirm { width:100%; margin:4px 0 0; }
+.saved-address { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.saved-address h4 { margin-bottom:6px; }
+.saved-address p,.order-history-item p { color:#777; font-size:12px; line-height:1.7; }
+.address-actions { display:flex; gap:7px; flex-wrap:wrap; }
+.address-actions button { border:0; border-radius:9px; padding:7px 9px; background:#fff1e6; color:#a94d0c; cursor:pointer; }
+.address-actions .danger { background:#fff0f0; color:#c33; }
+.payment-option { display:flex; align-items:center; gap:13px; }
+.payment-option>i { font-size:23px; color:var(--primary); }
+.payment-option>div { flex:1; }
+.payment-option p { color:#777; font-size:12px; margin-top:4px; }
+.option-state { color:#27834b; font-size:11px; font-weight:700; white-space:nowrap; }
+.payment-option.disabled { opacity:.7; }
+.payment-option.disabled .option-state { color:#999; }
+.membership-detail { background:linear-gradient(145deg,#3a2b1d,#9b682f); color:white; border-radius:22px; padding:25px 20px; text-align:center; }
+.membership-crown { width:62px; height:62px; display:grid; place-items:center; margin:0 auto 12px; border-radius:50%; background:#f6d99e; color:#79501f; font-size:26px; }
+.membership-kicker { color:#f5d9aa; letter-spacing:2px; font-size:10px; }
+.membership-detail h2 { margin:9px 0; font-size:25px; }
+.membership-detail>p { color:#f3e6d6; font-size:13px; line-height:1.8; }
+.membership-perks { text-align:right; background:rgba(255,255,255,.1); padding:15px; border-radius:14px; margin:18px 0; display:grid; gap:12px; font-size:13px; }
+.membership-perks i { color:#ffdf9e; margin-left:7px; }
+.membership-disclaimer { display:block; font-size:10px; color:#f1d9bd; line-height:1.7; }
+.local-note { color:#888; font-size:11px; line-height:1.7; text-align:center; margin:14px 4px; }
+.order-history-item { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.order-history-item strong { color:#a64c0a; }
+.order-history-item button { border:0; background:#fff2e8; color:#a64c0a; border-radius:9px; padding:8px 10px; cursor:pointer; }
+.settings-row { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+.settings-row p { color:#888; font-size:12px; margin-top:5px; }
+.switch input { width:20px; height:20px; accent-color:var(--primary); }
+.favorite-row { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid #f1f1f1; }
+.favorite-row:last-child { border:0; }
+.favorite-row img { width:60px; height:60px; object-fit:cover; border-radius:10px; }
+.favorite-row div { flex:1; }
+.favorite-row p { color:var(--primary); font-weight:800; font-size:13px; }
+.favorite-row button { border:0; background:#fff0f0; color:#c33; border-radius:8px; padding:8px; }
+@media (min-width:768px) {
+  .account-content { padding-top:28px; }
+  .account-menu { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .account-menu .menu-item { min-height:82px; }
+  .account-subpage .content { padding-top:28px; }
+}
+@media (max-width:420px) {
+  .account-hero { align-items:flex-start; flex-direction:column; }
+  .account-edit { align-self:flex-start; }
+  .member-card { padding:17px; }
+  .account-stats { gap:7px; }
+  .account-stats button { padding:12px 5px; }
+  .saved-address { flex-direction:column; }
+}
+
+</style>
+    <meta name="theme-color" content="#ff6b00">
+    <meta name="application-name" content="مدار متجر">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+    <!-- شاشة البداية (Splash Screen) -->
+    <div id="splash-screen">
+        <h1>MADAR</h1>
+        <p>مدار للجمال والعناية</p>
+    </div>
+
+    <!-- ================= الصفحة الرئيسية ================= -->
+    <div id="page-home" class="page active">
+        <header class="top-header">
+            <div class="header-top">
+                <div class="logo">MADAR <br><span>مرحباً ماذا تبحث عنه اليوم؟</span></div>
+                <div class="header-icons">
+                    <button onclick="navigateTo('page-account')"><i class="fa-regular fa-bell"></i></button>
+                    <button onclick="navigateTo('page-cart')"><i class="fa-solid fa-cart-shopping"></i></button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="ابحث عن منتجات، متاجر، علامات تجارية...">
+            </div>
+        </header>
+
+        <main class="content">
+            <p style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">معاينة اختبار فقط: المنتجات والأسعار والتقييمات تجريبية؛ لا يوجد بيع أو دفع أو توصيل.</p>
+            <!-- الفئات -->
+            <div class="section-title">
+                <h2>الفئات</h2>
+                <a href="#">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <div class="categories">
+                <div class="cat-item active" data-category="الكل" onclick="selectCategory(this)"><i class="fa-solid fa-border-all"></i><span>الكل</span></div>
+                <div class="cat-item" data-category="إلكترونيات" onclick="selectCategory(this)"><i class="fa-solid fa-laptop"></i><span>إلكترونيات</span></div>
+                <div class="cat-item" data-category="ملابس" onclick="selectCategory(this)"><i class="fa-solid fa-shirt"></i><span>ملابس</span></div>
+                <div class="cat-item" data-category="بيت وحديقة" onclick="selectCategory(this)"><i class="fa-solid fa-leaf"></i><span>بيت وحديقة</span></div>
+                <div class="cat-item" data-category="عروض" onclick="selectCategory(this)"><i class="fa-solid fa-tag"></i><span>عروض</span></div>
+                <div class="cat-item" data-category="جمال" onclick="selectCategory(this)"><i class="fa-solid fa-spray-can"></i><span>جمال</span></div>
+            </div>
+
+            <!-- المتاجر المميزة -->
+            <div class="section-title">
+                <h2>المتاجر المميزة</h2>
+                <a href="#" onclick="navigateTo('page-stores')">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <div class="stores-scroll">
+                <div class="store-card" onclick="navigateTo('page-stores')">
+                    <img src="https://placehold.co/100x100/eee/999?text=Store" alt="متجر">
+                    <h4>متجر النور</h4>
+                    <p>توصيل مجاني • 4.8</p>
+                </div>
+                <div class="store-card" onclick="navigateTo('page-stores')">
+                    <img src="https://placehold.co/100x100/eee/999?text=Store" alt="متجر">
+                    <h4>متجر الأناقة</h4>
+                    <p>عروض خاصة • 4.6</p>
+                </div>
+                <div class="store-card" onclick="navigateTo('page-stores')">
+                    <img src="https://placehold.co/100x100/eee/999?text=Store" alt="متجر">
+                    <h4>متجر التقنية</h4>
+                    <p>شحن سريع • 4.9</p>
+                </div>
+            </div>
+
+            <!-- منتجات مختارة لك -->
+            <div class="section-title">
+                <h2>منتجات مختارة لك</h2>
+                <a href="#">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <!-- الحاوية الفارغة التي سيتم تعبئتها برمجياً -->
+            <div class="products-grid" id="productsGrid"></div>
+        </main>
+    </div>
+
+    <!-- ================= صفحة المتاجر ================= -->
+    <div id="page-stores" class="page">
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>المتاجر</h2>
+            <button onclick="showToast('لا توجد تنبيهات جديدة.')" aria-label="التنبيهات"><i class="fa-solid fa-bell"></i></button>
+        </header>
+        <div class="sub-header">
+            <p>اكتشف أفضل المتاجر القريبة منك</p>
+        </div>
+        <div class="search-bar-container">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="ابحث عن متجر، منتج...">
+            </div>
+        </div>
+        <main class="content">
+            <div class="stores-grid-full">
+                <div class="store-full-card">
+                    <img src="https://placehold.co/300x150/ff8c00/fff?text=Fruits" alt="فواكه">
+                    <div class="store-info">
+                        <h3>متجر الفواكه الطازجة</h3>
+                        <p>⭐ 4.6 • 150+ تقييم</p>
+                        <p class="delivery"><i class="fa-solid fa-motorcycle"></i> 20-30 دقيقة • <span class="green">توصيل مجاني</span></p>
+                    </div>
+                </div>
+                <div class="store-full-card">
+                    <img src="https://placehold.co/300x150/ff8c00/fff?text=Bakery" alt="مخبز">
+                    <div class="store-info">
+                        <h3>مخبز المدينة</h3>
+                        <p>⭐ 4.8 • 320+ تقييم</p>
+                        <p class="delivery"><i class="fa-solid fa-motorcycle"></i> 15-25 دقيقة • <span class="red">رسوم 2,015 د.ع</span></p>
+                    </div>
+                </div>
+                <div class="store-full-card">
+                    <img src="https://placehold.co/300x150/ff8c00/fff?text=Grocery" alt="بقالة">
+                    <div class="store-info">
+                        <h3>محل البقالة الحديث</h3>
+                        <p>⭐ 4.5 • 98+ تقييم</p>
+                        <p class="delivery"><i class="fa-solid fa-motorcycle"></i> 25-35 دقيقة • <span class="green">توصيل مجاني</span></p>
+                    </div>
+                </div>
+                <div class="store-full-card">
+                    <img src="https://placehold.co/300x150/ff8c00/fff?text=Pharmacy" alt="صيدلية">
+                    <div class="store-info">
+                        <h3>صيدلية الدواء</h3>
+                        <p>⭐ 4.7 • 210+ تقييم</p>
+                        <p class="delivery"><i class="fa-solid fa-motorcycle"></i> 30-40 دقيقة • <span class="red">رسوم 2,821 د.ع</span></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= صفحة تفاصيل المنتج ================= -->
+    <div id="page-product" class="page">
+        <header class="product-header">
+            <button onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>MADAR</h2>
+            <div>
+                <button id="favBtn" onclick="toggleFavorite(this)"><i class="fa-regular fa-heart"></i></button>
+                <button onclick="shareCurrentProduct()" aria-label="مشاركة المنتج"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+            </div>
+        </header>
+        <div class="product-image-container">
+            <img id="productImage" src="https://placehold.co/400x400/ffebd6/333?text=Headphones" alt="سماعات">
+            <div class="dots"><span class="active"></span><span></span><span></span></div>
+        </div>
+        <main class="product-details">
+            <h1 id="productName">سماعات رأس لاسلكية</h1>
+            <p class="subtitle" id="productSubtitle">سماعات MADAR - عزل ضوضاء نشط | بلوتوث 5.3</p>
+
+            <div class="price-rating-row">
+                <div class="price-big" id="productPrice">160,819 د.ع</div>
+                <div class="rating-big"><span id="productRating">⭐ 4.8 (120 تقييم)</span></div>
+            </div>
+
+            <h3 class="section-title-detail">الوصف</h3>
+            <p class="description" id="productDescription">سماعات رأس لاسلكية بجودة صوت عالية وتقنية عزل الضوضاء النشط لعزل الأصوات المحيطة. بطارية تدوم حتى 30 ساعة، مريحة للاستخدام طوال اليوم مع وسائد أذن ناعمة ومقاومة للعرق.</p>
+
+            <div class="quantity-section">
+                <h3>الكمية</h3>
+                <div class="quantity-control">
+                    <button onclick="updateQty(-1)">-</button>
+                    <input type="text" id="qty" value="1" readonly>
+                    <button onclick="updateQty(1)">+</button>
+                </div>
+            </div>
+
+            <div class="badges">
+                <span><i class="fa-solid fa-truck"></i> توصيل مجاني</span>
+                <span><i class="fa-solid fa-shield-halved"></i> ضمان سنة</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-add-cart" id="addToCartBtn" onclick="addToCart('سماعات لاسلكية', 60055, 1)">
+                    <i class="fa-solid fa-cart-plus"></i> أضف إلى السلة
+                </button>
+                <button class="btn-buy-now" id="buyNowBtn" onclick="buyNow('سماعات لاسلكية', 60055, 1)">
+                    <i class="fa-solid fa-bolt"></i> اشترِ الآن
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= صفحة السلة والدفع ================= -->
+    <div id="page-cart" class="page">
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>عربة التسوق والدفع</h2>
+            <button onclick="navigateTo('page-home')" aria-label="متابعة التسوق"><i class="fa-solid fa-bag-shopping"></i></button>
+        </header>
+        <main class="content">
+            <p id="testModeNotice" style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">وضع اختبار فقط: بيانات المنتجات والأسعار والتقييمات تجريبية؛ لا بيع أو دفع أو توصيل حقيقي.</p>
+            <!-- حاوية ديناميكية سيتم تعبئتها بالمنتجات برمجياً -->
+            <div id="cartItemsContainer"></div>
+
+            <!-- ملخص الطلب -->
+            <div class="order-summary">
+                <h3>ملخص الطلب</h3>
+                <div class="summary-row"><span>المجموع الفرعي</span><span id="subTotal">0 د.ع</span></div>
+                <div class="summary-row"><span>رسوم توصيل افتراضية</span><span>6,046 د.ع</span></div>
+                <div class="summary-row total"><span>الإجمالي التجريبي</span><span id="totalAmount">6,046 د.ع</span></div>
+            </div>
+
+            <div class="delivery-address" style="text-align:center;color:#7a4b00;">
+                <h3>بيانات اختبار آمنة</h3>
+                <p>لن نطلب اسمك أو عنوانك أو رقمك؛ سيُحفظ سجل تجريبي ببيانات اصطناعية فقط.</p>
+            </div>
+
+            <button class="btn-confirm" id="confirmTestOrderBtn" onclick="confirmTestOrder()"><i class="fa-solid fa-flask"></i> حفظ طلب اختبار</button>
+            <p class="payment-note">لا تُجرى مدفوعات ولا تُنشأ طلبات بيع أو توصيل.</p>
+        </main>
+    </div>
+
+    <!-- ================= صفحة تتبع طلب الاختبار ================= -->
+    <div id="page-tracking" class="page">
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>طلب الاختبار</h2>
+            <button><i class="fa-regular fa-bell"></i></button>
+        </header>
+        <main class="content">
+            <div id="trackingNoOrderMessage" style="text-align:center;margin-top:45px;color:#777;">
+                <i class="fa-solid fa-box-open" style="font-size:44px;color:#ccc;margin-bottom:15px;"></i>
+                <h3>لا يوجد طلب اختبار محفوظ</h3>
+            </div>
+            <div id="trackingOrderDetails" style="display:none;">
+                <div class="order-card">
+                    <div class="order-info">
+                        <h3>طلب اختبار <span id="trackingOrderNumber">—</span></h3>
+                        <span class="order-price" id="trackingOrderPrice">—</span>
+                    </div>
+                    <p class="order-date" id="trackingOrderDate">—</p>
+                    <p class="order-date" id="trackingOrderStatus">الحالة: —</p>
+                    <p style="margin-top:12px;color:#7a4b00;font-weight:700;">سجل اختبار فقط — لا دفع أو توصيل حقيقي.</p>
+                </div>
+                <h3 style="margin:18px 0 10px;">المنتجات المحفوظة</h3>
+                <div id="trackingOrderItems"></div>
+                <div class="timeline" style="margin-top:18px;">
+                    <div class="step done">
+                        <div class="step-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="step-info"><h4>حُفظ سجل الاختبار في قاعدة البيانات</h4><p id="trackingSavedAt">—</p></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= صفحة الحساب الشخصي ================= -->
+    <div id="page-account" class="page">
+        <header class="page-header">
+            <button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>حسابي</h2>
+            <button onclick="openAccountPage('page-settings')" aria-label="الإعدادات"><i class="fa-solid fa-gear"></i></button>
+        </header>
+        <main class="content account-content">
+            <section class="account-hero">
+                <div class="account-user">
+                    <div class="profile-avatar" id="accountAvatar">م</div>
+                    <div class="profile-info">
+                        <h3 id="accountName">مرحباً بك في MADAR</h3>
+                        <p id="accountPhone">أكمل بيانات ملفك الشخصي</p>
+                        <span class="badge">حساب MADAR</span>
+                    </div>
+                </div>
+                <button class="account-edit" onclick="openAccountPage('page-profile')"><i class="fa-solid fa-pen"></i> تعديل الملف</button>
+            </section>
+            <section class="member-card">
+                <div class="member-card-top"><span><i class="fa-solid fa-crown"></i> عضوية MADAR المميزة</span><span class="member-status" id="memberStatus">مزايا الحساب</span></div>
+                <h3>تجربة تسوّق أكثر سهولة</h3>
+                <p>احفظ عناوينك ومفضلاتك وتابع طلباتك من مكان واحد.</p>
+                <button onclick="openAccountPage('page-membership')">اكتشف تفاصيل العضوية <i class="fa-solid fa-arrow-left"></i></button>
+            </section>
+            <div class="account-stats">
+                <button onclick="openAccountPage('page-orders')"><strong id="accountOrderCount">0</strong><span>طلباتي</span></button>
+                <button onclick="openAccountPage('page-favorites')"><strong id="accountFavCount">0</strong><span>المفضلة</span></button>
+                <button onclick="openAccountPage('page-addresses')"><strong id="accountAddressCount">0</strong><span>العناوين</span></button>
+            </div>
+            <h3 class="account-section-title">إدارة الحساب</h3>
+            <div class="menu-list account-menu">
+                <button class="menu-item" onclick="openAccountPage('page-orders')"><span class="menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="menu-text"><h4>طلباتي</h4><p>الطلبات وسجل الشراء وحالة كل طلب</p></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="menu-item" onclick="openAccountPage('page-profile')"><span class="menu-icon"><i class="fa-solid fa-user-pen"></i></span><span class="menu-text"><h4>الملف الشخصي</h4><p>الاسم ورقم الهاتف وبيانات الحساب</p></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="menu-item" onclick="openAccountPage('page-addresses')"><span class="menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="menu-text"><h4>عناوين التوصيل</h4><p>إضافة وتعديل وحذف العناوين المحفوظة</p></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="menu-item" onclick="openAccountPage('page-favorites')"><span class="menu-icon"><i class="fa-solid fa-heart"></i></span><span class="menu-text"><h4>المفضلة</h4><p>المنتجات التي حفظتها للرجوع إليها</p></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="menu-item" onclick="openAccountPage('page-payments')"><span class="menu-icon"><i class="fa-solid fa-wallet"></i></span><span class="menu-text"><h4>طرق الدفع</h4><p>الدفع عند الاستلام والخيارات المستقبلية</p></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="menu-item" onclick="openAccountPage('page-membership')"><span class="menu-icon gold-icon"><i class="fa-solid fa-crown"></i></span><span class="menu-text"><h4>عضو مميز</h4><p>تفاصيل مزايا العضوية وحالتها</p></span><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="menu-item" onclick="openAccountPage('page-settings')"><span class="menu-icon"><i class="fa-solid fa-gear"></i></span><span class="menu-text"><h4>الإعدادات والدعم</h4><p>الإشعارات والخصوصية والتواصل</p></span><i class="fa-solid fa-chevron-left"></i></button>
+            </div>
+            <button class="btn-logout" onclick="accountSignOut()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج من هذا الجهاز</button>
+            <p class="local-note">تُحفظ بيانات هذه النسخة على هذا الجهاز فقط. لا يوجد تسجيل دخول أو حساب سحابي مفعّل في هذه النسخة.</p>
+        </main>
+    </div>
+
+    <!-- صفحات تفاصيل الحساب -->
+    <div id="page-orders" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>طلباتي</h2><span></span></header>
+      <main class="content"><div class="detail-intro"><i class="fa-solid fa-box-open"></i><div><h3>سجل الطلبات</h3><p>تابع طلباتك وسجل عملياتك من هنا.</p></div></div><div id="accountOrdersList" class="detail-panel"></div><p class="local-note">الطلبات الحقيقية غير مفعّلة في هذه النسخة؛ السجل المعروض يقتصر على طلبات الاختبار المحفوظة.</p></main>
+    </div>
+    <div id="page-profile" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>الملف الشخصي</h2><span></span></header>
+      <main class="content"><div class="detail-intro"><i class="fa-solid fa-user-pen"></i><div><h3>بياناتك الشخصية</h3><p>عدّل المعلومات المحفوظة على هذا الجهاز.</p></div></div>
+      <form class="detail-panel account-form" onsubmit="saveAccountProfile(event)">
+        <label>الاسم الكامل<input id="profileNameInput" maxlength="70" placeholder="اكتب اسمك"></label>
+        <label>رقم الهاتف<input id="profilePhoneInput" type="tel" maxlength="20" placeholder="07xxxxxxxxx"></label>
+        <label>البريد الإلكتروني<input id="profileEmailInput" type="email" maxlength="100" placeholder="اختياري"></label>
+        <button class="btn-confirm" type="submit">حفظ التغييرات</button>
+      </form></main>
+    </div>
+    <div id="page-addresses" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><span></span></header>
+      <main class="content"><div class="detail-intro"><i class="fa-solid fa-location-dot"></i><div><h3>دفتر العناوين</h3><p>أضف عنوانك واحفظه لاستخدامه لاحقاً.</p></div></div>
+      <form class="detail-panel account-form" onsubmit="saveAddress(event)"><input type="hidden" id="addressEditId"><label>اسم العنوان<input id="addressLabel" required maxlength="35" placeholder="المنزل / العمل"></label><label>الاسم المستلم<input id="addressRecipient" required maxlength="70" placeholder="اسم المستلم"></label><label>رقم الهاتف<input id="addressPhone" required type="tel" maxlength="20" placeholder="07xxxxxxxxx"></label><label>المحافظة / المدينة<input id="addressCity" required maxlength="60" placeholder="نينوى / الموصل"></label><label>العنوان بالتفصيل<textarea id="addressDetails" required maxlength="300" rows="3" placeholder="المنطقة، الشارع، أقرب نقطة دالة"></textarea></label><button class="btn-confirm" type="submit">حفظ العنوان</button></form><div id="addressesList"></div></main>
+    </div>
+    <div id="page-favorites" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>المفضلة</h2><span></span></header>
+      <main class="content"><div class="detail-intro"><i class="fa-solid fa-heart"></i><div><h3>منتجاتك المحفوظة</h3><p>قائمة المنتجات التي أضفتها إلى المفضلة.</p></div></div><div id="favoritesList" class="detail-panel"></div></main>
+    </div>
+    <div id="page-payments" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>طرق الدفع</h2><span></span></header>
+      <main class="content"><div class="detail-intro"><i class="fa-solid fa-wallet"></i><div><h3>خيارات الدفع</h3><p>حالة وسائل الدفع المتاحة في المتجر.</p></div></div><div class="detail-panel payment-option selected"><i class="fa-solid fa-money-bill-wave"></i><div><h4>الدفع عند الاستلام</h4><p>الخيار المتاح حالياً عند تفعيل الطلبات الفعلية.</p></div><span class="option-state">متاح مبدئياً</span></div><div class="detail-panel payment-option disabled"><i class="fa-regular fa-credit-card"></i><div><h4>البطاقات والمحافظ الإلكترونية</h4><p>غير مربوطة بمزود دفع؛ لن يتم تحصيل أي مبلغ إلكترونياً.</p></div><span class="option-state">غير مفعّل</span></div></main>
+    </div>
+    <div id="page-membership" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>عضو مميز</h2><span></span></header>
+      <main class="content"><div class="membership-detail"><div class="membership-crown"><i class="fa-solid fa-crown"></i></div><span class="membership-kicker">MADAR MEMBERSHIP</span><h2>عضوية MADAR</h2><p>مساحة موحدة لمتابعة طلباتك وحفظ بياناتك ومفضلاتك.</p><div class="membership-perks"><div><i class="fa-solid fa-check-circle"></i> حفظ عناوين التوصيل</div><div><i class="fa-solid fa-check-circle"></i> قائمة المنتجات المفضلة</div><div><i class="fa-solid fa-check-circle"></i> الوصول السريع إلى سجل الطلبات</div><div><i class="fa-solid fa-check-circle"></i> إدارة بيانات الملف الشخصي</div></div><span class="membership-disclaimer">هذه مزايا حساب محلية وليست اشتراكاً مدفوعاً أو برنامج نقاط/خصومات.</span></div></main>
+    </div>
+    <div id="page-settings" class="page account-subpage">
+      <header class="page-header"><button class="back-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button><h2>الإعدادات والدعم</h2><span></span></header>
+      <main class="content"><div class="detail-panel settings-row"><div><h4>التنبيهات</h4><p>تفضيل استقبال تنبيهات المتصفح على هذا الجهاز.</p></div><label class="switch"><input type="checkbox" id="notificationsToggle" onchange="saveNotificationSetting(this.checked)"><span></span></label></div><div class="detail-panel settings-row"><div><h4>الخصوصية والتخزين</h4><p>بيانات الملف والعناوين والمفضلة محفوظة محلياً في المتصفح.</p></div><i class="fa-solid fa-shield-halved"></i></div><div class="detail-panel"><h4>تحتاج مساعدة؟</h4><p>يمكنك التواصل مع إدارة MADAR بعد إضافة رقم أو قناة دعم رسمية.</p><button class="btn-outline" onclick="showToast('لم تتم إضافة قناة دعم رسمية بعد.')">معلومات الدعم</button></div></main>
+    </div>
+
+    <!-- ================= شريط التنقل السفلي الثابت ================= -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('page-home'); setActiveNav(this);">
+            <i class="fa-solid fa-house"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-stores'); setActiveNav(this);">
+            <i class="fa-solid fa-store"></i>
+            <span>المتاجر</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item add-btn" onclick="navigateTo('page-cart')">
+            <div class="plus-circle">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-tracking'); setActiveNav(this);">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>الطلبات</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account'); setActiveNav(this);">
+            <i class="fa-solid fa-user"></i>
+            <span>حسابي</span>
+        </a>
+    </nav>
+
+    <!-- نافذة التنبيهات الجميلة (Toast) -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">تمت الإضافة بنجاح</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://jkmgdhdqplathbsyxdoz.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Ib8jBbrHOmSXcknfxt0nZg_5ItLtKPE';
+        const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+
+        // ================= شاشة البداية (Splash Screen) =================
+        window.addEventListener('load', () => {
+            // إخفاء الشاشة بعد 2.5 ثانية من تحميل الموقع
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (splash) {
+                    splash.classList.add('hidden');
+                }
+            }, 2500);
+        });
+
+        // ================= إدارة السلة والمتغيرات =================
+        let cart = []; // مصفوفة لحفظ المنتجات
+        const DELIVERY_FEE = 6046;
+        const formatIQD = value => `${Math.round(Number(value) || 0).toLocaleString('en-US')} د.ع`;
+        let toastTimeout;
+
+        // ================= بيانات المنتجات (Mock Data) =================
+        // مصفوفة المنتجات الافتراضية للعرض والبحث والفلترة
+        const productsData = [
+            { id: 1, name: "سماعات لاسلكية", category: "إلكترونيات", price: 60055, rating: 4.5, reviews: 120, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" },
+            { id: 2, name: "ساعة ذكية", category: "إلكترونيات", price: 120514, rating: 4.7, reviews: 98, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" },
+            { id: 3, name: "حقيبة ظهر", category: "ملابس", price: 35872, rating: 4.4, reviews: 64, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80" },
+            { id: 4, name: "عطر فخم 50 مل", category: "جمال", price: 48367, rating: 4.8, reviews: 210, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=300&q=80" },
+            { id: 5, name: "قميص قطني رجالي", category: "ملابس", price: 34260, rating: 4.2, reviews: 45, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80" },
+            { id: 6, name: "نبات زينة للمكتب", category: "بيت وحديقة", price: 18138, rating: 4.9, reviews: 30, image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=300&q=80" }
+        ];
+
+        let currentCategory = "الكل"; // لحفظ الفئة المختارة حالياً
+
+        // ================= دالة عرض المنتجات ديناميكياً =================
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+
+            grid.innerHTML = ''; // تفريغ الحاوية أولاً
+
+            if (productsToRender.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; width:100%; color:#777; grid-column: span 2;">لا توجد منتجات مطابقة للبحث.</p>';
+                return;
+            }
+
+            productsToRender.forEach(product => {
+                // بناء بطاقة المنتج مع معالج احتياطي للصورة في حال تعذر تحميلها
+                const fallbackImg = `https://placehold.co/150x120/f0f0f0/999?text=${encodeURIComponent(product.name)}`;
+                const card = `
+                    <div class="product-card" data-name="${product.name}" onclick="openProductDetails(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='${fallbackImg}';">
+                        <h4>${product.name}</h4>
+                        <div class="price-row"><span class="price">${formatIQD(product.price)}</span></div>
+                        <div class="rating"><i class="fa-solid fa-star"></i> ${product.rating} (${product.reviews})</div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // ================= فتح تفاصيل المنتج المحدد =================
+        function openProductDetails(productId) {
+            const product = productsData.find(item => item.id === productId);
+            if (!product) return;
+
+            window.currentProductId = product.id;
+            document.getElementById('productImage').src = product.image;
+            document.getElementById('productImage').alt = product.name;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productSubtitle').textContent = `منتج من فئة ${product.category} - جودة ممتازة`;
+            document.getElementById('productPrice').textContent = formatIQD(product.price);
+            document.getElementById('productRating').textContent = `⭐ ${product.rating} (${product.reviews} تقييم)`;
+            document.getElementById('productDescription').textContent = `هذا المنتج (${product.name}) يقدم لك تجربة رائعة. مصنوع من مواد عالية الجودة، ويأتي بضمان. مناسب للاستخدام اليومي ويعتبر من أفضل الخيارات في فئة ${product.category}.`;
+
+            const favButton=document.getElementById('favBtn');
+            if(favButton) favButton.classList.toggle('active',getFavorites().includes(product.id));
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            const buyNowBtn = document.getElementById('buyNowBtn');
+            addToCartBtn.onclick = () => addToCart(product.name, product.price, product.id, Number(document.getElementById('qty').value) || 1);
+            buyNowBtn.onclick = () => buyNow(product.name, product.price, product.id, Number(document.getElementById('qty').value) || 1);
+            document.getElementById('qty').value = '1';
+
+            navigateTo('page-product');
+        }
+
+        // ================= تفعيل اختيار الفئات =================
+        function selectCategory(element) {
+            // إزالة النشاط من الكل
+            document.querySelectorAll('.cat-item').forEach(item => item.classList.remove('active'));
+            // إضافة النشاط للمضغوط عليه
+            element.classList.add('active');
+
+            // تحديث الفئة الحالية
+            currentCategory = element.getAttribute('data-category');
+
+            // تطبيق البحث الحالي مع الفئة المختارة
+            const searchInput = document.getElementById('searchInput');
+            const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            const filteredProducts = productsData.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+                const matchesCategory = currentCategory === "الكل" || product.category === currentCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            renderProducts(filteredProducts);
+        }
+
+        // دالة التنقل بين الصفحات
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // إخفاء شريط التنقل السفلي في صفحات معينة (مثل صفحة المنتج والسلة)
+            const bottomNav = document.getElementById('bottomNav');
+            if (['page-home','page-stores','page-account','page-tracking'].includes(pageId)) {
+                bottomNav.style.display = 'flex';
+            } else {
+                bottomNav.style.display = 'none';
+            }
+
+            // إذا دخلنا صفحة السلة، نقوم بتحديث عرضها
+            if (pageId === 'page-cart' && typeof renderCart === 'function') {
+                renderCart();
+            }
+            if (pageId === 'page-account' && typeof refreshAccountSummary === 'function') refreshAccountSummary();
+            if (pageId === 'page-tracking' && typeof loadSavedTestOrder === 'function') {
+                loadSavedTestOrder();
+            }
+        }
+
+        // تفعيل شكل زر التنقل السفلي
+        function setActiveNav(element) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // تحديث عداد الكمية في صفحة المنتج
+        function updateQty(change) {
+            const qtyInput = document.getElementById('qty');
+            let currentQty = parseInt(qtyInput.value);
+            let newQty = currentQty + change;
+            if (newQty >= 1) {
+                qtyInput.value = newQty;
+            }
+        }
+
+        // ================= دالة التنبيهات (Toast) =================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+
+            if (toast && toastMsg) {
+                toastMsg.textContent = message;
+                toast.classList.add('show');
+
+                // إخفاء التنبيه بعد 3 ثواني
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // ================= البحث =================
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+
+                // الفلترة بناءً على البحث والفئة المختارة في نفس الوقت
+                const filteredProducts = productsData.filter(product => {
+                    const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+                    const matchesCategory = currentCategory === "الكل" || product.category === currentCategory;
+                    return matchesSearch && matchesCategory;
+                });
+
+                renderProducts(filteredProducts);
+            });
+        }
+
+        // ================= تفعيل المفضلة (القلب) =================
+        function toggleFavorite(btn) {
+            const productId=Number(window.currentProductId);
+            if(!productId){showToast('تعذر تحديد المنتج.');return;}
+            const ids=getFavorites();
+            const next=ids.includes(productId)?ids.filter(id=>id!==productId):[...ids,productId];
+            writeLocal(MADAR_FAVORITES_KEY,next);
+            btn.classList.toggle('active',next.includes(productId));
+            refreshAccountSummary();
+            showToast(next.includes(productId)?'تمت الإضافة إلى المفضلة':'تمت الإزالة من المفضلة');
+        }
+
+        // ================= دوال السلة (إضافة وشراء) =================
+
+        // إضافة منتج للسلة
+        function addToCart(name, price, productId, quantity = 1) {
+            if (getPendingTestRequest()) {
+                showToast('هناك محاولة اختبار معلّقة؛ أعد إرسال السلة نفسها أولاً.');
+                return;
+            }
+            // التحقق إذا كان المنتج موجوداً مسبقاً في السلة
+            const existingItem = cart.find(item => item.productId === productId);
+
+            if (existingItem) {
+                existingItem.qty += quantity; // زيادة الكمية
+            } else {
+                // إضافة منتج جديد
+                cart.push({ productId: Number(productId), name: name, price: price, qty: quantity });
+            }
+
+            showToast('تمت إضافة المنتج إلى السلة بنجاح');
+        }
+
+        // الشراء الفوري
+        function buyNow(name, price, productId, quantity = 1) {
+            addToCart(name, price, productId, quantity);
+            navigateTo('page-cart'); // الانتقال المباشر للسلة
+        }
+
+        // عرض محتويات السلة في صفحة السلة
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = ''; // تفريغ الحاوية
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#777; margin-top:20px;">سلة التسوق فارغة حالياً</p>';
+                updateTotals(0);
+                return;
+            }
+
+            // بناء عناصر السلة ديناميكياً
+            cart.forEach((item, index) => {
+                const product = productsData.find(candidate => candidate.id === Number(item.productId));
+                const itemImage = product ? product.image : 'https://placehold.co/80/f0f0f0/999?text=Item';
+                const itemHTML = `
+                    <div class="cart-item">
+                        <img src="${itemImage}" alt="${item.name}" onerror="this.onerror=null;this.src='https://placehold.co/80/f0f0f0/999?text=Item';" style="width:70px; height:70px; border-radius:10px; object-fit:cover;">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <div class="item-price">${formatIQD(item.price)}</div>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button onclick="changeCartQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeCartQty(${index}, 1)">+</button>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+
+            // حساب المجموع
+            const subTotal = cart.reduce((total, item) => total + (item.price * item.qty), 0);
+            updateTotals(subTotal);
+        }
+
+        // تغيير كمية منتج في السلة
+        function changeCartQty(index, change) {
+            if (getPendingTestRequest()) {
+                showToast('أكمل محاولة الاختبار المعلّقة قبل تعديل السلة.');
+                return;
+            }
+            cart[index].qty += change;
+            if (cart[index].qty < 1) {
+                cart[index].qty = 1; // عدم السماح بأقل من 1
+            }
+            renderCart(); // إعادة رسم السلة لتحديث الأسعار
+        }
+
+        // إزالة منتج من السلة
+        function removeFromCart(index) {
+            if (getPendingTestRequest()) {
+                showToast('أكمل محاولة الاختبار المعلّقة قبل تعديل السلة.');
+                return;
+            }
+            cart.splice(index, 1);
+            showToast('تم حذف المنتج من السلة');
+            renderCart();
+        }
+
+        // تحديث الإجماليات في الواجهة
+        function updateTotals(subTotal) {
+            document.getElementById('subTotal').textContent = `${formatIQD(subTotal)}`;
+            const finalTotal = cart.length > 0 ? subTotal + DELIVERY_FEE : 0;
+            document.getElementById('totalAmount').textContent = `${formatIQD(finalTotal)}`;
+        }
+
+        // ================= تكامل اختبار الطلبات (لا دفع/بيع حقيقي) =================
+        const TEST_ORDER_TOKEN_KEY = 'madar_store_test_order_token';
+        const TEST_ORDER_REQUEST_KEY = 'madar_store_test_order_request';
+
+        function getPendingTestRequest() {
+            try {
+                const raw = localStorage.getItem(TEST_ORDER_REQUEST_KEY);
+                if (!raw) return null;
+                const pending = JSON.parse(raw);
+                if (!pending || typeof pending.request_id !== 'string' || !Array.isArray(pending.items)) return null;
+                return pending;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function canonicalTestItems(items) {
+            return items.map(item => ({ product_id: Number(item.product_id ?? item.productId), qty: Number(item.qty) }))
+                .sort((a, b) => a.product_id - b.product_id);
+        }
+
+        function restorePendingTestCart() {
+            const pending = getPendingTestRequest();
+            if (!pending) return;
+            const items = canonicalTestItems(pending.items);
+            const restored = items.map(item => {
+                const product = productsData.find(candidate => candidate.id === item.product_id);
+                return product && Number.isInteger(item.qty) && item.qty > 0
+                    ? { productId: product.id, name: product.name, price: product.price, qty: item.qty }
+                    : null;
+            });
+            if (restored.some(item => !item)) return;
+            cart = restored;
+            renderCart();
+            showToast('استُعيدت سلة محاولة الاختبار المعلّقة.');
+        }
+
+        function showTestOrder(order) {
+            document.getElementById('trackingNoOrderMessage').style.display = 'none';
+            document.getElementById('trackingOrderDetails').style.display = 'block';
+            document.getElementById('trackingOrderNumber').textContent = order.order_number;
+            document.getElementById('trackingOrderPrice').textContent = formatIQD(order.total_price);
+            document.getElementById('trackingOrderStatus').textContent = `الحالة: ${order.status === 'TEST' ? 'اختبار فقط' : 'غير معروف'}`;
+            const createdAt = order.created_at ? new Date(order.created_at) : new Date();
+            const dateText = createdAt.toLocaleString('ar-IQ', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('trackingOrderDate').textContent = `حُفظ للاختبار في ${dateText}`;
+            document.getElementById('trackingSavedAt').textContent = dateText;
+            const itemsContainer = document.getElementById('trackingOrderItems');
+            itemsContainer.innerHTML = '';
+            (Array.isArray(order.items) ? order.items : []).forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                const info = document.createElement('div');
+                info.className = 'cart-item-info';
+                const name = document.createElement('h4');
+                name.textContent = item.name;
+                const detail = document.createElement('div');
+                detail.className = 'item-price';
+                detail.textContent = `${item.qty} × ${formatIQD(item.unit_price)}`;
+                info.append(name, detail);
+                row.appendChild(info);
+                itemsContainer.appendChild(row);
+            });
+        }
+
+        async function loadSavedTestOrder() {
+            let token;
+            try {
+                token = localStorage.getItem(TEST_ORDER_TOKEN_KEY);
+            } catch (_) {
+                showToast('التخزين المحلي غير متاح لعرض التتبع لاحقاً.');
+            }
+            if (!token) {
+                document.getElementById('trackingOrderDetails').style.display = 'none';
+                document.getElementById('trackingNoOrderMessage').style.display = 'block';
+                return;
+            }
+            if (!supabaseClient || !supabaseClient.functions) {
+                document.getElementById('trackingOrderDetails').style.display = 'none';
+                document.getElementById('trackingNoOrderMessage').style.display = 'block';
+                showToast('تعذر تحميل مكتبة الاتصال بخدمة الاختبار');
+                return;
+            }
+            try {
+                const { data, error } = await supabaseClient.functions.invoke('get-test-order', {
+                    body: { tracking_token: token }
+                });
+                if (error || !data || !data.order_number || data.status !== 'TEST') {
+                    throw error || new Error('لم يصل سجل اختبار صالح.');
+                }
+                showTestOrder(data);
+            } catch (error) {
+                console.error('Test order lookup failed:', error);
+                document.getElementById('trackingOrderDetails').style.display = 'none';
+                document.getElementById('trackingNoOrderMessage').style.display = 'block';
+                showToast('تعذر استرجاع سجل الاختبار من قاعدة البيانات');
+            }
+        }
+
+        async function confirmTestOrder() {
+            if (!cart.length) {
+                showToast('السلة فارغة؛ أضف منتجاً تجريبياً أولاً.');
+                return;
+            }
+            if (!supabaseClient || !supabaseClient.functions) {
+                showToast('تعذر الاتصال بخدمة اختبار Supabase.');
+                return;
+            }
+            const requestedItems = canonicalTestItems(cart.map(item => ({ product_id: item.productId, qty: item.qty })));
+            let requestId;
+            try {
+                const pending = getPendingTestRequest();
+                if (pending) {
+                    if (JSON.stringify(canonicalTestItems(pending.items)) !== JSON.stringify(requestedItems)) {
+                        showToast('هناك محاولة سابقة غير محسومة؛ أعد إرسال السلة المستعادة نفسها.');
+                        return;
+                    }
+                    requestId = pending.request_id;
+                } else {
+                    if (!window.crypto || typeof window.crypto.randomUUID !== 'function') {
+                        throw new Error('Secure UUID generation is unavailable.');
+                    }
+                    requestId = window.crypto.randomUUID();
+                    localStorage.setItem(TEST_ORDER_REQUEST_KEY, JSON.stringify({ request_id: requestId, items: requestedItems }));
+                }
+            } catch (error) {
+                showToast('فعّل التخزين المحلي الآمن ثم أعد المحاولة.');
+                return;
+            }
+            const button = document.getElementById('confirmTestOrderBtn');
+            button.disabled = true;
+            button.textContent = 'جارٍ حفظ سجل الاختبار…';
+            try {
+                const { data, error } = await supabaseClient.functions.invoke('create-test-order', {
+                    body: {
+                        request_id: requestId,
+                        customer_name: 'TEST CUSTOMER',
+                        customer_address: 'TEST ADDRESS',
+                        customer_phone: '0000000000',
+                        items: requestedItems
+                    }
+                });
+                if (error || !data || !data.order_number || data.status !== 'TEST' || !data.tracking_token) {
+                    throw error || new Error('لم يصل تأكيد صالح من خدمة الاختبار.');
+                }
+                let tokenSaved = false;
+                try {
+                    localStorage.setItem(TEST_ORDER_TOKEN_KEY, data.tracking_token);
+                    tokenSaved = true;
+                } catch (storageError) {
+                    console.warn('Test order saved, but local tracking storage failed:', storageError);
+                }
+                showTestOrder(data);
+                try { localStorage.removeItem(TEST_ORDER_REQUEST_KEY); } catch (_) {}
+                cart = [];
+                renderCart();
+                if (tokenSaved) {
+                    showToast('حُفظ سجل اختبار في Supabase؛ لا يوجد بيع أو دفع.');
+                    setTimeout(() => navigateTo('page-tracking'), 500);
+                } else {
+                    showToast(`حُفظ سجل الاختبار ${data.order_number}؛ لم يُحفظ رابط التتبع محلياً.`);
+                }
+            } catch (error) {
+                console.error('Test order save failed or response is uncertain:', error);
+                showToast('تعذر تأكيد النتيجة؛ أعد المحاولة بنفس السلة لتجنب سجل مكرر.');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = '<i class="fa-solid fa-flask"></i> حفظ طلب اختبار';
+            }
+        }
+
+
+
+        async function shareCurrentProduct() {
+            const product=productsData.find(p=>p.id===Number(window.currentProductId));
+            if(!product){showToast('لا يوجد منتج لمشاركته.');return;}
+            const data={title:product.name,text:`${product.name} — ${formatIQD(product.price)}`,url:location.href};
+            try { if(navigator.share) await navigator.share(data); else if(navigator.clipboard){await navigator.clipboard.writeText(data.text);showToast('تم نسخ تفاصيل المنتج.');} else showToast('المشاركة غير مدعومة في هذا المتصفح.'); }
+            catch(err){ if(err && err.name!=='AbortError') showToast('تعذرت مشاركة المنتج.'); }
+        }
+
+        // ===== وظائف الحساب المحلي =====
+        const MADAR_PROFILE_KEY = 'madar_profile_v1';
+        const MADAR_ADDRESSES_KEY = 'madar_addresses_v1';
+        const MADAR_FAVORITES_KEY = 'madar_favorites_v1';
+        const MADAR_NOTIFICATIONS_KEY = 'madar_notifications_v1';
+        const readLocal = (key, fallback) => { try { const v=localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; } };
+        const hasLocalValue = key => { try { return localStorage.getItem(key) !== null; } catch (_) { return false; } };
+        const writeLocal = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { showToast('تعذر الحفظ؛ تحقق من مساحة التخزين وإعدادات المتصفح.'); return false; } };
+        const getProfile = () => readLocal(MADAR_PROFILE_KEY, {name:'',phone:'',email:''});
+        const getAddresses = () => readLocal(MADAR_ADDRESSES_KEY, []);
+        const getFavorites = () => readLocal(MADAR_FAVORITES_KEY, []);
+        function openAccountPage(id) {
+            if (id === 'page-profile') {
+                const p=getProfile();
+                document.getElementById('profileNameInput').value=p.name||'';
+                document.getElementById('profilePhoneInput').value=p.phone||'';
+                document.getElementById('profileEmailInput').value=p.email||'';
+            }
+            if (id === 'page-addresses') { document.getElementById('addressEditId').value=''; document.querySelector('#page-addresses form').reset(); renderAddresses(); }
+            if (id === 'page-favorites') renderFavorites();
+            if (id === 'page-orders') renderAccountOrders();
+            if (id === 'page-settings') document.getElementById('notificationsToggle').checked=readLocal(MADAR_NOTIFICATIONS_KEY,true);
+            navigateTo(id);
+        }
+        function refreshAccountSummary() {
+            const p=getProfile(), a=getAddresses(), f=getFavorites();
+            const name=p.name || 'مرحباً بك في MADAR';
+            document.getElementById('accountName').textContent=name;
+            document.getElementById('accountPhone').textContent=p.phone || p.email || 'أكمل بيانات ملفك الشخصي';
+            document.getElementById('accountAvatar').textContent=(p.name||'م').trim().charAt(0);
+            document.getElementById('accountAddressCount').textContent=a.length;
+            document.getElementById('accountFavCount').textContent=f.length;
+            document.getElementById('accountOrderCount').textContent=getPendingTestRequest()? '1' : (hasLocalValue(TEST_ORDER_TOKEN_KEY)?'1':'0');
+        }
+        function saveAccountProfile(event) {
+            event.preventDefault();
+            const p={name:document.getElementById('profileNameInput').value.trim(),phone:document.getElementById('profilePhoneInput').value.trim(),email:document.getElementById('profileEmailInput').value.trim()};
+            if(!p.name){showToast('يرجى إدخال الاسم الكامل.');return;}
+            if(p.phone && !/^[0-9+()\-\s]{7,20}$/.test(p.phone)){showToast('رقم الهاتف غير صحيح.');return;}
+            if(writeLocal(MADAR_PROFILE_KEY,p)){refreshAccountSummary();showToast('تم حفظ بيانات الملف الشخصي على هذا الجهاز.');navigateTo('page-account');}
+        }
+        function saveAddress(event) {
+            event.preventDefault();
+            const list=getAddresses(), id=document.getElementById('addressEditId').value;
+            const item={id:id||('addr_'+Date.now()),label:document.getElementById('addressLabel').value.trim(),recipient:document.getElementById('addressRecipient').value.trim(),phone:document.getElementById('addressPhone').value.trim(),city:document.getElementById('addressCity').value.trim(),details:document.getElementById('addressDetails').value.trim()};
+            if(!item.label||!item.recipient||!item.phone||!item.city||!item.details){showToast('أكمل جميع حقول العنوان.');return;}
+            const next=id?list.map(x=>x.id===id?item:x):[...list,item];
+            if(writeLocal(MADAR_ADDRESSES_KEY,next)){document.querySelector('#page-addresses form').reset();document.getElementById('addressEditId').value='';renderAddresses();refreshAccountSummary();showToast('تم حفظ العنوان.');}
+        }
+        function renderAddresses(){
+            const box=document.getElementById('addressesList'), list=getAddresses();
+            box.innerHTML=list.length?'':'<div class="detail-panel" style="text-align:center;color:#888">لا توجد عناوين محفوظة بعد.</div>';
+            list.forEach(item=>{const card=document.createElement('div');card.className='detail-panel saved-address';const info=document.createElement('div');const h=document.createElement('h4');h.textContent=item.label+' — '+item.recipient;const p=document.createElement('p');p.textContent=[item.phone,item.city,item.details].join(' · ');info.append(h,p);const actions=document.createElement('div');actions.className='address-actions';const edit=document.createElement('button');edit.textContent='تعديل';edit.onclick=()=>{document.getElementById('addressEditId').value=item.id;document.getElementById('addressLabel').value=item.label;document.getElementById('addressRecipient').value=item.recipient;document.getElementById('addressPhone').value=item.phone;document.getElementById('addressCity').value=item.city;document.getElementById('addressDetails').value=item.details;window.scrollTo(0,0);};const del=document.createElement('button');del.textContent='حذف';del.className='danger';del.onclick=()=>{if(confirm('هل تريد حذف هذا العنوان؟')){writeLocal(MADAR_ADDRESSES_KEY,getAddresses().filter(x=>x.id!==item.id));renderAddresses();refreshAccountSummary();}};actions.append(edit,del);card.append(info,actions);box.append(card);});
+        }
+        function renderFavorites(){
+            const box=document.getElementById('favoritesList'), ids=getFavorites();
+            box.innerHTML='';
+            const items=productsData.filter(p=>ids.includes(p.id));
+            if(!items.length){box.innerHTML='<p style="text-align:center;color:#888">لا توجد منتجات في المفضلة حالياً. اضغط القلب في صفحة المنتج لإضافته.</p>';return;}
+            items.forEach(p=>{const row=document.createElement('div');row.className='favorite-row';const img=document.createElement('img');img.src=p.image;img.alt=p.name;const info=document.createElement('div');const h=document.createElement('h4');h.textContent=p.name;const price=document.createElement('p');price.textContent=formatIQD(p.price);info.append(h,price);const del=document.createElement('button');del.innerHTML='<i class="fa-solid fa-trash"></i>';del.setAttribute('aria-label','إزالة من المفضلة');del.onclick=()=>{writeLocal(MADAR_FAVORITES_KEY,getFavorites().filter(id=>id!==p.id));renderFavorites();refreshAccountSummary();};row.append(img,info,del);box.append(row);});
+        }
+        function renderAccountOrders(){
+            const box=document.getElementById('accountOrdersList');box.innerHTML='';
+            const has=hasLocalValue(TEST_ORDER_TOKEN_KEY)||getPendingTestRequest();
+            if(!has){box.innerHTML='<p style="text-align:center;color:#888">لا توجد طلبات مسجلة في هذا الجهاز.</p>';return;}
+            const row=document.createElement('div');row.className='order-history-item';const info=document.createElement('div');const h=document.createElement('strong');h.textContent='سجل طلب اختبار';const p=document.createElement('p');p.textContent='حالة اختبار — ليس طلب بيع أو توصيل حقيقياً';info.append(h,p);const btn=document.createElement('button');btn.textContent='عرض التفاصيل';btn.onclick=()=>navigateTo('page-tracking');row.append(info,btn);box.append(row);
+        }
+        function saveNotificationSetting(enabled){writeLocal(MADAR_NOTIFICATIONS_KEY,!!enabled);showToast(enabled?'تم تفعيل تفضيل التنبيهات.':'تم إيقاف تفضيل التنبيهات.');}
+        function accountSignOut(){if(confirm('هل تريد مسح بيانات الملف الشخصي والعناوين والمفضلة من هذا الجهاز؟')){[MADAR_PROFILE_KEY,MADAR_ADDRESSES_KEY,MADAR_FAVORITES_KEY].forEach(k=>localStorage.removeItem(k));refreshAccountSummary();showToast('تم مسح بيانات الحساب المحلية.');navigateTo('page-home');}}
+
+        // إعدادات مبدئية عند تحميل الموقع
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('bottomNav').style.display = 'flex';
+
+            // عرض جميع المنتجات عند فتح الموقع لأول مرة
+            renderProducts(productsData);
+            restorePendingTestCart();
+            refreshAccountSummary();
+        });
+    </script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => { navigator.serviceWorker.register('./service-worker.js').catch(() => {}); });
+      }
+    </script>
+</body>
+</html>

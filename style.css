@@ -949,3 +949,83 @@
 }
 .delivery-demo-page .btn-cancel-report { flex:1; appearance:none; border:1px solid var(--primary); background:#fff; color:var(--primary); border-radius:10px; cursor:pointer; }
 .delivery-demo-page .btn-submit-report { flex:2; appearance:none; border:0; background:var(--primary); color:#fff; border-radius:10px; cursor:pointer; display:flex; justify-content:center; align-items:center; gap:8px; }
+/* ================= شاشتا اختيار نوع الحساب وتسجيل دخول الزبون ================= */
+.role-selection-content {
+    padding: 24px 20px 36px;
+    background: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.role-back-link, .login-back-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-gray);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.role-logo { display: flex; align-items: center; gap: 10px; font-size: 28px; font-weight: 900; color: var(--primary); margin: 8px 0 20px; }
+.role-logo i { font-size: 32px; }
+.role-title { font-size: 24px; font-weight: 900; margin-bottom: 5px; color: var(--text-dark); text-align: center; }
+.role-subtitle { font-size: 16px; color: var(--text-gray); margin: 0 0 18px; text-align: center; }
+.role-demo-note, .login-demo-note {
+    width: 100%; box-sizing: border-box; margin: 0 0 16px; padding: 10px 12px;
+    border-radius: 12px; background: #fff8e1; color: #8a4b08; font-size: 12px;
+    font-weight: 700; line-height: 1.7; text-align: right;
+}
+.role-demo-note i, .login-demo-note i { margin-left: 5px; }
+.role-card {
+    box-sizing: border-box; appearance: none; border: 0; font: inherit; text-align: inherit;
+    background: #e9ecef; border-radius: 20px; padding: 20px; width: 100%; margin-bottom: 15px;
+    display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: .3s;
+}
+.role-card:hover, .role-card:focus-visible { background: #dee2e6; outline: 2px solid var(--primary); outline-offset: 2px; }
+.role-card-info { text-align: right; }
+.role-card-info h3 { font-size: 20px; font-weight: 800; margin: 0 0 5px; color: var(--text-dark); }
+.role-card-info p { font-size: 13px; color: var(--text-gray); font-weight: 600; margin: 0; }
+.role-icon-circle { width: 60px; height: 60px; flex: 0 0 60px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; color: var(--primary); border: 2px solid var(--primary); }
+.role-card-unavailable .role-icon-circle { color: var(--text-gray); border-color: var(--text-gray); }
+.role-card-unavailable { cursor: not-allowed; }
+.role-footer { margin-top: 16px; text-align: center; font-size: 14px; color: var(--text-dark); }
+.role-inline-link { padding: 0; border: 0; background: transparent; color: var(--primary); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.login-content { box-sizing: border-box; padding: 20px; background: #f8f9fa; min-height: 100vh; }
+.login-top-tabs { display: flex; justify-content: center; gap: 10px; margin: 8px 0 30px; }
+.login-tab { appearance: none; border: 0; padding: 10px 20px; border-radius: 25px; background: #e9ecef; color: var(--text-dark); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.login-tab.active { background: var(--primary); color: white; }
+.login-title { font-size: 28px; font-weight: 900; text-align: center; margin: 0 0 10px; color: var(--text-dark); }
+.login-subtitle { font-size: 13px; color: var(--text-gray); text-align: center; margin: 0 0 20px; }
+.login-input-group { margin-bottom: 15px; }
+.login-input-group label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--text-dark); text-align: right; }
+.login-input-wrapper { position: relative; display: flex; align-items: center; }
+.login-input-wrapper input { box-sizing: border-box; width: 100%; background: #e9ecef; border: 1px solid #dee2e6; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 600; text-align: right; outline: none; font-family: inherit; }
+.login-input-wrapper input::placeholder { color: #adb5bd; }
+.login-input-wrapper .eye-icon { position: absolute; left: 15px; padding: 4px; border: 0; background: transparent; color: var(--text-gray); cursor: pointer; font-size: 18px; }
+.login-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 13px; font-weight: 700; }
+.login-options .remember-me { display: flex; align-items: center; gap: 8px; color: var(--text-dark); }
+.login-options .remember-me input { accent-color: var(--primary); width: 16px; height: 16px; }
+.login-options .forgot-pass { padding: 0; border: 0; background: transparent; color: var(--primary); font: inherit; text-decoration: none; cursor: pointer; }
+.btn-login-main { box-sizing: border-box; width: 100%; background: var(--primary); color: white; border: none; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 800; cursor: pointer; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(255,107,0,.2); }
+.login-divider { display: flex; align-items: center; text-align: center; color: var(--text-gray); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; border-bottom: 1px solid #ccc; }
+.login-divider::before { margin-left: 10px; }
+.login-divider::after { margin-right: 10px; }
+.social-login-row { display: flex; gap: 10px; margin-bottom: 20px; }
+.social-btn { flex: 1; background: white; color: var(--text-dark); border: 1px solid #ddd; padding: 12px; border-radius: 12px; display: flex; justify-content: center; align-items: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.social-btn img { width: 20px; height: 20px; }
+.login-footer { text-align: center; font-size: 14px; color: var(--text-dark); }
+.login-security-note { box-sizing: border-box; background: #fff8e1; color: #e65100; padding: 8px 15px; border-radius: 20px; font-size: 11px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 5px; margin: 16px auto 0; text-align: center; }
+@media (max-width: 380px) { .login-content { padding: 16px; } .login-tab { padding-inline: 14px; } }
+
+/* Real phone-auth feedback and one-time-code controls. */
+.login-content [hidden], .login-content .customer-auth-status[hidden] { display: none !important; }
+.customer-auth-status { margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; background: #eef7ee; color: #216b2e; font-size: 13px; font-weight: 700; line-height: 1.6; }
+.customer-auth-status.is-error { background: #fff0ee; color: #a52b20; }
+.customer-otp-verify { margin: 12px 0 0; }
+.login-top-tabs [aria-current="page"] { cursor: default; }

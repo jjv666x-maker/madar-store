@@ -567,7 +567,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=delivery-flow-demo-final-20261127b">
+    <link rel="stylesheet" href="./style.css?v=madar-auth-main-20261128">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -850,7 +850,8 @@ input:checked + .slider:before { transform: translateX(20px); }
                 <button class="account-menu-item" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
                 <button class="account-menu-item" onclick="navigateTo('page-sell-start')"><span class="account-menu-icon"><i class="fa-solid fa-store"></i></span><span class="account-menu-text"><strong>ابدأ البيع</strong><small>معاينة تجريبية — لا يوجد متجر بائع فعلي</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
             </div>
-            <button class="account-logout" disabled><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج — غير متاح بالمعاينة</button>
+            <button class="account-logout" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-user-gear"></i> معاينة اختيار نوع الحساب</button>
+            <p class="account-disclaimer">لا توجد جلسة دخول فعلية؛ هذا الزر يفتح المعاينة فقط ولا يسجل خروجًا.</p>
         </main>
     </div>
 
@@ -1351,6 +1352,73 @@ input:checked + .slider:before { transform: translateX(20px); }
         <main class="product-status-content"><div class="seller-demo-note"><i class="fa-solid fa-circle-info"></i> حالة المنتج والتواريخ أدناه أمثلة فقط؛ المنتج غير منشور ولا يظهر للعملاء.</div><div class="status-header-title"><h2>حالة المنتج — مثال</h2></div><div class="product-summary-card"><div class="info"><h3>لوحة مفاتيح — مثال</h3><div class="price">249 ر.س <span>إلكترونيات — مثال</span></div></div><img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=150&amp;q=80" alt="صورة مثال للوحة مفاتيح"></div><section class="status-timeline-card"><h3>تتبع توضيحي لحالة المنتج</h3><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>إرسال — مثال</h4><p>مرحلة افتراضية • 10 أكتوبر 2024 — مثال</p></div></div><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>مراجعة — مثال</h4><p>تسلسل توضيحي فقط • 10 أكتوبر 2024</p></div></div><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>موافقة — مثال</h4><p>لا يوجد قرار فعلي • 10 أكتوبر 2024</p></div></div><div class="timeline-step"><span class="timeline-icon"><i class="fa-solid fa-check"></i></span><div class="timeline-content"><h4>نشر — غير حقيقي</h4><p>المنتج غير منشور • التاريخ مثال</p></div></div></section><div class="success-message-box"><i class="fa-solid fa-circle-info"></i><div class="text"><h4>معاينة حالة فقط</h4><p>لم يُنشر المنتج ولم تُسجل حالة فعلية.</p></div></div><div class="status-action-buttons"><button class="btn-stop-publish" type="button" onclick="showToast('الإيقاف غير متاح؛ لا يوجد منتج منشور.')">إيقاف النشر — غير متاح</button><button class="btn-edit-resend" type="button" onclick="navigateTo('page-edit-product')">معاينة التعديل</button></div></main>
     </div>
 
+    <!-- شاشتا اختيار نوع الحساب وتسجيل دخول الزبون — معاينة فقط -->
+    <div id="page-role-selection" class="page">
+        <main class="role-selection-content">
+            <button class="role-back-link" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i> العودة</button>
+            <div class="role-logo"><i class="fa-solid fa-shop" aria-hidden="true"></i><span>MADAR</span></div>
+            <h1 class="role-title">أهلاً بك في MADAR</h1>
+            <p class="role-subtitle">اختر نوع حسابك للدخول</p>
+            <p class="role-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> هذه معاينة للواجهات؛ لا يوجد تسجيل أو تحقق حقيقي للحسابات.</p>
+
+            <div class="role-card active" role="button" tabindex="0" onclick="navigateTo('page-customer-login')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-customer-login')}">
+                <div class="role-card-info"><h3>زبون</h3><p>تسوق واطلب</p></div>
+                <div class="role-icon-circle" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></div>
+            </div>
+            <div class="role-card role-card-unavailable" role="button" tabindex="0" aria-label="تاجر — تسجيل الدخول غير متاح في المعاينة" onclick="showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')}">
+                <div class="role-card-info"><h3>تاجر</h3><p>بيع منتجاتك</p></div>
+                <div class="role-icon-circle" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+            </div>
+            <div class="role-card role-card-unavailable" role="button" tabindex="0" aria-label="مالك التطبيق — تسجيل الدخول غير متاح في المعاينة" onclick="showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')}">
+                <div class="role-card-info"><h3>مالك التطبيق</h3><p>إدارة MADAR</p></div>
+                <div class="role-icon-circle" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
+            </div>
+            <div class="role-footer">ليس لديك حساب؟ <button type="button" class="role-inline-link" onclick="showToast('إنشاء الحساب غير مفعّل في هذه المعاينة.')">أنشئ حسابًا جديدًا.</button></div>
+        </main>
+    </div>
+
+    <div id="page-customer-login" class="page">
+        <main class="login-content">
+            <button class="login-back-link" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right"></i> اختيار نوع الحساب</button>
+            <div class="login-top-tabs" role="group" aria-label="نوع الحساب">
+                <button class="login-tab active" type="button" aria-current="page">زبون</button>
+                <button class="login-tab" type="button" onclick="showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')">تاجر</button>
+                <button class="login-tab" type="button" onclick="showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')">مالك التطبيق</button>
+            </div>
+            <h1 class="login-title" id="login-title">تسجيل الدخول</h1>
+            <p class="login-subtitle">مرحبًا بعودتك! يرجى تسجيل الدخول للمتابعة</p>
+            <p class="login-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> تسجيل الهاتف الحقيقي يتطلب تفعيل مزوّد الهاتف وإعداد SMS في قاعدة MADAR.</p>
+            <form class="customer-login-form" onsubmit="handleCustomerAuth(event)" autocomplete="on">
+                <div class="login-input-group">
+                    <label for="customer-login-phone">رقم الهاتف</label>
+                    <div class="login-input-wrapper"><input id="customer-login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+964 770 000 0000"></div>
+                </div>
+                <div class="login-input-group">
+                    <label for="customer-login-password">كلمة السر</label>
+                    <div class="login-input-wrapper"><input id="customer-login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="eye-icon" type="button" onclick="toggleCustomerPassword()" aria-label="إظهار أو إخفاء كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
+                </div>
+                <div class="login-options" id="customer-login-options">
+                    <label class="remember-me" for="customer-login-remember"><input type="checkbox" id="customer-login-remember" checked> <span>تذكرني</span></label>
+                    <button class="forgot-pass" type="button" onclick="showToast('استعادة كلمة السر غير مفعّلة بعد.')">نسيت كلمة السر؟</button>
+                </div>
+                <div class="login-input-group customer-otp-group" id="customer-otp-group" hidden>
+                    <label for="customer-login-otp">رمز التحقق المرسل إلى هاتفك</label>
+                    <div class="login-input-wrapper"><input id="customer-login-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل رمز SMS"></div>
+                    <button class="btn-login-main customer-otp-verify" type="button" onclick="verifyCustomerPhoneOtp()">تحقق وأكمل التسجيل</button>
+                </div>
+                <p class="customer-auth-status" id="customer-auth-status" role="status" aria-live="polite" hidden></p>
+                <button class="btn-login-main" id="customer-auth-submit" type="submit">تسجيل الدخول</button>
+            </form>
+            <div class="login-divider" id="customer-login-divider">أو دخول عبر</div>
+            <div class="social-login-row" id="customer-login-social">
+                <button class="social-btn" type="button" onclick="showToast('الدخول عبر Google غير مفعّل في هذا المشروع.')"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button>
+                <button class="social-btn" type="button" onclick="showToast('الدخول عبر Facebook غير مفعّل في هذا المشروع.')"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt=""> Facebook</button>
+            </div>
+            <div class="login-footer"><span id="customer-auth-prompt">ليس لديك حساب؟</span><br><button type="button" class="role-inline-link" id="customer-auth-mode-toggle" onclick="toggleCustomerAuthMode()">أنشئ حسابًا جديدًا</button><br><button type="button" class="role-inline-link" onclick="navigateTo('page-role-selection')">العودة لاختيار نوع الحساب</button></div>
+            <div class="login-security-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> يتم التحقق عبر حسابات قاعدة MADAR عند تفعيل SMS.</div>
+        </main>
+    </div>
+
     <nav class="bottom-nav" id="bottomNav">
         <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('page-home'); setActiveNav(this);">
             <i class="fa-solid fa-house"></i>
@@ -1489,6 +1557,116 @@ input:checked + .slider:before { transform: translateX(20px); }
             });
 
             renderProducts(filteredProducts);
+        }
+
+        let customerAuthMode = 'signin';
+        let pendingCustomerPhone = '';
+
+        function setCustomerAuthStatus(message, isError = false) {
+            const status = document.getElementById('customer-auth-status');
+            if (!status) return;
+            status.textContent = message;
+            status.hidden = !message;
+            status.classList.toggle('is-error', isError);
+        }
+
+        function toggleCustomerAuthMode() {
+            customerAuthMode = customerAuthMode === 'signin' ? 'signup' : 'signin';
+            const isSignup = customerAuthMode === 'signup';
+            document.getElementById('login-title').textContent = isSignup ? 'إنشاء حساب زبون' : 'تسجيل الدخول';
+            document.getElementById('customer-auth-submit').textContent = isSignup ? 'إرسال رمز التحقق' : 'تسجيل الدخول';
+            document.getElementById('customer-auth-prompt').textContent = isSignup ? 'لديك حساب بالفعل؟' : 'ليس لديك حساب؟';
+            document.getElementById('customer-auth-mode-toggle').textContent = isSignup ? 'سجّل الدخول' : 'أنشئ حسابًا جديدًا';
+            document.getElementById('customer-login-options').hidden = isSignup;
+            document.getElementById('customer-login-divider').hidden = isSignup;
+            document.getElementById('customer-login-social').hidden = isSignup;
+            document.getElementById('customer-otp-group').hidden = true;
+            pendingCustomerPhone = '';
+            setCustomerAuthStatus('');
+        }
+
+        function getCustomerAuthError(error) {
+            const message = String(error && error.message || '').toLowerCase();
+            const code = String(error && error.code || '').toLowerCase();
+            if (code === 'invalid_credentials' || message.includes('invalid login credentials')) return 'رقم الهاتف أو كلمة السر غير صحيحة.';
+            if (message.includes('phone provider') || message.includes('phone signups') || message.includes('phone auth') || message.includes('phone number changed')) return 'تسجيل الهاتف غير مفعّل أو إعداد التحقق من الرقم غير مكتمل في المشروع.';
+            if (message.includes('sms') || message.includes('twilio') || message.includes('message provider')) return 'إعداد مزوّد الرسائل النصية غير مكتمل في المشروع.';
+            if (message.includes('already registered') || message.includes('already been registered')) return 'هذا الرقم مسجّل مسبقًا؛ جرّب تسجيل الدخول.';
+            return 'تعذّر إكمال الطلب من خدمة الحسابات. تحقق من إعداد الهاتف والاتصال ثم حاول لاحقًا.';
+        }
+
+        async function handleCustomerAuth(event) {
+            event.preventDefault();
+            const phone = document.getElementById('customer-login-phone').value.trim();
+            const password = document.getElementById('customer-login-password').value;
+            if (!phone || !password) { setCustomerAuthStatus('أدخل رقم الهاتف وكلمة السر.', true); return; }
+            if (!supabaseClient || !supabaseClient.auth) { setCustomerAuthStatus('مكتبة الاتصال بقاعدة MADAR غير متاحة.', true); return; }
+            const button = document.getElementById('customer-auth-submit');
+            button.disabled = true;
+            setCustomerAuthStatus(customerAuthMode === 'signup' ? 'جارٍ طلب التحقق من الرقم…' : 'جارٍ التحقق من بيانات الحساب…');
+            try {
+                if (customerAuthMode === 'signup') {
+                    if (pendingCustomerPhone && pendingCustomerPhone !== phone) {
+                        throw new Error('The phone number changed while an OTP is pending.');
+                    }
+                    if (pendingCustomerPhone) {
+                        const { error } = await supabaseClient.auth.resend({ type: 'sms', phone: pendingCustomerPhone });
+                        if (error) throw error;
+                        setCustomerAuthStatus('تم طلب رمز SMS جديد؛ أدخله لإكمال إنشاء الحساب.');
+                    } else {
+                        const { data, error } = await supabaseClient.auth.signUp({ phone, password });
+                        if (error) throw error;
+                        if (data && data.session) {
+                            setCustomerAuthStatus('تم إنشاء الحساب والتحقق منه بنجاح.');
+                            navigateTo('page-home');
+                            return;
+                        }
+                        pendingCustomerPhone = phone;
+                        document.getElementById('customer-otp-group').hidden = false;
+                        document.getElementById('customer-login-otp').focus();
+                        button.textContent = 'إعادة إرسال رمز التحقق';
+                        setCustomerAuthStatus('تم طلب رمز SMS؛ أدخله لإكمال إنشاء الحساب.');
+                    }
+                } else {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ phone, password });
+                    if (error) throw error;
+                    if (!data || !data.session || !data.user) throw new Error('Authentication did not return an active session.');
+                    setCustomerAuthStatus('تم التحقق من الحساب بنجاح.');
+                    navigateTo('page-home');
+                }
+            } catch (error) {
+                console.error('MADAR customer authentication failed:', error);
+                setCustomerAuthStatus(getCustomerAuthError(error), true);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function verifyCustomerPhoneOtp() {
+            const token = document.getElementById('customer-login-otp').value.trim();
+            if (!pendingCustomerPhone || !token) { setCustomerAuthStatus('أدخل رمز التحقق الذي وصلك برسالة SMS.', true); return; }
+            const button = document.querySelector('.customer-otp-verify');
+            button.disabled = true;
+            setCustomerAuthStatus('جارٍ التحقق من الرمز…');
+            try {
+                const { data, error } = await supabaseClient.auth.verifyOtp({ phone: pendingCustomerPhone, token, type: 'sms' });
+                if (error) throw error;
+                if (!data || !data.session || !data.user) throw new Error('OTP verification did not return an active session.');
+                pendingCustomerPhone = '';
+                setCustomerAuthStatus('تم تأكيد رقم الهاتف وإنشاء الحساب.');
+                navigateTo('page-home');
+            } catch (error) {
+                console.error('MADAR phone verification failed:', error);
+                setCustomerAuthStatus(getCustomerAuthError(error), true);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function toggleCustomerPassword() {
+            const input = document.getElementById('customer-login-password');
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
         }
 
         // دالة التنقل بين الصفحات

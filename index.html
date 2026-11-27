@@ -567,6 +567,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
+    <link rel="stylesheet" href="./style.css">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -858,34 +859,163 @@ input:checked + .slider:before { transform: translateX(20px); }
         </main>
     </div>
 
+    <!-- ================= صفحة عناوين التوصيل ================= -->
     <div id="page-account-addresses" class="page">
-        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
-        <main class="content account-content">
-            <button class="account-add-button" disabled><i class="fa-solid fa-plus"></i> إضافة عنوان جديد — غير متاح</button>
-            <article class="account-address-card"><div class="account-address-icon"><i class="fa-solid fa-house"></i></div><div class="account-address-info"><div class="account-address-head"><strong>المنزل — مثال</strong><span class="account-default-tag">نموذج</span></div><p>الموصل — وادي حجر<br>شارع الرئيسي، قرب الجامعة</p><div class="account-address-actions"><span><i class="fa-solid fa-pen"></i> تعديل (عرض)</span><span><i class="fa-solid fa-trash"></i> حذف (عرض)</span></div></div></article>
-            <article class="account-address-card"><div class="account-address-icon"><i class="fa-solid fa-briefcase"></i></div><div class="account-address-info"><div class="account-address-head"><strong>العمل — مثال</strong><span class="account-work-tag">نموذج</span></div><p>الموصل — حي الوحدة<br>شارع الاستقلال</p><div class="account-address-actions"><span><i class="fa-solid fa-pen"></i> تعديل (عرض)</span><span><i class="fa-solid fa-trash"></i> حذف (عرض)</span></div></div></article>
-            <div class="account-info-box"><i class="fa-solid fa-circle-info"></i> هذه عناوين المثال الظاهرة في الصورة المرجعية؛ ليست عناوين محفوظة أو معتمدة للتوصيل.</div>
+        <header class="page-header">
+            <button class="back-header-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>عناوين التوصيل</h2>
+            <button><i class="fa-solid fa-gear"></i></button>
+        </header>
+        <main class="address-page-container">
+            <button class="btn-add-new-address"><i class="fa-solid fa-plus"></i> إضافة عنوان جديد</button>
+
+            <!-- عنوان افتراضي -->
+            <div class="address-card-new default-address">
+                <div class="address-icon-wrapper"><i class="fa-solid fa-house"></i></div>
+                <div class="address-details">
+                    <div class="address-title-row">
+                        <h4>المنزل</h4>
+                        <span class="badge-default">الافتراضي</span>
+                    </div>
+                    <p class="address-text">الموصل - وادي حجر<br>شارع الرئيسي، قرب الجامعة</p>
+                    <div class="address-actions-row">
+                        <button class="btn-edit-address"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-delete-address"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <input type="radio" name="default_address" class="address-radio-btn" checked>
+            </div>
+
+            <!-- عنوان العمل -->
+            <div class="address-card-new">
+                <div class="address-icon-wrapper"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="address-details">
+                    <div class="address-title-row">
+                        <h4>العمل</h4>
+                    </div>
+                    <p class="address-text">الموصل - حي الوحدة<br>شارع الاستقلال</p>
+                    <div class="address-actions-row">
+                        <button class="btn-edit-address"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-delete-address"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <input type="radio" name="default_address" class="address-radio-btn">
+            </div>
+
+            <!-- صندوق المعلومات -->
+            <div class="info-box-address">
+                <i class="fa-solid fa-circle-info"></i> يمكنك اختيار العنوان الافتراضي من هنا
+            </div>
         </main>
     </div>
 
+<!-- ================= صفحة طرق الدفع ================= -->
     <div id="page-account-payments" class="page">
-        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>طرق الدفع</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
-        <main class="content account-content">
-            <section class="account-wallet-card"><div class="account-wallet-main"><div class="account-wallet-icon"><i class="fa-solid fa-wallet"></i></div><div><strong>محفظة مدار — مثال توضيحي</strong><small>رصيد افتراضي للعرض فقط — لا توجد أموال فعلية</small><b>25,000 د.ع</b></div></div><button class="account-wallet-button" disabled>شحن المحفظة</button></section>
-            <h3 class="account-block-title">طرق الدفع المتاحة في النموذج</h3>
-            <div class="account-payment-list"><div class="account-payment-row"><span class="account-radio"></span><span>مدى</span><i class="account-method-icon fa-solid fa-credit-card"></i></div><div class="account-payment-row"><span class="account-radio"></span><span>Apple Pay</span><i class="account-method-icon fa-brands fa-apple-pay"></i></div><div class="account-payment-row"><span class="account-radio selected"></span><span>الدفع عند الاستلام</span><i class="account-method-icon fa-solid fa-money-bill-wave"></i></div></div>
-            <div class="account-payment-note"><i class="fa-solid fa-circle-info"></i> الرصيد والخيارات أعلاه أمثلة فقط؛ لا توجد أموال فعلية أو بوابة دفع مفعّلة.</div>
+        <header class="page-header">
+            <button class="back-header-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>طرق الدفع</h2>
+            <button><i class="fa-solid fa-gear"></i></button>
+        </header>
+        <main class="payment-page-container">
+            <!-- بطاقة المحفظة -->
+            <div class="wallet-card-new">
+                <div class="wallet-info-left">
+                    <h4>محفظة مدار</h4>
+                    <div class="wallet-balance">25,000 <span>د.ع</span></div>
+                    <button class="btn-charge-wallet">شحن المحفظة</button>
+                </div>
+                <div class="wallet-icon-right">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </div>
+
+            <h3 class="section-title-payment">طرق الدفع المتاحة</h3>
+
+            <!-- مدى -->
+            <div class="payment-method-card">
+                <div class="payment-method-right">
+                    <input type="radio" name="payment_method">
+                    <label>مدى</label>
+                </div>
+                <!-- شعار مدى (رابط خارجي أو صورة محلية) -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Mada_Logo.svg/512px-Mada_Logo.svg.png" alt="Mada" class="payment-logo">
+            </div>
+
+            <!-- Apple Pay -->
+            <div class="payment-method-card">
+                <div class="payment-method-right">
+                    <input type="radio" name="payment_method">
+                    <label>Apple Pay</label>
+                </div>
+                <i class="fa-brands fa-apple" style="font-size: 22px; color: #000;"></i>
+            </div>
+
+            <!-- الدفع عند الاستلام -->
+            <div class="payment-method-card">
+                <div class="payment-method-right">
+                    <input type="radio" name="payment_method" checked>
+                    <label>الدفع عند الاستلام</label>
+                </div>
+                <i class="fa-solid fa-money-bill-wave" style="font-size: 20px; color: #28a745;"></i>
+            </div>
+
+            <!-- ملاحظة -->
+            <div class="payment-note-box">
+                <i class="fa-solid fa-circle-info"></i> الدفع متاح حالياً عند الاستلام
+            </div>
         </main>
     </div>
 
+<!-- ================= صفحة الملف الشخصي ================= -->
     <div id="page-account-profile" class="page">
-        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>ملفك الشخصي</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
-        <main class="content account-content">
-            <section class="account-premium-card"><div class="account-premium-crown"><i class="fa-solid fa-crown"></i></div><strong>عضو مميز — تصميم توضيحي</strong><p>مزايا الحساب غير مفعّلة في هذه المعاينة</p></section>
-            <div class="account-profile-large-avatar">م</div>
-            <div class="account-profile-heading"><strong>اسم تجريبي</strong><small>example@demo.test · لا يوجد حساب مرتبط</small></div>
-            <div class="account-settings-list"><div class="account-setting-row"><i class="fa-solid fa-user"></i><span>معلومات الحساب</span><small>عرض فقط</small><i class="chevron fa-solid fa-chevron-left"></i></div><div class="account-setting-row"><i class="fa-solid fa-lock"></i><span>تغيير كلمة المرور</span><small>غير متاح</small><i class="chevron fa-solid fa-chevron-left"></i></div><div class="account-setting-row"><i class="fa-solid fa-bell"></i><span>الإشعارات</span><small>غير مفعّلة</small><i class="chevron fa-solid fa-chevron-left"></i></div><div class="account-setting-row"><i class="fa-solid fa-headset"></i><span>المساعدة والدعم</span><small>عرض فقط</small><i class="chevron fa-solid fa-chevron-left"></i></div></div>
-            <p class="account-disclaimer">الاسم والبريد والعضوية هنا عناصر توضيحية، وليست بيانات حساب حقيقي.</p>
+        <header class="page-header">
+            <button class="back-header-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>ملفك الشخصي</h2>
+            <button><i class="fa-solid fa-gear"></i></button>
+        </header>
+        <main class="profile-vip-container">
+            <!-- بطاقة العضوية الذهبية -->
+            <div class="vip-gold-card">
+                <div class="vip-header-curve"></div>
+                <i class="fa-solid fa-crown vip-crown"></i>
+                <h3 class="vip-title-gold">عضو مميز</h3>
+                <p class="vip-subtitle-gold">مزايا حصرية وتجربة أفضل</p>
+
+                <div class="vip-avatar-circle">أ</div>
+                <h2 class="vip-user-name">أحمد العتيبي</h2>
+                <p class="vip-user-email">ahmed.otaibi@example.com</p>
+            </div>
+
+            <!-- قائمة الخيارات -->
+            <div class="profile-menu-list">
+                <div class="profile-list-item">
+                    <div class="profile-list-item-right">
+                        <i class="fa-solid fa-user"></i> معلومات الحساب
+                    </div>
+                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
+                </div>
+
+                <div class="profile-list-item">
+                    <div class="profile-list-item-right">
+                        <i class="fa-solid fa-lock"></i> تغيير كلمة المرور
+                    </div>
+                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
+                </div>
+
+                <div class="profile-list-item">
+                    <div class="profile-list-item-right">
+                        <i class="fa-solid fa-bell"></i> الإشعارات
+                    </div>
+                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
+                </div>
+
+                <div class="profile-list-item">
+                    <div class="profile-list-item-right">
+                        <i class="fa-solid fa-headset"></i> المساعدة والدعم
+                    </div>
+                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
+                </div>
+            </div>
         </main>
     </div>
 

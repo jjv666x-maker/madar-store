@@ -898,7 +898,7 @@
 .delivery-demo-page .rating-stars-large { display:flex; justify-content:center; gap:5px; margin:12px 0 16px; direction:ltr; }
 .delivery-demo-page .rating-stars-large button { width:38px; height:40px; line-height:1; }
 .delivery-demo-page .rating-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:12px 0 16px; }
-.delivery-demo-page .rating-tag { border:1px solid var(--primary); background:#fff; color:var(--primary); padding:8px 12px; border-radius:20px; font:700 12px inherit; cursor:pointer; }
+.delivery-demo-page .rating-tag { border:1px solid var(--primary); background:#fff; color:var(--primary); padding:8px 12px; border-radius:20px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; }
 .delivery-demo-page .rating-tag.selected { background:var(--primary); color:#fff; }
 .delivery-demo-page .rating-textarea,.delivery-demo-page .issue-textarea { display:block; width:100%; min-height:76px; border:1px solid #ddd; border-radius:12px; padding:12px; margin:10px 0 16px; font:inherit; resize:none; background:#f3f4f5; }
 .delivery-demo-page .tip-section { background:#fff; border-radius:15px; padding:14px; margin:14px 0; }
@@ -913,7 +913,7 @@
 .delivery-demo-page .issue-type-btn.active { border-color:var(--primary); background:#fff3e0; color:#a54c00; }
 .delivery-demo-page .report-note { background:#fff3e0; color:#8a4b00; border-radius:10px; padding:10px; text-align:center; margin:12px 0 16px; font-size:12px; }
 .delivery-demo-page .report-actions { display:flex; gap:8px; }
-.delivery-demo-page .report-actions button { min-height:46px; padding:10px; font:700 13px inherit; }
+.delivery-demo-page .report-actions button { min-height:46px; padding:10px; font-family:inherit; font-size:13px; font-weight:700; }
 .delivery-demo-page .confirm-delivery-content > h2 { font-size:20px; font-weight:800; margin:8px 0 16px; }
 .delivery-demo-page .driver-delivery-card { background:linear-gradient(135deg,#ff8c00,#ff6b00); border-radius:17px; padding:16px; color:#fff; text-align:right; margin-bottom:14px; }
 .delivery-demo-page .driver-delivery-card h3 { font-size:16px; margin-bottom:5px; }
@@ -925,7 +925,7 @@
 .delivery-demo-page .delivery-item { font-size:13px; padding:8px 0; }
 .delivery-demo-page .delivery-item i { color:#8a8f91; }
 .delivery-demo-page .payment-info-box { background:#f1f3f4; font-size:14px; font-weight:700; }
-.delivery-demo-page .btn-confirm-receipt,.delivery-demo-page .btn-not-received { width:100%; min-height:48px; margin-top:9px; border-radius:12px; padding:12px; font:800 14px inherit; cursor:pointer; }
+.delivery-demo-page .btn-confirm-receipt,.delivery-demo-page .btn-not-received { width:100%; min-height:48px; margin-top:9px; border-radius:12px; padding:12px; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
 .delivery-demo-page .btn-confirm-receipt { border:0; background:var(--primary); color:#fff; }
 .delivery-demo-page .btn-not-received { border:1px solid var(--primary); background:#fff; color:var(--primary); }
 .delivery-demo-page .thankyou-content { padding:22px 15px 30px; background:#f8f9fa; min-height:100vh; text-align:center; }
@@ -938,7 +938,7 @@
 .delivery-demo-page .summary-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee; font-size:13px; }
 .delivery-demo-page .summary-row:last-child { border:0; }
 .delivery-demo-page .thankyou-actions { display:flex; flex-direction:column; gap:8px; margin:15px 0; }
-.delivery-demo-page .thankyou-actions button,.delivery-demo-page .btn-home-return { min-height:46px; border-radius:12px; font:800 14px inherit; cursor:pointer; }
+.delivery-demo-page .thankyou-actions button,.delivery-demo-page .btn-home-return { min-height:46px; border-radius:12px; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
 .delivery-demo-page .thankyou-actions .btn-rate-orange { border:0; background:var(--primary); color:#fff; }
 .delivery-demo-page .thankyou-actions .btn-track-green,.delivery-demo-page .thankyou-actions .btn-shop-green { border:1px solid #869397; background:#fff; color:#5c6d72; }
 .delivery-demo-page .btn-home-return { width:100%; border:0; background:#485a60; color:#fff; }

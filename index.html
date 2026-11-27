@@ -1230,8 +1230,8 @@ input:checked + .slider:before { transform: translateX(20px); }
                 const { data, error } = await supabaseClient.functions.invoke('create-test-order', {
                     body: {
                         request_id: requestId,
-                        customer_name: 'اختبار MADAR',
-                        customer_address: 'TEST ONLY — لا يوجد توصيل',
+                        customer_name: 'TEST CUSTOMER',
+                        customer_address: 'TEST ADDRESS',
                         customer_phone: '0000000000',
                         items: requestedItems
                     }

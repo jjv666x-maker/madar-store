@@ -567,7 +567,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=madar-auth-main-20261128">
+    <link rel="stylesheet" href="./style.css?v=madar-role-startup-20261128">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -850,8 +850,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                 <button class="account-menu-item" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
                 <button class="account-menu-item" onclick="navigateTo('page-sell-start')"><span class="account-menu-icon"><i class="fa-solid fa-store"></i></span><span class="account-menu-text"><strong>ابدأ البيع</strong><small>معاينة تجريبية — لا يوجد متجر بائع فعلي</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
             </div>
-            <button class="account-logout" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-user-gear"></i> معاينة اختيار نوع الحساب</button>
-            <p class="account-disclaimer">لا توجد جلسة دخول فعلية؛ هذا الزر يفتح المعاينة فقط ولا يسجل خروجًا.</p>
+            <button class="account-logout" disabled><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج — غير متاح بالمعاينة</button>
         </main>
     </div>
 
@@ -1355,11 +1354,11 @@ input:checked + .slider:before { transform: translateX(20px); }
     <!-- شاشتا اختيار نوع الحساب وتسجيل دخول الزبون — معاينة فقط -->
     <div id="page-role-selection" class="page">
         <main class="role-selection-content">
-            <button class="role-back-link" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i> العودة</button>
+            <button class="role-back-link" type="button" onclick="replayIntro()" aria-label="العودة إلى المقدمة"><i class="fa-solid fa-arrow-right"></i> العودة للمقدمة</button>
             <div class="role-logo"><i class="fa-solid fa-shop" aria-hidden="true"></i><span>MADAR</span></div>
             <h1 class="role-title">أهلاً بك في MADAR</h1>
             <p class="role-subtitle">اختر نوع حسابك للدخول</p>
-            <p class="role-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> هذه معاينة للواجهات؛ لا يوجد تسجيل أو تحقق حقيقي للحسابات.</p>
+            <p class="role-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> دخول الهاتف يحتاج إعداد SMS في قاعدة MADAR؛ دخول التاجر والمالك غير متاح في هذه المعاينة.</p>
 
             <div class="role-card active" role="button" tabindex="0" onclick="navigateTo('page-customer-login')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-customer-login')}">
                 <div class="role-card-info"><h3>زبون</h3><p>تسوق واطلب</p></div>
@@ -1457,15 +1456,23 @@ input:checked + .slider:before { transform: translateX(20px); }
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
 
-        // ================= شاشة البداية (Splash Screen) =================
+        // ================= شاشة البداية ثم اختيار نوع الحساب =================
+        function showRoleSelectionAfterIntro() {
+            const splash = document.getElementById('splash-screen');
+            if (splash) splash.classList.add('hidden');
+            navigateTo('page-role-selection');
+        }
+
+        function replayIntro() {
+            const splash = document.getElementById('splash-screen');
+            if (!splash) return showRoleSelectionAfterIntro();
+            splash.classList.remove('hidden');
+            window.setTimeout(showRoleSelectionAfterIntro, 2500);
+        }
+
         window.addEventListener('load', () => {
-            // إخفاء الشاشة بعد 2.5 ثانية من تحميل الموقع
-            setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
-                if (splash) {
-                    splash.classList.add('hidden');
-                }
-            }, 2500);
+            // اعرض المقدمة أولاً، ثم افتح اختيار نوع الحساب بدل الرئيسية.
+            window.setTimeout(showRoleSelectionAfterIntro, 2500);
         });
 
         // ================= إدارة السلة والمتغيرات =================
@@ -2025,9 +2032,9 @@ input:checked + .slider:before { transform: translateX(20px); }
 
         // إعدادات مبدئية عند تحميل الموقع
         document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('bottomNav').style.display = 'flex';
+            // لا تظهر واجهة المتجر أو شريطه قبل المرور بمسار الدخول.
+            document.getElementById('bottomNav').style.display = 'none';
 
-            // عرض جميع المنتجات عند فتح الموقع لأول مرة
             renderProducts(productsData);
             restorePendingTestCart();
         });

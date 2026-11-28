@@ -1580,7 +1580,21 @@ input:checked + .slider:before { transform: translateX(20px); }
                 <div id="owner-search-status" class="owner-search-status" aria-live="polite"></div>
             </header>
             <div class="owner-dashboard-content">
-                <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>نموذج تجريبي — ليس لوحة فعلية</strong><span>الأرقام والطلبات والبلاغات أمثلة فقط؛ لا توجد مصادقة أو بيانات إدارية حقيقية، وكل الأزرار غير تشغيلية.</span></div></div>
+                <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>بعض أقسام اللوحة ما زالت تجريبية</strong><span>الإحصاءات والطلبات والبلاغات أمثلة. إدارة المنتجات أدناه تحفظ المنتجات عبر قاعدة البيانات عند تطبيق مخططها.</span></div></div>
+                <section class="owner-product-management" id="owner-product-management" hidden aria-labelledby="owner-products-title">
+                    <div class="owner-section-heading"><h2 id="owner-products-title">منتجات المتجر</h2><span id="owner-products-count">—</span></div>
+                    <form id="owner-product-form" class="owner-product-form" onsubmit="saveOwnerProduct(event)">
+                        <label>اسم المنتج<input id="owner-product-name" required maxlength="120" autocomplete="off"></label>
+                        <label>الفئة<input id="owner-product-category" required maxlength="80" autocomplete="off"></label>
+                        <label>السعر بالدينار<input id="owner-product-price" required type="number" min="1" step="1" inputmode="numeric"></label>
+                        <label>رابط صورة المنتج (اختياري)<input id="owner-product-image" type="url" placeholder="https://…" inputmode="url"></label>
+                        <label class="owner-product-description">الوصف (اختياري)<textarea id="owner-product-description" maxlength="2000" rows="3"></textarea></label>
+                        <label class="owner-product-publish"><input id="owner-product-published" type="checkbox"> انشره في واجهة المتجر بعد الحفظ</label>
+                        <button type="submit" id="owner-product-submit">حفظ المنتج</button>
+                    </form>
+                    <p id="owner-product-status" class="owner-product-status" role="status" aria-live="polite"></p>
+                    <div id="owner-products-list" class="owner-products-list"></div>
+                </section>
                 <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
                     <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
                     <p class="owner-notifications-demo-note">تنبيهات تجريبية — بيانات وأزرار توضيحية فقط</p>
@@ -1863,9 +1877,13 @@ input:checked + .slider:before { transform: translateX(20px); }
         );
         let ownerPasswordRecoveryMode = false;
         let ownerRecoveryVerificationInProgress = false;
+        let ownerRoleVerified = false;
+        let ownerSessionRestorePromise = null;
 
         if (supabaseClient) {
             supabaseClient.auth.onAuthStateChange((event, session) => {
+                if (event !== 'INITIAL_SESSION') ownerSessionRestorePromise = null;
+                if (event === 'SIGNED_OUT') ownerRoleVerified = false;
                 if (event === 'PASSWORD_RECOVERY') {
                     ownerRecoveryCallbackPending = false;
                     window.setTimeout(() => verifyOwnerRecoverySession(session), 0);
@@ -1874,8 +1892,6 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         // ================= استعادة جلسة المالك المحفوظة =================
-        let ownerSessionRestorePromise = null;
-
         function restoreOwnerSession() {
             if (ownerSessionRestorePromise) return ownerSessionRestorePromise;
             ownerSessionRestorePromise = (async () => {
@@ -1887,7 +1903,8 @@ input:checked + .slider:before { transform: translateX(20px); }
                 try {
                     const { data: isOwner, error: roleError } = await supabaseClient.rpc('madar_is_owner');
                     if (roleError) return 'verification_failed';
-                    return isOwner === true ? 'owner' : 'not_owner';
+                    ownerRoleVerified = isOwner === true;
+                    return ownerRoleVerified ? 'owner' : 'not_owner';
                 } catch (_) {
                     return 'verification_failed';
                 }
@@ -1949,16 +1966,58 @@ input:checked + .slider:before { transform: translateX(20px); }
         const formatIQD = value => `${Math.round(Number(value) || 0).toLocaleString('en-US')} د.ع`;
         let toastTimeout;
 
-        // ================= بيانات المنتجات (Mock Data) =================
-        // مصفوفة المنتجات الافتراضية للعرض والبحث والفلترة
-        const productsData = [
-            { id: 1, name: "سماعات لاسلكية", category: "إلكترونيات", price: 60055, rating: 4.5, reviews: 120, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" },
-            { id: 2, name: "ساعة ذكية", category: "إلكترونيات", price: 120514, rating: 4.7, reviews: 98, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" },
-            { id: 3, name: "حقيبة ظهر", category: "ملابس", price: 35872, rating: 4.4, reviews: 64, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&q=80" },
-            { id: 4, name: "عطر فخم 50 مل", category: "جمال", price: 48367, rating: 4.8, reviews: 210, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=300&q=80" },
-            { id: 5, name: "قميص قطني رجالي", category: "ملابس", price: 34260, rating: 4.2, reviews: 45, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80" },
-            { id: 6, name: "نبات زينة للمكتب", category: "بيت وحديقة", price: 18138, rating: 4.9, reviews: 30, image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=300&q=80" }
-        ];
+        // ================= المنتجات المنشورة في قاعدة البيانات =================
+        let productsData = [];
+        let productsLoaded = false;
+        let productsLoadError = false;
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+        }
+
+        function mapStoredProduct(row) {
+            return {
+                id: String(row.id),
+                name: String(row.name || ''),
+                category: String(row.category || ''),
+                price: Number(row.price_iqd),
+                image: row.image_url || '',
+                description: String(row.description || '')
+            };
+        }
+
+        async function loadPublishedProducts() {
+            const grid = document.getElementById('productsGrid');
+            productsLoaded = false;
+            productsLoadError = false;
+            if (grid) grid.innerHTML = '<p style="text-align:center;width:100%;color:#777;grid-column:span 2">جار تحميل المنتجات المحفوظة…</p>';
+            if (!supabaseClient) {
+                productsLoadError = true;
+                productsLoaded = true;
+                renderProducts([]);
+                restoreCartLocally();
+                return;
+            }
+            try {
+                const { data, error } = await supabaseClient.from('products')
+                    .select('id,name,category,price_iqd,image_url,description')
+                    .eq('is_published', true)
+                    .order('created_at', { ascending: false });
+                if (error) throw error;
+                productsData = (Array.isArray(data) ? data : []).map(mapStoredProduct)
+                    .filter(product => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) && product.name && Number.isFinite(product.price) && product.price > 0);
+                productsLoaded = true;
+                renderProducts(productsData);
+                restoreCartLocally();
+                restorePendingTestCart();
+            } catch (_) {
+                productsData = [];
+                productsLoadError = true;
+                productsLoaded = true;
+                renderProducts([]);
+                restoreCartLocally();
+            }
+        }
 
         const CART_STORAGE_KEY = 'madar_store_cart_v1';
 
@@ -1978,11 +2037,15 @@ input:checked + .slider:before { transform: translateX(20px); }
                 const saved = JSON.parse(raw);
                 if (!Array.isArray(saved)) throw new Error('Invalid saved cart.');
                 const restored = saved.map(item => {
-                    const id = Number(item && (item.productId ?? item.product_id));
+                    const rawId = item && (item.productId ?? item.product_id);
+                    const id = typeof rawId === 'string' ? rawId : '';
                     const qty = Number(item && item.qty);
+                    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
                     const product = productsData.find(candidate => candidate.id === id);
-                    if (!product || !Number.isInteger(qty) || qty < 1 || qty > 99) return null;
-                    return { productId: product.id, name: product.name, price: product.price, qty };
+                    const name = product ? product.name : String(item && item.name || '').trim();
+                    const price = product ? product.price : Number(item && item.price);
+                    if (!id || !name || !Number.isFinite(price) || price <= 0 || !Number.isInteger(qty) || qty < 1 || qty > 99) return null;
+                    return { productId: id, name, price, qty };
                 });
                 if (restored.some(item => !item)) throw new Error('Invalid saved cart item.');
                 cart = restored;
@@ -2002,19 +2065,29 @@ input:checked + .slider:before { transform: translateX(20px); }
             grid.innerHTML = ''; // تفريغ الحاوية أولاً
 
             if (productsToRender.length === 0) {
-                grid.innerHTML = '<p style="text-align:center; width:100%; color:#777; grid-column: span 2;">لا توجد منتجات مطابقة للبحث.</p>';
+                const message = productsLoadError
+                    ? 'تعذر تحميل المنتجات المحفوظة؛ تحقق من إعداد قاعدة البيانات والاتصال.'
+                    : !productsLoaded
+                        ? 'جار تحميل المنتجات…'
+                        : productsData.length === 0
+                            ? 'لا توجد منتجات منشورة بعد.'
+                            : 'لا توجد منتجات مطابقة للبحث.';
+                grid.innerHTML = `<p style="text-align:center;width:100%;color:#777;grid-column:span 2">${message}</p>`;
                 return;
             }
 
             productsToRender.forEach(product => {
-                // بناء بطاقة المنتج مع معالج احتياطي للصورة في حال تعذر تحميلها
-                const fallbackImg = `https://placehold.co/150x120/f0f0f0/999?text=${encodeURIComponent(product.name)}`;
+                const safeId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) ? product.id : '';
+                if (!safeId) return;
+                const image = product.image && /^https?:\/\//i.test(product.image) ? escapeHtml(product.image) : 'https://placehold.co/150x120/f0f0f0/999?text=MADAR';
+                const name = escapeHtml(product.name);
+                const category = escapeHtml(product.category);
                 const card = `
-                    <div class="product-card" data-name="${product.name}" onclick="openProductDetails(${product.id})">
-                        <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='${fallbackImg}';">
-                        <h4>${product.name}</h4>
+                    <div class="product-card" data-name="${name}" onclick="openProductDetails('${safeId}')">
+                        <img src="${image}" alt="${name}" onerror="this.onerror=null;this.src='https://placehold.co/150x120/f0f0f0/999?text=MADAR';">
+                        <h4>${name}</h4>
                         <div class="price-row"><span class="price">${formatIQD(product.price)}</span></div>
-                        <div class="rating"><i class="fa-solid fa-star"></i> ${product.rating} (${product.reviews})</div>
+                        <div class="rating">${category}</div>
                     </div>
                 `;
                 grid.innerHTML += card;
@@ -2026,13 +2099,16 @@ input:checked + .slider:before { transform: translateX(20px); }
             const product = productsData.find(item => item.id === productId);
             if (!product) return;
 
-            document.getElementById('productImage').src = product.image;
-            document.getElementById('productImage').alt = product.name;
+            const productImage = document.getElementById('productImage');
+            productImage.src = product.image && /^https?:\/\//i.test(product.image)
+                ? product.image
+                : 'https://placehold.co/600x450/f0f0f0/999?text=MADAR';
+            productImage.alt = product.name;
             document.getElementById('productName').textContent = product.name;
-            document.getElementById('productSubtitle').textContent = `منتج من فئة ${product.category} - جودة ممتازة`;
+            document.getElementById('productSubtitle').textContent = `الفئة: ${product.category}`;
             document.getElementById('productPrice').textContent = formatIQD(product.price);
-            document.getElementById('productRating').textContent = `⭐ ${product.rating} (${product.reviews} تقييم)`;
-            document.getElementById('productDescription').textContent = `هذا المنتج (${product.name}) يقدم لك تجربة رائعة. مصنوع من مواد عالية الجودة، ويأتي بضمان. مناسب للاستخدام اليومي ويعتبر من أفضل الخيارات في فئة ${product.category}.`;
+            document.getElementById('productRating').textContent = 'منتج من المتجر';
+            document.getElementById('productDescription').textContent = product.description || 'لا يتوفر وصف لهذا المنتج.';
 
             const addToCartBtn = document.getElementById('addToCartBtn');
             const buyNowBtn = document.getElementById('buyNowBtn');
@@ -2064,6 +2140,96 @@ input:checked + .slider:before { transform: translateX(20px); }
             });
 
             renderProducts(filteredProducts);
+        }
+
+        async function verifyOwnerForProductAccess() {
+            if (!supabaseClient) return false;
+            try {
+                const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+                if (sessionError || !sessionData || !sessionData.session || !sessionData.session.user) return false;
+                const { data: isOwner, error: roleError } = await supabaseClient.rpc('madar_is_owner');
+                if (roleError || isOwner !== true) return false;
+                ownerRoleVerified = true;
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        async function loadOwnerProductsPanel() {
+            const panel = document.getElementById('owner-product-management');
+            if (!panel) return;
+            if (!await verifyOwnerForProductAccess()) {
+                panel.hidden = true;
+                return;
+            }
+            panel.hidden = false;
+            const status = document.getElementById('owner-product-status');
+            status.textContent = 'جار تحميل المنتجات المحفوظة…';
+            try {
+                const { data, error } = await supabaseClient.from('products')
+                    .select('id,name,category,price_iqd,image_url,description,is_published,created_at')
+                    .order('created_at', { ascending: false });
+                if (error) throw error;
+                const rows = Array.isArray(data) ? data : [];
+                document.getElementById('owner-products-count').textContent = `${rows.length} منتج`;
+                document.getElementById('owner-products-list').innerHTML = rows.length
+                    ? rows.map(row => `<article><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.category)} · ${formatIQD(row.price_iqd)}</span><small>${row.is_published ? 'منشور في المتجر' : 'مسودة محفوظة'}</small></article>`).join('')
+                    : '<p>لا توجد منتجات محفوظة بعد.</p>';
+                status.textContent = '';
+            } catch (_) {
+                status.textContent = 'تعذر قراءة المنتجات. تحقق من تطبيق مخطط المنتجات واتصال قاعدة البيانات.';
+            }
+        }
+
+        async function saveOwnerProduct(event) {
+            event.preventDefault();
+            const form = document.getElementById('owner-product-form');
+            const submit = document.getElementById('owner-product-submit');
+            const status = document.getElementById('owner-product-status');
+            const name = document.getElementById('owner-product-name').value.trim();
+            const category = document.getElementById('owner-product-category').value.trim();
+            const price = Number(document.getElementById('owner-product-price').value);
+            const imageUrl = document.getElementById('owner-product-image').value.trim();
+            const description = document.getElementById('owner-product-description').value.trim();
+            const isPublished = document.getElementById('owner-product-published').checked;
+            if (!name || !category || !Number.isFinite(price) || price <= 0) {
+                status.textContent = 'أدخل اسم المنتج وفئته وسعرًا صحيحًا بالدينار.';
+                return;
+            }
+            if (imageUrl) {
+                try {
+                    const parsed = new URL(imageUrl);
+                    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('Invalid image URL');
+                } catch (_) {
+                    status.textContent = 'رابط الصورة يجب أن يبدأ بـ http:// أو https://.';
+                    return;
+                }
+            }
+            submit.disabled = true;
+            status.textContent = 'جار التحقق من صلاحية المالك وحفظ المنتج…';
+            try {
+                if (!await verifyOwnerForProductAccess()) throw new Error('owner verification failed');
+                const { data, error } = await supabaseClient.from('products').insert({
+                    name, category, price_iqd: price, image_url: imageUrl || null,
+                    description: description || '', is_published: isPublished
+                }).select('id,name,category,price_iqd,image_url,description,is_published,created_at').single();
+                if (error || !data) throw error || new Error('No saved row returned');
+                status.textContent = 'تم حفظ المنتج في قاعدة البيانات.';
+                form.reset();
+                await loadOwnerProductsPanel();
+                if (data.is_published) {
+                    const published = mapStoredProduct(data);
+                    productsData = [published, ...productsData.filter(item => item.id !== published.id)];
+                    productsLoaded = true;
+                    productsLoadError = false;
+                    renderProducts(productsData);
+                }
+            } catch (_) {
+                status.textContent = 'لم يُحفظ المنتج. قد لا يكون مخطط المنتجات مطبقًا أو تعذر التحقق من صلاحية المالك.';
+            } finally {
+                submit.disabled = false;
+            }
         }
 
         let customerAuthMode = 'signin';
@@ -2322,6 +2488,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                 return;
             }
 
+            ownerRoleVerified = true;
             ownerPasswordRecoveryMode = true;
             recoverySubmit.disabled = false;
             newPassword.required = true;
@@ -2445,7 +2612,8 @@ input:checked + .slider:before { transform: translateX(20px); }
                     return;
                 }
 
-                status.textContent = 'تم التحقق من صلاحية المالك. لوحة البيانات المعروضة ما تزال تجريبية.';
+                ownerRoleVerified = true;
+                status.textContent = 'تم التحقق من صلاحية المالك. بعض أقسام اللوحة ما تزال تجريبية.';
                 window.setTimeout(() => navigateTo('page-owner-dashboard'), 700);
             } catch (_) {
                 await rejectOwnerLogin('تعذر التحقق من صلاحية المالك؛ لم تُفتح اللوحة.');
@@ -2805,6 +2973,13 @@ input:checked + .slider:before { transform: translateX(20px); }
             if (pageId === 'page-tracking' && typeof loadSavedTestOrder === 'function') {
                 loadSavedTestOrder();
             }
+            if (pageId === 'page-owner-dashboard') {
+                if (ownerRoleVerified) loadOwnerProductsPanel();
+                else {
+                    const productPanel = document.getElementById('owner-product-management');
+                    if (productPanel) productPanel.hidden = true;
+                }
+            }
         }
 
         // تفعيل شكل زر التنقل السفلي
@@ -2882,7 +3057,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                 existingItem.qty += quantity; // زيادة الكمية
             } else {
                 // إضافة منتج جديد
-                cart.push({ productId: Number(productId), name: name, price: price, qty: quantity });
+                cart.push({ productId: String(productId), name: name, price: Number(price), qty: quantity });
             }
             
             const saved = saveCartLocally();
@@ -2912,9 +3087,9 @@ input:checked + .slider:before { transform: translateX(20px); }
             cart.forEach((item, index) => {
                 const itemHTML = `
                     <div class="cart-item">
-                        <img src="https://placehold.co/80/f0f0f0/999?text=Item" alt="${item.name}" style="width:70px; height:70px; border-radius:10px; object-fit:cover;">
+                        <img src="https://placehold.co/80/f0f0f0/999?text=Item" alt="${escapeHtml(item.name)}" style="width:70px; height:70px; border-radius:10px; object-fit:cover;">
                         <div class="cart-item-info">
-                            <h4>${item.name}</h4>
+                            <h4>${escapeHtml(item.name)}</h4>
                             <div class="item-price">${formatIQD(item.price)}</div>
                         </div>
                         <div class="cart-item-qty">
@@ -3147,9 +3322,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             // لا تظهر واجهة المتجر أو شريطه قبل المرور بمسار الدخول.
             document.getElementById('bottomNav').style.display = 'none';
 
-            renderProducts(productsData);
-            restoreCartLocally();
-            restorePendingTestCart();
+            loadPublishedProducts();
         });
     </script>
 

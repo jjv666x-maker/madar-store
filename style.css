@@ -1752,3 +1752,25 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 .owner-notification-screen .owner-notifications-pagebar h2 { margin:0; color:#121a34; font-size:25px; font-weight:900; }
 .owner-notification-screen .owner-notifications-demo-note { margin:0 2px 12px; color:#9a6128; font-size:11px; font-weight:800; }
 @media(max-width:480px) { .owner-notification-screen .owner-notifications-view { padding:10px; } .owner-notification-screen .owner-notifications-pagebar { min-height:62px; padding:8px 11px; } .owner-notification-screen .owner-notifications-pagebar h2 { font-size:22px; } }
+
+/* مالك MADAR: إدارة المنتجات المحفوظة في قاعدة البيانات */
+.owner-product-management { margin: 0 0 16px; padding: 14px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: linear-gradient(145deg,#f5f7fc,#e5e9f3); box-shadow: 0 4px 9px rgba(22,35,67,.12); }
+.owner-product-management[hidden] { display:none !important; }
+.owner-product-management .owner-section-heading { margin-bottom: 10px; }
+.owner-product-management .owner-section-heading>span { color:#687080; font-size:12px; font-weight:800; }
+.owner-product-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px; border-radius:16px; background:#fff; }
+.owner-product-form>label { display:flex; min-width:0; flex-direction:column; gap:5px; color:#343b4a; font-size:12px; font-weight:800; }
+.owner-product-form input,.owner-product-form textarea { width:100%; min-height:42px; padding:9px 10px; border:1px solid #d8dce5; border-radius:10px; background:#fbfcfe; color:#202638; font:inherit; font-size:13px; }
+.owner-product-form textarea { resize:vertical; }
+.owner-product-form .owner-product-description { grid-column:1/-1; }
+.owner-product-form .owner-product-publish { grid-column:1/-1; flex-direction:row; align-items:center; }
+.owner-product-form .owner-product-publish input { width:18px; min-height:18px; accent-color:#e87516; }
+.owner-product-form button { grid-column:1/-1; min-height:44px; border:0; border-radius:11px; background:#e87516; color:#fff; font:inherit; font-weight:900; cursor:pointer; }
+.owner-product-form button:disabled { opacity:.65; cursor:wait; }
+.owner-product-status { min-height:20px; margin:8px 2px; color:#76501d; font-size:12px; line-height:1.5; }
+.owner-products-list { display:grid; gap:7px; }
+.owner-products-list>article { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 10px; padding:10px 12px; border:1px solid rgba(255,255,255,.8); border-radius:12px; background:#fff; }
+.owner-products-list>article strong { color:#101a36; font-size:13px; }
+.owner-products-list>article span,.owner-products-list>article small { color:#687080; font-size:11px; }
+.owner-products-list>p { margin:0; padding:10px; color:#687080; font-size:12px; }
+@media (max-width:380px) { .owner-product-form { grid-template-columns:1fr; } .owner-product-form .owner-product-description,.owner-product-form .owner-product-publish,.owner-product-form button { grid-column:1; } }

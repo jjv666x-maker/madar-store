@@ -31,6 +31,7 @@
     $('owner-dashboard-main-content').hidden=true;
     $('owner-product-management').hidden=true;
     document.querySelector('.owner-dashboard-demo-banner').hidden=true;
+    if($('owner-orders-module'))$('owner-orders-module').hidden=true;
     $('owner-merchants-module').hidden=false;
     document.querySelectorAll('.owner-dashboard-nav button').forEach(b=>b.classList.toggle('active',b.dataset.ownerSection==='owner-requests'));
     showMerchantTab('overview');

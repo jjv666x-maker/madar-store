@@ -567,7 +567,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=merchant-admin-20261128-1">
+    <link rel="stylesheet" href="./style.css?v=merchant-admin-20261128-1-orders-draft-1">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -1637,6 +1637,41 @@ input:checked + .slider:before { transform: translateX(20px); }
                     </div>
                     <dialog id="merchant-admin-detail" class="merchant-admin-dialog"><div id="merchant-admin-detail-body"></div><button type="button" class="merchant-admin-outline" onclick="document.getElementById('merchant-admin-detail').close()">إغلاق</button></dialog>
                 </section>
+                <section id="owner-orders-module" class="owner-orders-module" dir="rtl" hidden aria-labelledby="owner-orders-admin-title">
+                    <header class="merchant-admin-heading order-admin-heading">
+                        <button type="button" class="merchant-admin-back" onclick="closeOwnerOrders()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-right"></i></button>
+                        <div><h2 id="owner-orders-admin-title">إدارة الطلبات</h2><p>سجلات الطلبات المحفوظة في قاعدة MADAR</p></div>
+                        <button type="button" class="merchant-admin-refresh" onclick="loadOwnerOrders()" aria-label="تحديث الطلبات"><i class="fa-solid fa-rotate"></i></button>
+                    </header>
+                    <div id="owner-orders-status" class="merchant-admin-status" role="status" aria-live="polite"></div>
+                    <p class="order-admin-note"><i class="fa-solid fa-shield-halved"></i> البيانات لا تظهر إلا بعد تفعيل قراءة آمنة للمالك. لا توجد هنا أوامر تشغيل لتغيير الحالة أو الإلغاء أو الاسترداد، ولا إشعارات أو تتبع مباشر.</p>
+                    <section id="owner-orders-overview" aria-labelledby="owner-orders-stats-title">
+                        <h3 id="owner-orders-stats-title" class="order-admin-section-title">إحصائيات الطلبات</h3>
+                        <div id="order-admin-metrics" class="order-admin-metrics"></div>
+                        <section class="merchant-admin-card"><div class="merchant-admin-card-heading"><h3>حركة الطلبات</h3><span>من الطلبات المقروءة فعليًا</span></div><div id="order-admin-chart" class="order-admin-chart"></div></section>
+                    </section>
+                    <section class="order-admin-list-section" aria-labelledby="order-admin-list-title">
+                        <div class="order-admin-section-heading"><h3 id="order-admin-list-title">قائمة الطلبات</h3><span id="order-admin-result-count">0</span></div>
+                        <div class="order-admin-filters">
+                            <label class="merchant-admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="order-admin-search" type="search" placeholder="ابحث برقم الطلب أو اسم العميل" autocomplete="off"></label>
+                            <select id="order-admin-status-filter" aria-label="تصفية حسب حالة الطلب"><option value="all">كل الحالات المحفوظة</option></select>
+                            <select id="order-admin-merchant-filter" aria-label="تصفية حسب التاجر غير متاح" disabled title="لا يوجد ربط تاجر موثق في جدول الطلبات الحالي"><option value="all">التاجر غير مرتبط</option></select>
+                            <label>من <input id="order-admin-date-from" type="date" aria-label="من تاريخ"></label>
+                            <label>إلى <input id="order-admin-date-to" type="date" aria-label="إلى تاريخ"></label>
+                        </div>
+                        <div class="order-admin-tools"><button class="merchant-admin-outline" type="button" onclick="exportOwnerOrders()"><i class="fa-solid fa-file-excel"></i> تصدير CSV لـ Excel</button><button class="merchant-admin-outline" type="button" onclick="printOwnerOrderReport()"><i class="fa-solid fa-print"></i> طباعة التقرير</button></div>
+                        <div id="order-admin-list" class="order-admin-list"></div>
+                    </section>
+                    <section id="order-admin-detail" class="order-admin-detail" hidden aria-labelledby="order-admin-detail-title">
+                        <div class="order-admin-detail-toolbar"><button type="button" class="merchant-admin-outline" onclick="closeOrderDetails()"><i class="fa-solid fa-arrow-right"></i> العودة إلى القائمة</button><button type="button" class="merchant-admin-outline" onclick="printActiveOrderInvoice()"><i class="fa-solid fa-print"></i> طباعة الفاتورة</button></div>
+                        <div id="order-admin-detail-content"></div>
+                    </section>
+                    <section id="order-admin-reports" class="order-admin-reports" aria-labelledby="order-admin-reports-title">
+                        <div class="order-admin-section-heading"><h3 id="order-admin-reports-title">تقارير الطلبات</h3><span>تتبع المؤشرات من الطلبات المحفوظة</span></div>
+                        <div id="order-admin-report-metrics" class="order-admin-metrics"></div>
+                        <div id="order-admin-report-summary" class="merchant-admin-card"></div>
+                    </section>
+                </section>
                 <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
                     <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
                     <p class="owner-notifications-demo-note">تنبيهات تجريبية — بيانات وأزرار توضيحية فقط</p>
@@ -1719,7 +1754,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             <nav class="owner-dashboard-nav" aria-label="تنقل لوحة المالك التجريبية">
                 <button type="button" class="active" data-owner-section="owner-dashboard-top" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
                 <button type="button" data-owner-section="owner-requests" onclick="openOwnerMerchants()"><i class="fa-solid fa-store"></i><span>التجار</span></button>
-                <button type="button" data-owner-section="owner-orders" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
+                <button type="button" data-owner-section="owner-orders" onclick="openOwnerOrders()"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
                 <button type="button" data-owner-section="owner-reports" onclick="ownerDashboardNavigate(this)" aria-label="البلاغات، عدد تجريبي"><i class="fa-solid fa-circle-info"></i><span>البلاغات</span><b>2</b></button>
                 <button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-circle-user"></i><span>حسابي</span></button>
             </nav>
@@ -2202,11 +2237,14 @@ input:checked + .slider:before { transform: translateX(20px); }
             const panel = document.getElementById('owner-product-management');
             if (!panel) return;
             const merchantModule = document.getElementById('owner-merchants-module');
-            if (merchantModule && !merchantModule.hidden) { panel.hidden = true; return; }
+            const ordersModule = document.getElementById('owner-orders-module');
+            if ((merchantModule && !merchantModule.hidden) || (ordersModule && !ordersModule.hidden)) { panel.hidden = true; return; }
             if (!await verifyOwnerForProductAccess()) {
                 panel.hidden = true;
                 return;
             }
+            // Re-check after the asynchronous role call; another owner-only module may have opened meanwhile.
+            if ((merchantModule && !merchantModule.hidden) || (ordersModule && !ordersModule.hidden)) { panel.hidden = true; return; }
             panel.hidden = false;
             const status = document.getElementById('owner-product-status');
             status.textContent = 'جار تحميل المنتجات المحفوظة…';
@@ -3427,5 +3465,6 @@ document.addEventListener('click', function(event) {
 });
 </script>
     <script src="./merchant-admin.js?v=20261128-merchant-admin-1" defer></script>
+    <script src="./order-admin.js?v=20261128-order-admin-1" defer></script>
 </body>
 </html>

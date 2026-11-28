@@ -1749,13 +1749,54 @@ input:checked + .slider:before { transform: translateX(20px); }
                     <section class="owner-orders-card" id="owner-orders" aria-labelledby="owner-orders-title"><div class="owner-section-heading"><h2 id="owner-orders-title">أحدث الطلبات</h2><button type="button" onclick="showToast('كل الطلبات الظاهرة أمثلة وليست سجلات حقيقية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-order-id">مثال • ID</span><strong>طلب #12458 — 50,000 د.ع</strong><p>متجر توضيحي • الموصل</p><span class="owner-order-status"><i class="fa-solid fa-truck-fast"></i> قيد التوصيل — مثال</span></article></section>
                 </div>
                 </div>
+                <section id="owner-reports-module" class="owner-reports-module" dir="rtl" hidden aria-labelledby="reports-admin-title">
+                    <header class="reports-admin-header"><button type="button" class="reports-admin-back" onclick="closeOwnerReports()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-right"></i></button><div><h2 id="reports-admin-title">إدارة البلاغات</h2><p>قسم مستقل للبلاغات — دون تغيير بقية أقسام اللوحة</p></div><span class="reports-admin-mark"><i class="fa-solid fa-triangle-exclamation"></i></span></header>
+                    <p id="reports-admin-status" class="reports-admin-status" role="status" aria-live="polite"></p>
+                    <div class="reports-admin-notice"><i class="fa-solid fa-shield-halved"></i><span>لا يوجد مصدر بلاغات موثوق متصل حاليًا؛ لذلك لن تظهر أرقام أو سجلات وهمية، ولن تُحفظ أو تُرسل أي معالجة.</span></div>
+                    <nav class="reports-admin-tabs" aria-label="صفحات البلاغات">
+                        <button type="button" class="active" data-report-view="overview">الرئيسية</button><button type="button" data-report-view="list">سجل البلاغات</button><button type="button" data-report-view="detail">تفاصيل البلاغ</button><button type="button" data-report-view="process">معالجة البلاغ</button><button type="button" data-report-view="filters">الفلاتر</button><button type="button" data-report-view="stats">التقارير</button>
+                    </nav>
+                    <section class="reports-admin-panel" data-report-panel="overview" aria-labelledby="reports-overview-title">
+                        <div class="reports-admin-hero"><span class="reports-admin-hero-icon"><i class="fa-solid fa-bell"></i></span><div><h3 id="reports-overview-title">ملخص البلاغات</h3><p>الإحصاءات ستظهر بعد ربط مصدر البلاغات.</p></div><strong>—</strong></div>
+                        <div class="reports-admin-metrics"><article><i class="fa-regular fa-clock"></i><span>قيد المراجعة</span><strong>غير متاح</strong></article><article><i class="fa-solid fa-circle-check"></i><span>تم الحل</span><strong>غير متاح</strong></article><article><i class="fa-solid fa-ban"></i><span>مرفوضة</span><strong>غير متاح</strong></article><article><i class="fa-solid fa-triangle-exclamation"></i><span>مستعجلة</span><strong>غير متاح</strong></article></div>
+                        <section class="reports-admin-card"><h3>توزيع أنواع البلاغات</h3><div class="reports-admin-empty"><i class="fa-solid fa-chart-pie"></i><span>لا توجد بيانات موثوقة للرسم البياني بعد.</span></div></section>
+                        <button class="reports-admin-primary" type="button" data-report-open="list">فتح سجل البلاغات <i class="fa-solid fa-arrow-left"></i></button>
+                    </section>
+                    <section class="reports-admin-panel" data-report-panel="list" hidden aria-labelledby="reports-list-title">
+                        <div class="reports-admin-section-heading"><h3 id="reports-list-title">سجل البلاغات</h3><span>السجلات غير متصلة</span></div>
+                        <label class="reports-admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="reports-admin-search" type="search" placeholder="ابحث برقم البلاغ أو اسم المستخدم" autocomplete="off"><button type="button" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
+                        <div class="reports-admin-filter-chips"><button type="button" disabled>الكل</button><button type="button" disabled>مفتوح</button><button type="button" disabled>قيد المراجعة</button><button type="button" disabled>مغلق</button></div>
+                        <p id="reports-admin-search-status" class="reports-admin-substatus" aria-live="polite">لا توجد سجلات متصلة للبحث فيها.</p><div class="reports-admin-empty"><i class="fa-regular fa-folder-open"></i><strong>لا توجد سجلات معروضة</strong><span>تعذر تأكيد وجود البلاغات لأن مصدرها غير مربوط.</span></div>
+                    </section>
+                    <section class="reports-admin-panel" data-report-panel="detail" hidden aria-labelledby="reports-detail-title">
+                        <div class="reports-admin-section-heading"><h3 id="reports-detail-title">تفاصيل البلاغ</h3><button type="button" class="reports-admin-outline" data-report-open="list">العودة إلى السجل</button></div>
+                        <div class="reports-admin-empty"><i class="fa-solid fa-circle-info"></i><strong>اختر سجلًا من مصدر متصل</strong><span>لا توجد تفاصيل عميل أو تاجر أو طلب أو مرفقات متاحة للعرض الآن.</span></div>
+                        <div class="reports-admin-detail-grid"><article><span>مقدم البلاغ</span><strong>غير متاح</strong></article><article><span>التاجر المرتبط</span><strong>غير متاح</strong></article><article><span>الطلب المرتبط</span><strong>غير متاح</strong></article><article><span>تاريخ البلاغ</span><strong>غير متاح</strong></article></div>
+                        <div class="reports-admin-empty reports-admin-secondary-empty"><i class="fa-solid fa-paperclip"></i><span>مرفقات البلاغ غير متاحة.</span></div>
+                    </section>
+                    <section class="reports-admin-panel" data-report-panel="process" hidden aria-labelledby="reports-process-title">
+                        <div class="reports-admin-section-heading"><h3 id="reports-process-title">معالجة البلاغ</h3><span>التنفيذ غير مفعّل</span></div>
+                        <div class="reports-admin-empty"><i class="fa-solid fa-lock"></i><strong>لا يمكن معالجة بلاغ دون سجل موثّق</strong><span>لا توجد واجهة خلفية للتحقق من الإجراء أو حفظ السبب أو إشعار الأطراف.</span></div>
+                        <label class="reports-admin-field">إجراء المعالجة<select disabled><option>اختر إجراءً بعد ربط المصدر</option></select></label><label class="reports-admin-field">ملاحظات الإدارة<textarea disabled rows="4" placeholder="غير متاح قبل ربط البلاغات"></textarea></label>
+                        <button type="button" class="reports-admin-primary" disabled>حفظ التحديث</button>
+                    </section>
+                    <section class="reports-admin-panel" data-report-panel="filters" hidden aria-labelledby="reports-filters-title">
+                        <div class="reports-admin-section-heading"><h3 id="reports-filters-title">فلاتر البلاغات</h3><span>تُطبّق بعد ربط المصدر</span></div>
+                        <div class="reports-admin-filter-card"><label>الفترة<select><option value="all">كل الفترات</option><option value="30">آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option></select></label><label>نوع البلاغ<select><option value="all">كل الأنواع</option><option>الطلبات</option><option>المتاجر</option><option>المنتجات</option><option>أخرى</option></select></label><label>الحالة<select><option value="all">كل الحالات</option><option>مفتوح</option><option>قيد المراجعة</option><option>مغلق</option></select></label><button type="button" class="reports-admin-primary" onclick="applyOwnerReportFilters()">تطبيق الفلاتر</button><button type="button" class="reports-admin-outline" onclick="resetOwnerReportFilters()">إعادة التعيين</button></div>
+                    </section>
+                    <section class="reports-admin-panel" data-report-panel="stats" hidden aria-labelledby="reports-stats-title">
+                        <div class="reports-admin-section-heading"><h3 id="reports-stats-title">تقارير البلاغات</h3><span>تعتمد على سجلات حقيقية فقط</span></div>
+                        <div class="reports-admin-card"><h3>اتجاه البلاغات</h3><div class="reports-admin-empty"><i class="fa-solid fa-chart-column"></i><span>لا يمكن إعداد الإحصاءات قبل ربط مصدر البلاغات.</span></div></div>
+                        <div class="reports-admin-tools"><button type="button" class="reports-admin-outline" onclick="printOwnerReports()" disabled><i class="fa-solid fa-print"></i> طباعة التقرير</button><button type="button" class="reports-admin-outline" onclick="exportOwnerReports()" disabled><i class="fa-solid fa-file-excel"></i> تصدير Excel</button></div>
+                    </section>
+                </section>
                 <footer class="owner-dashboard-footer"><button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-arrow-right-from-bracket"></i> رجوع لشاشة المالك</button><span>لوحة MADAR • نموذج تجريبي غير متصل</span></footer>
             </div>
             <nav class="owner-dashboard-nav" aria-label="تنقل لوحة المالك التجريبية">
                 <button type="button" class="active" data-owner-section="owner-dashboard-top" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
                 <button type="button" data-owner-section="owner-requests" onclick="openOwnerMerchants()"><i class="fa-solid fa-store"></i><span>التجار</span></button>
                 <button type="button" data-owner-section="owner-orders" onclick="openOwnerOrders()"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
-                <button type="button" data-owner-section="owner-reports" onclick="ownerDashboardNavigate(this)" aria-label="البلاغات، عدد تجريبي"><i class="fa-solid fa-circle-info"></i><span>البلاغات</span><b>2</b></button>
+                <button type="button" data-owner-section="owner-reports" onclick="openOwnerReports('overview')" aria-label="فتح قسم البلاغات"><i class="fa-solid fa-circle-info"></i><span>البلاغات</span></button>
                 <button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-circle-user"></i><span>حسابي</span></button>
             </nav>
         </main>
@@ -3466,5 +3507,6 @@ document.addEventListener('click', function(event) {
 </script>
     <script src="./merchant-admin.js?v=20261128-merchant-admin-1" defer></script>
     <script src="./order-admin.js?v=20261128-order-admin-1" defer></script>
+    <script src="./reports-admin.js?v=20261128-reports-admin-1" defer></script>
 </body>
 </html>

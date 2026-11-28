@@ -1849,7 +1849,13 @@ input:checked + .slider:before { transform: translateX(20px); }
         const SUPABASE_URL = 'https://jkmgdhdqplathbsyxdoz.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_Ib8jBbrHOmSXcknfxt0nZg_5ItLtKPE';
         const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true
+                }
+            })
             : null;
         let ownerRecoveryCallbackPending = Boolean(
             new URLSearchParams(window.location.search).has('code') ||
@@ -1867,12 +1873,51 @@ input:checked + .slider:before { transform: translateX(20px); }
             });
         }
 
+        // ================= استعادة جلسة المالك المحفوظة =================
+        let ownerSessionRestorePromise = null;
+
+        function restoreOwnerSession() {
+            if (ownerSessionRestorePromise) return ownerSessionRestorePromise;
+            ownerSessionRestorePromise = (async () => {
+                if (!supabaseClient || !supabaseClient.auth) return 'unavailable';
+                const { data, error } = await supabaseClient.auth.getSession();
+                if (error) return 'unavailable';
+                const session = data && data.session;
+                if (!session || !session.user) return 'signed_out';
+                try {
+                    const { data: isOwner, error: roleError } = await supabaseClient.rpc('madar_is_owner');
+                    if (roleError) return 'verification_failed';
+                    return isOwner === true ? 'owner' : 'not_owner';
+                } catch (_) {
+                    return 'verification_failed';
+                }
+            })().catch(() => 'unavailable');
+            return ownerSessionRestorePromise;
+        }
+
         // ================= شاشة البداية ثم اختيار نوع الحساب =================
-        function showRoleSelectionAfterIntro() {
+        async function showRoleSelectionAfterIntro() {
+            if (ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) {
+                const splash = document.getElementById('splash-screen');
+                if (splash) splash.classList.add('hidden');
+                navigateTo('page-owner-login');
+                return;
+            }
+
+            const sessionState = await restoreOwnerSession();
             const splash = document.getElementById('splash-screen');
             if (splash) splash.classList.add('hidden');
             if (ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) {
                 navigateTo('page-owner-login');
+                return;
+            }
+            if (sessionState === 'owner') {
+                navigateTo('page-owner-dashboard');
+                return;
+            }
+            if (sessionState === 'verification_failed') {
+                navigateTo('page-owner-login');
+                setOwnerLoginStatus('جلستك محفوظة، لكن تعذر التحقق من صلاحية المالك الآن؛ لم تُفتح اللوحة. أعد المحاولة عند استقرار الاتصال.');
                 return;
             }
             navigateTo('page-role-selection');
@@ -1914,6 +1959,38 @@ input:checked + .slider:before { transform: translateX(20px); }
             { id: 5, name: "قميص قطني رجالي", category: "ملابس", price: 34260, rating: 4.2, reviews: 45, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80" },
             { id: 6, name: "نبات زينة للمكتب", category: "بيت وحديقة", price: 18138, rating: 4.9, reviews: 30, image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=300&q=80" }
         ];
+
+        const CART_STORAGE_KEY = 'madar_store_cart_v1';
+
+        function saveCartLocally() {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function restoreCartLocally() {
+            try {
+                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!Array.isArray(saved)) throw new Error('Invalid saved cart.');
+                const restored = saved.map(item => {
+                    const id = Number(item && (item.productId ?? item.product_id));
+                    const qty = Number(item && item.qty);
+                    const product = productsData.find(candidate => candidate.id === id);
+                    if (!product || !Number.isInteger(qty) || qty < 1 || qty > 99) return null;
+                    return { productId: product.id, name: product.name, price: product.price, qty };
+                });
+                if (restored.some(item => !item)) throw new Error('Invalid saved cart item.');
+                cart = restored;
+            } catch (_) {
+                try { localStorage.removeItem(CART_STORAGE_KEY); } catch (_) {}
+                cart = [];
+            }
+        }
 
         let currentCategory = "الكل"; // لحفظ الفئة المختارة حالياً
 
@@ -2808,7 +2885,10 @@ input:checked + .slider:before { transform: translateX(20px); }
                 cart.push({ productId: Number(productId), name: name, price: price, qty: quantity });
             }
             
-            showToast('تمت إضافة المنتج إلى السلة بنجاح');
+            const saved = saveCartLocally();
+            showToast(saved
+                ? 'تمت إضافة المنتج إلى السلة وحفظها على هذا الجهاز.'
+                : 'أُضيف المنتج الآن، لكن تعذر حفظ السلة على هذا الجهاز.');
         }
 
         // الشراء الفوري
@@ -2863,6 +2943,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             if (cart[index].qty < 1) {
                 cart[index].qty = 1; // عدم السماح بأقل من 1
             }
+            if (!saveCartLocally()) showToast('تغيرت الكمية، لكن تعذر حفظ السلة على هذا الجهاز.');
             renderCart(); // إعادة رسم السلة لتحديث الأسعار
         }
 
@@ -2873,7 +2954,10 @@ input:checked + .slider:before { transform: translateX(20px); }
                 return;
             }
             cart.splice(index, 1);
-            showToast('تم حذف المنتج من السلة');
+            const saved = saveCartLocally();
+            showToast(saved
+                ? 'حُذف المنتج وحُفظ التعديل على هذا الجهاز.'
+                : 'حُذف المنتج الآن، لكن تعذر حفظ التعديل على هذا الجهاز.');
             renderCart();
         }
 
@@ -2917,6 +3001,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             });
             if (restored.some(item => !item)) return;
             cart = restored;
+            saveCartLocally();
             renderCart();
             showToast('استُعيدت سلة محاولة الاختبار المعلّقة.');
         }
@@ -3039,6 +3124,8 @@ input:checked + .slider:before { transform: translateX(20px); }
                 showTestOrder(data);
                 try { localStorage.removeItem(TEST_ORDER_REQUEST_KEY); } catch (_) {}
                 cart = [];
+                try { localStorage.removeItem(CART_STORAGE_KEY); }
+                catch (_) { saveCartLocally(); }
                 renderCart();
                 if (tokenSaved) {
                     showToast('حُفظ سجل اختبار في Supabase؛ لا يوجد بيع أو دفع.');
@@ -3061,6 +3148,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             document.getElementById('bottomNav').style.display = 'none';
 
             renderProducts(productsData);
+            restoreCartLocally();
             restorePendingTestCart();
         });
     </script>

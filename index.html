@@ -2100,6 +2100,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             const email = document.getElementById('owner-login-email').value.trim();
             const password = document.getElementById('owner-login-password').value;
             status.hidden = false;
+
             if (!email || !password) {
                 status.textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
                 return;
@@ -2108,25 +2109,37 @@ input:checked + .slider:before { transform: translateX(20px); }
                 status.textContent = 'تعذر الاتصال بخدمة تسجيل الدخول؛ لم تُفتح لوحة المالك.';
                 return;
             }
+
+            const rejectOwnerLogin = async (message) => {
+                let sessionClosed = false;
+                try {
+                    const { error: signOutError } = await supabaseClient.auth.signOut({ scope: 'local' });
+                    sessionClosed = !signOutError;
+                } catch (_) {}
+                status.textContent = sessionClosed
+                    ? message
+                    : 'لم تُفتح اللوحة؛ تعذر تأكيد إغلاق الجلسة. أعد تحميل الصفحة قبل المحاولة مجددًا.';
+            };
+
             submit.disabled = true;
             status.textContent = 'جارٍ التحقق من بيانات الدخول وصلاحية المالك…';
             try {
                 const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({ email, password });
                 if (authError || !authData || !authData.user) {
-                    status.textContent = 'تعذر تسجيل الدخول بهذه البيانات.';
+                    await rejectOwnerLogin('تعذر تسجيل الدخول بهذه البيانات.');
                     return;
                 }
+
                 const { data: isOwner, error: roleError } = await supabaseClient.rpc('madar_is_owner');
                 if (roleError || isOwner !== true) {
-                    await supabaseClient.auth.signOut();
-                    status.textContent = 'هذا الحساب غير مخوّل لدخول المالك، أو تعذر التحقق من الصلاحية.';
+                    await rejectOwnerLogin('هذا الحساب غير مخوّل لدخول المالك، أو تعذر التحقق من الصلاحية.');
                     return;
                 }
+
                 status.textContent = 'تم التحقق من صلاحية المالك. لوحة البيانات المعروضة ما تزال تجريبية.';
                 window.setTimeout(() => navigateTo('page-owner-dashboard'), 700);
-            } catch (error) {
-                try { await supabaseClient.auth.signOut(); } catch (_) {}
-                status.textContent = 'تعذر التحقق من صلاحية المالك؛ لم تُفتح اللوحة.';
+            } catch (_) {
+                await rejectOwnerLogin('تعذر التحقق من صلاحية المالك؛ لم تُفتح اللوحة.');
             } finally {
                 submit.disabled = false;
             }

@@ -1503,61 +1503,49 @@ input:checked + .slider:before { transform: translateX(20px); }
         </main>
     </div>
 
-    <!-- دخول المالك — واجهة معاينة فقط، بلا مصادقة أو بيانات أمنية حقيقية -->
+    <!-- دخول المالك — مصادقة بريدية مع تحقق دور خادمي؛ لوحة البيانات ما تزال تجريبية -->
     <div id="page-owner-login" class="page owner-login-page">
         <main class="owner-login-shell" dir="rtl">
             <button class="owner-back" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة لاختيار نوع الحساب</button>
             <header class="owner-brand">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <div class="owner-wordmark">MADAR</div>
-                <span class="owner-preview-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> دخول المالك — معاينة فقط</span>
+                <span class="owner-preview-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> دخول المالك بالبريد</span>
                 <h1>دخول المالك</h1>
                 <p>هذه الصفحة خاصة بمالك MADAR فقط.</p>
             </header>
-            <div class="owner-preview-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>واجهة توضيحية فقط؛ مصادقة المالك وSMS والبصمة وسجل الدخول والقفل الأمني غير مهيأة. لن تُرسل بيانات أو رموز ولن يتم تسجيل الدخول.</span></div>
+            <div class="owner-preview-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>يُتحقق من البريد وكلمة المرور ثم من صلاحية المالك على الخادم. بيانات لوحة الإدارة وإجراءاتها ما تزال تجريبية.</span></div>
             <div class="owner-login-layout">
-                <form class="owner-auth-card" onsubmit="showOwnerLoginUnavailable(event)" autocomplete="off" novalidate>
+                <form class="owner-auth-card" onsubmit="loginOwner(event)" autocomplete="on">
                     <div class="owner-form-field">
-                        <label for="owner-login-phone">رقم المالك</label>
-                        <div class="owner-input-wrap owner-phone-wrap"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="owner-country-code" aria-label="رمز العراق">+964</span><input id="owner-login-phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="رقم الهاتف"></div>
+                        <label for="owner-login-email">البريد الإلكتروني للمالك</label>
+                        <div class="owner-input-wrap"><i class="fa-regular fa-envelope" aria-hidden="true"></i><input id="owner-login-email" type="email" inputmode="email" autocomplete="username" required placeholder="أدخل البريد الإلكتروني"></div>
                     </div>
                     <div class="owner-form-field">
                         <label for="owner-login-password">كلمة سر المالك</label>
-                        <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-login-password" type="password" autocomplete="off" placeholder="أدخل كلمة السر"><button class="owner-password-toggle" type="button" onclick="toggleOwnerPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
-                    </div>
-                    <div class="owner-form-field">
-                        <label>رمز التحقق <small>أربع خانات — معاينة فقط</small></label>
-                        <div class="owner-otp-row" dir="ltr" aria-label="حقول رمز التحقق التوضيحية">
-                            <input class="owner-otp-digit" aria-label="الخانة الأولى" inputmode="numeric" maxlength="1" autocomplete="off">
-                            <input class="owner-otp-digit" aria-label="الخانة الثانية" inputmode="numeric" maxlength="1" autocomplete="off">
-                            <input class="owner-otp-digit" aria-label="الخانة الثالثة" inputmode="numeric" maxlength="1" autocomplete="off">
-                            <input class="owner-otp-digit" aria-label="الخانة الرابعة" inputmode="numeric" maxlength="1" autocomplete="off">
-                        </div>
-                        <p class="owner-otp-unavailable">لا يوجد رمز مرسل؛ إعادة الإرسال غير متاحة.</p>
+                        <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-login-password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة السر"><button class="owner-password-toggle" type="button" onclick="toggleOwnerPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
                     </div>
                     <div class="owner-login-options">
-                        <label><input type="checkbox" disabled><span>تذكرني على هذا الجهاز — غير مفعّل</span></label>
+                        <span></span>
                         <button type="button" onclick="showToast('استعادة كلمة سر المالك غير مهيأة؛ لم يتم إرسال رسالة.')">نسيت كلمة السر؟</button>
                     </div>
                     <button class="owner-login-submit" type="submit">دخول لوحة المالك</button>
                     <p id="owner-login-status" class="owner-login-status" role="status" aria-live="polite" hidden></p>
                     <button class="owner-prototype-link" type="button" onclick="navigateTo('page-owner-dashboard')"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> استعراض لوحة المالك التجريبية</button>
-                    <p class="owner-small-note">يفتح هذا المسار نموذجًا بصريًا فقط؛ لا يتحقق من الهوية ولا ينشئ جلسة دخول.</p>
-                    <button class="owner-biometric-button" type="button" disabled aria-describedby="owner-biometric-note"><span>دخول بالبصمة</span><small>Face ID / بصمة — غير مفعّل</small><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></button>
-                    <p id="owner-biometric-note" class="owner-small-note">لم يتم إعداد تحقق حيوي على هذا الموقع.</p>
+                    <p class="owner-small-note">تسجيل الدخول لا يحوّل بيانات اللوحة التجريبية إلى بيانات متجر حقيقية.</p>
                 </form>
                 <aside class="owner-security-card">
                     <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> حالة أمان الدخول</h2>
                     <ul>
-                        <li><span>مصادقة المالك</span><b>غير مهيأة</b></li>
-                        <li><span>التحقق عبر SMS</span><b>غير متاح</b></li>
+                        <li><span>مصادقة البريد</span><b>مفعّلة</b></li>
+                        <li><span>تحقق دور المالك</span><b>خادمي</b></li>
+                        <li><span>التحقق عبر SMS</span><b>غير مفعّل</b></li>
                         <li><span>سجل محاولات الدخول</span><b>غير متاح</b></li>
-                        <li><span>القفل بعد المحاولات</span><b>غير مهيأ</b></li>
                     </ul>
-                    <p>لا تعرض هذه المعاينة معلومات دخول أو نشاطًا أمنيًا حقيقيًا.</p>
+                    <p>الوصول يتطلب حسابًا مخوّلًا؛ بيانات اللوحة والإجراءات لا تزال تجريبية.</p>
                 </aside>
             </div>
-            <footer class="owner-footer"><button type="button" onclick="navigateTo('page-role-selection')">العودة للرئيسية</button><span>•</span><span>MADAR — معاينة واجهة</span></footer>
+            <footer class="owner-footer"><button type="button" onclick="navigateTo('page-role-selection')">العودة للرئيسية</button><span>•</span><span>MADAR</span></footer>
         </main>
     </div>
 
@@ -2105,11 +2093,43 @@ input:checked + .slider:before { transform: translateX(20px); }
             status.hidden = false;
         }
 
-        function showOwnerLoginUnavailable(event) {
+        async function loginOwner(event) {
             event.preventDefault();
             const status = document.getElementById('owner-login-status');
-            status.textContent = 'لم يتم تسجيل الدخول؛ خدمة مصادقة المالك ورمز SMS غير مهيأين. لم تُرسل أي بيانات أو رموز.';
+            const submit = document.querySelector('#page-owner-login .owner-login-submit');
+            const email = document.getElementById('owner-login-email').value.trim();
+            const password = document.getElementById('owner-login-password').value;
             status.hidden = false;
+            if (!email || !password) {
+                status.textContent = 'أدخل البريد الإلكتروني وكلمة المرور.';
+                return;
+            }
+            if (!supabaseClient) {
+                status.textContent = 'تعذر الاتصال بخدمة تسجيل الدخول؛ لم تُفتح لوحة المالك.';
+                return;
+            }
+            submit.disabled = true;
+            status.textContent = 'جارٍ التحقق من بيانات الدخول وصلاحية المالك…';
+            try {
+                const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({ email, password });
+                if (authError || !authData || !authData.user) {
+                    status.textContent = 'تعذر تسجيل الدخول بهذه البيانات.';
+                    return;
+                }
+                const { data: isOwner, error: roleError } = await supabaseClient.rpc('madar_is_owner');
+                if (roleError || isOwner !== true) {
+                    await supabaseClient.auth.signOut();
+                    status.textContent = 'هذا الحساب غير مخوّل لدخول المالك، أو تعذر التحقق من الصلاحية.';
+                    return;
+                }
+                status.textContent = 'تم التحقق من صلاحية المالك. لوحة البيانات المعروضة ما تزال تجريبية.';
+                window.setTimeout(() => navigateTo('page-owner-dashboard'), 700);
+            } catch (error) {
+                try { await supabaseClient.auth.signOut(); } catch (_) {}
+                status.textContent = 'تعذر التحقق من صلاحية المالك؛ لم تُفتح اللوحة.';
+            } finally {
+                submit.disabled = false;
+            }
         }
 
         function selectOwnerPeriod(button) {

@@ -1207,3 +1207,164 @@
     .merchant-flow-step-actions { gap: 8px; }
 }
 .merchant-flow-signup-steps > div.is-done > span { background: #25b979; }
+
+/* ================= MADAR customer signup preview (local-only) ================= */
+.customer-signup-page { min-height:100vh; padding:24px 16px 40px; background:#f4f5f6; color:#171717; box-sizing:border-box; }
+.signup-shell { width:min(100%,520px); min-height:calc(100vh - 64px); box-sizing:border-box; margin:0 auto; padding:22px clamp(18px,5vw,34px) 30px; border:1px solid #ececec; border-radius:34px; background:#fff; box-shadow:0 12px 48px rgba(0,0,0,.09); font-family:'Tajawal',sans-serif; }
+.signup-back { display:flex; align-items:center; gap:8px; min-height:34px; padding:0; border:0; background:transparent; color:#666; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.signup-brand { text-align:center; margin:2px 0 18px; }
+.signup-wordmark { display:flex; align-items:center; justify-content:center; gap:10px; color:#f37021; font-size:35px; font-weight:900; letter-spacing:-1px; line-height:1.15; }
+.signup-wordmark i { font-size:30px; }
+.signup-step-label { margin:8px 0 10px; color:#777; font-size:14px; font-weight:600; }
+.signup-brand h1 { margin:0 0 4px; color:#111; font-size:clamp(26px,6vw,34px); font-weight:900; line-height:1.25; }
+.signup-lead { margin:0; color:#272727; font-size:17px; font-weight:600; }
+.signup-preview-note { display:flex; align-items:flex-start; gap:8px; margin:16px 0 14px; padding:10px 12px; border:1px solid #e3a04c; border-radius:12px; background:#fff8ef; color:#79511d; font-size:12px; font-weight:700; line-height:1.6; }
+.signup-preview-note i { color:#d67a12; margin-top:2px; }
+.signup-form { display:flex; flex-direction:column; gap:9px; }
+.signup-field { display:block; color:#242424; font-size:14px; font-weight:800; }
+.signup-field>span:first-child { display:block; margin:0 2px 5px; }
+.signup-input-wrap { position:relative; display:flex; align-items:center; min-height:52px; box-sizing:border-box; padding:0 13px; border:1px solid #cfd1d3; border-radius:13px; background:#f0f0f1; }
+.signup-input-wrap>i { flex:0 0 auto; margin-left:11px; color:#222; font-size:18px; }
+.signup-input-wrap input,.signup-input-wrap select,.signup-input-wrap textarea { width:100%; min-width:0; box-sizing:border-box; border:0; outline:0; background:transparent; color:#171717; font:inherit; font-size:16px; font-weight:600; text-align:right; }
+.signup-input-wrap input::placeholder,.signup-input-wrap textarea::placeholder { color:#777; opacity:1; }
+.signup-input-wrap select { appearance:none; cursor:pointer; }
+.signup-input-wrap textarea { min-height:64px; resize:vertical; padding:11px 0; }
+.signup-address-field .signup-input-wrap { align-items:flex-start; }
+.signup-phone-wrap { direction:ltr; }
+.signup-phone-wrap input { text-align:left; }
+.signup-phone-wrap>i { margin:0 0 0 10px; }
+.signup-country-code { color:#333; direction:ltr; font-size:17px; font-weight:700; padding:0 8px; border-right:1px solid #ccc; }
+.signup-password-toggle { flex:0 0 auto; border:0; background:transparent; color:#222; font-size:18px; cursor:pointer; padding:5px; }
+.signup-strength-row { display:flex!important; align-items:center; gap:8px; margin:4px 0 0!important; color:#cf761d; font-size:11px; font-weight:800; }
+.signup-strength-bars { display:flex; gap:3px; direction:ltr; }
+.signup-strength-bars i { width:17px; height:6px; border-radius:6px; background:#c7c7c7; }
+.signup-strength-bars i.filled { background:#f37021; }
+.signup-map-button { display:flex; align-items:center; justify-content:center; gap:10px; min-height:48px; margin-top:1px; border:1.5px solid #d99134; border-radius:12px; background:#fff; color:#d97812; font:inherit; font-size:17px; font-weight:900; cursor:pointer; }
+.signup-map-button small { color:#777; font-size:10px; font-weight:700; }
+.signup-terms { display:flex; justify-content:flex-start; align-items:center; gap:9px; margin:3px 0 1px; color:#222; font-size:13px; font-weight:700; }
+.signup-terms input { width:18px; height:18px; margin:0; accent-color:#f37021; }
+.signup-form-error { margin:0; padding:9px 11px; border-radius:10px; background:#fff0ef; color:#9a3027; font-size:12px; font-weight:700; line-height:1.5; }
+.signup-form-error[hidden] { display:none!important; }
+.signup-primary-button { width:100%; min-height:58px; display:flex; align-items:center; justify-content:center; gap:8px; margin:7px 0 0; border:0; border-radius:13px; background:#f37000; color:#fff; box-shadow:0 5px 14px rgba(243,112,0,.2); font:inherit; font-size:20px; font-weight:900; cursor:pointer; }
+.signup-primary-button span { font-size:11px; font-weight:700; opacity:.88; }
+.signup-divider { display:flex; align-items:center; gap:12px; margin:2px 0 0; color:#777; font-size:13px; font-weight:700; }
+.signup-divider:before,.signup-divider:after { content:''; flex:1; height:1px; background:#ddd; }
+.signup-social-row { display:flex; gap:10px; }
+.signup-social-row button { flex:1; min-height:46px; display:flex; align-items:center; justify-content:center; gap:7px; padding:7px; border:1px solid #d0d0d0; border-radius:12px; background:#f5f5f5; color:#333; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.signup-social-row i { font-size:19px; }
+.signup-social-row .fa-google { color:#4285f4; }
+.signup-social-row .fa-facebook { color:#1877f2; }
+.signup-social-row small { color:#777; font-size:9px; font-weight:700; }
+.signup-existing-account { margin:4px 0 0; text-align:center; color:#555; font-size:14px; font-weight:700; }
+.signup-existing-account button,.otp-change-phone,.otp-resend-link { padding:0; border:0; background:transparent; color:#cf761d; font:inherit; font-weight:900; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.customer-signup-page [hidden] { display:none!important; }
+.signup-otp-view { text-align:center; padding:16px 0 4px; }
+.otp-message-icon { width:104px; height:104px; display:grid; place-items:center; margin:10px auto 18px; border-radius:50%; background:#f37000; color:#fff; font-size:44px; }
+.signup-otp-view h2 { margin:0 0 6px; font-size:32px; font-weight:900; }
+.otp-destination { margin:0 0 10px; color:#777; font-size:17px; font-weight:700; }
+.otp-preview-note { margin:0 auto 20px; padding:8px 10px; border-radius:10px; background:#fff5e8; color:#865c25; font-size:12px; font-weight:800; }
+.otp-digit-row { display:flex; justify-content:center; gap:10px; margin:20px 0 22px; }
+.otp-digit-row input { width:clamp(54px,16vw,76px); height:92px; box-sizing:border-box; border:1px solid #d8d8d8; border-radius:18px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.08); color:#151515; text-align:center; font:900 34px/1 'Tajawal',sans-serif; }
+.otp-countdown { margin:0 0 7px; color:#777; font-size:15px; font-weight:700; }
+.otp-resend-link { display:inline-block; margin:0 auto 22px; color:#cf761d; }
+.otp-resend-link:disabled { color:#999; cursor:not-allowed; }
+.otp-confirm-button { min-height:62px; font-size:22px; }
+.otp-change-phone { margin:17px 0 5px; color:#666; font-size:17px; }
+.signup-otp-status { margin:16px 0 0; padding:10px 12px; border-radius:11px; background:#fff0ef; color:#9a3027; font-size:13px; font-weight:800; line-height:1.6; }
+.signup-security-note { display:flex; justify-content:center; align-items:center; gap:7px; margin:20px 0 0; color:#748174; font-size:13px; font-weight:700; }
+@media (min-width:720px) {
+  .customer-signup-page { padding-top:32px; }
+  .signup-shell { padding:28px 42px 34px; }
+  .signup-form { gap:11px; }
+  .signup-input-wrap { min-height:56px; }
+}
+@media (max-width:420px) {
+  .customer-signup-page { padding:0; }
+  .signup-shell { min-height:100vh; border-radius:0; border:0; box-shadow:none; padding:16px 20px 26px; }
+  .signup-brand { margin-bottom:14px; }
+  .signup-wordmark { font-size:31px; }
+  .signup-brand h1 { font-size:27px; }
+  .signup-lead { font-size:15px; }
+  .signup-preview-note { margin:11px 0; padding:8px 10px; font-size:11px; }
+  .signup-form { gap:7px; }
+  .signup-field { font-size:12px; }
+  .signup-field>span:first-child { margin-bottom:3px; }
+  .signup-input-wrap { min-height:46px; border-radius:11px; padding:0 11px; }
+  .signup-input-wrap input,.signup-input-wrap select,.signup-input-wrap textarea { font-size:14px; }
+  .signup-address-field .signup-input-wrap textarea { min-height:52px; }
+  .signup-map-button { min-height:42px; font-size:15px; }
+  .signup-primary-button { min-height:51px; font-size:17px; }
+  .otp-message-icon { width:88px; height:88px; font-size:38px; }
+  .signup-otp-view h2 { font-size:29px; }
+  .otp-digit-row { gap:8px; }
+  .otp-digit-row input { height:78px; }
+}
+
+/* ================= MADAR owner login preview (UI only) ================= */
+.owner-login-page { min-height:100vh; padding:24px 16px 36px; box-sizing:border-box; background:#f5f6f7; color:#171717; }
+.owner-login-shell { width:min(100%,980px); min-height:calc(100vh - 60px); box-sizing:border-box; margin:0 auto; padding:24px clamp(18px,4vw,38px) 28px; border:1px solid #ececec; border-radius:30px; background:#fff; box-shadow:0 12px 45px rgba(0,0,0,.08); font-family:'Tajawal',sans-serif; }
+.owner-back { display:flex; align-items:center; gap:8px; padding:0; border:0; background:transparent; color:#666; font:inherit; font-weight:700; cursor:pointer; }
+.owner-brand { display:flex; flex-direction:column; align-items:center; margin:8px 0 20px; text-align:center; }
+.owner-brand>i { color:#f37021; font-size:39px; }
+.owner-wordmark { color:#f37021; font-size:42px; font-weight:900; letter-spacing:-1px; line-height:1.1; }
+.owner-preview-badge { display:inline-flex; align-items:center; gap:7px; margin:13px 0 15px; padding:6px 13px; border:1px solid #dda44d; border-radius:24px; background:#fff5e5; color:#7d531e; font-size:13px; font-weight:800; }
+.owner-brand h1 { margin:0 0 3px; color:#101010; font-size:clamp(29px,6vw,40px); font-weight:900; }
+.owner-brand p { margin:0; color:#454545; font-size:16px; font-weight:600; }
+.owner-preview-notice { display:flex; gap:9px; align-items:flex-start; margin:0 auto 18px; padding:11px 13px; border:1px solid #e2a050; border-radius:12px; background:#fff8ed; color:#75521f; font-size:12px; font-weight:700; line-height:1.6; }
+.owner-preview-notice i { flex:0 0 auto; margin-top:2px; color:#d98219; }
+.owner-login-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:start; }
+.owner-auth-card,.owner-security-card { box-sizing:border-box; padding:17px; border:1px solid #d6d6d6; border-radius:18px; background:#f0f0f1; }
+.owner-form-field { margin-bottom:13px; }
+.owner-form-field>label { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:0 2px 6px; font-size:15px; font-weight:900; }
+.owner-form-field>label small { color:#777; font-size:11px; font-weight:700; }
+.owner-input-wrap { position:relative; display:flex; align-items:center; min-height:48px; box-sizing:border-box; gap:9px; padding:0 11px; border:1px solid #c7c7c7; border-radius:12px; background:#e9e9ea; }
+.owner-input-wrap>i { flex:0 0 auto; color:#222; font-size:17px; }
+.owner-input-wrap input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#111; font:inherit; font-size:15px; text-align:right; }
+.owner-input-wrap input::placeholder { color:#777; opacity:1; }
+.owner-phone-wrap { direction:ltr; }
+.owner-phone-wrap input { text-align:left; }
+.owner-country-code { padding-right:8px; border-right:1px solid #c6c6c6; direction:ltr; font-weight:800; }
+.owner-password-toggle { flex:0 0 auto; padding:4px; border:0; background:transparent; color:#222; font-size:16px; cursor:pointer; }
+.owner-otp-row { display:flex; justify-content:flex-end; gap:8px; }
+.owner-otp-digit { width:clamp(44px,12vw,62px); height:50px; box-sizing:border-box; border:1px solid #bdbdbd; border-radius:11px; background:#f7f7f7; text-align:center; font:800 22px/1 'Tajawal',sans-serif; }
+.owner-otp-unavailable { margin:6px 0 0; color:#845a24; font-size:11px; font-weight:700; }
+.owner-login-options { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 0 13px; font-size:12px; font-weight:700; }
+.owner-login-options label { display:flex; align-items:center; gap:6px; color:#777; }
+.owner-login-options input { accent-color:#f37021; }
+.owner-login-options button { padding:0; border:0; background:transparent; color:#c76d1a; font:inherit; cursor:pointer; }
+.owner-login-submit { width:100%; min-height:54px; border:0; border-radius:12px; background:#f37000; color:#fff; font:inherit; font-size:18px; font-weight:900; cursor:pointer; }
+.owner-login-status { margin:11px 0 0; padding:9px 10px; border-radius:10px; background:#fff1e8; color:#844719; font-size:12px; font-weight:800; line-height:1.55; }
+.owner-login-status[hidden] { display:none!important; }
+.owner-biometric-button { position:relative; width:100%; min-height:54px; margin-top:12px; padding:7px 40px 7px 8px; border:1.5px solid #d79539; border-radius:12px; background:#fff8ef; color:#777; font:inherit; font-weight:900; cursor:not-allowed; }
+.owner-biometric-button span,.owner-biometric-button small { display:block; }
+.owner-biometric-button small { font-size:10px; font-weight:700; }
+.owner-biometric-button i { position:absolute; right:14px; top:15px; color:#bc8b51; font-size:22px; }
+.owner-small-note { margin:6px 0 0; color:#777; font-size:10px; text-align:center; }
+.owner-security-card h2 { margin:0 0 9px; color:#242424; font-size:17px; font-weight:900; }
+.owner-security-card h2 i { color:#d98624; }
+.owner-security-card ul { list-style:none; margin:0; padding:0; }
+.owner-security-card li { display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.95); font-size:13px; font-weight:700; }
+.owner-security-card li:last-child { border-bottom:0; }
+.owner-security-card li b { color:#8a602b; text-align:left; }
+.owner-security-card>p { margin:10px 0 0; padding:9px; border-radius:9px; background:#fff0cf; color:#76551f; font-size:11px; font-weight:800; line-height:1.5; }
+.owner-footer { display:flex; justify-content:center; align-items:center; gap:11px; margin-top:21px; color:#777; font-size:12px; font-weight:700; }
+.owner-footer button { padding:0; border:0; background:transparent; color:#c76d1a; font:inherit; font-weight:900; cursor:pointer; }
+@media(max-width:680px) {
+ .owner-login-page { padding:0; }
+ .owner-login-shell { min-height:100vh; padding:16px 18px 25px; border:0; border-radius:0; box-shadow:none; }
+ .owner-login-layout { grid-template-columns:1fr; }
+ .owner-auth-card,.owner-security-card { padding:14px; border-radius:15px; }
+ .owner-brand { margin:5px 0 15px; }
+ .owner-brand>i { font-size:32px; }
+ .owner-wordmark { font-size:36px; }
+ .owner-preview-badge { margin:9px 0 10px; font-size:12px; }
+ .owner-brand h1 { font-size:30px; }
+ .owner-brand p { font-size:14px; }
+ .owner-preview-notice { margin-bottom:13px; padding:9px 10px; font-size:11px; }
+ .owner-form-field { margin-bottom:10px; }
+ .owner-input-wrap { min-height:45px; }
+ .owner-security-card li { padding:8px 0; }
+ .owner-footer { margin-top:16px; }
+}
+/* Keep the owner preview immediately readable and interactive after role navigation. */
+.owner-login-page.active { animation:none !important; opacity:1 !important; transform:none !important; }

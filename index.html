@@ -567,7 +567,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=madar-merchant-flow-024a812">
+    <link rel="stylesheet" href="./style.css?v=madar-customer-signup-preview-20261128">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -1368,7 +1368,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 
             <div class="role-alert-box" role="note">
                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                <div>هذه معاينة للواجهات؛ دخول الهاتف يتطلب إعداد SMS، ودخول التاجر والمالك غير متاح حالياً.</div>
+                <div>هذه معاينة للواجهات؛ دخول الزبون والهاتف يتطلب إعداد SMS؛ مسارات التاجر والمالك معاينات فقط ولا تنفذ مصادقة حقيقية.</div>
             </div>
 
             <div class="role-cards-container">
@@ -1393,11 +1393,11 @@ input:checked + .slider:before { transform: translateX(20px); }
                         <div class="role-card-text"><h3 id="role-owner-title">مالك التطبيق</h3><p>إدارة MADAR</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
                     </div>
-                    <button class="role-btn-action btn-outline" type="button" onclick="showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')">دخول كمالك</button>
+                    <button class="role-btn-action btn-outline" type="button" onclick="navigateTo('page-owner-login')">دخول كمالك</button>
                 </section>
             </div>
 
-            <div class="role-footer-text">ليس لديك حساب؟ <button type="button" onclick="navigateTo('page-customer-login'); if(document.getElementById('login-title').textContent==='تسجيل الدخول') toggleCustomerAuthMode();">أنشئ حساباً جديداً.</button></div>
+            <div class="role-footer-text">ليس لديك حساب؟ <button type="button" onclick="openCustomerSignupPreview()">أنشئ حساباً جديداً.</button></div>
         </div>
     </div>
 
@@ -1438,8 +1438,124 @@ input:checked + .slider:before { transform: translateX(20px); }
                 <button class="social-btn" type="button" onclick="showToast('الدخول عبر Google غير مفعّل في هذا المشروع.')"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button>
                 <button class="social-btn" type="button" onclick="showToast('الدخول عبر Facebook غير مفعّل في هذا المشروع.')"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt=""> Facebook</button>
             </div>
-            <div class="login-footer"><span id="customer-auth-prompt">ليس لديك حساب؟</span><br><button type="button" class="role-inline-link" id="customer-auth-mode-toggle" onclick="toggleCustomerAuthMode()">أنشئ حسابًا جديدًا</button><br><button type="button" class="role-inline-link" onclick="navigateTo('page-role-selection')">العودة لاختيار نوع الحساب</button></div>
+            <div class="login-footer"><span>ليس لديك حساب؟</span><br><button type="button" class="role-inline-link" onclick="openCustomerSignupPreview()">أنشئ حسابًا جديدًا</button><br><button type="button" class="role-inline-link" onclick="navigateTo('page-role-selection')">العودة لاختيار نوع الحساب</button></div>
             <div class="login-security-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> يتم التحقق عبر حسابات قاعدة MADAR عند تفعيل SMS.</div>
+        </main>
+    </div>
+
+    <!-- إنشاء حساب الزبون: معاينة محلية، بلا إرسال بيانات أو OTP -->
+    <div id="page-customer-signup" class="page customer-signup-page">
+        <main class="signup-shell" dir="rtl">
+            <button class="signup-back" type="button" onclick="navigateTo('page-customer-login')" aria-label="العودة لتسجيل الدخول"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>تسجيل الدخول</span></button>
+            <header class="signup-brand">
+                <div class="signup-wordmark"><i class="fa-solid fa-cube" aria-hidden="true"></i><span>MADAR</span></div>
+                <p class="signup-step-label" id="signup-step-label">المرحلة 1 من 2</p>
+                <h1 id="signup-title">إنشاء حساب زبون</h1>
+                <p class="signup-lead" id="signup-lead">انضم إلى MADAR واطلب بسهولة.</p>
+            </header>
+            <div class="signup-preview-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>معاينة فقط؛ لا تُحفظ البيانات ولا يُرسل رمز SMS أو يُنشأ حساب.</span></div>
+
+            <form id="customer-signup-form" class="signup-form" onsubmit="startCustomerSignupPreview(event)" autocomplete="off" novalidate>
+                <label class="signup-field">
+                    <span>الاسم الكامل</span><span class="signup-input-wrap"><i class="fa-regular fa-user" aria-hidden="true"></i><input id="signup-full-name" name="fullName" type="text" autocomplete="name" placeholder="الاسم الكامل" required></span>
+                </label>
+                <label class="signup-field">
+                    <span>رقم الهاتف</span><span class="signup-input-wrap signup-phone-wrap"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="signup-country-code" aria-label="رمز العراق">+964</span><input id="signup-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="770 000 0000" maxlength="12" required></span>
+                </label>
+                <label class="signup-field">
+                    <span>كلمة السر</span><span class="signup-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="أنشئ كلمة سر" minlength="8" required><button class="signup-password-toggle" type="button" onclick="toggleSignupPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></span>
+                    <span class="signup-strength-row"><span class="signup-strength-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="signup-strength-label">قوة كلمة السر</span></span>
+                </label>
+                <label class="signup-field">
+                    <span>المدينة</span><span class="signup-input-wrap"><i class="fa-solid fa-city" aria-hidden="true"></i><select id="signup-city" name="city" required><option value="">اختر المدينة</option><option>بغداد</option><option>الموصل</option><option>أربيل</option><option>البصرة</option><option>النجف</option><option>كربلاء</option><option>مدينة أخرى</option></select></span>
+                </label>
+                <label class="signup-field signup-address-field">
+                    <span>العنوان التفصيلي</span><span class="signup-input-wrap"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><textarea id="signup-address" name="address" rows="2" placeholder="الحي والشارع" required></textarea></span>
+                </label>
+                <button class="signup-map-button" type="button" onclick="showToast('الخريطة وتحديد الموقع غير متصلين في هذه المعاينة؛ لم نصل إلى موقعك.')"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> موقع على الخريطة <small>غير متاح في المعاينة</small></button>
+                <label class="signup-terms"><input id="signup-terms" type="checkbox" required><span>أوافق على شروط MADAR وسياسة الخصوصية</span></label>
+                <p id="signup-form-error" class="signup-form-error" role="alert" hidden></p>
+                <button class="signup-primary-button" type="submit">إرسال رمز التحقق <span>معاينة</span></button>
+                <div class="signup-divider"><span>أو إنشاء عبر</span></div>
+                <div class="signup-social-row">
+                    <button type="button" onclick="showToast('إنشاء الحساب عبر Google غير مفعّل؛ لم يحدث تسجيل دخول.')"><i class="fa-brands fa-google" aria-hidden="true"></i> Google <small>غير متاح</small></button>
+                    <button type="button" onclick="showToast('إنشاء الحساب عبر Facebook غير مفعّل؛ لم يحدث تسجيل دخول.')"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook <small>غير متاح</small></button>
+                </div>
+                <p class="signup-existing-account">لديك حساب؟ <button type="button" onclick="navigateTo('page-customer-login')">تسجيل دخول</button></p>
+            </form>
+            <section id="customer-otp-preview" class="signup-otp-view" hidden aria-labelledby="otp-title">
+                <div class="otp-message-icon"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i></div>
+                <h2 id="otp-title">رمز التحقق</h2>
+                <p class="otp-destination">أدخل رمز التحقق المكوّن من 4 أرقام.</p>
+                <div class="otp-digit-row" dir="ltr" aria-label="رمز التحقق من أربعة أرقام">
+                    <input class="signup-otp-digit" aria-label="الرقم الأول" inputmode="numeric" autocomplete="one-time-code" maxlength="1">
+                    <input class="signup-otp-digit" aria-label="الرقم الثاني" inputmode="numeric" maxlength="1">
+                    <input class="signup-otp-digit" aria-label="الرقم الثالث" inputmode="numeric" maxlength="1">
+                    <input class="signup-otp-digit" aria-label="الرقم الرابع" inputmode="numeric" maxlength="1">
+                </div>
+                <p class="otp-countdown" id="signup-otp-countdown">مؤقت المعاينة: 00:59</p>
+                <button class="otp-resend-link" id="signup-otp-resend" type="button" disabled onclick="resendCustomerOtpPreview()">إعادة إرسال الرمز — غير متاحة</button>
+                <button class="signup-primary-button otp-confirm-button" type="button" onclick="confirmCustomerOtpPreview()">تأكيد وإنشاء الحساب</button>
+                <button class="otp-change-phone" type="button" onclick="changeCustomerSignupPhone()">تغيير رقم الهاتف</button>
+                <p class="signup-otp-status" id="signup-otp-status" role="status" aria-live="polite" hidden></p>
+                <div class="otp-security-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> خطوة معاينة؛ لم يتم التحقق أو إنشاء الحساب.</div>
+            </section>
+        </main>
+    </div>
+
+    <!-- دخول المالك — واجهة معاينة فقط، بلا مصادقة أو بيانات أمنية حقيقية -->
+    <div id="page-owner-login" class="page owner-login-page">
+        <main class="owner-login-shell" dir="rtl">
+            <button class="owner-back" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة لاختيار نوع الحساب</button>
+            <header class="owner-brand">
+                <i class="fa-solid fa-crown" aria-hidden="true"></i>
+                <div class="owner-wordmark">MADAR</div>
+                <span class="owner-preview-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> دخول المالك — معاينة فقط</span>
+                <h1>دخول المالك</h1>
+                <p>هذه الصفحة خاصة بمالك MADAR فقط.</p>
+            </header>
+            <div class="owner-preview-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>واجهة توضيحية فقط؛ مصادقة المالك وSMS والبصمة وسجل الدخول والقفل الأمني غير مهيأة. لن تُرسل بيانات أو رموز ولن يتم تسجيل الدخول.</span></div>
+            <div class="owner-login-layout">
+                <form class="owner-auth-card" onsubmit="showOwnerLoginUnavailable(event)" autocomplete="off" novalidate>
+                    <div class="owner-form-field">
+                        <label for="owner-login-phone">رقم المالك</label>
+                        <div class="owner-input-wrap owner-phone-wrap"><i class="fa-regular fa-user" aria-hidden="true"></i><span class="owner-country-code" aria-label="رمز العراق">+964</span><input id="owner-login-phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="رقم الهاتف"></div>
+                    </div>
+                    <div class="owner-form-field">
+                        <label for="owner-login-password">كلمة سر المالك</label>
+                        <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-login-password" type="password" autocomplete="off" placeholder="أدخل كلمة السر"><button class="owner-password-toggle" type="button" onclick="toggleOwnerPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
+                    </div>
+                    <div class="owner-form-field">
+                        <label>رمز التحقق <small>أربع خانات — معاينة فقط</small></label>
+                        <div class="owner-otp-row" dir="ltr" aria-label="حقول رمز التحقق التوضيحية">
+                            <input class="owner-otp-digit" aria-label="الخانة الأولى" inputmode="numeric" maxlength="1" autocomplete="off">
+                            <input class="owner-otp-digit" aria-label="الخانة الثانية" inputmode="numeric" maxlength="1" autocomplete="off">
+                            <input class="owner-otp-digit" aria-label="الخانة الثالثة" inputmode="numeric" maxlength="1" autocomplete="off">
+                            <input class="owner-otp-digit" aria-label="الخانة الرابعة" inputmode="numeric" maxlength="1" autocomplete="off">
+                        </div>
+                        <p class="owner-otp-unavailable">لا يوجد رمز مرسل؛ إعادة الإرسال غير متاحة.</p>
+                    </div>
+                    <div class="owner-login-options">
+                        <label><input type="checkbox" disabled><span>تذكرني على هذا الجهاز — غير مفعّل</span></label>
+                        <button type="button" onclick="showToast('استعادة كلمة سر المالك غير مهيأة؛ لم يتم إرسال رسالة.')">نسيت كلمة السر؟</button>
+                    </div>
+                    <button class="owner-login-submit" type="submit">دخول لوحة المالك</button>
+                    <p id="owner-login-status" class="owner-login-status" role="status" aria-live="polite" hidden></p>
+                    <button class="owner-biometric-button" type="button" disabled aria-describedby="owner-biometric-note"><span>دخول بالبصمة</span><small>Face ID / بصمة — غير مفعّل</small><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></button>
+                    <p id="owner-biometric-note" class="owner-small-note">لم يتم إعداد تحقق حيوي على هذا الموقع.</p>
+                </form>
+                <aside class="owner-security-card">
+                    <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> حالة أمان الدخول</h2>
+                    <ul>
+                        <li><span>مصادقة المالك</span><b>غير مهيأة</b></li>
+                        <li><span>التحقق عبر SMS</span><b>غير متاح</b></li>
+                        <li><span>سجل محاولات الدخول</span><b>غير متاح</b></li>
+                        <li><span>القفل بعد المحاولات</span><b>غير مهيأ</b></li>
+                    </ul>
+                    <p>لا تعرض هذه المعاينة معلومات دخول أو نشاطًا أمنيًا حقيقيًا.</p>
+                </aside>
+            </div>
+            <footer class="owner-footer"><button type="button" onclick="navigateTo('page-role-selection')">العودة للرئيسية</button><span>•</span><span>MADAR — معاينة واجهة</span></footer>
         </main>
     </div>
 
@@ -1747,19 +1863,194 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         function toggleCustomerAuthMode() {
-            customerAuthMode = customerAuthMode === 'signin' ? 'signup' : 'signin';
-            const isSignup = customerAuthMode === 'signup';
-            document.getElementById('login-title').textContent = isSignup ? 'إنشاء حساب زبون' : 'تسجيل الدخول';
-            document.getElementById('customer-auth-submit').textContent = isSignup ? 'إرسال رمز التحقق' : 'تسجيل الدخول';
-            document.getElementById('customer-auth-prompt').textContent = isSignup ? 'لديك حساب بالفعل؟' : 'ليس لديك حساب؟';
-            document.getElementById('customer-auth-mode-toggle').textContent = isSignup ? 'سجّل الدخول' : 'أنشئ حسابًا جديدًا';
-            document.getElementById('customer-login-options').hidden = isSignup;
-            document.getElementById('customer-login-divider').hidden = isSignup;
-            document.getElementById('customer-login-social').hidden = isSignup;
-            document.getElementById('customer-otp-group').hidden = true;
-            pendingCustomerPhone = '';
-            setCustomerAuthStatus('');
+            openCustomerSignupPreview();
         }
+
+        let signupOtpTimer = null;
+        let signupOtpSeconds = 59;
+
+        function openCustomerSignupPreview() {
+            resetCustomerSignupPreview();
+            navigateTo('page-customer-signup');
+        }
+
+        function resetCustomerSignupPreview() {
+            const form = document.getElementById('customer-signup-form');
+            if (form) form.hidden = false;
+            const otp = document.getElementById('customer-otp-preview');
+            if (otp) otp.hidden = true;
+            const error = document.getElementById('signup-form-error');
+            if (error) { error.hidden = true; error.textContent = ''; }
+            const otpStatus = document.getElementById('signup-otp-status');
+            if (otpStatus) { otpStatus.hidden = true; otpStatus.textContent = ''; }
+            document.getElementById('signup-step-label').textContent = 'المرحلة 1 من 2';
+            document.getElementById('signup-title').textContent = 'إنشاء حساب زبون';
+            document.getElementById('signup-lead').textContent = 'انضم إلى MADAR واطلب بسهولة.';
+            if (signupOtpTimer) { clearInterval(signupOtpTimer); signupOtpTimer = null; }
+            signupOtpSeconds = 59;
+            document.getElementById('signup-otp-countdown').textContent = 'مؤقت المعاينة: 00:59';
+            document.getElementById('signup-otp-resend').disabled = true;
+            document.querySelectorAll('.signup-otp-digit').forEach(input => { input.value = ''; });
+        }
+
+        function updateSignupPasswordStrength() {
+            const input = document.getElementById('signup-password');
+            const label = document.getElementById('signup-strength-label');
+            const bars = document.querySelectorAll('.signup-strength-bars i');
+            if (!input || !label) return;
+            const value = input.value;
+            let score = 0;
+            if (value.length >= 8) score++;
+            if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
+            if (/\d/.test(value) || /[^A-Za-z0-9]/.test(value)) score++;
+            const labels = ['قوة كلمة السر', 'ضعيفة', 'متوسطة', 'قوية'];
+            label.textContent = labels[score];
+            bars.forEach((bar, index) => bar.classList.toggle('filled', index < score));
+        }
+
+        function toggleSignupPassword() {
+            const input = document.getElementById('signup-password');
+            const button = document.querySelector('.signup-password-toggle');
+            if (!input || !button) return;
+            const showing = input.type === 'password';
+            input.type = showing ? 'text' : 'password';
+            button.setAttribute('aria-label', showing ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+        }
+
+        function startCustomerSignupPreview(event) {
+            event.preventDefault();
+            const form = document.getElementById('customer-signup-form');
+            const error = document.getElementById('signup-form-error');
+            const required = [...form.querySelectorAll('[required]')];
+            const invalid = required.find(field => field.type === 'checkbox' ? !field.checked : !field.value.trim());
+            if (invalid) {
+                error.textContent = invalid.type === 'checkbox' ? 'وافق على الشروط للمتابعة في هذه المعاينة.' : 'أكمل الحقول المطلوبة أولاً.';
+                error.hidden = false;
+                invalid.focus();
+                return;
+            }
+            if (document.getElementById('signup-password').value.length < 8) {
+                error.textContent = 'كلمة السر يجب أن تتكون من 8 أحرف على الأقل.';
+                error.hidden = false;
+                document.getElementById('signup-password').focus();
+                return;
+            }
+            const phone = document.getElementById('signup-phone').value.replace(/\D/g, '');
+            if (phone.length < 9 || phone.length > 11) {
+                error.textContent = 'أدخل رقم هاتف عراقي صحيحًا بعد رمز +964.';
+                error.hidden = false;
+                document.getElementById('signup-phone').focus();
+                return;
+            }
+            error.hidden = true;
+            form.hidden = true;
+            document.getElementById('customer-otp-preview').hidden = false;
+            document.getElementById('signup-step-label').textContent = 'المرحلة 2 من 2';
+            document.getElementById('signup-title').textContent = 'تأكيد رقم الهاتف';
+            document.getElementById('signup-lead').textContent = 'خدمة الهاتف غير مفعّلة؛ لم يُرسل رمز SMS.';
+            startSignupOtpPreviewTimer();
+            const firstDigit = document.querySelector('.signup-otp-digit');
+            if (firstDigit) firstDigit.focus();
+        }
+
+        function startSignupOtpPreviewTimer() {
+            if (signupOtpTimer) clearInterval(signupOtpTimer);
+            signupOtpSeconds = 59;
+            const countdown = document.getElementById('signup-otp-countdown');
+            const resend = document.getElementById('signup-otp-resend');
+            resend.disabled = true;
+            const update = () => {
+                const minutes = String(Math.floor(signupOtpSeconds / 60)).padStart(2, '0');
+                const seconds = String(signupOtpSeconds % 60).padStart(2, '0');
+                countdown.textContent = `مؤقت المعاينة: ${minutes}:${seconds}`;
+                if (signupOtpSeconds <= 0) {
+                    clearInterval(signupOtpTimer);
+                    signupOtpTimer = null;
+                    resend.disabled = false;
+                    countdown.textContent = 'انتهى مؤقت المعاينة؛ إعادة الإرسال ما زالت غير متاحة.';
+                    return;
+                }
+                signupOtpSeconds--;
+            };
+            update();
+            signupOtpTimer = setInterval(update, 1000);
+        }
+
+        function resendCustomerOtpPreview() {
+            const status = document.getElementById('signup-otp-status');
+            status.textContent = 'إعادة إرسال SMS غير مفعّلة؛ لم يُرسل أي رمز.';
+            status.hidden = false;
+        }
+
+        function changeCustomerSignupPhone() {
+            if (signupOtpTimer) { clearInterval(signupOtpTimer); signupOtpTimer = null; }
+            document.getElementById('customer-otp-preview').hidden = true;
+            document.getElementById('customer-signup-form').hidden = false;
+            document.getElementById('signup-step-label').textContent = 'المرحلة 1 من 2';
+            document.getElementById('signup-title').textContent = 'إنشاء حساب زبون';
+            document.getElementById('signup-lead').textContent = 'انضم إلى MADAR واطلب بسهولة.';
+            const phone = document.getElementById('signup-phone');
+            phone.focus();
+        }
+
+        function confirmCustomerOtpPreview() {
+            const status = document.getElementById('signup-otp-status');
+            status.textContent = 'التحقق وإنشاء الحساب يتطلبان تفعيل خدمة الهاتف وSMS؛ لم يُنشأ حساب.';
+            status.hidden = false;
+        }
+
+        function showOwnerLoginUnavailable(event) {
+            event.preventDefault();
+            const status = document.getElementById('owner-login-status');
+            status.textContent = 'لم يتم تسجيل الدخول؛ خدمة مصادقة المالك ورمز SMS غير مهيأين. لم تُرسل أي بيانات أو رموز.';
+            status.hidden = false;
+        }
+
+        function toggleOwnerPassword() {
+            const input = document.getElementById('owner-login-password');
+            const button = document.querySelector('.owner-password-toggle');
+            if (!input || !button) return;
+            const showing = input.type === 'password';
+            input.type = showing ? 'text' : 'password';
+            button.setAttribute('aria-label', showing ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+        }
+
+        document.addEventListener('input', event => {
+            if (event.target && event.target.classList.contains('owner-otp-digit')) {
+                event.target.value = event.target.value.replace(/\D/g, '').slice(0, 1);
+                const digits = [...document.querySelectorAll('.owner-otp-digit')];
+                const index = digits.indexOf(event.target);
+                if (event.target.value && index < digits.length - 1) digits[index + 1].focus();
+            }
+            if (event.target && event.target.id === 'signup-password') updateSignupPasswordStrength();
+            if (event.target && event.target.classList.contains('signup-otp-digit')) {
+                event.target.value = event.target.value.replace(/\D/g, '').slice(0, 1);
+                const digits = [...document.querySelectorAll('.signup-otp-digit')];
+                const index = digits.indexOf(event.target);
+                if (event.target.value && index < digits.length - 1) digits[index + 1].focus();
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.target && event.target.classList.contains('owner-otp-digit')) {
+                const ownerDigits = [...document.querySelectorAll('.owner-otp-digit')];
+                const ownerIndex = ownerDigits.indexOf(event.target);
+                if (event.key === 'Backspace' && !event.target.value && ownerIndex > 0) ownerDigits[ownerIndex - 1].focus();
+                return;
+            }
+            if (!event.target || !event.target.classList.contains('signup-otp-digit')) return;
+            const digits = [...document.querySelectorAll('.signup-otp-digit')];
+            const index = digits.indexOf(event.target);
+            if (event.key === 'Backspace' && !event.target.value && index > 0) digits[index - 1].focus();
+        });
+        document.addEventListener('paste', event => {
+            if (!event.target || !event.target.classList.contains('signup-otp-digit')) return;
+            const value = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+            if (!value) return;
+            event.preventDefault();
+            document.querySelectorAll('.signup-otp-digit').forEach((input, index) => { input.value = value[index] || ''; });
+            const digits = document.querySelectorAll('.signup-otp-digit');
+            digits[Math.min(value.length, digits.length - 1)].focus();
+        });
 
         function getCustomerAuthError(error) {
             const message = String(error && error.message || '').toLowerCase();

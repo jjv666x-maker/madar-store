@@ -1335,6 +1335,12 @@
 .owner-login-submit { width:100%; min-height:54px; border:0; border-radius:12px; background:#f37000; color:#fff; font:inherit; font-size:18px; font-weight:900; cursor:pointer; }
 .owner-login-status { margin:11px 0 0; padding:9px 10px; border-radius:10px; background:#fff1e8; color:#844719; font-size:12px; font-weight:800; line-height:1.55; }
 .owner-login-status[hidden] { display:none!important; }
+.owner-recovery-panel { margin-top:12px; padding:14px; border:1px solid #dda44d; border-radius:14px; background:#fff8ed; }
+.owner-recovery-panel[hidden] { display:none!important; }
+.owner-recovery-panel h2 { margin:0 0 6px; color:#292018; font-size:18px; font-weight:900; }
+.owner-recovery-panel>p:not(.owner-login-status) { margin:0 0 12px; color:#6c573e; font-size:12px; font-weight:700; line-height:1.6; }
+.owner-recovery-cancel { width:100%; margin-top:9px; padding:10px; border:1px solid #d79539; border-radius:11px; background:#fff; color:#7d531e; font:inherit; font-weight:800; cursor:pointer; }
+.owner-login-submit:disabled,.owner-login-options button:disabled { cursor:wait; opacity:.65; }
 .owner-biometric-button { position:relative; width:100%; min-height:54px; margin-top:12px; padding:7px 40px 7px 8px; border:1.5px solid #d79539; border-radius:12px; background:#fff8ef; color:#777; font:inherit; font-weight:900; cursor:not-allowed; }
 .owner-biometric-button span,.owner-biometric-button small { display:block; }
 .owner-biometric-button small { font-size:10px; font-weight:700; }

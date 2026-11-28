@@ -1517,22 +1517,39 @@ input:checked + .slider:before { transform: translateX(20px); }
             <div class="owner-preview-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>يُتحقق من البريد وكلمة المرور ثم من صلاحية المالك على الخادم. بيانات لوحة الإدارة وإجراءاتها ما تزال تجريبية.</span></div>
             <div class="owner-login-layout">
                 <form class="owner-auth-card" onsubmit="loginOwner(event)" autocomplete="on">
-                    <div class="owner-form-field">
-                        <label for="owner-login-email">البريد الإلكتروني للمالك</label>
-                        <div class="owner-input-wrap"><i class="fa-regular fa-envelope" aria-hidden="true"></i><input id="owner-login-email" type="email" inputmode="email" autocomplete="username" required placeholder="أدخل البريد الإلكتروني"></div>
+                    <div id="owner-login-fields">
+                        <div class="owner-form-field">
+                            <label for="owner-login-email">البريد الإلكتروني للمالك</label>
+                            <div class="owner-input-wrap"><i class="fa-regular fa-envelope" aria-hidden="true"></i><input id="owner-login-email" type="email" inputmode="email" autocomplete="username" required placeholder="أدخل البريد الإلكتروني"></div>
+                        </div>
+                        <div class="owner-form-field">
+                            <label for="owner-login-password">كلمة سر المالك</label>
+                            <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-login-password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة السر"><button class="owner-password-toggle" type="button" onclick="toggleOwnerPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
+                        </div>
+                        <div class="owner-login-options">
+                            <span></span>
+                            <button id="owner-forgot-password" type="button" onclick="requestOwnerPasswordRecovery()">نسيت كلمة السر؟</button>
+                        </div>
+                        <button class="owner-login-submit" type="submit">دخول لوحة المالك</button>
+                        <p id="owner-login-status" class="owner-login-status" role="status" aria-live="polite" hidden></p>
+                        <button class="owner-prototype-link" type="button" onclick="navigateTo('page-owner-dashboard')"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> استعراض لوحة المالك التجريبية</button>
+                        <p class="owner-small-note">تسجيل الدخول لا يحوّل بيانات اللوحة التجريبية إلى بيانات متجر حقيقية.</p>
                     </div>
-                    <div class="owner-form-field">
-                        <label for="owner-login-password">كلمة سر المالك</label>
-                        <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-login-password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة السر"><button class="owner-password-toggle" type="button" onclick="toggleOwnerPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
-                    </div>
-                    <div class="owner-login-options">
-                        <span></span>
-                        <button type="button" onclick="showToast('استعادة كلمة سر المالك غير مهيأة؛ لم يتم إرسال رسالة.')">نسيت كلمة السر؟</button>
-                    </div>
-                    <button class="owner-login-submit" type="submit">دخول لوحة المالك</button>
-                    <p id="owner-login-status" class="owner-login-status" role="status" aria-live="polite" hidden></p>
-                    <button class="owner-prototype-link" type="button" onclick="navigateTo('page-owner-dashboard')"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> استعراض لوحة المالك التجريبية</button>
-                    <p class="owner-small-note">تسجيل الدخول لا يحوّل بيانات اللوحة التجريبية إلى بيانات متجر حقيقية.</p>
+                    <section id="owner-recovery-panel" class="owner-recovery-panel" aria-labelledby="owner-recovery-title" hidden>
+                        <h2 id="owner-recovery-title">تعيين كلمة مرور جديدة</h2>
+                        <p>تم التحقق من رابط الاستعادة وصلاحية المالك. اختر كلمة مرور جديدة.</p>
+                        <div class="owner-form-field">
+                            <label for="owner-new-password">كلمة المرور الجديدة</label>
+                            <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-new-password" type="password" autocomplete="new-password" placeholder="أدخل كلمة مرور جديدة"></div>
+                        </div>
+                        <div class="owner-form-field">
+                            <label for="owner-new-password-confirm">تأكيد كلمة المرور</label>
+                            <div class="owner-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="owner-new-password-confirm" type="password" autocomplete="new-password" placeholder="أعد إدخال كلمة المرور"></div>
+                        </div>
+                        <button id="owner-recovery-submit" class="owner-login-submit" type="submit">حفظ كلمة المرور الجديدة</button>
+                        <button class="owner-recovery-cancel" type="button" onclick="cancelOwnerPasswordRecovery()">العودة لتسجيل الدخول</button>
+                        <p id="owner-recovery-status" class="owner-login-status" role="status" aria-live="polite" hidden></p>
+                    </section>
                 </form>
                 <aside class="owner-security-card">
                     <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> حالة أمان الدخول</h2>
@@ -1834,11 +1851,30 @@ input:checked + .slider:before { transform: translateX(20px); }
         const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
+        let ownerRecoveryCallbackPending = Boolean(
+            new URLSearchParams(window.location.search).has('code') ||
+            new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery'
+        );
+        let ownerPasswordRecoveryMode = false;
+        let ownerRecoveryVerificationInProgress = false;
+
+        if (supabaseClient) {
+            supabaseClient.auth.onAuthStateChange((event, session) => {
+                if (event === 'PASSWORD_RECOVERY') {
+                    ownerRecoveryCallbackPending = false;
+                    window.setTimeout(() => verifyOwnerRecoverySession(session), 0);
+                }
+            });
+        }
 
         // ================= شاشة البداية ثم اختيار نوع الحساب =================
         function showRoleSelectionAfterIntro() {
             const splash = document.getElementById('splash-screen');
             if (splash) splash.classList.add('hidden');
+            if (ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) {
+                navigateTo('page-owner-login');
+                return;
+            }
             navigateTo('page-role-selection');
         }
 
@@ -1850,8 +1886,16 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         window.addEventListener('load', () => {
-            // اعرض المقدمة أولاً، ثم افتح اختيار نوع الحساب بدل الرئيسية.
+            // رابط الاستعادة يعود إلى الصفحة نفسها؛ لا تتجاوز شاشة الاستعادة باختيار نوع الحساب.
             window.setTimeout(showRoleSelectionAfterIntro, 2500);
+            if (ownerRecoveryCallbackPending) {
+                window.setTimeout(() => {
+                    if (!ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) return;
+                    ownerRecoveryCallbackPending = false;
+                    clearOwnerRecoveryUrl();
+                    setOwnerLoginStatus('تعذر استخدام رابط الاستعادة أو انتهت صلاحيته. اطلب رابطًا جديدًا.');
+                }, 20000);
+            }
         });
 
         // ================= إدارة السلة والمتغيرات =================
@@ -2093,8 +2137,190 @@ input:checked + .slider:before { transform: translateX(20px); }
             status.hidden = false;
         }
 
+        function setOwnerLoginStatus(message) {
+            const status = document.getElementById('owner-login-status');
+            status.textContent = message;
+            status.hidden = !message;
+        }
+
+        function setOwnerRecoveryStatus(message) {
+            const status = document.getElementById('owner-recovery-status');
+            status.textContent = message;
+            status.hidden = !message;
+        }
+
+        function clearOwnerRecoveryUrl() {
+            const cleanUrl = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+            ownerRecoveryCallbackPending = false;
+        }
+
+        async function requestOwnerPasswordRecovery() {
+            const emailInput = document.getElementById('owner-login-email');
+            const button = document.getElementById('owner-forgot-password');
+            const email = emailInput.value.trim();
+            setOwnerLoginStatus('');
+            if (!email) {
+                setOwnerLoginStatus('أدخل بريد المالك أولاً، ثم اطلب رابط الاستعادة.');
+                emailInput.focus();
+                return;
+            }
+            if (!emailInput.checkValidity()) {
+                setOwnerLoginStatus('تحقق من صحة البريد الإلكتروني.');
+                emailInput.focus();
+                return;
+            }
+            if (!supabaseClient) {
+                setOwnerLoginStatus('تعذر الاتصال بخدمة استعادة كلمة المرور؛ لم يُرسل طلب.');
+                return;
+            }
+
+            button.disabled = true;
+            document.getElementById('owner-login-password').value = '';
+            setOwnerLoginStatus('جارٍ طلب رابط استعادة كلمة المرور…');
+            try {
+                const redirectTo = window.location.origin + window.location.pathname;
+                const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+                if (error) {
+                    const text = String(error.message || '').toLowerCase();
+                    if (/redirect.*(not allowed|allowlist|whitelist|invalid)|url.*(not allowed|allowlist|whitelist)/.test(text)) {
+                        setOwnerLoginStatus('رابط العودة لهذا الموقع غير مسموح في إعدادات المصادقة؛ لم يُرسل طلب الاستعادة.');
+                    } else if (error.status === 429 || /rate limit|too many requests/.test(text)) {
+                        setOwnerLoginStatus('تم تجاوز حد طلبات الاستعادة؛ انتظر قبل المحاولة مجددًا.');
+                    } else {
+                        setOwnerLoginStatus('تعذر طلب رابط الاستعادة؛ لم يُرسل الطلب. حاول لاحقًا.');
+                    }
+                    return;
+                }
+                setOwnerLoginStatus('إذا كان هذا البريد مسجلاً، فسيصله رابط استعادة. افحص الوارد والرسائل غير المرغوب فيها.');
+            } catch (_) {
+                setOwnerLoginStatus('تعذر الاتصال بخدمة استعادة كلمة المرور؛ لم يُؤكد إرسال الطلب.');
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function verifyOwnerRecoverySession(session) {
+            if (ownerRecoveryVerificationInProgress) return;
+            ownerRecoveryVerificationInProgress = true;
+            ownerRecoveryCallbackPending = false;
+            navigateTo('page-owner-login');
+            const panel = document.getElementById('owner-recovery-panel');
+            const loginFields = document.getElementById('owner-login-fields');
+            const recoverySubmit = document.getElementById('owner-recovery-submit');
+            const newPassword = document.getElementById('owner-new-password');
+            const confirmPassword = document.getElementById('owner-new-password-confirm');
+            panel.hidden = false;
+            loginFields.hidden = true;
+            document.getElementById('owner-login-email').required = false;
+            document.getElementById('owner-login-password').required = false;
+            newPassword.required = false;
+            confirmPassword.required = false;
+            setOwnerRecoveryStatus('جارٍ التحقق من رابط الاستعادة وصلاحية المالك…');
+
+            let allowed = false;
+            try {
+                if (session && session.user && supabaseClient) {
+                    const { data, error } = await supabaseClient.rpc('madar_is_owner');
+                    allowed = !error && data === true;
+                }
+            } catch (_) {}
+
+            if (!allowed) {
+                let sessionClosed = false;
+                try {
+                    const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
+                    sessionClosed = !error;
+                } catch (_) {}
+                panel.hidden = true;
+                loginFields.hidden = false;
+                document.getElementById('owner-login-email').required = true;
+                document.getElementById('owner-login-password').required = true;
+                clearOwnerRecoveryUrl();
+                setOwnerLoginStatus(sessionClosed
+                    ? 'تعذر التحقق من رابط الاستعادة أو صلاحية المالك؛ لم يُسمح بتغيير كلمة المرور.'
+                    : 'تعذر التحقق وإغلاق جلسة الاستعادة؛ لم تُفتح اللوحة. أعد تحميل الصفحة.');
+                ownerPasswordRecoveryMode = false;
+                ownerRecoveryVerificationInProgress = false;
+                return;
+            }
+
+            ownerPasswordRecoveryMode = true;
+            recoverySubmit.disabled = false;
+            newPassword.required = true;
+            confirmPassword.required = true;
+            newPassword.focus();
+            setOwnerRecoveryStatus('تم التحقق من رابط الاستعادة وصلاحية المالك. اختر كلمة مرور جديدة.');
+            ownerRecoveryVerificationInProgress = false;
+        }
+
+        async function saveOwnerPasswordRecovery() {
+            const newPassword = document.getElementById('owner-new-password');
+            const confirmPassword = document.getElementById('owner-new-password-confirm');
+            const submit = document.getElementById('owner-recovery-submit');
+            const password = newPassword.value;
+            if (!password) {
+                setOwnerRecoveryStatus('أدخل كلمة المرور الجديدة.');
+                newPassword.focus();
+                return;
+            }
+            if (password !== confirmPassword.value) {
+                setOwnerRecoveryStatus('كلمتا المرور غير متطابقتين.');
+                confirmPassword.focus();
+                return;
+            }
+            if (!supabaseClient || !ownerPasswordRecoveryMode) {
+                setOwnerRecoveryStatus('جلسة الاستعادة غير صالحة؛ اطلب رابطًا جديدًا.');
+                return;
+            }
+
+            submit.disabled = true;
+            setOwnerRecoveryStatus('جارٍ تحديث كلمة المرور…');
+            try {
+                const { error } = await supabaseClient.auth.updateUser({ password });
+                if (error) {
+                    const text = String(error.message || '').toLowerCase();
+                    setOwnerRecoveryStatus(/password.*(short|length|characters)|weak password/.test(text)
+                        ? 'كلمة المرور لا تستوفي شروط الأمان؛ اختر كلمة أطول وأقوى.'
+                        : 'تعذر تحديث كلمة المرور؛ قد يكون رابط الاستعادة منتهيًا. اطلب رابطًا جديدًا.');
+                    return;
+                }
+
+                newPassword.value = '';
+                confirmPassword.value = '';
+                let sessionClosed = false;
+                try {
+                    const { error: signOutError } = await supabaseClient.auth.signOut({ scope: 'local' });
+                    sessionClosed = !signOutError;
+                } catch (_) {}
+                clearOwnerRecoveryUrl();
+                if (!sessionClosed) {
+                    submit.disabled = true;
+                    setOwnerRecoveryStatus('تغيرت كلمة المرور، لكن تعذر تأكيد إغلاق جلسة الاستعادة. أعد تحميل الصفحة قبل تسجيل الدخول.');
+                    return;
+                }
+                ownerPasswordRecoveryMode = false;
+                newPassword.required = false;
+                confirmPassword.required = false;
+                document.getElementById('owner-recovery-panel').hidden = true;
+                document.getElementById('owner-login-fields').hidden = false;
+                document.getElementById('owner-login-email').required = true;
+                document.getElementById('owner-login-password').required = true;
+                document.getElementById('owner-login-password').value = '';
+                setOwnerLoginStatus('تم تحديث كلمة المرور. أدخلها الآن لتسجيل الدخول.');
+            } catch (_) {
+                setOwnerRecoveryStatus('تعذر إكمال تحديث كلمة المرور؛ لم تُفتح لوحة المالك. حاول طلب رابط جديد.');
+            } finally {
+                submit.disabled = false;
+            }
+        }
+
         async function loginOwner(event) {
             event.preventDefault();
+            if (ownerPasswordRecoveryMode) {
+                await saveOwnerPasswordRecovery();
+                return;
+            }
             const status = document.getElementById('owner-login-status');
             const submit = document.querySelector('#page-owner-login .owner-login-submit');
             const email = document.getElementById('owner-login-email').value.trim();
@@ -2126,7 +2352,13 @@ input:checked + .slider:before { transform: translateX(20px); }
             try {
                 const { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({ email, password });
                 if (authError || !authData || !authData.user) {
-                    await rejectOwnerLogin('تعذر تسجيل الدخول بهذه البيانات.');
+                    const code = String(authError && (authError.code || authError.message) || '').toLowerCase();
+                    const message = /invalid_credentials|invalid login credentials/.test(code)
+                        ? 'البريد أو كلمة المرور غير صحيحة. إذا نسيت كلمة المرور، استخدم «نسيت كلمة السر؟».'
+                        : authError && (authError.status === 429 || /rate limit|too many requests/i.test(authError.message || ''))
+                            ? 'تم تجاوز حد محاولات الدخول؛ انتظر قليلًا قبل المحاولة مجددًا.'
+                            : 'تعذر تسجيل الدخول بهذه البيانات أو الاتصال؛ تحقق من البريد وكلمة المرور أو استخدم الاستعادة.';
+                    await rejectOwnerLogin(message);
                     return;
                 }
 
@@ -2143,6 +2375,36 @@ input:checked + .slider:before { transform: translateX(20px); }
             } finally {
                 submit.disabled = false;
             }
+        }
+
+        async function cancelOwnerPasswordRecovery() {
+            if (!ownerPasswordRecoveryMode) return;
+            try {
+                const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
+                if (error) {
+                    setOwnerRecoveryStatus('تعذر إغلاق جلسة الاستعادة؛ ابقَ في هذه الصفحة وأعد تحميلها قبل المتابعة.');
+                    return;
+                }
+            } catch (_) {
+                setOwnerRecoveryStatus('تعذر تأكيد إغلاق جلسة الاستعادة؛ ابقَ في هذه الصفحة وأعد تحميلها قبل المتابعة.');
+                return;
+            }
+            const panel = document.getElementById('owner-recovery-panel');
+            const fields = document.getElementById('owner-login-fields');
+            const newPassword = document.getElementById('owner-new-password');
+            const confirmPassword = document.getElementById('owner-new-password-confirm');
+            newPassword.value = '';
+            confirmPassword.value = '';
+            newPassword.required = false;
+            confirmPassword.required = false;
+            panel.hidden = true;
+            fields.hidden = false;
+            document.getElementById('owner-login-email').required = true;
+            document.getElementById('owner-login-password').required = true;
+            ownerPasswordRecoveryMode = false;
+            clearOwnerRecoveryUrl();
+            setOwnerRecoveryStatus('');
+            setOwnerLoginStatus('');
         }
 
         function selectOwnerPeriod(button) {

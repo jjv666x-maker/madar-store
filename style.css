@@ -1605,3 +1605,144 @@ body.owner-dashboard-mode { max-width:none; background:#e8edf8; box-shadow:none;
 body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hidden; }
 .owner-dashboard-page { width:100%; }
 .owner-dashboard-shell { width:min(100%,780px); margin:0 auto; }
+
+/* ================= MADAR owner demo: reports + notifications ================= */
+.owner-search-status { min-height:0; margin:5px 9px -3px; color:#fff3e7; font:700 11px 'Tajawal',sans-serif; text-align:right; }
+.owner-dashboard-search input { cursor:text; }
+.owner-notifications-back { display:flex; align-items:center; gap:8px; margin:12px 0 0 auto; padding:8px 12px; border:1px solid rgba(255,255,255,.45); border-radius:12px; background:rgba(255,255,255,.12); color:#fff; font:800 13px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-notifications-back[hidden] { display:none; }
+.owner-notifications-view { margin:0 0 18px; padding:14px; border:1px solid #fff; border-radius:22px; background:linear-gradient(145deg,#f5f7fc,#e7eaf2); box-shadow:0 5px 12px rgba(22,35,67,.14); }
+.owner-notifications-view[hidden],.owner-report-details[hidden] { display:none; }
+.owner-notifications-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 2px 13px; }
+.owner-notifications-heading h2 { margin:0; color:#111a34; font-size:24px; font-weight:900; }
+.owner-notifications-heading>span { color:#9a6128; font-size:11px; font-weight:800; }
+.owner-notification-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:14px; }
+.owner-notification-filters button { min-width:0; min-height:42px; padding:4px; border:1px solid #aeb2bb; border-radius:14px; background:#f7f8fb; color:#555b68; font:900 14px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-notification-filters button.active { border-color:#ef7916; background:#ef7916; color:#fff; box-shadow:0 4px 9px rgba(237,120,21,.25); }
+.owner-notification-list { display:grid; gap:10px; }
+.owner-notification-item { display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; gap:10px; min-width:0; padding:12px; border:1px solid #f1f1f4; border-radius:18px; background:#fff; box-shadow:0 4px 9px rgba(20,31,57,.13); }
+.owner-notification-item[hidden] { display:none; }
+.owner-notification-item>i { display:grid; width:40px; height:40px; place-items:center; border-radius:50%; background:#f07812; color:#fff; font-size:18px; }
+.owner-notification-item>div { min-width:0; }
+.owner-notification-item strong,.owner-notification-item span { display:block; }
+.owner-notification-item strong { color:#111a34; font-size:15px; font-weight:900; line-height:1.3; }
+.owner-notification-item span { margin-top:3px; color:#666b75; font-size:11px; line-height:1.45; }
+.owner-notification-item>button { min-height:39px; padding:5px 10px; border:1.5px solid #d88737; border-radius:10px; background:#fffaf5; color:#b45f19; font:900 12px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-notifications-empty { margin:10px 0 0; color:#727887; font-size:13px; text-align:center; }
+.owner-notifications-empty[hidden] { display:none; }
+.owner-report-preview { grid-template-columns:30px minmax(0,1fr) !important; }
+.owner-report-open { grid-column:1/-1 !important; justify-self:start !important; margin-top:5px; padding:6px 11px !important; border:1px solid #d7995c !important; border-radius:9px !important; background:#fffaf5 !important; color:#ac621e !important; font:900 12px 'Tajawal',sans-serif !important; cursor:pointer; }
+.owner-report-details { grid-column:1/-1; width:100%; margin-top:6px; padding:12px; border:1px solid #e5e8ef; border-radius:15px; background:#f8f9fc; }
+.owner-report-details-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid #e1e4ec; }
+.owner-report-details-title h3 { margin:0; color:#101a36; font-size:17px; font-weight:900; }
+.owner-report-details-title>span { color:#9b6029; font-size:10px; font-weight:800; }
+.owner-report-details dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0; }
+.owner-report-details dl>div { min-width:0; padding:8px; border-radius:10px; background:#fff; }
+.owner-report-details dt { color:#777d89; font-size:10px; font-weight:800; }
+.owner-report-details dd { margin:3px 0 0; color:#17213b; font-size:12px; font-weight:900; }
+.owner-report-details dd small { display:block; color:#9b744e; font-size:9px; font-weight:700; }
+.owner-report-message,.owner-report-attachments,.owner-report-actions { margin-top:8px; padding:9px; border:1px solid #eceef3; border-radius:11px; background:#fff; }
+.owner-report-message>strong,.owner-report-attachments>strong,.owner-report-actions>strong { display:block; color:#17213b; font-size:11px; font-weight:900; }
+.owner-report-message p { margin:4px 0 0; color:#5f6470; font-size:11px; line-height:1.55; }
+.owner-report-attachments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.owner-report-attachments>strong { grid-column:1/-1; }
+.owner-report-attachments>span { display:flex; align-items:center; gap:5px; min-width:0; padding:6px; border-radius:8px; background:#f6f7fa; color:#777; font-size:10px; line-height:1.3; }
+.owner-report-attachments>span i { color:#e9781a; }
+.owner-report-actions .owner-moderation-actions { margin-top:7px; }
+.owner-report-actions .owner-moderation-actions button { min-height:32px; padding:5px 8px; font-size:11px; }
+.owner-dashboard-lower-grid.owner-report-expanded { grid-template-columns:minmax(0,1fr); }
+.owner-dashboard-lower-grid.owner-report-expanded .owner-report-card { grid-column:1; }
+.owner-dashboard-lower-grid.owner-report-expanded .owner-orders-card { grid-column:1; }
+.owner-report-card article[hidden],.owner-orders-card article[hidden],.owner-stat-card[hidden],.owner-customers-strip[hidden],.owner-approval-card[hidden],.owner-approval-summary[hidden] { display:none !important; }
+@media(max-width:480px) {
+ .owner-notifications-view { padding:11px; }
+ .owner-notification-item { grid-template-columns:34px minmax(0,1fr); gap:8px; padding:10px; }
+ .owner-notification-item>i { width:34px; height:34px; font-size:15px; }
+ .owner-notification-item>button { grid-column:2; justify-self:start; min-height:34px; }
+ .owner-notification-item strong { font-size:13px; }
+ .owner-notification-item span { font-size:10px; }
+ .owner-report-details { padding:9px; }
+ .owner-report-details-title h3 { font-size:15px; }
+ .owner-report-details-title>span { font-size:9px; }
+}
+.owner-report-details-title { align-items:center; }
+.owner-report-details-title>div { display:flex; align-items:baseline; gap:8px; }
+.owner-report-demo-id { color:#9b6029; font-size:10px; font-weight:900; }
+.owner-report-back { padding:6px 9px; border:1px solid #d88337; border-radius:10px; background:#fff9f4; color:#9b4c1c; font:800 10px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-report-message>small,.owner-report-attachments>span small { display:block; margin-top:3px; color:#9b744e; font-size:9px; font-weight:700; }
+.owner-report-attachments>span { display:block; }
+.owner-report-attachments>span i { margin-left:4px; }
+@media(max-width:420px) { .owner-report-details-title { align-items:flex-start; flex-wrap:wrap; } .owner-report-details-title>div { flex-wrap:wrap; } .owner-report-back { margin-right:auto; } }
+
+/* تفاصيل طلب متجر المالك — محتوى وعناصر توضيحية غير تشغيلية */
+.owner-store-detail-trigger { grid-column:1/-1; justify-self:stretch; display:flex; align-items:center; justify-content:center; gap:8px; min-height:37px; border:1px solid #d88b49; border-radius:11px; background:#fffaf5; color:#a85c21; font:900 13px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-store-detail-trigger i { font-size:12px; }
+.owner-store-detail-panel { grid-column:1/-1; min-width:0; margin-top:3px; padding:14px; border:1px solid #e5e6eb; border-top:4px solid #ed791e; border-radius:20px; background:#fff; box-shadow:0 6px 14px rgba(18,32,64,.14); }
+.owner-store-detail-panel[hidden] { display:none !important; }
+.owner-store-detail-heading { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.owner-store-detail-heading h3 { margin:0; color:#111a34; font-size:21px; font-weight:900; }
+.owner-store-detail-heading>span,.owner-store-detail-panel small { color:#9a6b43; font-size:10px; font-weight:800; }
+.owner-store-detail-summary { padding:12px; border-radius:15px; background:linear-gradient(145deg,#f7f7f8,#f0f1f4); }
+.owner-store-detail-name { display:flex; align-items:center; gap:9px; margin-bottom:8px; color:#10254c; font-size:19px; font-weight:900; }
+.owner-store-detail-icon { display:grid; width:41px; height:41px; flex:0 0 auto; place-items:center; border-radius:50%; background:#ef7816; color:white; }
+.owner-store-detail-summary dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; margin:0; }
+.owner-store-detail-summary dl>div { display:flex; min-width:0; align-items:baseline; justify-content:space-between; gap:6px; padding:7px 0; border-bottom:1px solid #dedfe3; }
+.owner-store-detail-summary dt { flex:0 0 auto; color:#242735; font-size:12px; font-weight:900; }
+.owner-store-detail-summary dd { margin:0; color:#62646d; font-size:13px; font-weight:800; text-align:left; overflow-wrap:anywhere; }
+.owner-store-detail-summary dd small { display:block; }
+.owner-store-documents { margin-top:13px; }
+.owner-store-documents h4 { margin:0 0 7px; color:#141b30; font-size:18px; font-weight:900; }
+.owner-store-documents h4 small { margin-right:6px; }
+.owner-store-document-list { display:grid; gap:7px; }
+.owner-store-document-list>div { display:flex; min-height:44px; align-items:center; justify-content:space-between; gap:10px; padding:7px 11px; border:1px solid #d8d9de; border-radius:14px; background:#f9f9fa; }
+.owner-store-document-list>div>span { color:#171a25; font-size:14px; font-weight:900; }
+.owner-store-document-list i { margin-left:6px; color:#d97a20; }
+.owner-store-document-list button { min-width:55px; border:0; background:transparent; color:#c26e24; font:900 14px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-store-detail-meta { display:grid; grid-template-columns:1fr 1fr; margin-top:12px; border:1px solid #dedfe4; border-radius:14px; overflow:hidden; }
+.owner-store-detail-meta>div { display:flex; min-width:0; flex-direction:column; gap:4px; padding:10px; }
+.owner-store-detail-meta>div+div { border-right:1px solid #dedfe4; }
+.owner-store-detail-meta strong { color:#151a2b; font-size:14px; font-weight:900; }
+.owner-store-detail-meta strong i { margin-left:4px; color:#e77816; }
+.owner-store-detail-meta b { color:#c56b1f; font-size:17px; }
+.owner-store-detail-meta span,.owner-store-detail-meta small { color:#71737a; font-size:12px; font-weight:800; }
+.owner-store-reject-reason { display:grid; gap:6px; margin-top:13px; }
+.owner-store-reject-reason>span { color:#171a25; font-size:16px; font-weight:900; text-align:center; }
+.owner-store-reject-reason textarea { width:100%; min-height:58px; resize:vertical; padding:10px 12px; border:1px solid #bfc1c7; border-radius:12px; background:#fff; color:#202536; font:700 14px 'Tajawal',sans-serif; }
+.owner-store-review-actions { display:grid; grid-template-columns:1fr 1fr; direction:ltr; gap:9px; margin-top:12px; }
+.owner-store-review-actions button { direction:rtl; }
+.owner-store-review-actions button { min-height:48px; border:0; border-radius:13px; color:#fff; font:900 16px 'Tajawal',sans-serif; cursor:pointer; }
+.owner-store-accept { background:#16ad68; box-shadow:0 4px 9px rgba(22,173,104,.2); }
+.owner-store-reject { background:#ef7912; box-shadow:0 4px 9px rgba(239,121,18,.2); }
+.owner-store-review-actions button i { margin-left:5px; }
+@media(max-width:480px) {
+ .owner-store-detail-panel { padding:11px; }
+ .owner-store-detail-heading h3 { font-size:18px; }
+ .owner-store-detail-name { font-size:16px; }
+ .owner-store-detail-summary { padding:9px; }
+ .owner-store-detail-summary dl { grid-template-columns:1fr; gap:2px; }
+ .owner-store-detail-summary dl>div { padding:5px 0; }
+ .owner-store-detail-summary dt,.owner-store-detail-summary dd { font-size:12px; }
+ .owner-store-documents h4 { font-size:16px; }
+ .owner-store-document-list>div>span { font-size:12px; }
+ .owner-store-detail-meta>div { padding:8px 7px; }
+ .owner-store-detail-meta strong { font-size:12px; }
+ .owner-store-review-actions button { min-height:44px; font-size:14px; }
+}
+
+.owner-store-detail-heading>div { display:flex; align-items:center; gap:8px; }
+.owner-store-detail-back { display:flex; align-items:center; gap:5px; padding:6px 9px; border:1px solid #d88b49; border-radius:9px; background:#fff; color:#a85c21; font:800 11px 'Tajawal',sans-serif; cursor:pointer; }
+@media(max-width:480px) { .owner-store-detail-heading>div { align-items:flex-end; flex-direction:column; gap:4px; } .owner-store-detail-back { padding:4px 7px; font-size:10px; } }
+
+/* Notifications are a bell-opened screen, separate from the reports tab. */
+.owner-notification-screen .owner-dashboard-toolbar,
+.owner-notification-screen .owner-dashboard-search,
+.owner-notification-screen .owner-search-status,
+.owner-notification-screen .owner-dashboard-demo-banner { display:none !important; }
+.owner-notification-screen .owner-dashboard-header { min-height:0; padding-bottom:12px; }
+.owner-notification-screen .owner-dashboard-content { margin-top:0; padding-top:13px; }
+.owner-notification-screen .owner-notifications-view { margin:0; padding:13px; }
+.owner-notification-screen .owner-notifications-back { display:grid; width:44px; height:44px; flex:0 0 44px; place-items:center; margin:0; padding:0; border:0; border-radius:50%; background:#e8e9ec; color:#555a64; font-size:19px; }
+.owner-notification-screen .owner-notifications-pagebar { display:flex; min-height:70px; align-items:center; justify-content:space-between; gap:12px; margin:-3px -3px 18px; padding:10px 15px; border-radius:15px; background:#fff; box-shadow:0 5px 12px rgba(20,30,55,.14); }
+.owner-notification-screen .owner-notifications-pagebar h2 { margin:0; color:#121a34; font-size:25px; font-weight:900; }
+.owner-notification-screen .owner-notifications-demo-note { margin:0 2px 12px; color:#9a6128; font-size:11px; font-weight:800; }
+@media(max-width:480px) { .owner-notification-screen .owner-notifications-view { padding:10px; } .owner-notification-screen .owner-notifications-pagebar { min-height:62px; padding:8px 11px; } .owner-notification-screen .owner-notifications-pagebar h2 { font-size:22px; } }

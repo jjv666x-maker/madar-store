@@ -1568,13 +1568,32 @@ input:checked + .slider:before { transform: translateX(20px); }
                 <div class="owner-dashboard-status"><span>12:30</span><span aria-label="إشارة اتصال تجريبية"><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
                 <div class="owner-dashboard-toolbar">
                     <button class="owner-avatar" type="button" onclick="showToast('صورة رمزية للمعاينة فقط؛ لا توجد جلسة مالك.')" aria-label="حساب المالك التوضيحي"><i class="fa-solid fa-user"></i></button>
-                    <button class="owner-notification" type="button" onclick="showToast('لا توجد تنبيهات حقيقية في لوحة المعاينة.')" aria-label="تنبيهات تجريبية"><i class="fa-solid fa-bell"></i><span>3</span></button>
+                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="فتح التنبيهات التجريبية"><i class="fa-solid fa-bell"></i><span>3</span></button>
                     <div class="owner-dashboard-greeting"><h1>أهلاً بك، مالك MADAR</h1><p><i class="fa-solid fa-location-dot"></i> الموصل، العراق <small>نص تجريبي</small></p></div>
                 </div>
-                <label class="owner-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="بحث باسم التاجر أو رقم الطلب" aria-label="بحث تجريبي باسم التاجر أو رقم الطلب" readonly onclick="showToast('البحث توضيحي فقط؛ لا توجد سجلات أو نتائج فعلية.')"><button type="button" onclick="showToast('البحث غير متصل؛ لا توجد سجلات حقيقية.')" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
+                <label class="owner-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><input id="owner-dashboard-query" type="search" placeholder="بحث باسم التاجر أو رقم الطلب أو البلاغ" aria-label="بحث محلي في أمثلة لوحة المالك" oninput="filterOwnerDashboard(this.value)"><button type="button" onclick="filterOwnerDashboard(document.getElementById('owner-dashboard-query').value)" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
+                <div id="owner-search-status" class="owner-search-status" aria-live="polite"></div>
             </header>
             <div class="owner-dashboard-content">
                 <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>نموذج تجريبي — ليس لوحة فعلية</strong><span>الأرقام والطلبات والبلاغات أمثلة فقط؛ لا توجد مصادقة أو بيانات إدارية حقيقية، وكل الأزرار غير تشغيلية.</span></div></div>
+                <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
+                    <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
+                    <p class="owner-notifications-demo-note">تنبيهات تجريبية — بيانات وأزرار توضيحية فقط</p>
+                    <div class="owner-notification-filters" role="group" aria-label="تصفية التنبيهات">
+                        <button type="button" class="active" data-notification-filter="all" onclick="filterOwnerNotifications('all',this)">الكل</button>
+                        <button type="button" data-notification-filter="order" onclick="filterOwnerNotifications('order',this)">طلبات</button>
+                        <button type="button" data-notification-filter="merchant" onclick="filterOwnerNotifications('merchant',this)">تجار</button>
+                        <button type="button" data-notification-filter="report" onclick="filterOwnerNotifications('report',this)">بلاغات</button>
+                    </div>
+                    <div class="owner-notification-list" id="owner-notification-list">
+                        <article class="owner-notification-item" data-kind="merchant"><i class="fa-solid fa-circle-user"></i><div><strong>طلب تاجر جديد للموافقة</strong><span>متجر النور للعطور • منذ ساعتين — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('merchant')">عرض الطلب</button></article>
+                        <article class="owner-notification-item" data-kind="report"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>بلاغ جديد</strong><span>تأخر توصيل • البلاغ #B-102 — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('report')">عرض البلاغ</button></article>
+                        <article class="owner-notification-item" data-kind="order"><i class="fa-solid fa-bag-shopping"></i><div><strong>طلب جديد #12458</strong><span>50,000 د.ع • منذ 20 دقيقة — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('order')">عرض الطلب</button></article>
+                        <article class="owner-notification-item" data-kind="customer"><i class="fa-solid fa-users"></i><div><strong>زبون جديد</strong><span>سجل زبون تجريبي • الموصل — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('customer')">عرض الملخص</button></article>
+                    </div>
+                    <p class="owner-notifications-empty" id="owner-notifications-empty" hidden>لا توجد أمثلة ضمن هذا التصنيف.</p>
+                </section>
+                <div class="owner-dashboard-main-content" id="owner-dashboard-main-content">
                 <div class="owner-date-filters" role="group" aria-label="الفترة التجريبية">
                     <button type="button" class="active" onclick="selectOwnerPeriod(this)">اليوم</button><button type="button" onclick="selectOwnerPeriod(this)">الأسبوع</button><button type="button" onclick="selectOwnerPeriod(this)">الشهر</button><button type="button" onclick="selectOwnerPeriod(this)">الكل</button>
                 </div>
@@ -1586,7 +1605,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                         <article class="owner-stat-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-store"></i></span><div><h3>عدد التجار</h3><strong>32 تاجر</strong><small>مثال</small></div></article>
                         <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-solid fa-bag-shopping"></i></span><div><h3>عدد الطلبات</h3><strong>48 طلب</strong><small>مثال</small></div></article>
                     </div>
-                    <div class="owner-customers-strip"><i class="fa-solid fa-user-circle"></i><span><strong>عدد الزبائن</strong><small>1,240 زبون • 28 جديد اليوم — أمثلة</small></span></div>
+                    <div class="owner-customers-strip" id="owner-customers"><i class="fa-solid fa-user-circle"></i><span><strong>عدد الزبائن</strong><small>1,240 زبون • 28 جديد اليوم — أمثلة</small></span></div>
                 </section>
                 <section class="owner-weekly-card" aria-labelledby="owner-weekly-title">
                     <div class="owner-section-heading"><h2 id="owner-weekly-title">مبيعات الأسبوع</h2><i class="fa-solid fa-chart-column"></i></div>
@@ -1600,13 +1619,39 @@ input:checked + .slider:before { transform: translateX(20px); }
                     <article class="owner-approval-card">
                         <div class="owner-approval-accent"></div><div class="owner-approval-store-icon"><i class="fa-solid fa-flask"></i></div>
                         <div class="owner-approval-copy"><strong>متجر النور للعطور <small>مثال تجريبي</small></strong><span>طلب فتح متجر • بيانات توضيحية</span></div>
+                        <button type="button" class="owner-store-detail-trigger" aria-expanded="false" aria-controls="owner-store-details" onclick="openOwnerStoreDetails()">تفاصيل طلب المتجر <i class="fa-solid fa-arrow-left"></i></button>
                         <div class="owner-approval-actions"><button type="button" class="owner-reject-demo" onclick="showToast('زر توضيحي فقط؛ لم يُرفض أي طلب.')"><i class="fa-regular fa-circle-xmark"></i> رفض</button><button type="button" class="owner-accept-demo" onclick="showToast('زر توضيحي فقط؛ لم تتم الموافقة على أي متجر.')"><i class="fa-regular fa-circle-check"></i> قبول</button></div>
                     </article>
+                    <section class="owner-store-detail-panel" id="owner-store-details" aria-labelledby="owner-store-detail-title" hidden>
+                        <div class="owner-store-detail-heading"><h3 id="owner-store-detail-title">تفاصيل طلب المتجر</h3><div><span>تجريبي • لا ينفذ إجراءات</span><button type="button" class="owner-store-detail-back" onclick="closeOwnerStoreDetails()"><i class="fa-solid fa-arrow-right"></i> رجوع للمتاجر</button></div></div>
+                        <div class="owner-store-detail-summary">
+                            <div class="owner-store-detail-name"><span class="owner-store-detail-icon"><i class="fa-solid fa-store"></i></span><strong>متجر النور للعطور</strong></div>
+                            <dl><div><dt>صاحب المتجر</dt><dd>علي أحمد <small>اسم افتراضي</small></dd></div><div><dt>الهاتف</dt><dd>0770 ••• •••• <small>رقم مخفي للتوضيح</small></dd></div><div><dt>المدينة</dt><dd>الموصل</dd></div><div><dt>نوع المتجر</dt><dd>عطور</dd></div><div><dt>تاريخ التقديم</dt><dd>اليوم، 10:30 ص <small>وقت عينة</small></dd></div></dl>
+                        </div>
+                        <section class="owner-store-documents" aria-labelledby="owner-store-documents-title"><h4 id="owner-store-documents-title">المستندات <small>ملفات غير مرفقة — عرض توضيحي</small></h4><div class="owner-store-document-list">
+                            <div><span><i class="fa-regular fa-file-lines"></i> هوية التاجر</span><button type="button" onclick="showToast('لا توجد وثيقة فعلية؛ هذا زر للمعاينة فقط.')">عرض</button></div>
+                            <div><span><i class="fa-regular fa-file-lines"></i> واجهة المتجر</span><button type="button" onclick="showToast('لا توجد صورة فعلية؛ هذا زر للمعاينة فقط.')">عرض</button></div>
+                            <div><span><i class="fa-regular fa-file-lines"></i> إجازة المحل</span><button type="button" onclick="showToast('لا يوجد مستند فعلي؛ هذا زر للمعاينة فقط.')">عرض</button></div>
+                        </div></section>
+                        <div class="owner-store-detail-meta"><div><strong><i class="fa-solid fa-star"></i> تقييم متوقع</strong><b dir="ltr">4.7 / 5.0</b><small>تقييم أولي افتراضي بناءً على المستندات</small></div><div><strong><i class="fa-solid fa-location-dot"></i> العنوان</strong><span>حي النور - شارع الرئيسي</span><small>عنوان تجريبي</small></div></div>
+                        <label class="owner-store-reject-reason" for="owner-store-reject-reason"><span>رفض مع سبب</span><textarea id="owner-store-reject-reason" rows="2" placeholder="اكتب سبب الرفض — لا يُرسل أو يُحفظ"></textarea></label>
+                        <div class="owner-store-review-actions"><button type="button" class="owner-store-accept" onclick="showToast('معاينة فقط؛ لم تتم الموافقة على أي متجر.')"><i class="fa-regular fa-circle-check"></i> قبول المتجر</button><button type="button" class="owner-store-reject" onclick="showToast('معاينة فقط؛ لم يُرفض أي طلب ولم يُرسل السبب.')"><i class="fa-solid fa-xmark"></i> رفض مع سبب</button></div>
+                    </section>
                     <aside class="owner-approval-summary"><div class="owner-section-heading"><h3>طلبات تحتاج موافقة</h3><button type="button" onclick="showToast('عدد توضيحي فقط؛ لا توجد طلبات موافقة فعلية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><strong>1,240</strong><span>عدد الطلبات — قيمة عينة</span></aside>
                 </section>
                 <div class="owner-dashboard-lower-grid">
-                    <section class="owner-report-card" id="owner-reports" aria-labelledby="owner-reports-title"><div class="owner-section-heading"><h2 id="owner-reports-title">البلاغات</h2><button type="button" onclick="showToast('لا توجد بلاغات حقيقية؛ هذه بطاقة مثال.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>بلاغ زبون على تاجر</strong><p>تأخر في التوصيل • بلاغ تجريبي</p><small>لا يوجد بلاغ فعلي مسجل</small></div><div class="owner-moderation-actions"><button type="button" onclick="showToast('إجراء توضيحي فقط؛ لم يتم تحذير تاجر.')">تحذير</button><button type="button" onclick="showToast('إجراء توضيحي فقط؛ لم يتم إيقاف حساب.')">حظر مؤقت</button><button type="button" onclick="showToast('إجراء توضيحي فقط؛ لم يتم حظر أحد.')">حظر نهائي</button></div></article></section>
+                    <section class="owner-report-card" id="owner-reports" aria-labelledby="owner-reports-title"><div class="owner-section-heading"><h2 id="owner-reports-title">البلاغات</h2><button type="button" onclick="toggleOwnerReportDetails()">عرض التفاصيل <i class="fa-solid fa-arrow-left"></i></button></div><article class="owner-report-preview"><span class="owner-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>بلاغ تجريبي #B-102</strong><p>تأخر في التوصيل • متجر النور للعطور</p><small>نموذج توضيحي فقط — لا يوجد بلاغ فعلي</small></div><button class="owner-report-open" type="button" aria-expanded="false" aria-controls="owner-report-details" onclick="toggleOwnerReportDetails()">عرض البلاغ</button>
+                        <div id="owner-report-details" class="owner-report-details" hidden>
+                            <div class="owner-report-details-title"><div><h3>تفاصيل البلاغ</h3><span class="owner-report-demo-id">بلاغ تجريبي #B-102</span></div><button type="button" class="owner-report-back" onclick="closeOwnerReportDetails()"><i class="fa-solid fa-arrow-right"></i> العودة إلى البلاغات</button></div>
+                            <dl><div><dt>من</dt><dd>سارة محمد <small>اسم افتراضي — مثال فقط</small></dd></div><div><dt>على متجر</dt><dd>متجر النور للعطور <small>متجر تجريبي</small></dd></div><div><dt>نوع البلاغ</dt><dd>تأخر في التوصيل <small>بيانات عينة</small></dd></div><div><dt>التاريخ</dt><dd>اليوم 11:00 <small>وقت تجريبي</small></dd></div><div><dt>الطلب المرتبط</dt><dd>#12458 • 50,000 د.ع <small>رقم ومبلغ تجريبيان</small></dd></div></dl>
+                            <div class="owner-report-message"><strong>وصف الزبون — نص تجريبي</strong><p>«الطلب تأخر أكثر من ساعتين ولم يرد التاجر.»</p><small>محتوى افتراضي للمعاينة، وليس بلاغًا حقيقيًا.</small></div>
+                            <div class="owner-report-message"><strong>رد التاجر — نص تجريبي</strong><p>«كان هناك ضغط طلبات.»</p><small>رد افتراضي للمعاينة فقط.</small></div>
+                            <div class="owner-report-attachments"><strong>أدلة توضيحية — لا توجد ملفات فعلية</strong><span><i class="fa-regular fa-comments"></i> محادثة <small>نموذج فقط</small></span><span><i class="fa-regular fa-image"></i> صورة الطلب <small>نموذج فقط</small></span></div>
+                            <div class="owner-report-actions"><strong>إجراءات شكلية — لن تغيّر أي سجل</strong><div class="owner-moderation-actions"><button type="button" onclick="showToast('معاينة فقط؛ لم يُرسل تحذير ولم يتغير أي حساب.')">تحذير</button><button type="button" onclick="showToast('معاينة فقط؛ لم يُحظر أي حساب.')">حظر مؤقت 7 أيام</button><button type="button" onclick="showToast('معاينة فقط؛ لم يُحظر أي حساب.')">حظر نهائي</button><button type="button" onclick="showToast('معاينة فقط؛ لم يُغلق أي بلاغ.')">إغلاق البلاغ</button></div></div>
+                        </div>
+                    </article></section>
                     <section class="owner-orders-card" id="owner-orders" aria-labelledby="owner-orders-title"><div class="owner-section-heading"><h2 id="owner-orders-title">أحدث الطلبات</h2><button type="button" onclick="showToast('كل الطلبات الظاهرة أمثلة وليست سجلات حقيقية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-order-id">مثال • ID</span><strong>طلب #12458 — 50,000 د.ع</strong><p>متجر توضيحي • الموصل</p><span class="owner-order-status"><i class="fa-solid fa-truck-fast"></i> قيد التوصيل — مثال</span></article></section>
+                </div>
                 </div>
                 <footer class="owner-dashboard-footer"><button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-arrow-right-from-bracket"></i> رجوع لشاشة المالك</button><span>لوحة MADAR • نموذج تجريبي غير متصل</span></footer>
             </div>
@@ -2070,7 +2115,115 @@ input:checked + .slider:before { transform: translateX(20px); }
         function selectOwnerPeriod(button) {
             document.querySelectorAll('.owner-date-filters button').forEach(item => item.classList.remove('active'));
             button.classList.add('active');
-            showToast('تحديد شكلي للفترة؛ الأرقام المعروضة أمثلة ثابتة.');
+            showToast('تم تحديد الفترة للمعاينة؛ الأرقام والرسم بيانات عينة ثابتة وليست مبيعات فعلية.');
+        }
+
+        function filterOwnerDashboard(value) {
+            const query = String(value || '').trim().toLocaleLowerCase('ar');
+            const selectors = ['.owner-stat-card', '.owner-customers-strip', '.owner-approval-card', '.owner-approval-summary', '.owner-report-card article', '.owner-orders-card article'];
+            let visible = 0;
+            document.querySelectorAll(selectors.join(',')).forEach(card => {
+                const match = !query || card.textContent.toLocaleLowerCase('ar').includes(query);
+                card.hidden = !match;
+                if (match) visible++;
+            });
+            document.querySelectorAll('.owner-notification-item').forEach(item => {
+                const match = !query || item.textContent.toLocaleLowerCase('ar').includes(query);
+                item.hidden = !match;
+                if (match && document.getElementById('owner-notifications-view') && !document.getElementById('owner-notifications-view').hidden) visible++;
+            });
+            const status = document.getElementById('owner-search-status');
+            if (status) status.textContent = query ? (visible ? `نتائج ضمن بيانات المعاينة: ${visible}` : 'لا توجد مطابقة ضمن أمثلة المعاينة.') : '';
+        }
+
+        function openOwnerReportDetails() {
+            const details = document.getElementById('owner-report-details');
+            const button = document.querySelector('.owner-report-open');
+            if (!details) return;
+            details.hidden = false;
+            if (button) button.setAttribute('aria-expanded', 'true');
+            const lowerGrid = document.querySelector('.owner-dashboard-lower-grid');
+            if (lowerGrid) lowerGrid.classList.add('owner-report-expanded');
+            document.getElementById('owner-reports').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+
+        function openOwnerStoreDetails() {
+            const details = document.getElementById('owner-store-details');
+            const button = document.querySelector('.owner-store-detail-trigger');
+            if (!details) return;
+            details.hidden = false;
+            if (button) button.setAttribute('aria-expanded', 'true');
+            details.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+
+        function closeOwnerStoreDetails() {
+            const details = document.getElementById('owner-store-details');
+            const button = document.querySelector('.owner-store-detail-trigger');
+            if (!details) return;
+            details.hidden = true;
+            if (button) button.setAttribute('aria-expanded', 'false');
+            document.getElementById('owner-requests').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+
+        function toggleOwnerReportDetails() {
+            const details = document.getElementById('owner-report-details');
+            if (!details) return;
+            if (details.hidden) openOwnerReportDetails();
+            else closeOwnerReportDetails();
+        }
+
+        function closeOwnerReportDetails() {
+            const details = document.getElementById('owner-report-details');
+            const button = document.querySelector('.owner-report-open');
+            if (!details) return;
+            details.hidden = true;
+            if (button) button.setAttribute('aria-expanded', 'false');
+            const lowerGrid = document.querySelector('.owner-dashboard-lower-grid');
+            if (lowerGrid) lowerGrid.classList.remove('owner-report-expanded');
+            document.getElementById('owner-reports').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+
+        function openOwnerNotifications() {
+            document.getElementById('page-owner-dashboard').classList.add('owner-notification-screen');
+            document.getElementById('owner-dashboard-main-content').hidden = true;
+            document.getElementById('owner-notifications-view').hidden = false;
+            document.getElementById('owner-notifications-back').hidden = false;
+            document.getElementById('owner-dashboard-query').value = '';
+            document.getElementById('owner-search-status').textContent = '';
+            filterOwnerDashboard('');
+            document.querySelectorAll('.owner-notification-filters button').forEach(button => button.classList.toggle('active', button.dataset.notificationFilter === 'all'));
+            document.getElementById('owner-dashboard-top').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+
+        function closeOwnerNotifications() {
+            document.getElementById('owner-notifications-view').hidden = true;
+            document.getElementById('owner-dashboard-main-content').hidden = false;
+            document.getElementById('owner-notifications-back').hidden = true;
+            document.getElementById('page-owner-dashboard').classList.remove('owner-notification-screen');
+            document.getElementById('owner-dashboard-query').value = '';
+            document.getElementById('owner-search-status').textContent = '';
+            filterOwnerDashboard('');
+            document.getElementById('owner-dashboard-top').scrollIntoView({behavior:'smooth', block:'start'});
+        }
+
+        function filterOwnerNotifications(kind, button) {
+            document.querySelectorAll('.owner-notification-filters button').forEach(item => item.classList.remove('active'));
+            button.classList.add('active');
+            let shown = 0;
+            document.querySelectorAll('.owner-notification-item').forEach(item => {
+                const match = kind === 'all' || item.dataset.kind === kind;
+                item.hidden = !match;
+                if (match) shown++;
+            });
+            document.getElementById('owner-notifications-empty').hidden = shown !== 0;
+        }
+
+        function openOwnerNotificationTarget(kind) {
+            closeOwnerNotifications();
+            if (kind === 'report') openOwnerReportDetails();
+            else if (kind === 'order') document.getElementById('owner-orders').scrollIntoView({behavior:'smooth', block:'start'});
+            else if (kind === 'merchant') document.getElementById('owner-requests').scrollIntoView({behavior:'smooth', block:'start'});
+            else document.getElementById('owner-customers').scrollIntoView({behavior:'smooth', block:'center'});
         }
 
         function ownerDashboardNavigate(button) {

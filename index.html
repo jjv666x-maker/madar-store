@@ -3160,21 +3160,48 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         function canonicalTestItems(items) {
-            return items.map(item => ({ product_id: Number(item.product_id ?? item.productId), qty: Number(item.qty) }))
-                .sort((a, b) => a.product_id - b.product_id);
+            if (!Array.isArray(items)) return null;
+            const normalized = items.map(item => {
+                const rawId = item && (item.product_id ?? item.productId);
+                const rawQty = item && item.qty;
+                const productId = typeof rawId === 'number'
+                    ? rawId
+                    : typeof rawId === 'string' && rawId.trim() !== ''
+                        ? Number(rawId)
+                        : NaN;
+                const qty = typeof rawQty === 'number'
+                    ? rawQty
+                    : typeof rawQty === 'string' && rawQty.trim() !== ''
+                        ? Number(rawQty)
+                        : NaN;
+                if (!Number.isSafeInteger(productId) || productId < 1 || !Number.isSafeInteger(qty) || qty < 1) return null;
+                return { product_id: productId, qty };
+            });
+            if (normalized.some(item => !item)) return null;
+            return normalized.sort((a, b) => a.product_id - b.product_id);
         }
 
         function restorePendingTestCart() {
             const pending = getPendingTestRequest();
             if (!pending) return;
             const items = canonicalTestItems(pending.items);
+            if (!items) {
+                showToast('تعذر استعادة طلب الاختبار القديم؛ بقي محفوظًا ولم يُرسل.');
+                return;
+            }
             const restored = items.map(item => {
-                const product = productsData.find(candidate => candidate.id === item.product_id);
-                return product && Number.isInteger(item.qty) && item.qty > 0
+                const product = productsData.find(candidate => {
+                    const candidateId = typeof candidate.id === 'number' ? candidate.id : Number(candidate.id);
+                    return Number.isSafeInteger(candidateId) && candidateId === item.product_id;
+                });
+                return product
                     ? { productId: product.id, name: product.name, price: product.price, qty: item.qty }
                     : null;
             });
-            if (restored.some(item => !item)) return;
+            if (restored.some(item => !item)) {
+                showToast('تعذر مطابقة سلة الاختبار القديمة مع المنتجات الحالية؛ بقي الطلب المحفوظ دون إرسال.');
+                return;
+            }
             cart = restored;
             saveCartLocally();
             renderCart();
@@ -3253,11 +3280,16 @@ input:checked + .slider:before { transform: translateX(20px); }
                 return;
             }
             const requestedItems = canonicalTestItems(cart.map(item => ({ product_id: item.productId, qty: item.qty })));
+            if (!requestedItems) {
+                showToast('هذا الزر يحفظ طلب اختبار فقط، ومعرّفات منتجات المتجر الحقيقية لا يدعمها مسار الاختبار الحالي.');
+                return;
+            }
             let requestId;
             try {
                 const pending = getPendingTestRequest();
                 if (pending) {
-                    if (JSON.stringify(canonicalTestItems(pending.items)) !== JSON.stringify(requestedItems)) {
+                    const pendingItems = canonicalTestItems(pending.items);
+                    if (!pendingItems || JSON.stringify(pendingItems) !== JSON.stringify(requestedItems)) {
                         showToast('هناك محاولة سابقة غير محسومة؛ أعد إرسال السلة المستعادة نفسها.');
                         return;
                     }

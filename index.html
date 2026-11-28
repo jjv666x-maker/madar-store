@@ -47,6 +47,10 @@ body {
     display: block;
     animation: slideUp 0.4s ease-out forwards;
 }
+/* اختصار الحركة عند التنقل من الشريط السفلي حتى تظهر الصفحة فورًا. */
+.page.bottom-nav-enter.active {
+    animation: none !important;
+}
 @keyframes slideUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -1962,24 +1966,24 @@ input:checked + .slider:before { transform: translateX(20px); }
     </div>
 
     <nav class="bottom-nav" id="bottomNav">
-        <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('page-home'); setActiveNav(this);">
+        <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('page-home', true); setActiveNav(this);">
             <i class="fa-solid fa-house"></i>
             <span>الرئيسية</span>
         </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-stores'); setActiveNav(this);">
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-stores', true); setActiveNav(this);">
             <i class="fa-solid fa-store"></i>
             <span>المتاجر</span>
         </a>
-        <a href="javascript:void(0)" class="nav-item add-btn" onclick="navigateTo('page-cart')">
+        <a href="javascript:void(0)" class="nav-item add-btn" onclick="navigateTo('page-cart', true)">
             <div class="plus-circle">
                 <i class="fa-solid fa-cart-shopping"></i>
             </div>
         </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-tracking'); setActiveNav(this);">
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-tracking', true); setActiveNav(this);">
             <i class="fa-solid fa-truck-fast"></i>
             <span>الطلبات</span>
         </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account'); setActiveNav(this);">
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account', true); setActiveNav(this);">
             <i class="fa-solid fa-user"></i>
             <span>حسابي</span>
         </a>
@@ -3085,14 +3089,15 @@ input:checked + .slider:before { transform: translateX(20px); }
             });
         }
 
-        function navigateTo(pageId) {
+        function navigateTo(pageId, fromBottomNav = false) {
             document.body.classList.toggle('owner-dashboard-mode', pageId === 'page-owner-dashboard');
             document.querySelectorAll('.page').forEach(page => {
-                page.classList.remove('active');
+                page.classList.remove('active', 'bottom-nav-enter');
             });
             
             const targetPage = document.getElementById(pageId);
             if (targetPage) {
+                if (fromBottomNav) targetPage.classList.add('bottom-nav-enter');
                 targetPage.classList.add('active');
                 window.scrollTo(0, 0);
             }
@@ -3123,7 +3128,9 @@ input:checked + .slider:before { transform: translateX(20px); }
 
         // تفعيل شكل زر التنقل السفلي
         function setActiveNav(element) {
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const bottomNav = document.getElementById('bottomNav');
+            if (!bottomNav || !bottomNav.contains(element)) return;
+            bottomNav.querySelectorAll('.nav-item.active').forEach(item => item.classList.remove('active'));
             element.classList.add('active');
         }
 

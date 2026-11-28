@@ -1595,6 +1595,48 @@ input:checked + .slider:before { transform: translateX(20px); }
                     <p id="owner-product-status" class="owner-product-status" role="status" aria-live="polite"></p>
                     <div id="owner-products-list" class="owner-products-list"></div>
                 </section>
+                <section id="owner-merchants-module" class="owner-merchants-module" dir="rtl" hidden aria-labelledby="owner-merchants-title">
+                    <header class="merchant-admin-heading">
+                        <button type="button" class="merchant-admin-back" onclick="closeOwnerMerchants()" aria-label="العودة للوحة المالك"><i class="fa-solid fa-arrow-right"></i></button>
+                        <div><h2 id="owner-merchants-title">إدارة التجار</h2><p>البيانات المحفوظة في قاعدة MADAR</p></div>
+                        <button type="button" class="merchant-admin-refresh" onclick="loadOwnerMerchants()" aria-label="تحديث البيانات"><i class="fa-solid fa-rotate"></i></button>
+                    </header>
+                    <div id="merchant-admin-status" class="merchant-admin-status" role="status" aria-live="polite"></div>
+                    <div class="merchant-admin-tabs" role="tablist" aria-label="أقسام إدارة التجار">
+                        <button type="button" class="active" role="tab" aria-selected="true" data-merchant-tab="overview" onclick="showMerchantTab('overview',this)">نظرة عامة</button>
+                        <button type="button" role="tab" aria-selected="false" data-merchant-tab="merchants" onclick="showMerchantTab('merchants',this)">التجار</button>
+                        <button type="button" role="tab" aria-selected="false" data-merchant-tab="applications" onclick="showMerchantTab('applications',this)">طلبات الانضمام</button>
+                        <button type="button" role="tab" aria-selected="false" data-merchant-tab="products" onclick="showMerchantTab('products',this)">المنتجات</button>
+                        <button type="button" role="tab" aria-selected="false" data-merchant-tab="settlements" onclick="showMerchantTab('settlements',this)">المستحقات</button>
+                    </div>
+                    <div class="merchant-admin-panels">
+                        <section class="merchant-admin-panel active" data-merchant-panel="overview" role="tabpanel">
+                            <div id="merchant-admin-metrics" class="merchant-admin-metrics"></div>
+                            <section class="merchant-admin-card"><div class="merchant-admin-card-heading"><h3>نمو التجار والمبيعات</h3><span>من سجلات التسويات المحفوظة</span></div><div id="merchant-admin-chart" class="merchant-admin-chart"></div></section>
+                            <section class="merchant-admin-card"><div class="merchant-admin-card-heading"><h3>الاختصارات</h3></div><div class="merchant-admin-shortcuts"><button type="button" onclick="showMerchantTab('applications')"><i class="fa-solid fa-clipboard-check"></i> طلبات الانضمام</button><button type="button" onclick="showMerchantTab('merchants')"><i class="fa-solid fa-store"></i> جميع التجار</button><button type="button" onclick="showMerchantTab('products')"><i class="fa-solid fa-cube"></i> مراجعة المنتجات</button><button type="button" onclick="showMerchantTab('settlements')"><i class="fa-solid fa-wallet"></i> المستحقات والتسويات</button></div></section>
+                            <section class="merchant-admin-card"><div class="merchant-admin-card-heading"><h3>أحدث النشاطات</h3><span>إجراءات مسجلة في قاعدة البيانات</span></div><div id="merchant-admin-activity" class="merchant-admin-empty">لا توجد نشاطات محفوظة بعد.</div></section>
+                        </section>
+                        <section class="merchant-admin-panel" data-merchant-panel="merchants" role="tabpanel" hidden>
+                            <div class="merchant-admin-toolbar"><label class="merchant-admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="merchant-admin-search" type="search" placeholder="ابحث باسم المتجر أو المالك" oninput="renderMerchantRows()"></label><select id="merchant-admin-filter" aria-label="تصفية حالة التاجر" onchange="renderMerchantRows()"><option value="all">كل الحالات</option><option value="active">نشط</option><option value="paused">موقوف مؤقتًا</option><option value="suspended">معلّق</option><option value="closed">مغلق</option></select></div>
+                            <div id="merchant-admin-list" class="merchant-admin-list"></div>
+                        </section>
+                        <section class="merchant-admin-panel" data-merchant-panel="applications" role="tabpanel" hidden>
+                            <div class="merchant-admin-toolbar"><label class="merchant-admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="merchant-app-search" type="search" placeholder="ابحث بطلب الانضمام" oninput="renderMerchantApplications()"></label><select id="merchant-app-filter" aria-label="تصفية حالة الطلب" onchange="renderMerchantApplications()"><option value="all">كل الطلبات</option><option value="pending">بانتظار المراجعة</option><option value="needs_info">معلومات مطلوبة</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option></select></div>
+                            <div id="merchant-app-list" class="merchant-admin-list"></div>
+                        </section>
+                        <section class="merchant-admin-panel" data-merchant-panel="products" role="tabpanel" hidden>
+                            <div class="merchant-admin-toolbar"><label class="merchant-admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="merchant-product-search" type="search" placeholder="ابحث عن منتج أو متجر" oninput="renderMerchantProducts()"></label><select id="merchant-product-filter" aria-label="تصفية حالة المنتج" onchange="renderMerchantProducts()"><option value="all">كل الحالات</option><option value="pending">بانتظار المراجعة</option><option value="approved">مقبول</option><option value="rejected">مرفوض</option><option value="changes_requested">تعديل مطلوب</option></select></div>
+                            <div id="merchant-product-list" class="merchant-admin-list"></div>
+                        </section>
+                        <section class="merchant-admin-panel" data-merchant-panel="settlements" role="tabpanel" hidden>
+                            <div id="merchant-settlement-metrics" class="merchant-admin-metrics"></div>
+                            <div class="merchant-admin-toolbar"><select id="merchant-settlement-range" aria-label="فترة التسويات" onchange="renderMerchantSettlements()"><option value="30">آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option><option value="365">آخر 12 شهرًا</option><option value="all">كل الفترات</option></select><button type="button" class="merchant-admin-outline" onclick="exportMerchantSettlements()"><i class="fa-solid fa-download"></i> تصدير التقرير</button></div>
+                            <div id="merchant-settlement-list" class="merchant-admin-list"></div>
+                            <p class="merchant-admin-finance-note">عرض للقراءة فقط. لا تنفذ هذه الشاشة أي دفعة أو تحويل.</p>
+                        </section>
+                    </div>
+                    <dialog id="merchant-admin-detail" class="merchant-admin-dialog"><div id="merchant-admin-detail-body"></div><button type="button" class="merchant-admin-outline" onclick="document.getElementById('merchant-admin-detail').close()">إغلاق</button></dialog>
+                </section>
                 <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
                     <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
                     <p class="owner-notifications-demo-note">تنبيهات تجريبية — بيانات وأزرار توضيحية فقط</p>
@@ -1676,7 +1718,7 @@ input:checked + .slider:before { transform: translateX(20px); }
             </div>
             <nav class="owner-dashboard-nav" aria-label="تنقل لوحة المالك التجريبية">
                 <button type="button" class="active" data-owner-section="owner-dashboard-top" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
-                <button type="button" data-owner-section="owner-requests" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-store"></i><span>التجار</span></button>
+                <button type="button" data-owner-section="owner-requests" onclick="openOwnerMerchants()"><i class="fa-solid fa-store"></i><span>التجار</span></button>
                 <button type="button" data-owner-section="owner-orders" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
                 <button type="button" data-owner-section="owner-reports" onclick="ownerDashboardNavigate(this)" aria-label="البلاغات، عدد تجريبي"><i class="fa-solid fa-circle-info"></i><span>البلاغات</span><b>2</b></button>
                 <button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-circle-user"></i><span>حسابي</span></button>
@@ -2159,6 +2201,8 @@ input:checked + .slider:before { transform: translateX(20px); }
         async function loadOwnerProductsPanel() {
             const panel = document.getElementById('owner-product-management');
             if (!panel) return;
+            const merchantModule = document.getElementById('owner-merchants-module');
+            if (merchantModule && !merchantModule.hidden) { panel.hidden = true; return; }
             if (!await verifyOwnerForProductAccess()) {
                 panel.hidden = true;
                 return;
@@ -2767,6 +2811,7 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         function ownerDashboardNavigate(button) {
+            if (document.getElementById('owner-merchants-module')?.hidden === false && typeof closeOwnerMerchants === 'function') closeOwnerMerchants();
             const target = document.getElementById(button.dataset.ownerSection);
             if (!target) return;
             document.querySelectorAll('.owner-dashboard-nav button').forEach(item => item.classList.remove('active'));
@@ -3381,5 +3426,6 @@ document.addEventListener('click', function(event) {
   }
 });
 </script>
+    <script src="./merchant-admin.js?v=20261128-merchant-admin-1" defer></script>
 </body>
 </html>

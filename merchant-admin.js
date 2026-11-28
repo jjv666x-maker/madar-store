@@ -5,7 +5,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const iqd = value => `${Number(value || 0).toLocaleString('en-US')} د.ع`;
   const labels = {active:'نشط',paused:'موقوف مؤقتًا',suspended:'معلّق',closed:'مغلق',pending:'بانتظار المراجعة',needs_info:'معلومات مطلوبة',approved:'مقبول',rejected:'مرفوض',changes_requested:'تعديل مطلوب',held:'معلّق',paid:'مدفوع'};
-  const state = {merchants:[], applications:[], products:[], settlements:[], activity:[], activeTab:'overview', loading:false};
+  const state = {merchants:[], applications:[], products:[], settlements:[], activity:[], activeTab:'overview', selectedMerchantId:null, dataAvailable:false, loading:false};
 
   function statusText(s) { return labels[s] || s || '—'; }
   function setStatus(message, error=false) {
@@ -50,14 +50,18 @@
     window.scrollTo(0,0);
   };
   window.showMerchantTab = function(tab,button) {
-    if (!['overview','merchants','applications','products','settlements'].includes(tab)) return;
+    if (!['overview','merchants','applications','profile','products','settlements'].includes(tab)) return;
     state.activeTab=tab;
+    if (button && tab!=='profile') state.selectedMerchantId=null;
     document.querySelectorAll('.merchant-admin-tabs [role=tab]').forEach(b=>{
       const active=b.dataset.merchantTab===tab; b.classList.toggle('active',active); b.setAttribute('aria-selected',String(active));
     });
     document.querySelectorAll('.merchant-admin-panel').forEach(p=>{
       const active=p.dataset.merchantPanel===tab; p.classList.toggle('active',active); p.hidden=!active;
     });
+    if (tab==='profile') renderMerchantProfile(state.selectedMerchantId);
+    if (tab==='products') renderMerchantProducts();
+    if (tab==='settlements') renderMerchantSettlements();
     if (button) button.blur();
   };
   async function readAllRows(table, orderColumn) {
@@ -81,10 +85,10 @@
         readAllRows('madar_merchant_settlements','period_end'),
         readAllRows('madar_merchant_activity','occurred_at')
       ]);
-      state.merchants=merchants; state.applications=applications; state.products=products; state.settlements=settlements; state.activity=activity.slice(0,12);
+      state.merchants=merchants; state.applications=applications; state.products=products; state.settlements=settlements; state.activity=activity.slice(0,12); state.dataAvailable=true;
       setStatus(''); renderAll();
     } catch (e) {
-      state.merchants=[]; state.applications=[]; state.products=[]; state.settlements=[]; state.activity=[];
+      state.merchants=[]; state.applications=[]; state.products=[]; state.settlements=[]; state.activity=[]; state.dataAvailable=false;
       renderAll();
       setStatus(e?.message==='owner'?'تعذر إثبات صلاحية المالك؛ لم تُعرض بيانات التجار.':'تعذر تحميل بيانات قسم التجار. تحقق من تطبيق مخطط madar_merchant_management وسياسات قاعدة MADAR.',true);
     } finally { state.loading=false; }
@@ -92,6 +96,7 @@
   function renderAll(){renderMetrics();renderChart();renderActivity();renderMerchantRows();renderMerchantApplications();renderMerchantProducts();renderMerchantSettlements();}
   function metric(icon,title,value,tint='blue',note='') {return `<article class="merchant-admin-metric ${tint}"><span class="merchant-admin-metric-icon"><i class="fa-solid ${icon}"></i></span><div><b>${esc(title)}</b><strong>${esc(value)}</strong>${note?`<small>${esc(note)}</small>`:''}</div></article>`;}
   function renderMetrics(){
+    if(!state.dataAvailable){const unknown=[metric('fa-store','إجمالي التجار','—','blue'),metric('fa-circle-check','تجار نشطون','—','green'),metric('fa-clock','طلبات معلّقة','—','orange'),metric('fa-wallet','مستحقات معلّقة','—','peach')];$('merchant-admin-metrics').innerHTML=unknown.join('');$('merchant-settlement-metrics').innerHTML=[metric('fa-arrow-trend-up','إجمالي المبيعات المسجلة','—','peach'),metric('fa-percent','عمولة المنصة المسجلة','—','blue'),metric('fa-clock','مستحقات معلّقة','—','orange'),metric('fa-circle-check','مدفوعات مسجّلة','—','green')].join('');return;}
     const merchants=state.merchants, apps=state.applications, settlements=state.settlements;
     const pending=apps.filter(x=>x.status==='pending').length, active=merchants.filter(x=>x.status==='active').length;
     const held=settlements.filter(x=>x.status==='held'||x.status==='pending').reduce((n,x)=>n+Number(x.amount_due_iqd||0),0);
@@ -106,48 +111,51 @@
     state.settlements.forEach(x=>{const d=new Date(`${x.period_end}T00:00:00Z`);if(!Number.isFinite(d.getTime()))return;const key=d.toISOString().slice(0,7);bucket(key).sales+=Number(x.sales_iqd||0);});
     state.merchants.forEach(x=>{const d=new Date(x.created_at);if(!Number.isFinite(d.getTime()))return;const key=d.toISOString().slice(0,7);bucket(key).merchants+=1;});
     const rows=[...byMonth.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-6);
-    if(!rows.length){box.innerHTML='<div class="merchant-admin-empty">لا توجد بيانات محفوظة لعرض نمو التجار والمبيعات بعد.</div>';return;}
+    if(!rows.length){box.innerHTML=`<div class="merchant-admin-empty">${state.dataAvailable?'لا توجد بيانات محفوظة لعرض نمو التجار والمبيعات بعد.':'تعذر تحميل بيانات الرسم البياني الآن.'}</div>`;return;}
     const maxSales=Math.max(1,...rows.map(([,v])=>v.sales)),maxMerchants=Math.max(1,...rows.map(([,v])=>v.merchants));
     box.innerHTML=`<div class="merchant-admin-bars">${rows.map(([month,v])=>`<div class="merchant-admin-bar-item" title="${esc(month)} · ${esc(iqd(v.sales))} · ${esc(v.merchants)} تاجر جديد"><div class="merchant-admin-bar-pair"><i class="merchant-sales-bar" style="--bar-height:${Math.max(5,Math.round(v.sales/maxSales*100))}%"></i><i class="merchant-count-bar" style="--bar-height:${Math.max(5,Math.round(v.merchants/maxMerchants*100))}%"></i></div><span>${esc(month)}</span></div>`).join('')}</div><div class="merchant-admin-chart-legend"><span><i class="merchant-sales-dot"></i>المبيعات المسجلة</span><span><i class="merchant-count-dot"></i>تجار جدد</span></div><small class="merchant-admin-chart-caption">المبيعات من فترات التسوية فقط؛ الارتفاع النسبي لكل لون مستقل.</small>`;
   }
-  function renderActivity(){const el=$('merchant-admin-activity');el.innerHTML=state.activity.length?state.activity.map(x=>`<article class="merchant-admin-activity-row"><i class="fa-solid fa-clock-rotate-left"></i><span>${esc(x.entity_type==='merchant'?'تاجر':x.entity_type==='application'?'طلب انضمام':'منتج')} · ${esc(statusText(x.new_status||x.previous_status))}</span><time>${esc(new Date(x.occurred_at).toLocaleString('ar-IQ'))}</time></article>`).join(''):'<div class="merchant-admin-empty">لا توجد نشاطات محفوظة بعد.</div>';}
+  function renderActivity(){const el=$('merchant-admin-activity');el.innerHTML=state.activity.length?state.activity.map(x=>`<article class="merchant-admin-activity-row"><i class="fa-solid fa-clock-rotate-left"></i><span>${esc(x.entity_type==='merchant'?'تاجر':x.entity_type==='application'?'طلب انضمام':'منتج')} · ${esc(statusText(x.new_status||x.previous_status))}</span><time>${esc(new Date(x.occurred_at).toLocaleString('ar-IQ'))}</time></article>`).join(''):`<div class="merchant-admin-empty">${state.dataAvailable?'لا توجد نشاطات محفوظة بعد.':'تعذر تحميل النشاطات الآن.'}</div>`;}
   function noRows(text){return `<div class="merchant-admin-empty"><i class="fa-regular fa-folder-open"></i><span>${esc(text)}</span></div>`;}
   window.renderMerchantRows=function(){
     const host=$('merchant-admin-list'); if(!host)return;
     const query=($('merchant-admin-search')?.value||'').trim().toLocaleLowerCase('ar'), filter=$('merchant-admin-filter')?.value||'all';
     const rows=state.merchants.filter(m=>(filter==='all'||m.status===filter)&&`${m.store_name} ${m.owner_name} ${m.phone} ${m.city}`.toLocaleLowerCase('ar').includes(query));
-    host.innerHTML=`<div class="merchant-admin-list-heading"><h3>قائمة التجار <span>${rows.length}</span></h3><button class="merchant-admin-primary" type="button" onclick="openMerchantCreateDialog()"><i class="fa-solid fa-plus"></i> إضافة متجر</button></div>`+(rows.length?rows.map(m=>`<article class="merchant-admin-row"><span class="merchant-admin-store-icon"><i class="fa-solid fa-store"></i></span><div class="merchant-admin-row-main"><b>${esc(m.store_name)}</b><span>${esc(m.category)} · ${esc(m.city)}</span><small>${esc(m.owner_name)} · ${esc(m.phone)}</small></div><span class="merchant-admin-badge ${esc(m.status)}">${esc(statusText(m.status))}</span><button class="merchant-admin-more" type="button" aria-label="تفاصيل ${esc(m.store_name)}" onclick="showMerchantDetails('${esc(m.id)}')"><i class="fa-solid fa-ellipsis-vertical"></i></button><div class="merchant-admin-row-actions"><button type="button" onclick="changeMerchantStatus('${esc(m.id)}','${m.status==='active'?'paused':'active'}')">${m.status==='active'?'إيقاف مؤقت':'تفعيل'}</button><button type="button" onclick="editMerchantCommission('${esc(m.id)}')">${m.commission_percent==null?'تحديد العمولة':`العمولة ${esc(m.commission_percent)}%`}</button></div></article>`).join(''):noRows(query?'لا توجد نتائج مطابقة.':'لا توجد متاجر محفوظة بعد.'));
+    host.innerHTML=`<div class="merchant-admin-list-heading"><h3>قائمة التجار <span>${rows.length}</span></h3><button class="merchant-admin-primary" type="button" onclick="openMerchantCreateDialog()"><i class="fa-solid fa-plus"></i> إضافة متجر</button></div>`+(rows.length?rows.map(m=>`<article class="merchant-admin-row"><span class="merchant-admin-store-icon"><i class="fa-solid fa-store"></i></span><div class="merchant-admin-row-main"><b>${esc(m.store_name)}</b><span>${esc(m.category)} · ${esc(m.city)}</span><small>${esc(m.owner_name)} · ${esc(m.phone)}</small></div><span class="merchant-admin-badge ${esc(m.status)}">${esc(statusText(m.status))}</span><button class="merchant-admin-more" type="button" aria-label="تفاصيل ${esc(m.store_name)}" onclick="showMerchantDetails('${esc(m.id)}')"><i class="fa-solid fa-ellipsis-vertical"></i></button><div class="merchant-admin-row-actions"><button type="button" onclick="showMerchantDetails('${esc(m.id)}')">ملف المتجر</button><button type="button" onclick="changeMerchantStatus('${esc(m.id)}','${m.status==='active'?'paused':'active'}')">${m.status==='active'?'إيقاف مؤقت':'تفعيل'}</button><button type="button" onclick="editMerchantCommission('${esc(m.id)}')">${m.commission_percent==null?'تحديد العمولة':`العمولة ${esc(m.commission_percent)}%`}</button></div></article>`).join(''):noRows(query?'لا توجد نتائج مطابقة.':state.dataAvailable?'لا توجد متاجر محفوظة بعد.':'تعذر تحميل بيانات التجار الآن.'));
   };
   window.renderMerchantApplications=function(){
     const host=$('merchant-app-list');if(!host)return;
     const query=($('merchant-app-search')?.value||'').trim().toLocaleLowerCase('ar'),filter=$('merchant-app-filter')?.value||'all';
     const rows=state.applications.filter(a=>(filter==='all'||a.status===filter)&&`${a.store_name} ${a.owner_name} ${a.phone} ${a.city}`.toLocaleLowerCase('ar').includes(query));
-    host.innerHTML=rows.length?rows.map(a=>`<article class="merchant-admin-row merchant-admin-application-row"><span class="merchant-admin-store-icon"><i class="fa-solid fa-store"></i></span><div class="merchant-admin-row-main"><b>${esc(a.store_name)}</b><span>${esc(a.category)} · ${esc(a.city)}</span><small>${esc(a.owner_name)} · ${esc(a.phone)} · ${esc(new Date(a.submitted_at).toLocaleDateString('ar-IQ'))}</small></div><span class="merchant-admin-badge ${esc(a.status)}">${esc(statusText(a.status))}</span><button class="merchant-admin-outline" type="button" onclick="showApplicationDetails('${esc(a.id)}')">مراجعة الطلب</button></article>`).join(''):noRows(query?'لا توجد نتائج مطابقة.':'لا توجد طلبات انضمام محفوظة بعد.');
+    host.innerHTML=rows.length?rows.map(a=>`<article class="merchant-admin-row merchant-admin-application-row"><span class="merchant-admin-store-icon"><i class="fa-solid fa-store"></i></span><div class="merchant-admin-row-main"><b>${esc(a.store_name)}</b><span>${esc(a.category)} · ${esc(a.city)}</span><small>${esc(a.owner_name)} · ${esc(a.phone)} · ${esc(new Date(a.submitted_at).toLocaleDateString('ar-IQ'))}</small></div><span class="merchant-admin-badge ${esc(a.status)}">${esc(statusText(a.status))}</span><button class="merchant-admin-outline" type="button" onclick="showApplicationDetails('${esc(a.id)}')">مراجعة الطلب</button></article>`).join(''):noRows(query?'لا توجد نتائج مطابقة.':state.dataAvailable?'لا توجد طلبات انضمام محفوظة بعد.':'تعذر تحميل طلبات الانضمام الآن.');
   };
   window.renderMerchantProducts=function(){
     const host=$('merchant-product-list');if(!host)return;
     const query=($('merchant-product-search')?.value||'').trim().toLocaleLowerCase('ar'),filter=$('merchant-product-filter')?.value||'all';
     const names=new Map(state.merchants.map(m=>[m.id,m.store_name]));
-    const rows=state.products.filter(p=>(filter==='all'||p.status===filter)&&`${p.name} ${p.category} ${names.get(p.merchant_id)||''}`.toLocaleLowerCase('ar').includes(query));
-    host.innerHTML=rows.length?rows.map(p=>`<article class="merchant-admin-row merchant-admin-product-row"><span class="merchant-admin-product-icon"><i class="fa-solid fa-cube"></i></span><div class="merchant-admin-row-main"><b>${esc(p.name)}</b><span>${esc(names.get(p.merchant_id)||'متجر غير معروف')} · ${esc(p.category)}</span><small>${esc(iqd(p.price_iqd))}</small></div><span class="merchant-admin-badge ${esc(p.status)}">${esc(statusText(p.status))}</span>${p.image_url?`<a class="merchant-admin-outline" href="${esc(p.image_url)}" target="_blank" rel="noopener noreferrer">صورة المنتج</a>`:''}${p.status==='pending'?`<div class="merchant-admin-row-actions"><button type="button" onclick="reviewMerchantProduct('${esc(p.id)}','approved')">قبول</button><button type="button" onclick="reviewMerchantProduct('${esc(p.id)}','rejected')">رفض</button><button type="button" onclick="reviewMerchantProduct('${esc(p.id)}','changes_requested')">طلب تعديل</button></div>`:''}</article>`).join(''):noRows(query?'لا توجد نتائج مطابقة.':'لا توجد منتجات مقدمة للمراجعة بعد.');
+    const rows=state.products.filter(p=>(!state.selectedMerchantId||p.merchant_id===state.selectedMerchantId)&&(filter==='all'||p.status===filter)&&`${p.name} ${p.category} ${names.get(p.merchant_id)||''}`.toLocaleLowerCase('ar').includes(query));
+    host.innerHTML=rows.length?`<div class="merchant-admin-list-heading"><h3>${state.selectedMerchantId?'منتجات المتجر المختار':'قائمة المنتجات'} <span>${rows.length}</span></h3>${state.selectedMerchantId?'<button class="merchant-admin-outline" type="button" onclick="clearMerchantSelection(1)">عرض الكل</button>':''}</div>`+rows.map(p=>`<article class="merchant-admin-row merchant-admin-product-row"><span class="merchant-admin-product-icon"><i class="fa-solid fa-cube"></i></span><div class="merchant-admin-row-main"><b>${esc(p.name)}</b><span>${esc(names.get(p.merchant_id)||'متجر غير معروف')} · ${esc(p.category)}</span><small>${esc(iqd(p.price_iqd))}</small></div><span class="merchant-admin-badge ${esc(p.status)}">${esc(statusText(p.status))}</span>${p.image_url?`<a class="merchant-admin-outline" href="${esc(p.image_url)}" target="_blank" rel="noopener noreferrer">صورة المنتج</a>`:''}${p.status==='pending'?`<div class="merchant-admin-row-actions"><button type="button" onclick="reviewMerchantProduct('${esc(p.id)}','approved')">قبول</button><button type="button" onclick="reviewMerchantProduct('${esc(p.id)}','rejected')">رفض</button><button type="button" onclick="reviewMerchantProduct('${esc(p.id)}','changes_requested')">طلب تعديل</button></div>`:''}</article>`).join(''):noRows(query?'لا توجد نتائج مطابقة.':state.dataAvailable?'لا توجد منتجات مقدمة للمراجعة بعد.':'تعذر تحميل المنتجات الآن.');
   };
   window.renderMerchantSettlements=function(){
     const host=$('merchant-settlement-list');if(!host)return;
     const range=$('merchant-settlement-range')?.value||'30'; let cutoff=null;
     if(range!=='all'){cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(range));}
     const names=new Map(state.merchants.map(m=>[m.id,m.store_name]));
-    const rows=state.settlements.filter(x=>!cutoff||new Date(`${x.period_end}T23:59:59Z`)>=cutoff);
-    host.innerHTML=rows.length?`<div class="merchant-admin-settlement-head"><span>المتجر</span><span>المبيعات</span><span>العمولة</span><span>المستحق</span><span>الحالة</span></div>`+rows.map(x=>`<article class="merchant-admin-settlement-row"><b>${esc(names.get(x.merchant_id)||'متجر')}</b><span>${esc(iqd(x.sales_iqd))}</span><span>${esc(iqd(x.commission_iqd))}</span><strong>${esc(iqd(x.amount_due_iqd))}</strong><span class="merchant-admin-badge ${esc(x.status)}">${esc(statusText(x.status))}</span><small>${esc(x.period_start)} — ${esc(x.period_end)}</small></article>`).join(''):noRows('لا توجد سجلات مستحقات ضمن هذه الفترة.');
+    const rows=state.settlements.filter(x=>(!state.selectedMerchantId||x.merchant_id===state.selectedMerchantId)&&(!cutoff||new Date(`${x.period_end}T23:59:59Z`)>=cutoff));
+    host.innerHTML=rows.length?`${state.selectedMerchantId?'<div class="merchant-admin-list-heading"><h3>تسويات المتجر المختار</h3><button class="merchant-admin-outline" type="button" onclick="clearMerchantSelection(2)">عرض الكل</button></div>':''}<div class="merchant-admin-settlement-head"><span>المتجر</span><span>المبيعات</span><span>العمولة</span><span>المستحق</span><span>الحالة</span></div>`+rows.map(x=>`<article class="merchant-admin-settlement-row"><b>${esc(names.get(x.merchant_id)||'متجر')}</b><span>${esc(iqd(x.sales_iqd))}</span><span>${esc(iqd(x.commission_iqd))}</span><strong>${esc(iqd(x.amount_due_iqd))}</strong><span class="merchant-admin-badge ${esc(x.status)}">${esc(statusText(x.status))}</span><small>${esc(x.period_start)} — ${esc(x.period_end)}</small></article>`).join(''):noRows(state.dataAvailable?'لا توجد سجلات مستحقات ضمن هذه الفترة.':'تعذر تحميل سجلات المستحقات الآن.');
   };
-  window.showMerchantDetails=function(id){
-    const m=state.merchants.find(x=>x.id===id);if(!m)return;
-    const products=state.products.filter(p=>p.merchant_id===id).length;
-    const merchantSettlements=state.settlements.filter(x=>x.merchant_id===id);
+  function renderMerchantProfile(id){
+    const host=$('merchant-profile-content');if(!host)return;
+    const m=state.merchants.find(x=>x.id===id);
+    if(!m){host.innerHTML='<div class="merchant-admin-empty"><i class="fa-regular fa-folder-open"></i><span>اختر متجرًا من القائمة لعرض ملفه.</span></div>';return;}
+    const products=state.products.filter(p=>p.merchant_id===m.id);
+    const merchantSettlements=state.settlements.filter(x=>x.merchant_id===m.id);
     const sales=merchantSettlements.reduce((n,x)=>n+Number(x.sales_iqd||0),0);
     const due=merchantSettlements.filter(x=>x.status==='held'||x.status==='pending').reduce((n,x)=>n+Number(x.amount_due_iqd||0),0);
-    $('merchant-admin-detail-body').innerHTML=`<header class="merchant-admin-detail-head"><span class="merchant-admin-store-icon"><i class="fa-solid fa-store"></i></span><div><h3>${esc(m.store_name)}</h3><span class="merchant-admin-badge ${esc(m.status)}">${esc(statusText(m.status))}</span></div></header><dl class="merchant-admin-detail-list"><div><dt>اسم المالك</dt><dd>${esc(m.owner_name)}</dd></div><div><dt>الهاتف</dt><dd dir="ltr">${esc(m.phone)}</dd></div><div><dt>البريد</dt><dd>${esc(m.email||'—')}</dd></div><div><dt>التصنيف</dt><dd>${esc(m.category)}</dd></div><div><dt>المدينة والعنوان</dt><dd>${esc(m.city)}${m.address?' · '+esc(m.address):''}</dd></div><div><dt>العمولة</dt><dd>${m.commission_percent==null?'غير محددة':esc(m.commission_percent)+'%'}</dd></div><div><dt>منتجات التاجر</dt><dd>${products}</dd></div><div><dt>مبيعات مسجلة</dt><dd>${esc(iqd(sales))}</dd></div><div><dt>مستحقات معلقة</dt><dd>${esc(iqd(due))}</dd></div></dl>`;
-    const d=$('merchant-admin-detail');if(!d.open)d.showModal();
-  };
+    host.innerHTML=`<article class="merchant-admin-profile-card"><div class="merchant-admin-profile-cover"></div><div class="merchant-admin-profile-body"><div class="merchant-admin-profile-title"><span class="merchant-admin-store-icon"><i class="fa-solid fa-store"></i></span><div><h3>${esc(m.store_name)}</h3><p>${esc(m.category)} · ${esc(m.city)}</p></div></div><span class="merchant-admin-badge ${esc(m.status)}">${esc(statusText(m.status))}</span><dl class="merchant-admin-profile-details"><div><dt>اسم المالك</dt><dd>${esc(m.owner_name)}</dd></div><div><dt>الهاتف</dt><dd dir="ltr">${esc(m.phone)}</dd></div><div><dt>البريد</dt><dd>${esc(m.email||'—')}</dd></div><div><dt>العنوان</dt><dd>${esc(m.address||'—')}</dd></div><div><dt>العمولة المحددة</dt><dd>${m.commission_percent==null?'غير محددة':esc(m.commission_percent)+'%'}</dd></div><div><dt>عدد المنتجات المسجلة</dt><dd>${products.length}</dd></div><div><dt>المبيعات المسجلة</dt><dd>${esc(iqd(sales))}</dd></div><div><dt>المستحقات المعلقة</dt><dd>${esc(iqd(due))}</dd></div><div><dt>تاريخ التسجيل</dt><dd>${esc(m.created_at?new Date(m.created_at).toLocaleDateString('ar-IQ'):'—')}</dd></div></dl><div class="merchant-admin-profile-actions"><button type="button" class="merchant-admin-outline" onclick="showMerchantTab('products')"><i class="fa-solid fa-cubes"></i> منتجات المتجر</button><button type="button" class="merchant-admin-outline" onclick="showMerchantTab('settlements')"><i class="fa-solid fa-wallet"></i> تسوياته المسجلة</button><button type="button" class="merchant-admin-outline" onclick="editMerchantCommission('${esc(m.id)}')"><i class="fa-solid fa-percent"></i> تعديل العمولة</button></div></div></article>`;
+  }
+  window.showMerchantDetails=function(id){state.selectedMerchantId=id;renderMerchantProfile(id);showMerchantTab('profile');};
+  window.clearMerchantSelection=function(section){state.selectedMerchantId=null;if(section===1)renderMerchantProducts();else renderMerchantSettlements();};
   window.changeMerchantStatus=async function(id,status){if(!['active','paused','suspended','closed'].includes(status))return;try{if(!await verifyOwner())throw new Error();const {error}=await supabaseClient.from('madar_merchants').update({status,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadOwnerMerchants();}catch(_){setStatus('لم يتغير وضع المتجر؛ تعذر حفظ التعديل في قاعدة البيانات.',true);}};
   window.editMerchantCommission=async function(id){const m=state.merchants.find(x=>x.id===id);if(!m)return;const val=window.prompt('أدخل نسبة العمولة (%) من 0 إلى 100:',m.commission_percent??'');if(val===null)return;const value=val.trim()===''?null:Number(val);if(value!==null&&(!Number.isFinite(value)||value<0||value>100)){setStatus('أدخل نسبة بين 0 و100 أو اتركها فارغة.',true);return;}try{if(!await verifyOwner())throw new Error();const {error}=await supabaseClient.from('madar_merchants').update({commission_percent:value,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadOwnerMerchants();}catch(_){setStatus('لم تُحفظ العمولة في قاعدة البيانات.',true);}};
   window.showApplicationDetails=function(id){
@@ -178,7 +186,7 @@
     if(range!=='all'){cutoff=new Date();cutoff.setDate(cutoff.getDate()-Number(range));}
     const merchantName=new Map(state.merchants.map(m=>[m.id,m.store_name]));
     const cell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
-    const selected=state.settlements.filter(x=>!cutoff||new Date(`${x.period_end}T23:59:59Z`)>=cutoff);
+    const selected=state.settlements.filter(x=>(!state.selectedMerchantId||x.merchant_id===state.selectedMerchantId)&&(!cutoff||new Date(`${x.period_end}T23:59:59Z`)>=cutoff));
     const rows=[['المتجر','بداية الفترة','نهاية الفترة','المبيعات د.ع','العمولة د.ع','المستحق د.ع','الحالة'],...selected.map(x=>[merchantName.get(x.merchant_id)||'',x.period_start,x.period_end,x.sales_iqd,x.commission_iqd,x.amount_due_iqd,statusText(x.status)])];
     const csv='\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='madar-merchant-settlements.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };

@@ -1541,6 +1541,8 @@ input:checked + .slider:before { transform: translateX(20px); }
                     </div>
                     <button class="owner-login-submit" type="submit">دخول لوحة المالك</button>
                     <p id="owner-login-status" class="owner-login-status" role="status" aria-live="polite" hidden></p>
+                    <button class="owner-prototype-link" type="button" onclick="navigateTo('page-owner-dashboard')"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> استعراض لوحة المالك التجريبية</button>
+                    <p class="owner-small-note">يفتح هذا المسار نموذجًا بصريًا فقط؛ لا يتحقق من الهوية ولا ينشئ جلسة دخول.</p>
                     <button class="owner-biometric-button" type="button" disabled aria-describedby="owner-biometric-note"><span>دخول بالبصمة</span><small>Face ID / بصمة — غير مفعّل</small><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></button>
                     <p id="owner-biometric-note" class="owner-small-note">لم يتم إعداد تحقق حيوي على هذا الموقع.</p>
                 </form>
@@ -1556,6 +1558,65 @@ input:checked + .slider:before { transform: translateX(20px); }
                 </aside>
             </div>
             <footer class="owner-footer"><button type="button" onclick="navigateTo('page-role-selection')">العودة للرئيسية</button><span>•</span><span>MADAR — معاينة واجهة</span></footer>
+        </main>
+    </div>
+
+    <!-- لوحة المالك — نموذج بصري ببيانات تجريبية فقط؛ لا مصادقة أو إجراءات إدارية حقيقية -->
+    <div id="page-owner-dashboard" class="page owner-dashboard-page">
+        <main class="owner-dashboard-shell" dir="rtl" id="owner-dashboard-top">
+            <header class="owner-dashboard-header">
+                <div class="owner-dashboard-status"><span>12:30</span><span aria-label="إشارة اتصال تجريبية"><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
+                <div class="owner-dashboard-toolbar">
+                    <button class="owner-avatar" type="button" onclick="showToast('صورة رمزية للمعاينة فقط؛ لا توجد جلسة مالك.')" aria-label="حساب المالك التوضيحي"><i class="fa-solid fa-user"></i></button>
+                    <button class="owner-notification" type="button" onclick="showToast('لا توجد تنبيهات حقيقية في لوحة المعاينة.')" aria-label="تنبيهات تجريبية"><i class="fa-solid fa-bell"></i><span>3</span></button>
+                    <div class="owner-dashboard-greeting"><h1>أهلاً بك، مالك MADAR</h1><p><i class="fa-solid fa-location-dot"></i> الموصل، العراق <small>نص تجريبي</small></p></div>
+                </div>
+                <label class="owner-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="بحث باسم التاجر أو رقم الطلب" aria-label="بحث تجريبي باسم التاجر أو رقم الطلب" readonly onclick="showToast('البحث توضيحي فقط؛ لا توجد سجلات أو نتائج فعلية.')"><button type="button" onclick="showToast('البحث غير متصل؛ لا توجد سجلات حقيقية.')" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
+            </header>
+            <div class="owner-dashboard-content">
+                <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>نموذج تجريبي — ليس لوحة فعلية</strong><span>الأرقام والطلبات والبلاغات أمثلة فقط؛ لا توجد مصادقة أو بيانات إدارية حقيقية، وكل الأزرار غير تشغيلية.</span></div></div>
+                <div class="owner-date-filters" role="group" aria-label="الفترة التجريبية">
+                    <button type="button" class="active" onclick="selectOwnerPeriod(this)">اليوم</button><button type="button" onclick="selectOwnerPeriod(this)">الأسبوع</button><button type="button" onclick="selectOwnerPeriod(this)">الشهر</button><button type="button" onclick="selectOwnerPeriod(this)">الكل</button>
+                </div>
+                <section class="owner-stats-section" aria-labelledby="owner-stats-title">
+                    <h2 id="owner-stats-title">الإحصائيات <span>بيانات توضيحية</span></h2>
+                    <div class="owner-stats-grid">
+                        <article class="owner-stat-card owner-commission-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-wallet"></i></span><div><h3>عمولتي اليوم</h3><strong>125,000 د.ع</strong><small>عينة توضيحية</small><button type="button" onclick="showToast('السحب غير متاح؛ لا يوجد رصيد فعلي.')"><i class="fa-solid fa-download"></i> سحب الأرباح</button></div></article>
+                        <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-regular fa-money-bill-1"></i></span><div><h3>إجمالي المبيعات</h3><strong>1,250,000 د.ع</strong><small>عينة توضيحية</small></div></article>
+                        <article class="owner-stat-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-store"></i></span><div><h3>عدد التجار</h3><strong>32 تاجر</strong><small>مثال</small></div></article>
+                        <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-solid fa-bag-shopping"></i></span><div><h3>عدد الطلبات</h3><strong>48 طلب</strong><small>مثال</small></div></article>
+                    </div>
+                    <div class="owner-customers-strip"><i class="fa-solid fa-user-circle"></i><span><strong>عدد الزبائن</strong><small>1,240 زبون • 28 جديد اليوم — أمثلة</small></span></div>
+                </section>
+                <section class="owner-weekly-card" aria-labelledby="owner-weekly-title">
+                    <div class="owner-section-heading"><h2 id="owner-weekly-title">مبيعات الأسبوع</h2><i class="fa-solid fa-chart-column"></i></div>
+                    <p class="owner-chart-demo-label">آخر 7 أيام • بيانات عينة — لا تمثل مبيعات فعلية</p>
+                    <div class="owner-weekly-chart" role="img" aria-label="أعمدة توضيحية لمبيعات سبعة أيام، بيانات تجريبية">
+                        <div><i style="--bar:22%"></i><span>سبت</span></div><div class="peak"><i style="--bar:88%"></i><span>أحد</span></div><div><i style="--bar:34%"></i><span>اثنين</span></div><div><i style="--bar:42%"></i><span>ثلاثاء</span></div><div><i style="--bar:52%"></i><span>أربعاء</span></div><div><i style="--bar:45%"></i><span>خميس</span></div><div><i style="--bar:28%"></i><span>جمعة</span></div>
+                    </div>
+                </section>
+                <section class="owner-requests-section" id="owner-requests" aria-labelledby="owner-requests-title">
+                    <div class="owner-section-heading"><h2 id="owner-requests-title">طلبات تحتاج موافقة</h2><button type="button" onclick="showToast('قائمة المعاينة فقط؛ لا توجد طلبات حقيقية للموافقة.')">عرض الكل</button></div>
+                    <article class="owner-approval-card">
+                        <div class="owner-approval-accent"></div><div class="owner-approval-store-icon"><i class="fa-solid fa-flask"></i></div>
+                        <div class="owner-approval-copy"><strong>متجر النور للعطور <small>مثال تجريبي</small></strong><span>طلب فتح متجر • بيانات توضيحية</span></div>
+                        <div class="owner-approval-actions"><button type="button" class="owner-reject-demo" onclick="showToast('زر توضيحي فقط؛ لم يُرفض أي طلب.')"><i class="fa-regular fa-circle-xmark"></i> رفض</button><button type="button" class="owner-accept-demo" onclick="showToast('زر توضيحي فقط؛ لم تتم الموافقة على أي متجر.')"><i class="fa-regular fa-circle-check"></i> قبول</button></div>
+                    </article>
+                    <aside class="owner-approval-summary"><div class="owner-section-heading"><h3>طلبات تحتاج موافقة</h3><button type="button" onclick="showToast('عدد توضيحي فقط؛ لا توجد طلبات موافقة فعلية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><strong>1,240</strong><span>عدد الطلبات — قيمة عينة</span></aside>
+                </section>
+                <div class="owner-dashboard-lower-grid">
+                    <section class="owner-report-card" id="owner-reports" aria-labelledby="owner-reports-title"><div class="owner-section-heading"><h2 id="owner-reports-title">البلاغات</h2><button type="button" onclick="showToast('لا توجد بلاغات حقيقية؛ هذه بطاقة مثال.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>بلاغ زبون على تاجر</strong><p>تأخر في التوصيل • بلاغ تجريبي</p><small>لا يوجد بلاغ فعلي مسجل</small></div><div class="owner-moderation-actions"><button type="button" onclick="showToast('إجراء توضيحي فقط؛ لم يتم تحذير تاجر.')">تحذير</button><button type="button" onclick="showToast('إجراء توضيحي فقط؛ لم يتم إيقاف حساب.')">حظر مؤقت</button><button type="button" onclick="showToast('إجراء توضيحي فقط؛ لم يتم حظر أحد.')">حظر نهائي</button></div></article></section>
+                    <section class="owner-orders-card" id="owner-orders" aria-labelledby="owner-orders-title"><div class="owner-section-heading"><h2 id="owner-orders-title">أحدث الطلبات</h2><button type="button" onclick="showToast('كل الطلبات الظاهرة أمثلة وليست سجلات حقيقية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-order-id">مثال • ID</span><strong>طلب #12458 — 50,000 د.ع</strong><p>متجر توضيحي • الموصل</p><span class="owner-order-status"><i class="fa-solid fa-truck-fast"></i> قيد التوصيل — مثال</span></article></section>
+                </div>
+                <footer class="owner-dashboard-footer"><button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-arrow-right-from-bracket"></i> رجوع لشاشة المالك</button><span>لوحة MADAR • نموذج تجريبي غير متصل</span></footer>
+            </div>
+            <nav class="owner-dashboard-nav" aria-label="تنقل لوحة المالك التجريبية">
+                <button type="button" class="active" data-owner-section="owner-dashboard-top" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+                <button type="button" data-owner-section="owner-requests" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-store"></i><span>التجار</span></button>
+                <button type="button" data-owner-section="owner-orders" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
+                <button type="button" data-owner-section="owner-reports" onclick="ownerDashboardNavigate(this)" aria-label="البلاغات، عدد تجريبي"><i class="fa-solid fa-circle-info"></i><span>البلاغات</span><b>2</b></button>
+                <button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-circle-user"></i><span>حسابي</span></button>
+            </nav>
         </main>
     </div>
 
@@ -2006,6 +2067,20 @@ input:checked + .slider:before { transform: translateX(20px); }
             status.hidden = false;
         }
 
+        function selectOwnerPeriod(button) {
+            document.querySelectorAll('.owner-date-filters button').forEach(item => item.classList.remove('active'));
+            button.classList.add('active');
+            showToast('تحديد شكلي للفترة؛ الأرقام المعروضة أمثلة ثابتة.');
+        }
+
+        function ownerDashboardNavigate(button) {
+            const target = document.getElementById(button.dataset.ownerSection);
+            if (!target) return;
+            document.querySelectorAll('.owner-dashboard-nav button').forEach(item => item.classList.remove('active'));
+            button.classList.add('active');
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function toggleOwnerPassword() {
             const input = document.getElementById('owner-login-password');
             const button = document.querySelector('.owner-password-toggle');
@@ -2179,6 +2254,7 @@ input:checked + .slider:before { transform: translateX(20px); }
         }
 
         function navigateTo(pageId) {
+            document.body.classList.toggle('owner-dashboard-mode', pageId === 'page-owner-dashboard');
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });

@@ -61,9 +61,10 @@
       setStatus(state.orders.length?'':'لا توجد طلبات محفوظة في قاعدة MADAR.');
     }catch(error){
       state.orders=[];state.loaded=false;
-      $('order-admin-metrics').innerHTML='';$('order-admin-chart').innerHTML='<div class="order-admin-empty">لا يمكن حساب الإحصاءات قبل إتاحة قراءة المالك الآمنة.</div>';
-      $('order-admin-list').innerHTML='<div class="order-admin-empty">لم تُعرض أي بيانات. قراءة جدول الطلبات محجوبة حاليًا عن التطبيق؛ يلزم تفعيل سياسة قراءة للمالك فقط.</div>';
-      $('order-admin-report-metrics').innerHTML='';$('order-admin-report-summary').textContent='التقرير غير متاح حتى تفعيل القراءة الآمنة.';
+      $('order-admin-metrics').innerHTML='';$('order-admin-chart').innerHTML='<div class="order-admin-empty">تعذر تحميل بيانات الطلبات بصلاحية المالك الآمنة.</div>';
+      $('order-admin-list').innerHTML='<div class="order-admin-empty">لم تُعرض أي بيانات؛ تعذرت قراءة الطلبات بصلاحية المالك.</div>';
+      $('order-admin-total-orders').textContent='—';$('order-admin-result-count').textContent='—';
+      $('order-admin-report-metrics').innerHTML='';$('order-admin-report-summary').textContent='التقرير غير متاح حتى نجاح قراءة الطلبات بصلاحية المالك.';
       setStatus(error?.message==='owner'?'تعذر إثبات صلاحية المالك.':'تعذرت قراءة الطلبات؛ لم يُفترض أن القائمة فارغة.',true);
     }finally{state.loading=false;}
   };
@@ -84,6 +85,7 @@
   }
   function metric(icon,title,value,color){return `<article class="order-admin-metric ${color||''}"><span class="order-admin-metric-icon"><i class="fa-solid ${icon}"></i></span><div><b>${esc(title)}</b><strong>${esc(value)}</strong></div></article>`;}
   function renderMetrics(rows){
+    const total=$('order-admin-total-orders');if(total)total.textContent=(state.loaded?state.orders.length:rows.length).toLocaleString('en-US');
     const counts=new Map();rows.forEach(o=>counts.set(String(o.status||'غير محددة'),(counts.get(String(o.status||'غير محددة'))||0)+1));
     const palette=['orange','blue','green','red'];
     $('order-admin-metrics').innerHTML=[metric('fa-bag-shopping','إجمالي الطلبات',rows.length,'orange'),...[...counts.entries()].map(([s,n],i)=>metric(statusIcon(s),statusLabel(s),n,palette[i%palette.length]))].join('');
@@ -104,7 +106,7 @@
   function renderRows(rows){
     $('order-admin-result-count').textContent=String(rows.length);
     if(!rows.length){$('order-admin-list').innerHTML=`<div class="order-admin-empty">${state.loaded?(state.orders.length?'لا توجد نتائج مطابقة للفلاتر.':'لا توجد طلبات محفوظة حتى الآن.'):'لا توجد بيانات للعرض.'}</div>`;return;}
-    $('order-admin-list').innerHTML=rows.map(o=>`<article class="order-admin-row order-admin-row-readonly"><span class="order-admin-thumb"><i class="fa-solid fa-bag-shopping"></i></span><div class="order-admin-row-main"><button type="button" onclick="openOwnerOrderDetails('${esc(o.id)}')">#${esc(o.order_number)}</button><span>${esc(o.customer_name||'اسم العميل غير محفوظ')}</span><small>${esc(formatDate(o.created_at))}</small></div><strong class="order-admin-row-price">${esc(money(o.total_price))}</strong><span class="order-admin-row-status"><i class="fa-solid ${statusIcon(String(o.status||''))}"></i>${esc(statusLabel(o.status))}</span><button type="button" class="order-admin-open" onclick="openOwnerOrderDetails('${esc(o.id)}')">تفاصيل الطلب</button></article>`).join('');
+    $('order-admin-list').innerHTML=rows.map(o=>`<article class="order-admin-row order-admin-row-readonly"><span class="order-admin-thumb"><i class="fa-solid fa-bag-shopping"></i></span><div class="order-admin-row-main"><button type="button" onclick="openOwnerOrderDetails('${esc(o.id)}')">#${esc(o.order_number ?? o.id)}</button><span>${esc(o.customer_name||'اسم العميل غير محفوظ')}</span><small>${esc(formatDate(o.created_at))}</small></div><strong class="order-admin-row-price">${esc(money(o.total_price))}</strong><span class="order-admin-row-status"><i class="fa-solid ${statusIcon(String(o.status||''))}"></i>${esc(statusLabel(o.status))}</span><button type="button" class="order-admin-open" onclick="openOwnerOrderDetails('${esc(o.id)}')">تفاصيل الطلب</button></article>`).join('');
   }
   function parseItems(value){
     let items=value; if(typeof items==='string'){try{items=JSON.parse(items);}catch(_){return null;}}
@@ -127,7 +129,7 @@
     state.activeId=String(id);$('owner-orders-overview').hidden=true;$('order-admin-list').parentElement.hidden=true;$('order-admin-detail').hidden=false;$('order-admin-reports').hidden=true;
     const phone=String(o.customer_phone||'').replace(/[^+0-9]/g,'');
     const map=o.customer_address?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(o.customer_address))}`:null;
-    $('order-admin-detail-content').innerHTML=`<div class="order-admin-detail-banner"><div><strong id="order-admin-detail-title">طلب #${esc(o.order_number)}</strong><div><small>${esc(formatDate(o.created_at))}</small></div></div><span class="order-admin-row-status"><i class="fa-solid ${statusIcon(String(o.status||''))}"></i>${esc(statusLabel(o.status))}</span></div>
+    $('order-admin-detail-content').innerHTML=`<div class="order-admin-detail-banner"><div><strong id="order-admin-detail-title">طلب #${esc(o.order_number ?? o.id)}</strong><div><small>${esc(formatDate(o.created_at))}</small></div></div><span class="order-admin-row-status"><i class="fa-solid ${statusIcon(String(o.status||''))}"></i>${esc(statusLabel(o.status))}</span></div>
       <section class="order-admin-detail-card"><h4>بيانات العميل في سجل الطلب</h4><div class="order-admin-detail-grid"><div class="order-admin-detail-field"><small>الاسم</small><strong>${esc(o.customer_name||'—')}</strong></div><div class="order-admin-detail-field"><small>الهاتف</small>${phone?`<a dir="ltr" href="tel:${esc(phone)}">${esc(o.customer_phone)}</a>`:'<strong>—</strong>'}</div><div class="order-admin-detail-field"><small>عنوان التوصيل</small><strong>${esc(o.customer_address||'—')}</strong></div></div><p class="order-admin-map-note">لا يوجد ملف عميل منفصل أو ربط موثّق بملف العميل؛ هذه بيانات لقطة الطلب فقط.</p></section>
       <section class="order-admin-detail-card"><h4>التاجر</h4><div class="order-admin-empty">لا يوجد معرّف أو رابط تاجر في مخطط orders الحالي؛ ملف التاجر غير متاح لهذا الطلب.</div></section>
       <section class="order-admin-detail-card"><h4>محتويات الطلب المحفوظة</h4>${renderItems(o.items)}<div class="order-admin-total"><div class="grand"><span>الإجمالي المسجل</span><strong>${esc(money(o.total_price))}</strong></div><p>لا تتوفر حقول منفصلة مؤكدة للخصم أو رسوم التوصيل أو العمولة.</p></div></section>
@@ -139,7 +141,7 @@
   window.closeOrderDetails=function(){state.activeId=null;$('order-admin-detail').hidden=true;$('order-admin-reports').hidden=false;$('owner-orders-overview').hidden=false;$('order-admin-list').parentElement.hidden=false;renderAll();};
   window.printActiveOrderInvoice=function(){
     const o=state.orders.find(x=>String(x.id)===state.activeId);if(!o)return;
-    const html=printDocument(`ملخص الطلب #${o.order_number}`,`<p>الحالة: ${esc(statusLabel(o.status))}</p><p>التاريخ: ${esc(formatDate(o.created_at))}</p><p>العميل: ${esc(o.customer_name||'—')} · ${esc(o.customer_phone||'—')}</p><p>عنوان التوصيل: ${esc(o.customer_address||'—')}</p>${renderItems(o.items)}<h2>الإجمالي المسجل: ${esc(money(o.total_price))}</h2><p>الخصومات ورسوم التوصيل والعمولات غير متاحة كلٌّ على حدة.</p>`);
+    const html=printDocument(`ملخص الطلب #${o.order_number ?? o.id}`,`<p>الحالة: ${esc(statusLabel(o.status))}</p><p>التاريخ: ${esc(formatDate(o.created_at))}</p><p>العميل: ${esc(o.customer_name||'—')} · ${esc(o.customer_phone||'—')}</p><p>عنوان التوصيل: ${esc(o.customer_address||'—')}</p>${renderItems(o.items)}<h2>الإجمالي المسجل: ${esc(money(o.total_price))}</h2><p>الخصومات ورسوم التوصيل والعمولات غير متاحة كلٌّ على حدة.</p>`);
     printFrame(html);
   };
   function csvCell(value){let s=String(value??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
@@ -152,7 +154,7 @@
     frame.onload=print;const doc=frame.contentDocument;doc.open();doc.write(html);doc.close();
     if(doc.readyState==='complete')setTimeout(print,0);
   }
-  window.printOwnerOrderReport=function(){const rows=visibleOrders();if(!state.loaded){setStatus('لا يمكن الطباعة قبل نجاح قراءة الطلبات.',true);return;}if(!rows.length){setStatus('لا توجد طلبات مطابقة للطباعة.');return;}const table=`<table><thead><tr><th>رقم الطلب</th><th>الحالة</th><th>التاريخ</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th></tr></thead><tbody>${rows.map(o=>`<tr><td>#${esc(o.order_number)}</td><td>${esc(statusLabel(o.status))}</td><td>${esc(formatDate(o.created_at))}</td><td>${esc(o.customer_name)}</td><td>${esc(o.customer_phone)}</td><td>${esc(money(o.total_price))}</td></tr>`).join('')}</tbody></table>`;printFrame(printDocument('تقرير الطلبات المحفوظة',table));};
+  window.printOwnerOrderReport=function(){const rows=visibleOrders();if(!state.loaded){setStatus('لا يمكن الطباعة قبل نجاح قراءة الطلبات.',true);return;}if(!rows.length){setStatus('لا توجد طلبات مطابقة للطباعة.');return;}const table=`<table><thead><tr><th>رقم الطلب</th><th>الحالة</th><th>التاريخ</th><th>العميل</th><th>الهاتف</th><th>الإجمالي</th></tr></thead><tbody>${rows.map(o=>`<tr><td>#${esc(o.order_number ?? o.id)}</td><td>${esc(statusLabel(o.status))}</td><td>${esc(formatDate(o.created_at))}</td><td>${esc(o.customer_name)}</td><td>${esc(o.customer_phone)}</td><td>${esc(money(o.total_price))}</td></tr>`).join('')}</tbody></table>`;printFrame(printDocument('تقرير الطلبات المحفوظة',table));};
   function refreshFilters(){renderAll();}
   document.addEventListener('DOMContentLoaded',()=>{
     for(const id of ['order-admin-search'])$(id)?.addEventListener('input',refreshFilters);

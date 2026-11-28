@@ -1792,133 +1792,108 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 @media(max-width:420px){.merchant-admin-toolbar{align-items:stretch;flex-wrap:wrap}.merchant-admin-search{flex-basis:100%}.merchant-admin-toolbar select{flex:1;max-width:none}.merchant-admin-settlement-head,.merchant-admin-settlement-row{font-size:9px;gap:4px;padding:8px 4px}.merchant-admin-row{grid-template-columns:36px minmax(0,1fr) auto 24px;padding:9px}.merchant-admin-store-icon{width:36px;height:36px}.merchant-admin-detail-list{grid-template-columns:1fr}.merchant-admin-create-form{grid-template-columns:1fr}.merchant-admin-create-form button{grid-column:auto}.merchant-admin-tabs button{padding:8px 10px;font-size:11px}}
 .merchant-admin-bar-pair{width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px}.merchant-admin-bar-pair i{width:min(14px,34%);height:var(--bar-height);min-height:5px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#ff9c39,#ee6a0a)}.merchant-admin-bar-pair i.merchant-count-bar{background:linear-gradient(180deg,#5b94f0,#2862cb)}.merchant-admin-chart-legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px;color:#727e91;font-size:10px}.merchant-admin-chart-legend span{display:inline-flex;align-items:center;gap:5px}.merchant-admin-chart-legend i{width:8px;height:8px;border-radius:3px;background:#ef791c}.merchant-admin-chart-legend i.merchant-count-dot{background:#3475dd}
 
-/* MADAR owner order-management area. Kept inside the owner dashboard only. */
-.order-admin-note{display:flex;align-items:flex-start;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid #dce4f6;border-radius:13px;background:#f8faff;color:#445372;font-size:12px;line-height:1.6}
-.order-admin-note i{margin-top:3px;color:#e97515}
-.order-admin-section-title{margin:3px 1px 10px;color:#102044;font-size:19px;font-weight:900}
-.order-admin-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:13px}
-.order-admin-metric{display:flex;min-height:82px;align-items:center;gap:10px;padding:11px;border:1px solid rgba(255,255,255,.9);border-radius:17px;background:linear-gradient(145deg,#fff,#f0f2f8);box-shadow:0 4px 9px rgba(20,37,74,.12)}
-.order-admin-metric-icon{display:grid;width:39px;height:39px;flex:none;place-items:center;border-radius:50%;background:#e8edfa;color:#18315f;font-size:17px}
-.order-admin-metric.orange .order-admin-metric-icon{background:#fff0df;color:#e97615}
-.order-admin-metric.green .order-admin-metric-icon{background:#e6f8ed;color:#16944a}
-.order-admin-metric.blue .order-admin-metric-icon{background:#e8f2ff;color:#2875db}
-.order-admin-metric.red .order-admin-metric-icon{background:#ffeded;color:#d93939}
-.order-admin-metric>div{display:grid;min-width:0;gap:2px}
-.order-admin-metric b{color:#4c5364;font-size:11px}
-.order-admin-metric strong{color:#102044;font-size:19px;line-height:1.1}
-.order-admin-metric small{color:#74809a;font-size:10px}
-.merchant-admin-card{margin:0 0 13px;padding:13px;border:1px solid #fff;border-radius:18px;background:#fff;box-shadow:0 4px 10px rgba(20,37,74,.1)}
-.merchant-admin-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.merchant-admin-card-heading h3{margin:0;color:#102044;font-size:15px;font-weight:900}
-.merchant-admin-card-heading span{color:#848b9a;font-size:10px}
-.order-admin-chart{min-height:120px}
-.order-admin-bars{display:grid;height:112px;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:8px;padding:8px 3px 0;border-bottom:1px solid #e9edf4}
-.order-admin-bar{display:flex;height:100%;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
-.order-admin-bar i{display:block;width:min(65%,32px);min-height:4px;height:var(--bar-height);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#ff9b33,#ed710d);box-shadow:0 2px 5px #f1d2b9;transition:height .25s ease}
-.order-admin-bar span{overflow:hidden;max-width:100%;color:#646d80;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
-.order-admin-chart-legend{display:flex;justify-content:center;gap:14px;margin-top:8px;color:#58637a;font-size:10px}
-.order-admin-chart-legend span{display:inline-flex;align-items:center;gap:5px}
-.order-admin-chart-legend i{width:8px;height:8px;border-radius:50%;background:#ef7b19}
-.order-admin-chart-legend span:last-child i{background:#2177dd}
-.order-admin-empty{display:flex;min-height:90px;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:14px;border:1px dashed #d8dfed;border-radius:15px;background:#f8faff;color:#7e879a;text-align:center;font-size:12px;line-height:1.5}
-.order-admin-list-section,.order-admin-reports{margin-top:14px}
-.order-admin-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 1px 9px}
-.order-admin-section-heading h3{margin:0;color:#102044;font-size:18px;font-weight:900}
-.order-admin-section-heading>span{color:#858b98;font-size:11px}
-.order-admin-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
-.order-admin-filters .merchant-admin-search{grid-column:1/-1;min-height:43px}
-.order-admin-filters select,.order-admin-filters label:not(.merchant-admin-search){min-width:0;min-height:40px;padding:7px 9px;border:1px solid #e1e5ed;border-radius:12px;background:#fff;color:#37415a;font:700 11px 'Tajawal',sans-serif}
-.order-admin-filters label:not(.merchant-admin-search){display:flex;align-items:center;gap:5px}
-.order-admin-filters input[type=date]{width:100%;min-width:0;border:0;background:transparent;color:#37415a;font:700 10px Arial,sans-serif}
-.order-admin-tools,.order-admin-bulk-tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0}
-.order-admin-tools .merchant-admin-outline,.order-admin-bulk-tools button{min-height:36px;padding:7px 10px;font-size:11px}
-.order-admin-bulk-tools{padding:9px;border:1px solid #dfe6f2;border-radius:13px;background:#f5f8ff}
-.order-admin-bulk-tools>span{margin-left:auto;color:#394764;font-size:12px;font-weight:900}
-.order-admin-list{display:grid;gap:9px}
-.order-admin-row{display:grid;grid-template-columns:22px 56px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px;border:1px solid #fff;border-radius:17px;background:linear-gradient(145deg,#fff,#f1f3f8);box-shadow:0 4px 9px rgba(20,37,74,.12)}
-.order-admin-select{width:18px;height:18px;accent-color:#ed7615}
-.order-admin-thumb{display:grid;width:54px;height:54px;place-items:center;border-radius:12px;background:#edf2fa;color:#20365e;font-size:20px}
-.order-admin-row-main{display:grid;min-width:0;gap:3px}
-.order-admin-row-main button{justify-self:start;padding:0;border:0;background:transparent;color:#17294e;font:900 14px 'Tajawal',sans-serif;text-align:right;cursor:pointer}
-.order-admin-row-main span,.order-admin-row-main small{overflow:hidden;color:#71798a;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
-.order-admin-row-price{grid-column:3;grid-row:2;color:#dc6811;font-size:14px;font-weight:900}
-.order-admin-row-status{grid-column:4;grid-row:1;display:inline-flex;align-items:center;gap:5px;max-width:100px;padding:5px 8px;border-radius:18px;background:#e6f7eb;color:#168746;font-size:10px;font-weight:900;white-space:nowrap}
-.order-admin-row-status.processing{background:#fff2df;color:#b9670f}
-.order-admin-row-status.preparing{background:#eaf1ff;color:#315fb5}
-.order-admin-row-status.out_for_delivery{background:#e7f2ff;color:#1970c8}
-.order-admin-row-status.cancelled{background:#ffe8e8;color:#c73232}
-.order-admin-open{grid-column:4;grid-row:2;padding:5px 8px;border:1px solid #f1a05c;border-radius:10px;background:#fff;color:#bf5c0a;font:800 10px 'Tajawal',sans-serif;cursor:pointer}
-.order-admin-detail{margin-top:12px;padding:12px;border:1px solid #fff;border-radius:21px;background:#eef1f8;box-shadow:0 4px 10px rgba(20,37,74,.1)}
-.order-admin-detail-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
-.order-admin-detail-toolbar button{min-height:36px;padding:7px 10px;font-size:11px}
-.order-admin-detail-banner{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px;padding:12px;border-radius:15px;background:#fff;box-shadow:0 3px 8px rgba(20,37,74,.08)}
-.order-admin-detail-banner strong{font-size:18px;color:#15264c}
-.order-admin-detail-card{margin-bottom:10px;padding:12px;border:1px solid #fff;border-radius:16px;background:#fff;box-shadow:0 3px 8px rgba(20,37,74,.07)}
-.order-admin-detail-card h4{margin:0 0 8px;color:#14264d;font-size:14px;font-weight:900}
-.order-admin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.order-admin-detail-field{min-width:0;padding:8px;border-radius:11px;background:#f7f8fb}
-.order-admin-detail-field small{display:block;margin-bottom:3px;color:#858c9b;font-size:10px}
-.order-admin-detail-field strong,.order-admin-detail-field a{display:block;overflow-wrap:anywhere;color:#1c2949;font-size:12px;font-weight:800;text-decoration:none}
-.order-admin-link{border:0;background:transparent;color:#ca650e!important;font:900 12px 'Tajawal',sans-serif;text-align:right;cursor:pointer}
-.order-admin-lines{width:100%;border-collapse:collapse;font-size:11px}
-.order-admin-lines th,.order-admin-lines td{padding:8px 5px;border-bottom:1px solid #edf0f5;text-align:right}
-.order-admin-lines th{color:#6f7890;font-size:10px}
-.order-admin-lines td:last-child,.order-admin-lines th:last-child{text-align:left;white-space:nowrap}
-.order-admin-total{display:grid;gap:7px;margin-top:9px}
-.order-admin-total div{display:flex;justify-content:space-between;gap:8px;color:#606a7e;font-size:12px}
-.order-admin-total .grand{padding-top:8px;border-top:1px solid #e9edf4;color:#d7670e;font-size:17px;font-weight:900}
-.order-admin-track{display:flex;align-items:flex-start;gap:0;margin:11px 0 5px}
-.order-admin-track-step{display:grid;flex:1;justify-items:center;gap:5px;color:#8b93a4;text-align:center;font-size:9px}
-.order-admin-track-step i{display:grid;width:24px;height:24px;place-items:center;border:2px solid #d7dce6;border-radius:50%;background:#fff;font-size:10px}
-.order-admin-track-step.done{color:#168746;font-weight:900}
-.order-admin-track-step.done i{border-color:#1eaa59;background:#e8f8ed;color:#128340}
-.order-admin-track-step.current{color:#dc7014;font-weight:900}
-.order-admin-track-step.current i{border-color:#ed7917;background:#fff1df;color:#df6e12}
-.order-admin-track-line{flex:1;height:2px;margin-top:11px;background:#d8deea}
-.order-admin-track-line.done{background:#28a45a}
-.order-admin-map-note{margin:9px 0 0;color:#737e93;font-size:11px;line-height:1.5}
-.order-admin-audit{display:grid;gap:8px}
-.order-admin-audit article{display:grid;grid-template-columns:12px 1fr;gap:7px;padding:9px;border-radius:11px;background:#f7f8fb;color:#34415f;font-size:11px}
-.order-admin-audit article i{margin-top:3px;color:#e87515}
-.order-admin-audit time,.order-admin-audit small{display:block;margin-top:3px;color:#80899b;font-size:10px}
-.order-admin-actions{display:flex;flex-wrap:wrap;gap:7px}
-.order-admin-actions button{min-height:36px;padding:7px 10px;font:800 11px 'Tajawal',sans-serif}
-.order-admin-status-form{display:grid;gap:11px;min-width:min(82vw,360px);padding:5px}
-.order-admin-status-form h3{margin:0;color:#14264d;font:900 18px 'Tajawal',sans-serif}
-.order-admin-status-form label{display:grid;gap:5px;color:#59637a;font-size:12px;font-weight:800}
-.order-admin-status-form select,.order-admin-status-form textarea{width:100%;padding:10px;border:1px solid #dfe4ed;border-radius:11px;background:#fff;color:#25314d;font:600 13px 'Tajawal',sans-serif}
-.order-admin-status-form p{margin:0;color:#7b8290;font-size:11px;line-height:1.5}
-.order-admin-status-form .merchant-admin-dialog-actions{display:flex;gap:8px}
-.order-admin-status-form .merchant-admin-dialog-actions button{min-height:38px;padding:8px 13px}
-.order-admin-report-summary{color:#59647a;font-size:12px;line-height:1.7}
-.order-admin-report-summary strong{color:#13254a}
-@media(max-width:390px){.order-admin-filters{grid-template-columns:1fr}.order-admin-filters .merchant-admin-search{grid-column:auto}.order-admin-row{grid-template-columns:19px 45px minmax(0,1fr) auto;gap:6px;padding:8px}.order-admin-thumb{width:44px;height:44px}.order-admin-row-status{max-width:84px;padding:4px 6px;font-size:9px}.order-admin-detail-grid{grid-template-columns:1fr}.order-admin-track-step{font-size:8px}}
-@media(min-width:600px){.order-admin-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.order-admin-filters{grid-template-columns:minmax(180px,2fr) repeat(2,minmax(120px,1fr))}.order-admin-filters .merchant-admin-search{grid-column:auto}.order-admin-row{grid-template-columns:22px 56px minmax(0,1fr) auto 110px}.order-admin-row-price{grid-column:4;grid-row:1}.order-admin-row-status{grid-column:5;grid-row:1}.order-admin-open{grid-column:5;grid-row:2;justify-self:start}.order-admin-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.order-admin-heading{margin-bottom:13px;padding:14px 13px;border:1px solid rgba(255,255,255,.12);border-radius:19px;background:linear-gradient(145deg,#0b1d43,#183260 72%,#10244d);color:#fff;box-shadow:0 7px 15px rgba(13,29,65,.2)}
-.order-admin-heading .merchant-admin-back,.order-admin-heading .merchant-admin-refresh{color:#fff}
-.order-admin-heading h2,.order-admin-heading p{color:#fff}
-.order-admin-heading p{opacity:.78}
-.order-admin-thumb img{width:100%;height:100%;border-radius:12px;object-fit:cover}
-#order-admin-detail[hidden],#order-admin-reports[hidden],#owner-orders-overview[hidden],#order-admin-bulk-tools[hidden]{display:none!important}
-/* Order list row is based only on fields verified in public.orders. */
-.order-admin-row-readonly{grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center}
-.order-admin-row-readonly .order-admin-thumb{grid-column:1;grid-row:1/3}
-.order-admin-row-readonly .order-admin-row-main{grid-column:2;grid-row:1}
-.order-admin-row-readonly .order-admin-row-price{grid-column:3;grid-row:1;white-space:nowrap}
-.order-admin-row-readonly .order-admin-row-status{grid-column:2;grid-row:2;justify-self:start;max-width:none}
-.order-admin-row-readonly .order-admin-open{grid-column:3;grid-row:2;justify-self:end}
-.order-admin-items{display:grid;gap:8px;margin-top:8px}
-.order-admin-items article{padding:9px;border:1px solid #edf0f5;border-radius:11px;background:#f9fafc}
-.order-admin-items article>strong{display:block;margin-bottom:5px;color:#283655;font-size:12px}
-.order-admin-items dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
-.order-admin-items dl>div{min-width:0;padding:5px;border-radius:7px;background:#fff}
-.order-admin-items dt{overflow-wrap:anywhere;color:#81899a;font-size:9px}
-.order-admin-items dd{margin:2px 0 0;overflow-wrap:anywhere;color:#273451;font-size:10px}
-.order-admin-detail-card .order-admin-empty{min-height:54px}
-.order-admin-total p{margin:0;color:#7b8290;font-size:10px;line-height:1.5}
-.order-admin-map-note a{color:#d96d14;font-weight:800}
-@media(min-width:600px){.order-admin-row-readonly{grid-template-columns:56px minmax(0,1fr) auto 110px 110px;grid-template-rows:auto}.order-admin-row-readonly .order-admin-thumb{grid-column:1;grid-row:1}.order-admin-row-readonly .order-admin-row-main{grid-column:2;grid-row:1}.order-admin-row-readonly .order-admin-row-price{grid-column:3;grid-row:1}.order-admin-row-readonly .order-admin-row-status{grid-column:4;grid-row:1}.order-admin-row-readonly .order-admin-open{grid-column:5;grid-row:1;justify-self:end}}
-@media(max-width:390px){.order-admin-row-readonly{grid-template-columns:42px minmax(0,1fr) auto}.order-admin-row-readonly .order-admin-thumb{width:40px;height:40px}.order-admin-items dl{grid-template-columns:1fr}}
+/* MADAR Orders replacement: design is scoped to this module only. */
+#owner-orders-module.orders-v2{width:min(100%,780px);min-height:calc(100vh - 100px);margin:0 auto;padding:12px;border:1px solid #e4e8f0;border-radius:22px;background:linear-gradient(155deg,#f5f7fb,#e9edf5);color:#1b2945;box-shadow:0 5px 15px rgba(18,32,62,.12)}
+#owner-orders-module[hidden],#order-admin-detail[hidden],#order-admin-reports[hidden],#owner-orders-overview[hidden]{display:none!important}
+#owner-orders-module .orders-v2-header{display:flex;align-items:center;gap:11px;min-height:68px;margin:0 0 12px;padding:11px 13px;border-radius:17px;background:linear-gradient(115deg,#0e2149,#173563);color:#fff;box-shadow:0 6px 14px rgba(14,33,73,.2)}
+#owner-orders-module .orders-v2-header>div{min-width:0;flex:1}
+#owner-orders-module .orders-v2-header h2{margin:0;font-size:19px;font-weight:900}
+#owner-orders-module .orders-v2-header p{margin:2px 0 0;color:#d4e0f6;font-size:10px;font-weight:700}
+#owner-orders-module .orders-v2-icon-button{display:grid;width:39px;height:39px;flex:0 0 39px;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+#owner-orders-module .orders-v2-status{margin:0 0 10px;padding:9px 11px;border:1px solid #f2d7bb;border-radius:11px;background:#fff8ef;color:#87501f;font-size:12px;font-weight:800;line-height:1.5}
+#owner-orders-module .orders-v2-status:empty,#owner-orders-module .orders-v2-status[hidden]{display:none}
+#owner-orders-module .orders-v2-status.is-error{border-color:#efc7c7;background:#fff2f2;color:#a33b3b}
+#owner-orders-module .orders-v2-notice{display:flex;align-items:flex-start;gap:8px;margin:0 0 13px;padding:10px 11px;border:1px solid #dce4f2;border-radius:13px;background:#fff;color:#47556f;font-size:11px;font-weight:700;line-height:1.55}
+#owner-orders-module .orders-v2-notice i{flex:none;margin-top:2px;color:#e87515}
+#owner-orders-module .orders-v2-hero{position:relative;display:grid;grid-template-columns:49px minmax(0,1fr) 28px;align-items:center;gap:11px;min-height:112px;margin:0 0 12px;padding:17px;border-radius:20px;overflow:hidden;background:linear-gradient(122deg,#f5790d,#ff941d);color:#fff;box-shadow:0 9px 18px rgba(237,111,12,.22)}
+#owner-orders-module .orders-v2-hero:after{position:absolute;inset:0;content:"";background:repeating-linear-gradient(135deg,transparent 0 20px,rgba(255,255,255,.045) 20px 21px);pointer-events:none}
+#owner-orders-module .orders-v2-hero-icon{display:grid;width:46px;height:46px;place-items:center;border-radius:14px;background:rgba(255,255,255,.2);font-size:23px}
+#owner-orders-module .orders-v2-hero>div{position:relative;z-index:1}
+#owner-orders-module .orders-v2-hero strong{display:block;font-size:34px;line-height:1;font-weight:900}
+#owner-orders-module .orders-v2-hero h3{margin:4px 0 0;font-size:14px;font-weight:900}
+#owner-orders-module .orders-v2-hero p{margin:3px 0 0;color:#fff4e8;font-size:10px}
+#owner-orders-module .orders-v2-hero-mark{position:relative;z-index:1;font-size:21px;opacity:.72}
+#owner-orders-module .order-admin-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 13px}
+#owner-orders-module .order-admin-metric{display:flex;min-height:78px;align-items:center;gap:9px;padding:11px;border:1px solid #e9edf4;border-radius:16px;background:linear-gradient(145deg,#fff,#f4f6fa);box-shadow:0 3px 10px rgba(20,37,74,.08)}
+#owner-orders-module .order-admin-metric-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:50%;background:#e8edfa;color:#18315f;font-size:16px}
+#owner-orders-module .order-admin-metric.orange .order-admin-metric-icon{background:#fff0df;color:#e97615}
+#owner-orders-module .order-admin-metric.green .order-admin-metric-icon{background:#e6f8ed;color:#16944a}
+#owner-orders-module .order-admin-metric.blue .order-admin-metric-icon{background:#e8f2ff;color:#2875db}
+#owner-orders-module .order-admin-metric.red .order-admin-metric-icon{background:#ffeded;color:#d93939}
+#owner-orders-module .order-admin-metric>div{display:grid;min-width:0;gap:2px}
+#owner-orders-module .order-admin-metric b{color:#4c5364;font-size:11px}
+#owner-orders-module .order-admin-metric strong{color:#102044;font-size:18px;line-height:1.1}
+#owner-orders-module .orders-v2-card{margin:0 0 13px;padding:14px;border:1px solid #fff;border-radius:17px;background:#fff;box-shadow:0 3px 10px rgba(20,37,74,.08)}
+#owner-orders-module .orders-v2-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+#owner-orders-module .orders-v2-card-heading h3{margin:0;color:#102044;font-size:15px;font-weight:900}
+#owner-orders-module .orders-v2-card-heading span{color:#848b9a;font-size:9px}
+#owner-orders-module .order-admin-chart{min-height:112px}
+#owner-orders-module .order-admin-bars{display:grid;height:108px;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:8px;padding:7px 3px 0;border-bottom:1px solid #e9edf4}
+#owner-orders-module .order-admin-bar{display:flex;height:100%;min-width:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+#owner-orders-module .order-admin-bar i{display:block;width:min(65%,31px);min-height:4px;height:var(--bar-height);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#ff9b33,#ed710d);box-shadow:0 2px 5px #f1d2b9;transition:height .25s ease}
+#owner-orders-module .order-admin-bar span{overflow:hidden;max-width:100%;color:#646d80;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+#owner-orders-module .order-admin-chart-legend{display:flex;justify-content:center;gap:14px;margin-top:8px;color:#58637a;font-size:10px}
+#owner-orders-module .order-admin-chart-legend span{display:inline-flex;align-items:center;gap:5px}
+#owner-orders-module .order-admin-chart-legend i{width:8px;height:8px;border-radius:50%;background:#ef7b19}
+#owner-orders-module .order-admin-empty{display:flex;min-height:70px;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:13px;border:1px dashed #d8dfed;border-radius:14px;background:#f8faff;color:#7e879a;text-align:center;font-size:12px;line-height:1.5}
+#owner-orders-module .orders-v2-section-title{margin:2px 1px 9px;color:#102044;font-size:16px;font-weight:900}
+#owner-orders-module .orders-v2-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#owner-orders-module .orders-v2-shortcuts button{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;border:1px solid #edf0f6;border-radius:14px;background:#fff;color:#4f5b71;box-shadow:0 3px 8px rgba(20,37,74,.06);font:inherit;font-size:10px;font-weight:800;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+#owner-orders-module .orders-v2-shortcuts button:hover{transform:translateY(-2px);box-shadow:0 5px 11px rgba(20,37,74,.1)}
+#owner-orders-module .orders-v2-shortcuts i{color:#ef7516;font-size:19px}
+#owner-orders-module .orders-v2-view-all{display:flex;width:100%;min-height:46px;align-items:center;justify-content:center;gap:8px;margin:0 0 17px;border:1.5px solid #ee7614;border-radius:13px;background:#fff;color:#d86a11;font:900 14px 'Tajawal',sans-serif;cursor:pointer}
+#owner-orders-module .orders-v2-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 1px 9px}
+#owner-orders-module .orders-v2-section-heading h3{margin:0;color:#102044;font-size:17px;font-weight:900}
+#owner-orders-module .orders-v2-section-heading>span{color:#858b98;font-size:10px}
+#owner-orders-module .orders-v2-search{display:flex;align-items:center;gap:9px;min-height:44px;margin:0 0 8px;padding:0 12px;border:1px solid #e3e8f0;border-radius:13px;background:#fff;color:#8a92a0;box-shadow:0 2px 6px rgba(20,37,74,.04)}
+#owner-orders-module .orders-v2-search input{width:100%;height:42px;border:0;outline:0;background:transparent;color:#25324d;font:600 12px 'Tajawal',sans-serif}
+#owner-orders-module .orders-v2-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+#owner-orders-module .orders-v2-filters select,#owner-orders-module .orders-v2-filters label{min-width:0;min-height:39px;padding:7px 8px;border:1px solid #e1e5ed;border-radius:11px;background:#fff;color:#37415a;font:700 10px 'Tajawal',sans-serif}
+#owner-orders-module .orders-v2-filters label{display:flex;align-items:center;gap:4px}
+#owner-orders-module .orders-v2-filters input[type=date]{width:100%;min-width:0;border:0;background:transparent;color:#37415a;font:700 9px Arial,sans-serif}
+#owner-orders-module .orders-v2-tools{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+#owner-orders-module .orders-v2-outline{display:inline-flex;min-height:35px;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border:1px solid #e87617;border-radius:999px;background:#fff;color:#d86813;font:800 10px 'Tajawal',sans-serif;text-decoration:none;cursor:pointer}
+#owner-orders-module .order-admin-list{display:grid;gap:9px}
+#owner-orders-module .order-admin-row{position:relative;display:grid;grid-template-columns:45px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:6px 9px;padding:10px;border:1px solid #fff;border-radius:16px;background:linear-gradient(145deg,#fff,#f5f6fa);box-shadow:0 3px 9px rgba(20,37,74,.09)}
+#owner-orders-module .order-admin-thumb{grid-column:1;grid-row:1/3;display:grid;width:43px;height:43px;place-items:center;border-radius:11px;background:#e9eff8;color:#30456b;font-size:17px}
+#owner-orders-module .order-admin-row-main{grid-column:2;grid-row:1;display:grid;min-width:0;gap:3px}
+#owner-orders-module .order-admin-row-main button{justify-self:start;padding:0;border:0;background:transparent;color:#17294e;font:900 13px 'Tajawal',sans-serif;text-align:right;cursor:pointer}
+#owner-orders-module .order-admin-row-main span,#owner-orders-module .order-admin-row-main small{overflow:hidden;color:#71798a;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+#owner-orders-module .order-admin-row-status{grid-column:2;grid-row:2;justify-self:start;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:18px;background:#e6f7eb;color:#168746;font-size:10px;font-weight:900;white-space:nowrap}
+#owner-orders-module .order-admin-row-status.processing{background:#fff2df;color:#b9670f}
+#owner-orders-module .order-admin-row-status.preparing{background:#eaf1ff;color:#315fb5}
+#owner-orders-module .order-admin-row-status.out_for_delivery{background:#e7f2ff;color:#1970c8}
+#owner-orders-module .order-admin-row-status.cancelled{background:#ffe8e8;color:#c73232}
+#owner-orders-module .order-admin-row-price{grid-column:3;grid-row:1;color:#dc6811;font-size:13px;font-weight:900;white-space:nowrap}
+#owner-orders-module .order-admin-open{grid-column:3;grid-row:2;justify-self:end;padding:4px 7px;border:1px solid #f1a05c;border-radius:9px;background:#fff;color:#bf5c0a;font:800 9px 'Tajawal',sans-serif;cursor:pointer}
+#owner-orders-module .order-admin-detail{margin-top:12px;padding:11px;border:1px solid #fff;border-radius:19px;background:#eef1f8;box-shadow:0 4px 10px rgba(20,37,74,.09)}
+#owner-orders-module .orders-v2-detail-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+#owner-orders-module .order-admin-detail-banner{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 3px 8px rgba(20,37,74,.08)}
+#owner-orders-module .order-admin-detail-banner strong{font-size:18px;color:#15264c}
+#owner-orders-module .order-admin-detail-card{margin-bottom:9px;padding:12px;border:1px solid #fff;border-radius:15px;background:#fff;box-shadow:0 3px 8px rgba(20,37,74,.07)}
+#owner-orders-module .order-admin-detail-card h4{margin:0 0 8px;color:#14264d;font-size:14px;font-weight:900}
+#owner-orders-module .order-admin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#owner-orders-module .order-admin-detail-field{min-width:0;padding:8px;border-radius:10px;background:#f7f8fb}
+#owner-orders-module .order-admin-detail-field small{display:block;margin-bottom:3px;color:#858c9b;font-size:10px}
+#owner-orders-module .order-admin-detail-field strong,#owner-orders-module .order-admin-detail-field a{display:block;overflow-wrap:anywhere;color:#1c2949;font-size:12px;font-weight:800;text-decoration:none}
+#owner-orders-module .order-admin-lines{width:100%;border-collapse:collapse;font-size:11px}
+#owner-orders-module .order-admin-items{display:grid;gap:7px;margin-top:8px}
+#owner-orders-module .order-admin-items article{padding:9px;border:1px solid #edf0f5;border-radius:10px;background:#f9fafc}
+#owner-orders-module .order-admin-items article>strong{display:block;margin-bottom:5px;color:#283655;font-size:12px}
+#owner-orders-module .order-admin-items dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+#owner-orders-module .order-admin-items dl>div{min-width:0;padding:5px;border-radius:7px;background:#fff}
+#owner-orders-module .order-admin-items dt{overflow-wrap:anywhere;color:#81899a;font-size:9px}
+#owner-orders-module .order-admin-items dd{margin:2px 0 0;overflow-wrap:anywhere;color:#273451;font-size:10px}
+#owner-orders-module .order-admin-total{display:grid;gap:7px;margin-top:9px}
+#owner-orders-module .order-admin-total div{display:flex;justify-content:space-between;gap:8px;color:#606a7e;font-size:12px}
+#owner-orders-module .order-admin-total .grand{padding-top:8px;border-top:1px solid #e9edf4;color:#d7670e;font-size:16px;font-weight:900}
+#owner-orders-module .order-admin-total p,#owner-orders-module .order-admin-map-note{margin:8px 0 0;color:#737e93;font-size:10px;line-height:1.55}
+#owner-orders-module .order-admin-map-note a{color:#d96d14;font-weight:800}
+#owner-orders-module .order-admin-reports{margin-top:17px}
+#owner-orders-module .order-admin-report-summary{color:#59647a;font-size:12px;line-height:1.7}
+#owner-orders-module .order-admin-report-summary strong{color:#13254a}
+@media(max-width:390px){#owner-orders-module.orders-v2{padding:9px}#owner-orders-module .orders-v2-hero{grid-template-columns:43px minmax(0,1fr) 22px;padding:13px}#owner-orders-module .orders-v2-hero-icon{width:41px;height:41px}#owner-orders-module .orders-v2-hero strong{font-size:29px}#owner-orders-module .orders-v2-shortcuts{gap:5px}#owner-orders-module .orders-v2-shortcuts button{font-size:9px}#owner-orders-module .orders-v2-filters{grid-template-columns:1fr}#owner-orders-module .order-admin-detail-grid,#owner-orders-module .order-admin-items dl{grid-template-columns:1fr}#owner-orders-module .order-admin-row{grid-template-columns:39px minmax(0,1fr) auto;gap:5px 7px;padding:8px}#owner-orders-module .order-admin-thumb{width:38px;height:38px}}
+@media(min-width:600px){#owner-orders-module .order-admin-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}#owner-orders-module .orders-v2-filters{grid-template-columns:minmax(180px,2fr) repeat(3,minmax(120px,1fr))}#owner-orders-module .order-admin-row{grid-template-columns:55px minmax(0,1fr) auto 115px;grid-template-rows:auto}#owner-orders-module .order-admin-thumb{grid-column:1;grid-row:1;width:52px;height:52px}#owner-orders-module .order-admin-row-main{grid-column:2;grid-row:1}#owner-orders-module .order-admin-row-status{grid-column:4;grid-row:1}#owner-orders-module .order-admin-row-price{grid-column:3;grid-row:1}#owner-orders-module .order-admin-open{grid-column:4;grid-row:2;justify-self:start}#owner-orders-module .order-admin-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Complaints workspace: isolated from the dashboard, traders and order console. */
 .owner-reports-module { width:min(100%,780px); min-height:calc(100vh - 100px); margin:0 auto; padding:14px; border:1px solid #e4e8f0; border-radius:22px; background:linear-gradient(150deg,#f4f6fb,#e7ebf4); color:#18233d; box-shadow:0 5px 15px rgba(18,32,62,.13); }

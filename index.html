@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MADAR | متجر مدار</title>
-    <!-- استدعاء خط عربي حديث -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- استدعاء مكتبة الأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- الخط والأيقونات تحسينات اختيارية؛ لا تحجب رسم الصفحة إذا تعذر اتصال خارجي. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
     <style>
 :root {
     --primary: #ff6b00;
@@ -2005,7 +2010,7 @@ input:checked + .slider:before { transform: translateX(20px); }
         <span id="toastMessage">تمت الإضافة بنجاح</span>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./vendor/supabase-js-2.119.2.js"></script>
     <script>
         const SUPABASE_URL = 'https://jkmgdhdqplathbsyxdoz.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_Ib8jBbrHOmSXcknfxt0nZg_5ItLtKPE';
@@ -2068,9 +2073,11 @@ input:checked + .slider:before { transform: translateX(20px); }
                 return;
             }
 
-            const sessionState = await restoreOwnerSession();
             const splash = document.getElementById('splash-screen');
             if (splash) splash.classList.add('hidden');
+            // اظهر اختيار الحساب أولًا؛ تأخر فحص الشبكة لا ينبغي أن يحجب التطبيق.
+            navigateTo('page-role-selection');
+            const sessionState = await restoreOwnerSession();
             if (ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) {
                 navigateTo('page-owner-login');
                 return;
@@ -2084,7 +2091,7 @@ input:checked + .slider:before { transform: translateX(20px); }
                 setOwnerLoginStatus('جلستك محفوظة، لكن تعذر التحقق من صلاحية المالك الآن؛ لم تُفتح اللوحة. أعد المحاولة عند استقرار الاتصال.');
                 return;
             }
-            navigateTo('page-role-selection');
+            // تبقى شاشة اختيار نوع الحساب ظاهرة إذا تعذر فحص الاتصال.
         }
 
         function replayIntro() {
@@ -2094,9 +2101,9 @@ input:checked + .slider:before { transform: translateX(20px); }
             window.setTimeout(showRoleSelectionAfterIntro, 2500);
         }
 
-        window.addEventListener('load', () => {
-            // رابط الاستعادة يعود إلى الصفحة نفسها؛ لا تتجاوز شاشة الاستعادة باختيار نوع الحساب.
-            window.setTimeout(showRoleSelectionAfterIntro, 2500);
+        document.addEventListener('DOMContentLoaded', () => {
+            // ابدأ بعد تجهيز الصفحة، لا بعد اكتمال الخطوط أو الملفات الخارجية الاختيارية.
+            window.setTimeout(showRoleSelectionAfterIntro, 100);
             if (ownerRecoveryCallbackPending) {
                 window.setTimeout(() => {
                     if (!ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) return;

@@ -3115,17 +3115,18 @@ window.addEventListener('load', () => {
         }
 
         function navigateTo(pageId, fromBottomNav = false) {
+            // Validate the destination before hiding the current page; a bad ID must not blank the app.
+            const targetPage = document.getElementById(pageId);
+            if (!targetPage || !targetPage.classList.contains('page')) return false;
+
             document.body.classList.toggle('owner-dashboard-mode', pageId === 'page-owner-dashboard');
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active', 'bottom-nav-enter');
             });
-            
-            const targetPage = document.getElementById(pageId);
-            if (targetPage) {
-                if (fromBottomNav) targetPage.classList.add('bottom-nav-enter');
-                targetPage.classList.add('active');
-                window.scrollTo(0, 0);
-            }
+
+            if (fromBottomNav) targetPage.classList.add('bottom-nav-enter');
+            targetPage.classList.add('active');
+            window.scrollTo(0, 0);
 
             // إخفاء شريط التنقل السفلي في صفحات معينة (مثل صفحة المنتج والسلة)
             const bottomNav = document.getElementById('bottomNav');

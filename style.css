@@ -1974,3 +1974,30 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
  .reports-admin-hero p { font-size:11px; }
  .reports-admin-hero>strong { font-size:22px; }
 }
+
+
+/* MADAR fast page transitions and bottom navigation feedback (2026-11-29). */
+@keyframes madarQuickPageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page.active:not(.bottom-nav-enter) {
+  animation: madarQuickPageFadeIn 0.15s ease-out both;
+}
+.bottom-nav .nav-item {
+  transition: none !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.bottom-nav .nav-item:active {
+  transform: scale(0.95);
+  transition: transform 0.1s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page.active:not(.bottom-nav-enter),
+  .bottom-nav .nav-item:active {
+    animation: none !important;
+    transition: none !important;
+    transform: none;
+  }
+}

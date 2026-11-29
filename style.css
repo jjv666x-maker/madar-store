@@ -1974,3 +1974,139 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
  .reports-admin-hero p { font-size:11px; }
  .reports-admin-hero>strong { font-size:22px; }
 }
+
+
+/* ===== Scoped complete Account screens (added 2026-11-29) ===== */
+.ma-account-scope {
+    --ma-primary: #ff6b00;
+    --ma-dark-blue: #1a2235;
+    --ma-bg: #f4f7f9;
+    --ma-text: #333;
+    --ma-muted: #777;
+    --ma-white: #fff;
+    --ma-green: #28a745;
+    --ma-red: #dc3545;
+    --ma-blue: #007bff;
+    --ma-yellow: #ffc107;
+    --ma-gold: #d4af37;
+    background: var(--ma-bg);
+    color: var(--ma-text);
+    min-height: 100vh;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+}
+.ma-account-scope .ma-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 15px 20px; margin-bottom: 15px; color: #fff;
+    background: var(--ma-dark-blue); border-radius: 0 0 20px 20px;
+}
+.ma-account-scope .ma-header h2 { flex: 1; margin: 0; text-align: center; color: #fff; font-size: 18px; font-weight: 800; }
+.ma-account-scope .ma-header-action { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; color: #fff; background: transparent; border: 0; font-size: 20px; cursor: pointer; }
+.ma-account-scope .ma-page-body { padding: 0 0 20px; }
+.ma-account-scope .ma-demo-note { display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px; margin: 0 15px 14px; border: 1px solid #f3e2b6; border-radius: 12px; background: #fff5d8; color: #765000; font-size: 12px; line-height: 1.55; }
+.ma-account-scope .ma-demo-note i { flex: none; margin-top: 2px; }
+.ma-account-scope .ma-vip-banner { position: relative; display: flex; align-items: center; gap: 12px; overflow: hidden; padding: 20px 14px; margin: 0 15px 20px; border: 1px solid rgba(212,175,55,.3); border-radius: 20px; background: linear-gradient(135deg,#1a1a1a,#333); box-shadow: 0 10px 20px rgba(0,0,0,.16); }
+.ma-account-scope .ma-vip-banner::before { position: absolute; inset: -50%; z-index: 0; content: ''; background: radial-gradient(circle,rgba(212,175,55,.15) 0%,transparent 60%); pointer-events: none; }
+.ma-account-scope .ma-vip-avatar { position: relative; z-index: 1; flex: 0 0 68px; width: 68px; height: 68px; border: 3px solid var(--ma-gold); border-radius: 50%; background: #fff; }
+.ma-account-scope .ma-vip-avatar img, .ma-account-scope .ma-avatar-big img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.ma-account-scope .ma-camera-icon { position: absolute; right: -5px; bottom: -5px; display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; border: 2px solid #333; border-radius: 50%; background: var(--ma-primary); color: #fff; font-size: 11px; }
+.ma-account-scope .ma-vip-info { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.ma-account-scope .ma-vip-info h2 { display: flex; align-items: center; gap: 5px; margin: 0 0 5px; color: #fff; font-size: 17px; font-weight: 800; }
+.ma-account-scope .ma-vip-info h2 i { color: var(--ma-blue); font-size: 14px; }
+.ma-account-scope .ma-vip-info p { margin: 3px 0 0; color: #ccc; font-size: 11px; }
+.ma-account-scope .ma-vip-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 15px; background: linear-gradient(to right,#d4af37,#ffdf00); color: #333; font-size: 10px; font-weight: 800; }
+.ma-account-scope .ma-vip-details { position: relative; z-index: 1; flex: none; padding: 6px 9px; border: 1px solid var(--ma-gold); border-radius: 10px; background: rgba(255,255,255,.1); color: var(--ma-gold); font-size: 10px; font-weight: 700; cursor: pointer; }
+.ma-account-scope .ma-stats-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; padding: 0 15px; margin-bottom: 20px; }
+.ma-account-scope .ma-stat-card { min-width: 0; padding: 14px 5px; border-radius: 15px; background: #fff; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.ma-account-scope .ma-stat-card > i { display: block; margin-bottom: 8px; color: var(--ma-primary); font-size: 19px; }
+.ma-account-scope .ma-stat-card h3 { margin: 0 0 3px; color: var(--ma-dark-blue); font-size: 17px; font-weight: 900; }
+.ma-account-scope .ma-stat-card p { margin: 0; color: var(--ma-muted); font-size: 10px; font-weight: 600; }
+.ma-account-scope .ma-menu-list { display: flex; flex-direction: column; gap: 10px; padding: 0 15px; }
+.ma-account-scope .ma-menu-item { display: flex; align-items: center; justify-content: space-between; gap: 15px; width: 100%; padding: 15px 20px; border: 1px solid #f5f5f5; border-radius: 15px; background: #fff; text-align: right; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.025); }
+.ma-account-scope .ma-menu-icon { flex: none; color: var(--ma-dark-blue); font-size: 20px; }
+.ma-account-scope .ma-menu-text { flex: 1; color: var(--ma-dark-blue); font-size: 15px; font-weight: 700; }
+.ma-account-scope .ma-chevron { color: #ccc; font-size: 13px; }
+.ma-account-scope .ma-menu-item.ma-logout-item .ma-menu-icon, .ma-account-scope .ma-menu-item.ma-logout-item .ma-menu-text, .ma-account-scope .ma-menu-item.ma-logout-item .ma-chevron { color: var(--ma-red); }
+.ma-account-scope .ma-menu-item.ma-logout-item { border-color: #fce4e4; background: #fff0f0; }
+.ma-account-scope .ma-existing-links { padding-top: 10px; }
+.ma-account-scope .ma-existing-links > h3 { margin: 0 17px 10px; color: var(--ma-dark-blue); font-size: 15px; font-weight: 800; }
+.ma-account-scope .ma-profile-card { padding: 20px; margin: 0 15px 20px; border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.ma-account-scope .ma-avatar-big { position: relative; width: 100px; height: 100px; margin: 0 auto 15px; border-radius: 50%; background: #f2f2f2; }
+.ma-account-scope .ma-avatar-big img { border: 3px solid #eee; }
+.ma-account-scope .ma-avatar-big .ma-camera-icon { right: 0; bottom: 0; width: 30px; height: 30px; border: 2px solid #fff; cursor: default; }
+.ma-account-scope .ma-profile-card h2 { margin: 0 0 8px; color: var(--ma-dark-blue); font-size: 22px; font-weight: 900; }
+.ma-account-scope .ma-vip-badge-small { display: inline-flex; align-items: center; gap: 5px; padding: 3px 15px; border-radius: 20px; background: #fff3e0; color: var(--ma-primary); font-size: 12px; font-weight: 800; }
+.ma-account-scope .ma-info-section { padding: 20px; margin: 0 15px 20px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.ma-account-scope .ma-info-section h3 { margin: 0 0 15px; color: var(--ma-dark-blue); font-size: 16px; font-weight: 800; }
+.ma-account-scope .ma-info-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.ma-account-scope .ma-info-row:last-child { border-bottom: 0; }
+.ma-account-scope .ma-label { color: var(--ma-muted); font-size: 12px; font-weight: 600; }
+.ma-account-scope .ma-value { display: inline-flex; align-items: center; gap: 8px; color: var(--ma-dark-blue); font-size: 12px; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.ma-account-scope .ma-edit-icon { color: var(--ma-blue); font-size: 14px; }
+.ma-account-scope .ma-address-box { display: flex; align-items: flex-start; gap: 10px; padding: 15px; margin-top: 10px; border-radius: 12px; background: var(--ma-bg); }
+.ma-account-scope .ma-address-box > i { margin-top: 3px; color: var(--ma-primary); font-size: 18px; }
+.ma-account-scope .ma-address-box p { margin: 0 0 3px; color: var(--ma-dark-blue); font-size: 13px; font-weight: 600; }
+.ma-account-scope .ma-address-box span { color: var(--ma-muted); font-size: 12px; }
+.ma-account-scope .ma-primary-button, .ma-account-scope .ma-secondary-button, .ma-account-scope .ma-delete-button { width: calc(100% - 30px); padding: 14px; margin: 0 15px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+.ma-account-scope .ma-primary-button { border: 0; background: var(--ma-primary); color: #fff; }
+.ma-account-scope .ma-security-banner { display: flex; align-items: center; gap: 15px; padding: 20px; margin: 0 15px 20px; border-radius: 20px; background: #e3f2fd; }
+.ma-account-scope .ma-security-banner > i { color: var(--ma-blue); font-size: 38px; }
+.ma-account-scope .ma-security-banner h3 { margin: 0 0 5px; color: var(--ma-blue); font-size: 16px; font-weight: 800; }
+.ma-account-scope .ma-security-banner p { margin: 0; color: #555; font-size: 12px; }
+.ma-account-scope .ma-security-list { overflow: hidden; margin: 0 15px 20px; border-radius: 20px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.ma-account-scope .ma-security-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 17px 15px; border-bottom: 1px solid #f5f5f5; }
+.ma-account-scope .ma-security-item:last-child { border-bottom: 0; }
+.ma-account-scope .ma-security-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ma-account-scope .ma-security-item-info > i { flex: none; color: var(--ma-dark-blue); font-size: 20px; }
+.ma-account-scope .ma-security-item-info h4 { margin: 0 0 3px; color: var(--ma-dark-blue); font-size: 13px; font-weight: 800; }
+.ma-account-scope .ma-security-item-info p { margin: 0; color: var(--ma-muted); font-size: 10px; }
+.ma-account-scope .ma-muted-icon { flex: none; color: #ccc; }
+.ma-account-scope .ma-toggle { position: relative; display: inline-block; flex: none; width: 45px; height: 25px; }
+.ma-account-scope .ma-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ma-account-scope .ma-toggle-slider { position: absolute; inset: 0; border-radius: 34px; background: #ccc; cursor: pointer; transition: background .2s; }
+.ma-account-scope .ma-toggle-slider::before { position: absolute; bottom: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; content: ''; transition: transform .2s; }
+.ma-account-scope .ma-toggle input:checked + .ma-toggle-slider { background: var(--ma-primary); }
+.ma-account-scope .ma-toggle input:checked + .ma-toggle-slider::before { transform: translateX(20px); }
+.ma-account-scope .ma-notif-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 15px; margin-bottom: 15px; scrollbar-width: none; }
+.ma-account-scope .ma-notif-tabs::-webkit-scrollbar { display: none; }
+.ma-account-scope .ma-notif-tab { flex: 0 0 auto; padding: 8px 17px; border: 0; border-radius: 15px; background: #e9ecef; color: #555; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ma-account-scope .ma-notif-tab.active { background: var(--ma-primary); color: #fff; }
+.ma-account-scope .ma-notif-item { display: flex; align-items: flex-start; gap: 13px; padding: 14px; margin: 0 15px 10px; border-radius: 15px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.025); }
+.ma-account-scope .ma-notif-icon { display: flex; flex: 0 0 43px; align-items: center; justify-content: center; width: 43px; height: 43px; border-radius: 12px; font-size: 18px; }
+.ma-account-scope .ma-notif-icon.blue { background: #e3f2fd; color: var(--ma-blue); }
+.ma-account-scope .ma-notif-icon.red { background: #fce4e4; color: var(--ma-red); }
+.ma-account-scope .ma-notif-icon.green { background: #e8f5e9; color: var(--ma-green); }
+.ma-account-scope .ma-notif-icon.yellow { background: #fff3e0; color: var(--ma-yellow); }
+.ma-account-scope .ma-notif-info { flex: 1; min-width: 0; }
+.ma-account-scope .ma-notif-info h4 { margin: 0 0 5px; color: var(--ma-dark-blue); font-size: 13px; font-weight: 800; }
+.ma-account-scope .ma-notif-info p { margin: 0 0 5px; color: #555; font-size: 11px; line-height: 1.45; }
+.ma-account-scope .ma-notif-info span { color: #aaa; font-size: 10px; }
+.ma-account-scope .ma-clear-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 30px); padding: 12px; margin: 3px 15px 0; border: 1px solid var(--ma-primary); border-radius: 12px; background: #fff3e0; color: var(--ma-primary); font-size: 14px; font-weight: 800; cursor: pointer; }
+.ma-account-scope .ma-support-card { padding: 25px 20px; margin: 0 15px 20px; border-radius: 20px; background: #fff; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.ma-account-scope .ma-support-card img { width: 80px; height: 80px; padding: 10px; margin-bottom: 12px; border-radius: 50%; background: var(--ma-bg); object-fit: contain; }
+.ma-account-scope .ma-support-card h2 { margin: 0 0 5px; color: var(--ma-dark-blue); font-size: 20px; font-weight: 900; }
+.ma-account-scope .ma-support-card p { margin: 0; color: var(--ma-muted); font-size: 12px; line-height: 1.55; }
+.ma-account-scope .ma-support-actions { display: flex; flex-direction: column; gap: 10px; padding: 0 15px; margin-bottom: 20px; }
+.ma-account-scope .ma-support-button { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 18px; border: 1px solid #eee; border-radius: 15px; background: #fff; color: var(--ma-dark-blue); font-size: 14px; font-weight: 700; cursor: pointer; }
+.ma-account-scope .ma-support-button i { font-size: 19px; }
+.ma-account-scope .ma-support-button.whatsapp { border: 0; background: var(--ma-primary); color: #fff; }
+.ma-account-scope .ma-faq-card { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 30px); padding: 18px; margin: 0 15px; border: 0; border-radius: 15px; background: #fff; color: var(--ma-dark-blue); text-align: right; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.035); }
+.ma-account-scope .ma-faq-card span { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; }
+.ma-account-scope .ma-faq-card span i { color: var(--ma-primary); font-size: 19px; }
+.ma-account-scope .ma-faq-card > i { color: #ccc; }
+.ma-account-scope .ma-logout-content { padding-top: 15px; text-align: center; }
+.ma-account-scope .ma-logout-icon { display: flex; align-items: center; justify-content: center; width: 100px; height: 100px; margin: 15px auto 20px; border-radius: 50%; background: #fff3e0; color: var(--ma-primary); font-size: 38px; }
+.ma-account-scope .ma-logout-content > h2 { margin: 0 15px 10px; color: var(--ma-dark-blue); font-size: 19px; font-weight: 900; }
+.ma-account-scope .ma-logout-content > p { margin: 0 15px 25px; color: var(--ma-muted); font-size: 13px; line-height: 1.5; }
+.ma-account-scope .ma-logout-confirm { margin-bottom: 12px; }
+.ma-account-scope .ma-secondary-button { margin-bottom: 15px; border: 1px solid var(--ma-primary); background: #fff; color: var(--ma-primary); }
+.ma-account-scope .ma-danger-zone { padding: 18px; margin: 25px 15px 0; border: 1px solid #fce4e4; border-radius: 15px; background: #fff0f0; text-align: right; }
+.ma-account-scope .ma-danger-zone h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--ma-red); font-size: 15px; font-weight: 800; }
+.ma-account-scope .ma-danger-zone p { margin: 0 0 14px; color: var(--ma-muted); font-size: 11px; line-height: 1.5; }
+.ma-account-scope .ma-delete-button { width: 100%; padding: 11px; margin: 0; border: 1px solid var(--ma-red); background: #fff; color: var(--ma-red); font-size: 13px; }
+@media (max-width: 390px) {
+    .ma-account-scope .ma-vip-banner { gap: 8px; padding: 16px 10px; }
+    .ma-account-scope .ma-vip-avatar { flex-basis: 58px; width: 58px; height: 58px; }
+    .ma-account-scope .ma-vip-info h2 { font-size: 15px; }
+    .ma-account-scope .ma-vip-details { padding: 5px 7px; font-size: 9px; }
+    .ma-account-scope .ma-stat-card p { font-size: 9px; }
+}

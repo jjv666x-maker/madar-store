@@ -7,9 +7,11 @@
     <!-- الخط والأيقونات تحسينات اختيارية؛ لا تحجب رسم الصفحة إذا تعذر اتصال خارجي. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
       <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     </noscript>
@@ -576,7 +578,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=nav-code-removed-20261129-1">
+    <link rel="stylesheet" href="./style.css?v=account-suite-20261129-1">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -854,25 +856,116 @@ window.addEventListener('load', () => {
 
     <!-- ================= حسابي: شاشات عرض توضيحية ================= -->
     <div id="page-account" class="page">
-        <header class="page-header account-page-header">
-            <button class="account-header-back" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
-            <h2>حسابي</h2>
-            <button class="account-header-gear" onclick="navigateTo('page-account-profile')" aria-label="الملف الشخصي"><i class="fa-solid fa-gear"></i></button>
-        </header>
-        <main class="content account-content">
-            <section class="account-profile-card" role="link" tabindex="0" onclick="navigateTo('page-account-profile')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-account-profile')}">
-                <div class="account-avatar" aria-hidden="true">م</div>
-                <div><span class="account-demo-badge"><i class="fa-solid fa-crown"></i> عضو مميز — مثال</span><h3 style="margin-top:8px">اسم تجريبي</h3><p>example@demo.test</p></div>
-            </section>
-            <div class="account-menu-list">
-                <button class="account-menu-item" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>تتبع الطلبات وسجل المشتريات — أمثلة فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>عناوين توضيحية غير محفوظة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-account-favorites')"><span class="account-menu-icon"><i class="fa-solid fa-heart"></i></span><span class="account-menu-text"><strong>المفضلة</strong><small>واجهة عرض فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-sell-start')"><span class="account-menu-icon"><i class="fa-solid fa-store"></i></span><span class="account-menu-text"><strong>ابدأ البيع</strong><small>معاينة تجريبية — لا يوجد متجر بائع فعلي</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-            </div>
-            <button class="account-logout" disabled><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج — غير متاح بالمعاينة</button>
-        </main>
+        <div class="ma-account-scope">
+            <header class="ma-header">
+                <button class="ma-header-action" type="button" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
+                <h2>حسابي</h2>
+                <button class="ma-header-action" type="button" onclick="navigateTo('page-account-profile')" aria-label="الملف الشخصي"><i class="fa-solid fa-gear"></i></button>
+            </header>
+            <main class="ma-page-body">
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>الأسماء والأرقام والعناوين هنا أمثلة للمعاينة فقط؛ لا تمثل بيانات حساب حقيقية ولا تُحفظ.</span></div>
+                <section class="ma-vip-banner">
+                    <div class="ma-vip-avatar"><img src="https://i.pravatar.cc/150?img=11" alt="User"><span class="ma-camera-icon"><i class="fa-solid fa-camera"></i></span></div>
+                    <div class="ma-vip-info"><h2>مصطفى حسن <i class="fa-solid fa-circle-check"></i></h2><span class="ma-vip-badge"><i class="fa-solid fa-crown"></i> عضو مميز</span><p>مزايا أكثر.. تجربة أفضل</p></div>
+                    <button class="ma-vip-details" type="button" onclick="navigateTo('page-account-info')">تفاصيل العضوية</button>
+                </section>
+                <section class="ma-stats-grid" aria-label="إحصائيات توضيحية">
+                    <div class="ma-stat-card"><i class="fa-solid fa-wallet"></i><h3>12,500</h3><p>رصيد المحفظة</p></div>
+                    <div class="ma-stat-card"><i class="fa-solid fa-star"></i><h3>125</h3><p>نقطة</p></div>
+                    <div class="ma-stat-card"><i class="fa-solid fa-cart-shopping"></i><h3>48</h3><p>طلب</p></div>
+                </section>
+                <section class="ma-menu-list" aria-label="إعدادات الحساب">
+                    <button class="ma-menu-item" type="button" onclick="navigateTo('page-account-info')"><i class="fa-solid fa-user ma-menu-icon"></i><span class="ma-menu-text">معلومات الحساب</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
+                    <button class="ma-menu-item" type="button" onclick="navigateTo('page-account-security')"><i class="fa-solid fa-shield-halved ma-menu-icon"></i><span class="ma-menu-text">أمان الحساب</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
+                    <button class="ma-menu-item" type="button" onclick="navigateTo('page-account-notifications')"><i class="fa-solid fa-bell ma-menu-icon"></i><span class="ma-menu-text">الإشعارات</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
+                    <button class="ma-menu-item" type="button" onclick="navigateTo('page-account-support')"><i class="fa-solid fa-headset ma-menu-icon"></i><span class="ma-menu-text">الدعم والمساعدة</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
+                    <button class="ma-menu-item ma-logout-item" type="button" onclick="navigateTo('page-account-logout')"><i class="fa-solid fa-right-from-bracket ma-menu-icon"></i><span class="ma-menu-text">تسجيل الخروج</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
+                </section>
+                <section class="ma-existing-links">
+                    <h3>خدمات الحساب الحالية</h3>
+                    <div class="account-menu-list">
+                        <button class="account-menu-item" type="button" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>تتبع الطلبات وسجل المشتريات — أمثلة فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                        <button class="account-menu-item" type="button" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>عناوين توضيحية غير محفوظة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                        <button class="account-menu-item" type="button" onclick="navigateTo('page-account-favorites')"><span class="account-menu-icon"><i class="fa-solid fa-heart"></i></span><span class="account-menu-text"><strong>المفضلة</strong><small>واجهة عرض فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                        <button class="account-menu-item" type="button" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                        <button class="account-menu-item" type="button" onclick="navigateTo('page-sell-start')"><span class="account-menu-icon"><i class="fa-solid fa-store"></i></span><span class="account-menu-text"><strong>ابدأ البيع</strong><small>معاينة تجريبية — لا يوجد متجر بائع فعلي</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- شاشات الحساب الجديدة، معزولة عن بقية واجهات المتجر -->
+    <div id="page-account-info" class="page">
+        <div class="ma-account-scope">
+            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>معلومات الحساب</h2><button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-ellipsis-vertical"></i></button></header>
+            <main class="ma-page-body">
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>البيانات في هذه الشاشة أمثلة للمعاينة فقط، ولا تُعدّل أو تُحفظ في حساب حقيقي.</span></div>
+                <section class="ma-profile-card"><div class="ma-avatar-big"><img src="https://i.pravatar.cc/150?img=11" alt="User"><span class="ma-camera-icon"><i class="fa-solid fa-camera"></i></span></div><h2>مصطفى حسن</h2><span class="ma-vip-badge-small"><i class="fa-solid fa-crown"></i> عضو مميز</span></section>
+                <section class="ma-info-section"><h3>البيانات الشخصية</h3>
+                    <div class="ma-info-row"><span class="ma-label">الاسم الكامل</span><span class="ma-value">مصطفى حسن <i class="fa-solid fa-pen ma-edit-icon"></i></span></div>
+                    <div class="ma-info-row"><span class="ma-label">البريد الإلكتروني</span><span class="ma-value">ahmed@example.com <i class="fa-solid fa-pen ma-edit-icon"></i></span></div>
+                    <div class="ma-info-row"><span class="ma-label">رقم الهاتف</span><span class="ma-value">07801234567 <i class="fa-solid fa-pen ma-edit-icon"></i></span></div>
+                </section>
+                <section class="ma-info-section"><h3>العنوان الافتراضي</h3><div class="ma-address-box"><i class="fa-solid fa-location-dot"></i><div><p>الموصل - العراق</p><span>حي الوحدة - قرب المستشفى</span></div></div></section>
+                <button class="ma-primary-button" type="button" onclick="showToast('تعديل المعلومات غير متاح في هذه المعاينة.')">تعديل المعلومات</button>
+            </main>
+        </div>
+    </div>
+
+    <div id="page-account-security" class="page">
+        <div class="ma-account-scope">
+            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>أمان الحساب</h2><button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-ellipsis-vertical"></i></button></header>
+            <main class="ma-page-body">
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>هذه عناصر توضيحية فقط؛ لا تغيّر إعدادات أمان حقيقية.</span></div>
+                <section class="ma-security-banner"><i class="fa-solid fa-shield-halved"></i><div><h3>حماية حسابك</h3><p>لأمان أكبر، يرجى تفعيل جميع الخيارات</p></div></section>
+                <section class="ma-security-list">
+                    <div class="ma-security-item"><div class="ma-security-item-info"><i class="fa-solid fa-lock"></i><div><h4>تغيير كلمة المرور</h4><p>استخدم كلمة مرور قوية</p></div></div><i class="fa-solid fa-chevron-left ma-muted-icon"></i></div>
+                    <div class="ma-security-item"><div class="ma-security-item-info"><i class="fa-solid fa-user-shield"></i><div><h4>تفعيل التحقق بخطوتين</h4><p>لحماية حسابك بشكل أفضل</p></div></div><label class="ma-toggle"><input type="checkbox" checked aria-label="التحقق بخطوتين — مثال"><span class="ma-toggle-slider"></span></label></div>
+                    <div class="ma-security-item"><div class="ma-security-item-info"><i class="fa-solid fa-mobile-screen"></i><div><h4>إدارة الأجهزة المسجلة</h4><p>عرض الأجهزة التي سجلت دخولك منها</p></div></div><i class="fa-solid fa-chevron-left ma-muted-icon"></i></div>
+                </section>
+                <section class="ma-security-list"><div class="ma-security-item"><div class="ma-security-item-info"><i class="fa-solid fa-eye"></i><div><h4>إعدادات الخصوصية</h4><p>التحكم في من يمكنه رؤية بياناتك</p></div></div><i class="fa-solid fa-chevron-left ma-muted-icon"></i></div><div class="ma-security-item"><div class="ma-security-item-info"><i class="fa-solid fa-pause"></i><div><h4>قفل الحساب مؤقتاً</h4><p>تعليق الحساب مؤقتاً عند الحاجة</p></div></div><i class="fa-solid fa-chevron-left ma-muted-icon"></i></div></section>
+            </main>
+        </div>
+    </div>
+
+    <div id="page-account-notifications" class="page">
+        <div class="ma-account-scope">
+            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>الإشعارات</h2><button class="ma-header-action" type="button" aria-label="الإعدادات"><i class="fa-solid fa-gear"></i></button></header>
+            <main class="ma-page-body">
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>الإشعارات التالية أمثلة مرئية فقط وليست سجلّاً حقيقياً.</span></div>
+                <div class="ma-notif-tabs"><button class="ma-notif-tab active" type="button">الكل</button><button class="ma-notif-tab" type="button">الطلبات</button><button class="ma-notif-tab" type="button">العروض</button><button class="ma-notif-tab" type="button">النظام</button></div>
+                <article class="ma-notif-item"><span class="ma-notif-icon blue"><i class="fa-solid fa-cart-shopping"></i></span><div class="ma-notif-info"><h4>تم تحديث حالة طلبك رقم #10045</h4><p>تم شحن الطلب بنجاح</p><span>منذ 5 دقائق</span></div></article>
+                <article class="ma-notif-item"><span class="ma-notif-icon red"><i class="fa-solid fa-percent"></i></span><div class="ma-notif-info"><h4>عرض خاص على مستلزمات الطبية</h4><p>خصم 20% لفترة محدودة</p><span>منذ ساعة</span></div></article>
+                <article class="ma-notif-item"><span class="ma-notif-icon green"><i class="fa-solid fa-box"></i></span><div class="ma-notif-info"><h4>تم إضافة منتج جديد</h4><p>كمامات طبية عالية الجودة</p><span>منذ ساعتين</span></div></article>
+                <article class="ma-notif-item"><span class="ma-notif-icon yellow"><i class="fa-solid fa-circle-info"></i></span><div class="ma-notif-info"><h4>تحديث مهم في المنصة</h4><p>تحسينات جديدة في الموقع</p><span>منذ 3 ساعات</span></div></article>
+                <button class="ma-clear-all" type="button" onclick="showToast('مسح الإشعارات غير متصل ببيانات حقيقية في هذه المعاينة.')"><i class="fa-solid fa-trash"></i> مسح الكل</button>
+            </main>
+        </div>
+    </div>
+
+    <div id="page-account-support" class="page">
+        <div class="ma-account-scope">
+            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>الدعم والمساعدة</h2><button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-ellipsis-vertical"></i></button></header>
+            <main class="ma-page-body">
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>هذه واجهة معاينة؛ أزرار التواصل والأسئلة الشائعة غير مرتبطة بخدمة فعلية.</span></div>
+                <section class="ma-support-card"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" alt="Support"><h2>نحن هنا لمساعدتك</h2><p>يمكنك التواصل معنا في أي وقت لحل مشكلتك أو الاستفسار عن أي خدمة</p></section>
+                <div class="ma-support-actions"><button class="ma-support-button whatsapp" type="button" onclick="showToast('التواصل عبر واتساب غير مفعّل في هذه المعاينة.')"><i class="fa-brands fa-whatsapp"></i> تواصل عبر واتساب</button><button class="ma-support-button" type="button" onclick="showToast('الاتصال غير مفعّل في هذه المعاينة.')"><i class="fa-solid fa-phone"></i> اتصل بنا</button><button class="ma-support-button" type="button" onclick="showToast('البريد الإلكتروني غير مفعّل في هذه المعاينة.')"><i class="fa-solid fa-envelope"></i> أرسل بريد إلكتروني</button></div>
+                <button class="ma-faq-card" type="button" onclick="showToast('الأسئلة الشائعة غير متاحة في هذه المعاينة.')"><span><i class="fa-solid fa-circle-question"></i> الأسئلة الشائعة</span><i class="fa-solid fa-chevron-left"></i></button>
+            </main>
+        </div>
+    </div>
+
+    <div id="page-account-logout" class="page">
+        <div class="ma-account-scope">
+            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>تسجيل الخروج</h2><button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-ellipsis-vertical"></i></button></header>
+            <main class="ma-page-body ma-logout-content">
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>إجراءات تسجيل الخروج وحذف الحساب غير متاحة في المعاينة ولن تغيّر حساباً حقيقياً.</span></div>
+                <div class="ma-logout-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></div><h2>هل أنت متأكد من تسجيل الخروج؟</h2><p>يمكنك تسجيل الدخول مجدداً في أي وقت.</p>
+                <button class="ma-primary-button ma-logout-confirm" type="button" onclick="showToast('تسجيل الخروج غير متاح في هذه المعاينة.')">تأكيد الخروج</button><button class="ma-secondary-button" type="button" onclick="navigateTo('page-account')">إلغاء</button>
+                <section class="ma-danger-zone"><h3><i class="fa-solid fa-trash"></i> حذف الحساب</h3><p>سيتم حذف حسابك وجميع بياناتك بشكل نهائي ولا يمكن استعادتها.</p><button class="ma-delete-button" type="button" onclick="showToast('حذف الحساب غير متاح في هذه المعاينة؛ لم يُحذف أي شيء.')">حذف الحساب</button></section>
+            </main>
+        </div>
     </div>
 
     <div id="page-account-orders" class="page">

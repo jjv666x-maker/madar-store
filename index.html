@@ -578,6 +578,18 @@ input:checked + .slider:before { transform: translateX(20px); }
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <script>
+// ================= إخفاء شاشة البداية =================
+window.addEventListener('load', () => {
+    // إخفاء الشاشة بعد ثانيتين من تحميل الموقع
+    setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+            splash.style.display = 'none'; // هذا السطر هو الأهم، يخفي الشاشة نهائياً
+        }
+    }, 2000);
+});
+    </script>
 </head>
 <body>
     <!-- شاشة البداية (Splash Screen) -->

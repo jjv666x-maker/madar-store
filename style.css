@@ -2110,3 +2110,13 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
     .ma-account-scope .ma-vip-details { padding: 5px 7px; font-size: 9px; }
     .ma-account-scope .ma-stat-card p { font-size: 9px; }
 }
+
+/* Scoped customer auth and delivery fields inside checkout. */
+.customer-order-card { background:#fff; border:1px solid #ececec; border-radius:14px; padding:15px; margin:14px 0; box-shadow:0 2px 8px rgba(0,0,0,.035); }
+.customer-order-card h3 { font-size:16px; margin:0 0 8px; font-weight:800; }
+.customer-order-card p { font-size:13px; line-height:1.6; color:#6d7477; margin:0 0 10px; }
+.customer-field { display:flex; flex-direction:column; gap:6px; margin:10px 0; font-size:13px; font-weight:700; }
+.customer-field input { width:100%; min-height:44px; border:1px solid #d8dddf; border-radius:10px; padding:10px 12px; background:#fff; color:#222; font:inherit; font-weight:500; }
+.customer-primary-button,.customer-secondary-button { width:100%; min-height:44px; border-radius:10px; padding:10px; margin-top:8px; font:inherit; font-weight:800; cursor:pointer; }
+.customer-primary-button { border:0; background:var(--primary); color:#fff; }
+.customer-secondary-button { border:1px solid var(--primary); background:#fff; color:var(--primary); }

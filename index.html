@@ -569,7 +569,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
     </style>
-    <link rel="stylesheet" href="./style.css?v=account-suite-20261129-1">
+    <link rel="stylesheet" href="./style.css?v=real-orders-20261129-1">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -787,7 +787,7 @@ window.addEventListener('load', () => {
             <button><i class="fa-solid fa-bag-shopping"></i></button>
         </header>
         <main class="content">
-            <p id="testModeNotice" style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">وضع اختبار فقط: بيانات المنتجات والأسعار والتقييمات تجريبية؛ لا بيع أو دفع أو توصيل حقيقي.</p>
+            <p id="testModeNotice" style="margin:0 0 14px;color:#38546a;background:#edf5fa;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">تُرسل الطلبات المسجلة إلى المتجر. الدفع الإلكتروني ورسوم وخدمة التوصيل غير مفعّلة هنا.</p>
             <!-- حاوية ديناميكية سيتم تعبئتها بالمنتجات برمجياً -->
             <div id="cartItemsContainer"></div>
 
@@ -795,17 +795,29 @@ window.addEventListener('load', () => {
             <div class="order-summary">
                 <h3>ملخص الطلب</h3>
                 <div class="summary-row"><span>المجموع الفرعي</span><span id="subTotal">0 د.ع</span></div>
-                <div class="summary-row"><span>رسوم توصيل افتراضية</span><span>6,046 د.ع</span></div>
-                <div class="summary-row total"><span>الإجمالي التجريبي</span><span id="totalAmount">6,046 د.ع</span></div>
+                <div class="summary-row"><span>التوصيل</span><span>يُحدّد لاحقًا</span></div>
+                <div class="summary-row total"><span>المجموع قبل التوصيل</span><span id="totalAmount">0 د.ع</span></div>
             </div>
 
-            <div class="delivery-address" style="text-align:center;color:#7a4b00;">
-                <h3>بيانات اختبار آمنة</h3>
-                <p>لن نطلب اسمك أو عنوانك أو رقمك؛ سيُحفظ سجل تجريبي ببيانات اصطناعية فقط.</p>
-            </div>
+            <section class="customer-order-card" id="orderEmailAuthCard">
+                <h3 id="orderAuthHeading">دخول الزبون</h3>
+                <p id="orderAuthStatus">سجّل الدخول بالبريد وكلمة المرور لإرسال طلبك ومتابعته.</p>
+                <label class="customer-field" id="orderSignupNameWrap" hidden>الاسم الكامل<input id="orderSignupName" type="text" autocomplete="name" maxlength="120"></label>
+                <label class="customer-field">البريد الإلكتروني<input id="orderEmail" type="email" autocomplete="email" maxlength="254" required></label>
+                <label class="customer-field">كلمة المرور<input id="orderPassword" type="password" autocomplete="current-password" minlength="8" required></label>
+                <button class="customer-primary-button" id="orderAuthSubmit" type="button" onclick="submitOrderCustomerAuth()">تسجيل الدخول</button>
+                <button class="customer-secondary-button" id="orderAuthToggle" type="button" onclick="toggleOrderAuthMode()">إنشاء حساب جديد</button>
+                <button class="customer-secondary-button" id="orderAuthSignout" type="button" onclick="signOutOrderCustomer()" hidden>تسجيل الخروج</button>
+            </section>
+            <section class="customer-order-card">
+                <h3>بيانات استلام الطلب</h3>
+                <label class="customer-field">اسم المستلم<input id="customerOrderName" type="text" autocomplete="name" maxlength="120" required></label>
+                <label class="customer-field">رقم الهاتف<input id="customerOrderPhone" type="tel" autocomplete="tel" maxlength="30" required></label>
+                <label class="customer-field">عنوان التوصيل<input id="customerOrderAddress" type="text" autocomplete="street-address" maxlength="500" required></label>
+            </section>
 
-            <button class="btn-confirm" id="confirmTestOrderBtn" onclick="confirmTestOrder()"><i class="fa-solid fa-flask"></i> حفظ طلب اختبار</button>
-            <p class="payment-note">لا تُجرى مدفوعات ولا تُنشأ طلبات بيع أو توصيل.</p>
+            <button class="btn-confirm" id="confirmRealOrderBtn" onclick="confirmRealOrder()"><i class="fa-solid fa-bag-shopping"></i> إرسال الطلب</button>
+            <p class="payment-note">لا يتضمن هذا المسار دفعًا إلكترونيًا، ولا يضيف رسوم توصيل غير محددة.</p>
         </main>
     </div>
 
@@ -813,7 +825,7 @@ window.addEventListener('load', () => {
     <div id="page-tracking" class="page">
         <header class="page-header">
             <button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
-            <h2>طلب الاختبار</h2>
+            <h2>طلباتي</h2>
             <button><i class="fa-regular fa-bell"></i></button>
         </header>
         <main class="content">
@@ -821,24 +833,24 @@ window.addEventListener('load', () => {
             <button type="button" onclick="navigateTo('page-live-tracking')" style="width:100%;padding:12px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;margin:0 0 16px;">معاينة التتبع المباشر</button>
             <div id="trackingNoOrderMessage" style="text-align:center;margin-top:45px;color:#777;">
                 <i class="fa-solid fa-box-open" style="font-size:44px;color:#ccc;margin-bottom:15px;"></i>
-                <h3>لا يوجد طلب اختبار محفوظ</h3>
+                <h3>لا يوجد طلب محفوظ لهذا الحساب</h3>
             </div>
             <div id="trackingOrderDetails" style="display:none;">
                 <div class="order-card">
                     <div class="order-info">
-                        <h3>طلب اختبار <span id="trackingOrderNumber">—</span></h3>
+                        <h3>طلب <span id="trackingOrderNumber">—</span></h3>
                         <span class="order-price" id="trackingOrderPrice">—</span>
                     </div>
                     <p class="order-date" id="trackingOrderDate">—</p>
                     <p class="order-date" id="trackingOrderStatus">الحالة: —</p>
-                    <p style="margin-top:12px;color:#7a4b00;font-weight:700;">سجل اختبار فقط — لا دفع أو توصيل حقيقي.</p>
+                    <p style="margin-top:12px;color:#52636a;font-weight:700;">حالة الطلب لا تعني تحصيل الدفع أو تأكيد التوصيل.</p>
                 </div>
                 <h3 style="margin:18px 0 10px;">المنتجات المحفوظة</h3>
                 <div id="trackingOrderItems"></div>
                 <div class="timeline" style="margin-top:18px;">
                     <div class="step done">
                         <div class="step-icon"><i class="fa-solid fa-database"></i></div>
-                        <div class="step-info"><h4>حُفظ سجل الاختبار في قاعدة البيانات</h4><p id="trackingSavedAt">—</p></div>
+                        <div class="step-info"><h4>سُجل الطلب</h4><p id="trackingSavedAt">—</p></div>
                     </div>
                 </div>
             </div>
@@ -2225,7 +2237,7 @@ window.addEventListener('load', () => {
 
         // ================= إدارة السلة والمتغيرات =================
         let cart = []; // مصفوفة لحفظ المنتجات
-        const DELIVERY_FEE = 6046;
+
         const formatIQD = value => `${Math.round(Number(value) || 0).toLocaleString('en-US')} د.ع`;
         let toastTimeout;
 
@@ -3275,8 +3287,8 @@ window.addEventListener('load', () => {
             if (pageId === 'page-cart' && typeof renderCart === 'function') {
                 renderCart();
             }
-            if (pageId === 'page-tracking' && typeof loadSavedTestOrder === 'function') {
-                loadSavedTestOrder();
+            if (pageId === 'page-tracking' && typeof loadSavedRealOrder === 'function') {
+                loadSavedRealOrder();
             }
             if (pageId === 'page-owner-dashboard') {
                 if (ownerRoleVerified) loadOwnerProductsPanel();
@@ -3353,7 +3365,7 @@ window.addEventListener('load', () => {
 
         // إضافة منتج للسلة
         function addToCart(name, price, productId, quantity = 1) {
-            if (getPendingTestRequest()) {
+            if (getPendingRealRequest()) {
                 showToast('هناك محاولة اختبار معلّقة؛ أعد إرسال السلة نفسها أولاً.');
                 return;
             }
@@ -3417,8 +3429,8 @@ window.addEventListener('load', () => {
 
         // تغيير كمية منتج في السلة
         function changeCartQty(index, change) {
-            if (getPendingTestRequest()) {
-                showToast('أكمل محاولة الاختبار المعلّقة قبل تعديل السلة.');
+            if (getPendingRealRequest()) {
+                showToast('هناك محاولة طلب معلّقة؛ أعد إرسال السلة نفسها أولًا.');
                 return;
             }
             cart[index].qty += change;
@@ -3431,8 +3443,8 @@ window.addEventListener('load', () => {
 
         // إزالة منتج من السلة
         function removeFromCart(index) {
-            if (getPendingTestRequest()) {
-                showToast('أكمل محاولة الاختبار المعلّقة قبل تعديل السلة.');
+            if (getPendingRealRequest()) {
+                showToast('هناك محاولة طلب معلّقة؛ أعد إرسال السلة نفسها أولًا.');
                 return;
             }
             cart.splice(index, 1);
@@ -3446,214 +3458,146 @@ window.addEventListener('load', () => {
         // تحديث الإجماليات في الواجهة
         function updateTotals(subTotal) {
             document.getElementById('subTotal').textContent = `${formatIQD(subTotal)}`;
-            const finalTotal = cart.length > 0 ? subTotal + DELIVERY_FEE : 0;
+            const finalTotal = cart.length > 0 ? subTotal : 0;
             document.getElementById('totalAmount').textContent = `${formatIQD(finalTotal)}`;
         }
 
-        // ================= تكامل اختبار الطلبات (لا دفع/بيع حقيقي) =================
-        const TEST_ORDER_TOKEN_KEY = 'madar_store_test_order_token';
-        const TEST_ORDER_REQUEST_KEY = 'madar_store_test_order_request';
+        // مسار طلبات الزبون المسجل؛ لا يرسل أسعارًا من العميل ولا ينشئ طلبًا تجريبيًا.
+        const REAL_ORDER_ID_KEY = 'madar_store_real_order_id_v1';
+        const REAL_ORDER_REQUEST_KEY = 'madar_store_real_order_request_v1';
+        let orderAuthMode = 'signin';
 
-        function getPendingTestRequest() {
+        function getPendingRealRequest() {
             try {
-                const raw = localStorage.getItem(TEST_ORDER_REQUEST_KEY);
-                if (!raw) return null;
-                const pending = JSON.parse(raw);
-                if (!pending || typeof pending.request_id !== 'string' || !Array.isArray(pending.items)) return null;
-                return pending;
-            } catch (_) {
-                return null;
+                const pending = JSON.parse(localStorage.getItem(REAL_ORDER_REQUEST_KEY) || 'null');
+                return pending && typeof pending.request_id === 'string' && Array.isArray(pending.items) ? pending : null;
+            } catch (_) { return null; }
+        }
+
+        function toggleOrderAuthMode() {
+            orderAuthMode = orderAuthMode === 'signin' ? 'signup' : 'signin';
+            document.getElementById('orderAuthHeading').textContent = orderAuthMode === 'signup' ? 'إنشاء حساب زبون' : 'دخول الزبون';
+            document.getElementById('orderSignupNameWrap').hidden = orderAuthMode !== 'signup';
+            document.getElementById('orderPassword').autocomplete = orderAuthMode === 'signup' ? 'new-password' : 'current-password';
+            document.getElementById('orderAuthSubmit').textContent = orderAuthMode === 'signup' ? 'إنشاء الحساب' : 'تسجيل الدخول';
+            document.getElementById('orderAuthToggle').textContent = orderAuthMode === 'signup' ? 'لديك حساب؟ سجّل الدخول' : 'إنشاء حساب جديد';
+        }
+
+        async function updateOrderAuthUI(session) {
+            const card = document.getElementById('orderEmailAuthCard');
+            if (!card) return;
+            const signedIn = Boolean(session?.user && !session.user.is_anonymous);
+            document.getElementById('orderAuthStatus').textContent = signedIn ? `مسجل الدخول: ${session.user.email || 'حساب الزبون'}` : 'سجّل الدخول بالبريد وكلمة المرور لإرسال طلبك ومتابعته.';
+            document.getElementById('orderEmail').hidden = signedIn;
+            document.getElementById('orderPassword').hidden = signedIn;
+            document.getElementById('orderSignupNameWrap').hidden = signedIn || orderAuthMode !== 'signup';
+            document.getElementById('orderAuthSubmit').hidden = signedIn;
+            document.getElementById('orderAuthToggle').hidden = signedIn;
+            document.getElementById('orderAuthSignout').hidden = !signedIn;
+            if (signedIn && !document.getElementById('customerOrderName').value) {
+                const metadataName = session.user.user_metadata?.full_name;
+                if (metadataName) document.getElementById('customerOrderName').value = metadataName;
             }
         }
 
-        function canonicalTestItems(items) {
-            if (!Array.isArray(items)) return null;
-            const normalized = items.map(item => {
-                const rawId = item && (item.product_id ?? item.productId);
-                const rawQty = item && item.qty;
-                const productId = typeof rawId === 'number'
-                    ? rawId
-                    : typeof rawId === 'string' && rawId.trim() !== ''
-                        ? Number(rawId)
-                        : NaN;
-                const qty = typeof rawQty === 'number'
-                    ? rawQty
-                    : typeof rawQty === 'string' && rawQty.trim() !== ''
-                        ? Number(rawQty)
-                        : NaN;
-                if (!Number.isSafeInteger(productId) || productId < 1 || !Number.isSafeInteger(qty) || qty < 1) return null;
-                return { product_id: productId, qty };
-            });
-            if (normalized.some(item => !item)) return null;
-            return normalized.sort((a, b) => a.product_id - b.product_id);
+        async function submitOrderCustomerAuth() {
+            if (!supabaseClient) { showToast('خدمة الحساب غير متاحة الآن.'); return; }
+            const email = document.getElementById('orderEmail').value.trim();
+            const password = document.getElementById('orderPassword').value;
+            const name = document.getElementById('orderSignupName').value.trim();
+            if (!email || !password || (orderAuthMode === 'signup' && name.length < 2)) {
+                showToast(orderAuthMode === 'signup' ? 'أدخل الاسم والبريد وكلمة المرور.' : 'أدخل البريد الإلكتروني وكلمة المرور.'); return;
+            }
+            const button = document.getElementById('orderAuthSubmit'); button.disabled = true;
+            try {
+                if (orderAuthMode === 'signup') {
+                    const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: name } } });
+                    if (error) throw error;
+                    if (data.session) { await updateOrderAuthUI(data.session); document.getElementById('customerOrderName').value = name; showToast('تم إنشاء الحساب وتسجيل الدخول.'); }
+                    else showToast('أرسلنا رسالة تأكيد إلى بريدك؛ أكّد الحساب ثم سجّل الدخول.');
+                } else {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    await updateOrderAuthUI(data.session); showToast('تم تسجيل الدخول.');
+                }
+            } catch (error) {
+                console.error('Order customer auth failed:', error);
+                showToast(String(error?.message || '').includes('already registered') ? 'هذا البريد مسجل؛ سجّل الدخول بدل إنشاء حساب جديد.' : 'تعذر تسجيل الدخول؛ تحقق من البريد وكلمة المرور.');
+            } finally { button.disabled = false; }
         }
 
-        function restorePendingTestCart() {
-            const pending = getPendingTestRequest();
-            if (!pending) return;
-            const items = canonicalTestItems(pending.items);
-            if (!items) {
-                showToast('تعذر استعادة طلب الاختبار القديم؛ بقي محفوظًا ولم يُرسل.');
-                return;
-            }
-            const restored = items.map(item => {
-                const product = productsData.find(candidate => {
-                    const candidateId = typeof candidate.id === 'number' ? candidate.id : Number(candidate.id);
-                    return Number.isSafeInteger(candidateId) && candidateId === item.product_id;
-                });
-                return product
-                    ? { productId: product.id, name: product.name, price: product.price, qty: item.qty }
-                    : null;
-            });
-            if (restored.some(item => !item)) {
-                showToast('تعذر مطابقة سلة الاختبار القديمة مع المنتجات الحالية؛ بقي الطلب المحفوظ دون إرسال.');
-                return;
-            }
-            cart = restored;
-            saveCartLocally();
-            renderCart();
-            showToast('استُعيدت سلة محاولة الاختبار المعلّقة.');
+        async function signOutOrderCustomer() {
+            const { error } = await supabaseClient.auth.signOut();
+            if (error) { showToast('تعذر تسجيل الخروج الآن.'); return; }
+            await updateOrderAuthUI(null); showToast('تم تسجيل الخروج.');
         }
 
-        function showTestOrder(order) {
-            document.getElementById('trackingNoOrderMessage').style.display = 'none';
-            document.getElementById('trackingOrderDetails').style.display = 'block';
+        function canonicalRealItems(input) {
+            if (!Array.isArray(input) || !input.length) return null;
+            const rows = input.map(item => ({ product_id: String(item.product_id ?? item.productId ?? '').toLowerCase(), qty: Number(item.qty) }));
+            if (rows.some(item => !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(item.product_id) || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 99)) return null;
+            const merged = new Map();
+            for (const row of rows) { const qty = (merged.get(row.product_id) || 0) + row.qty; if (qty > 99) return null; merged.set(row.product_id, qty); }
+            return [...merged].map(([product_id, qty]) => ({ product_id, qty })).sort((a,b) => a.product_id.localeCompare(b.product_id));
+        }
+
+        async function loadSavedRealOrder() {
+            const noOrder = document.getElementById('trackingNoOrderMessage');
+            const details = document.getElementById('trackingOrderDetails');
+            noOrder.style.display = 'block'; details.style.display = 'none';
+            if (!supabaseClient) return;
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session?.user || session.user.is_anonymous) return;
+            let orderId; try { orderId = localStorage.getItem(REAL_ORDER_ID_KEY); } catch (_) { return; }
+            if (!orderId) { noOrder.querySelector('h3').textContent = 'لا يوجد طلب محفوظ لهذا الحساب'; return; }
+            const { data: order, error } = await supabaseClient.from('orders').select('id,order_number,total_price,status,created_at,items').eq('id', orderId).eq('customer_id', session.user.id).maybeSingle();
+            if (error || !order) { noOrder.querySelector('h3').textContent = 'لا يوجد طلب محفوظ لهذا الحساب'; return; }
             document.getElementById('trackingOrderNumber').textContent = order.order_number;
             document.getElementById('trackingOrderPrice').textContent = formatIQD(order.total_price);
-            document.getElementById('trackingOrderStatus').textContent = `الحالة: ${order.status === 'TEST' ? 'اختبار فقط' : 'غير معروف'}`;
-            const createdAt = order.created_at ? new Date(order.created_at) : new Date();
-            const dateText = createdAt.toLocaleString('ar-IQ', { dateStyle: 'medium', timeStyle: 'short' });
-            document.getElementById('trackingOrderDate').textContent = `حُفظ للاختبار في ${dateText}`;
+            document.getElementById('trackingOrderStatus').textContent = `الحالة: ${order.status || 'قيد المعالجة'}`;
+            const dateText = new Date(order.created_at).toLocaleString('ar-IQ', {dateStyle:'medium',timeStyle:'short'});
+            document.getElementById('trackingOrderDate').textContent = `تاريخ الطلب: ${dateText}`;
             document.getElementById('trackingSavedAt').textContent = dateText;
-            const itemsContainer = document.getElementById('trackingOrderItems');
-            itemsContainer.innerHTML = '';
-            (Array.isArray(order.items) ? order.items : []).forEach(item => {
-                const row = document.createElement('div');
-                row.className = 'cart-item';
-                const info = document.createElement('div');
-                info.className = 'cart-item-info';
-                const name = document.createElement('h4');
-                name.textContent = item.name;
-                const detail = document.createElement('div');
-                detail.className = 'item-price';
-                detail.textContent = `${item.qty} × ${formatIQD(item.unit_price)}`;
-                info.append(name, detail);
-                row.appendChild(info);
-                itemsContainer.appendChild(row);
-            });
+            const items = document.getElementById('trackingOrderItems'); items.replaceChildren();
+            (Array.isArray(order.items) ? order.items : []).forEach(item => { const row=document.createElement('div'); row.className='cart-item'; const label=document.createElement('div'); label.className='cart-item-info'; const name=document.createElement('h4'); name.textContent=String(item.name||'منتج'); const price=document.createElement('div'); price.className='item-price'; price.textContent=`${Number(item.qty)||0} × ${formatIQD(item.unit_price)}`; label.append(name,price); row.append(label); items.append(row); });
+            noOrder.style.display='none'; details.style.display='block';
         }
 
-        async function loadSavedTestOrder() {
-            let token;
-            try {
-                token = localStorage.getItem(TEST_ORDER_TOKEN_KEY);
-            } catch (_) {
-                showToast('التخزين المحلي غير متاح لعرض التتبع لاحقاً.');
-            }
-            if (!token) {
-                document.getElementById('trackingOrderDetails').style.display = 'none';
-                document.getElementById('trackingNoOrderMessage').style.display = 'block';
-                return;
-            }
-            if (!supabaseClient || !supabaseClient.functions) {
-                document.getElementById('trackingOrderDetails').style.display = 'none';
-                document.getElementById('trackingNoOrderMessage').style.display = 'block';
-                showToast('تعذر تحميل مكتبة الاتصال بخدمة الاختبار');
-                return;
-            }
-            try {
-                const { data, error } = await supabaseClient.functions.invoke('get-test-order', {
-                    body: { tracking_token: token }
-                });
-                if (error || !data || !data.order_number || data.status !== 'TEST') {
-                    throw error || new Error('لم يصل سجل اختبار صالح.');
-                }
-                showTestOrder(data);
-            } catch (error) {
-                console.error('Test order lookup failed:', error);
-                document.getElementById('trackingOrderDetails').style.display = 'none';
-                document.getElementById('trackingNoOrderMessage').style.display = 'block';
-                showToast('تعذر استرجاع سجل الاختبار من قاعدة البيانات');
-            }
-        }
-
-        async function confirmTestOrder() {
-            if (!cart.length) {
-                showToast('السلة فارغة؛ أضف منتجاً تجريبياً أولاً.');
-                return;
-            }
-            if (!supabaseClient || !supabaseClient.functions) {
-                showToast('تعذر الاتصال بخدمة اختبار Supabase.');
-                return;
-            }
-            const requestedItems = canonicalTestItems(cart.map(item => ({ product_id: item.productId, qty: item.qty })));
-            if (!requestedItems) {
-                showToast('هذا الزر يحفظ طلب اختبار فقط، ومعرّفات منتجات المتجر الحقيقية لا يدعمها مسار الاختبار الحالي.');
-                return;
-            }
+        async function confirmRealOrder() {
+            if (!cart.length) { showToast('السلة فارغة؛ أضف منتجًا أولًا.'); return; }
+            if (!supabaseClient?.functions) { showToast('خدمة الطلبات غير متاحة الآن.'); return; }
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (!session?.user || session.user.is_anonymous) { showToast('سجّل الدخول بحساب البريد قبل إرسال الطلب.'); document.getElementById('orderEmailAuthCard').scrollIntoView({behavior:'smooth'}); return; }
+            const requestedItems = canonicalRealItems(cart.map(item => ({product_id:item.productId,qty:item.qty})));
+            if (!requestedItems) { showToast('أحد المنتجات في السلة ليس من الكتالوج المنشور؛ أزله وأضف المنتج من جديد.'); return; }
+            const customer = {name:document.getElementById('customerOrderName').value.trim(),phone:document.getElementById('customerOrderPhone').value.trim(),address:document.getElementById('customerOrderAddress').value.trim()};
+            if (customer.name.length < 2 || customer.phone.length < 7 || customer.address.length < 5) { showToast('أكمل اسم المستلم ورقم الهاتف وعنوان التوصيل.'); return; }
             let requestId;
             try {
-                const pending = getPendingTestRequest();
+                const raw = localStorage.getItem(REAL_ORDER_REQUEST_KEY); const pending = raw ? JSON.parse(raw) : null;
                 if (pending) {
-                    const pendingItems = canonicalTestItems(pending.items);
-                    if (!pendingItems || JSON.stringify(pendingItems) !== JSON.stringify(requestedItems)) {
-                        showToast('هناك محاولة سابقة غير محسومة؛ أعد إرسال السلة المستعادة نفسها.');
-                        return;
-                    }
+                    if (JSON.stringify(pending.items) !== JSON.stringify(requestedItems) || JSON.stringify(pending.customer) !== JSON.stringify(customer)) { showToast('هناك محاولة غير محسومة؛ أعد إرسال البيانات نفسها أولًا.'); return; }
                     requestId = pending.request_id;
                 } else {
-                    if (!window.crypto || typeof window.crypto.randomUUID !== 'function') {
-                        throw new Error('Secure UUID generation is unavailable.');
-                    }
-                    requestId = window.crypto.randomUUID();
-                    localStorage.setItem(TEST_ORDER_REQUEST_KEY, JSON.stringify({ request_id: requestId, items: requestedItems }));
+                    requestId = crypto.randomUUID(); localStorage.setItem(REAL_ORDER_REQUEST_KEY, JSON.stringify({request_id:requestId,items:requestedItems,customer}));
                 }
-            } catch (error) {
-                showToast('فعّل التخزين المحلي الآمن ثم أعد المحاولة.');
-                return;
-            }
-            const button = document.getElementById('confirmTestOrderBtn');
-            button.disabled = true;
-            button.textContent = 'جارٍ حفظ سجل الاختبار…';
+            } catch (_) { showToast('تعذر حفظ معرّف المحاولة على هذا الجهاز.'); return; }
+            const button=document.getElementById('confirmRealOrderBtn'); button.disabled=true;
             try {
-                const { data, error } = await supabaseClient.functions.invoke('create-test-order', {
-                    body: {
-                        request_id: requestId,
-                        customer_name: 'TEST CUSTOMER',
-                        customer_address: 'TEST ADDRESS',
-                        customer_phone: '0000000000',
-                        items: requestedItems
-                    }
-                });
-                if (error || !data || !data.order_number || data.status !== 'TEST' || !data.tracking_token) {
-                    throw error || new Error('لم يصل تأكيد صالح من خدمة الاختبار.');
-                }
-                let tokenSaved = false;
-                try {
-                    localStorage.setItem(TEST_ORDER_TOKEN_KEY, data.tracking_token);
-                    tokenSaved = true;
-                } catch (storageError) {
-                    console.warn('Test order saved, but local tracking storage failed:', storageError);
-                }
-                showTestOrder(data);
-                try { localStorage.removeItem(TEST_ORDER_REQUEST_KEY); } catch (_) {}
-                cart = [];
-                try { localStorage.removeItem(CART_STORAGE_KEY); }
-                catch (_) { saveCartLocally(); }
-                renderCart();
-                if (tokenSaved) {
-                    showToast('حُفظ سجل اختبار في Supabase؛ لا يوجد بيع أو دفع.');
-                    setTimeout(() => navigateTo('page-tracking'), 500);
-                } else {
-                    showToast(`حُفظ سجل الاختبار ${data.order_number}؛ لم يُحفظ رابط التتبع محلياً.`);
-                }
+                const {data,error}=await supabaseClient.functions.invoke('create-real-order',{body:{request_id:requestId,items:requestedItems,customer}});
+                if (error || !data?.order_number || !data?.id) throw error || new Error('لم يصل تأكيد صالح من خدمة الطلبات.');
+                localStorage.setItem(REAL_ORDER_ID_KEY,String(data.id)); localStorage.removeItem(REAL_ORDER_REQUEST_KEY);
+                cart=[]; localStorage.removeItem(CART_STORAGE_KEY); renderCart();
+                showToast(`تم تسجيل الطلب ${data.order_number}؛ الدفع والتوصيل غير مؤكدين.`);
+                setTimeout(()=>navigateTo('page-tracking'),500);
             } catch (error) {
-                console.error('Test order save failed or response is uncertain:', error);
-                showToast('تعذر تأكيد النتيجة؛ أعد المحاولة بنفس السلة لتجنب سجل مكرر.');
-            } finally {
-                button.disabled = false;
-                button.innerHTML = '<i class="fa-solid fa-flask"></i> حفظ طلب اختبار';
-            }
+                console.error('Real order result uncertain:',error); showToast('لم يتأكد رد الطلب؛ أعد المحاولة بالبيانات نفسها لتجنب التكرار.');
+            } finally { button.disabled=false; }
+        }
+
+        if (supabaseClient) {
+            supabaseClient.auth.getSession().then(({data})=>updateOrderAuthUI(data?.session||null));
+            supabaseClient.auth.onAuthStateChange((_event,session)=>updateOrderAuthUI(session||null));
         }
 
         // إعدادات مبدئية عند تحميل الموقع

@@ -1976,14 +1976,7 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 }
 
 
-/* MADAR fast page transitions and bottom navigation feedback (2026-11-29). */
-@keyframes madarQuickPageFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.page.active:not(.bottom-nav-enter) {
-  animation: madarQuickPageFadeIn 0.15s ease-out both;
-}
+/* MADAR bottom navigation feedback (2026-11-29). */
 .bottom-nav .nav-item {
   transition: none !important;
   -webkit-tap-highlight-color: transparent;

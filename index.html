@@ -849,7 +849,7 @@ window.addEventListener('load', () => {
     <div id="page-account" class="page">
         <div class="ma-account-scope">
             <header class="ma-header">
-                <button class="ma-header-action" type="button" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
+                <button class="ma-header-action" type="button" onclick="closeAccountHome()" aria-label="العودة"><i class="fa-solid fa-arrow-right"></i></button>
                 <h2>حسابي</h2>
                 <button class="ma-header-action" type="button" onclick="navigateTo('page-account-profile')" aria-label="الملف الشخصي"><i class="fa-solid fa-gear"></i></button>
             </header>
@@ -1927,7 +1927,7 @@ window.addEventListener('load', () => {
                 <button type="button" data-owner-section="owner-requests" onclick="openOwnerMerchants()"><i class="fa-solid fa-store"></i><span>التجار</span></button>
                 <button type="button" data-owner-section="owner-orders" onclick="openOwnerOrders()"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
                 <button type="button" data-owner-section="owner-reports" onclick="openOwnerReports('overview')" aria-label="فتح قسم البلاغات"><i class="fa-solid fa-circle-info"></i><span>البلاغات</span></button>
-                <button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-circle-user"></i><span>حسابي</span></button>
+                <button type="button" onclick="openOwnerAccount()" aria-label="فتح حساب المالك"><i class="fa-solid fa-circle-user"></i><span>حسابي</span></button>
             </nav>
         </main>
     </div>
@@ -2126,6 +2126,7 @@ window.addEventListener('load', () => {
         let ownerPasswordRecoveryMode = false;
         let ownerRecoveryVerificationInProgress = false;
         let ownerRoleVerified = false;
+        let ownerAccountReturnToDashboard = false;
         let ownerSessionRestorePromise = null;
 
         if (supabaseClient) {
@@ -3021,6 +3022,25 @@ window.addEventListener('load', () => {
             else document.getElementById('owner-customers').scrollIntoView({behavior:'smooth', block:'center'});
         }
 
+        async function openOwnerAccount() {
+            // The account view is reached from the owner's dashboard; recheck the live owner role first.
+            if (!ownerRoleVerified || !await verifyOwnerForProductAccess()) {
+                ownerRoleVerified = false;
+                ownerAccountReturnToDashboard = false;
+                navigateTo('page-owner-login');
+                setOwnerLoginStatus('تعذر تأكيد صلاحية المالك؛ لم يُفتح حساب المالك. سجّل الدخول أو أعد المحاولة.');
+                return;
+            }
+            ownerAccountReturnToDashboard = true;
+            navigateTo('page-account');
+        }
+
+        function closeAccountHome() {
+            const returnToOwnerDashboard = ownerAccountReturnToDashboard && ownerRoleVerified;
+            ownerAccountReturnToDashboard = false;
+            navigateTo(returnToOwnerDashboard ? 'page-owner-dashboard' : 'page-home');
+        }
+
         function ownerDashboardNavigate(button) {
             if (document.getElementById('owner-merchants-module')?.hidden === false && typeof closeOwnerMerchants === 'function') closeOwnerMerchants();
             const target = document.getElementById(button.dataset.ownerSection);
@@ -3208,6 +3228,9 @@ window.addEventListener('load', () => {
             if (!targetPage || !targetPage.classList.contains('page')) return;
 
             document.body.classList.toggle('owner-dashboard-mode', pageId === 'page-owner-dashboard');
+            if (pageId !== 'page-account' && !pageId.startsWith('page-account-')) {
+                ownerAccountReturnToDashboard = false;
+            }
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active', 'bottom-nav-enter');
             });

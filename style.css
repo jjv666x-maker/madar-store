@@ -1974,23 +1974,3 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
  .reports-admin-hero p { font-size:11px; }
  .reports-admin-hero>strong { font-size:22px; }
 }
-
-
-/* MADAR bottom navigation feedback (2026-11-29). */
-.bottom-nav .nav-item {
-  transition: none !important;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-.bottom-nav .nav-item:active {
-  transform: scale(0.95);
-  transition: transform 0.1s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .page.active:not(.bottom-nav-enter),
-  .bottom-nav .nav-item:active {
-    animation: none !important;
-    transition: none !important;
-    transform: none;
-  }
-}

@@ -844,7 +844,7 @@ window.addEventListener('load', () => {
             <h2>MADAR</h2>
             <div>
                 <button id="favBtn" onclick="toggleFavorite(this)"><i class="fa-regular fa-heart"></i></button>
-                <button><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+                <button type="button" aria-label="مشاركة المنتج" onclick="shareCurrentProduct()"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
             </div>
         </header>
         <div class="product-image-container">
@@ -2354,6 +2354,32 @@ window.addEventListener('load', () => {
             document.getElementById('qty').value = '1';
 
             navigateTo('page-product');
+        }
+
+        async function shareCurrentProduct() {
+            const product = productsData.find(item => item.id === favoriteProductId);
+            if (!product) {
+                showToast('تعذّر تحديد المنتج الحالي للمشاركة.');
+                return;
+            }
+
+            const storeUrl = `${window.location.origin}${window.location.pathname}`;
+            const shareText = `${product.name} — ${formatIQD(product.price)}\n${storeUrl}`;
+            try {
+                if (typeof navigator.share === 'function') {
+                    await navigator.share({ title: product.name, text: shareText, url: storeUrl });
+                    return;
+                }
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(shareText);
+                    showToast('نُسخت معلومات المنتج ورابط المتجر للمشاركة.');
+                    return;
+                }
+                showToast('المشاركة غير مدعومة في هذا المتصفح.');
+            } catch (error) {
+                if (error && error.name === 'AbortError') return;
+                showToast('تعذّرت مشاركة المنتج الآن.');
+            }
         }
 
         // ================= تفعيل اختيار الفئات =================

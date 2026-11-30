@@ -652,6 +652,12 @@ body:has(#page-merchant-orders.active) #merchantNav button.active{color:#f58216;
 #page-merchant-orders .mo-report-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}#page-merchant-orders .mo-report-metrics>article:last-child{grid-column:1/-1;}
 @media(max-width:360px){#page-merchant-orders .mo-summary-grid>button,#page-merchant-orders .mo-summary-grid>article{min-height:68px;}#page-merchant-orders .mo-summary-grid strong{font-size:19px;}#page-merchant-orders .mo-order-card{grid-template-columns:minmax(0,1fr) 50px;padding:10px;}#page-merchant-orders .mo-order-card img{width:48px;height:48px;}}
 
+
+.customer-feature-status{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#f5f7fa;color:#596273;text-align:center;font-size:13px;line-height:1.7}
+.customer-empty-state{margin:20px;padding:22px 18px;border:1px solid #e7eaf0;border-radius:16px;background:#fff;text-align:center;color:#263244;line-height:1.8}
+.customer-empty-state h2,.customer-empty-state h3{margin:0 0 8px;font-size:18px}
+.customer-empty-state p{margin:0 auto 14px;max-width:560px;color:#687386;font-size:14px}
+.customer-empty-state button{border:0;border-radius:10px;padding:10px 16px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
 </style>
     <link rel="stylesheet" href="./style.css?v=merchant-products-20261130-1">
     <meta name="theme-color" content="#ff6b00">
@@ -687,6 +693,11 @@ window.addEventListener('load', () => {
 #page-merchant-orders .mo-extra-filters :focus-visible,#page-merchant-orders .mo-actions-list button:focus-visible,#page-merchant-orders .mo-empty button:focus-visible{outline:3px solid rgba(37,105,222,.35);outline-offset:2px;}
 @media(max-width:360px){#page-merchant-orders .mo-extra-filters{grid-template-columns:1fr 1fr;}#page-merchant-orders #mo-clear-filters{grid-column:1/-1;}}
 </style>
+<style>
+.customer-journey-card,.customer-address-unavailable,.customer-profile-card{background:#fff;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 4px 16px rgba(26,40,52,.06)}
+.customer-journey-card h3{margin:0 0 12px;font-size:17px}.customer-journey-card ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.customer-journey-card li{display:flex;align-items:flex-start;gap:11px}.customer-journey-card li>span{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#eef5f2;color:#27735a;font-weight:700}.customer-journey-card li div{display:grid;gap:3px}.customer-journey-card small,.customer-profile-card>p,.customer-address-unavailable p{color:#69757b;line-height:1.6}.customer-address-unavailable{text-align:center;padding:30px 18px}.customer-address-unavailable>i{font-size:27px;color:#27735a}.customer-address-unavailable h3{margin:12px 0 6px}.customer-profile-card{text-align:center}.customer-profile-avatar{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#eef5f2;color:#27735a;font-size:24px;font-weight:700}.customer-profile-card dl{text-align:right;margin:18px 0}.customer-profile-card dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #edf0f1}.customer-profile-card dt{color:#69757b}.customer-profile-card dd{margin:0;overflow-wrap:anywhere}.customer-profile-note{color:#69757b;font-size:13px}
+</style>
+
 </head>
 <body>
     <!-- شاشة البداية (Splash Screen) -->
@@ -707,16 +718,13 @@ window.addEventListener('load', () => {
             </div>
             <div class="search-bar">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="ابحث عن منتجات، متاجر، علامات تجارية...">
+                <input type="text" id="searchInput" placeholder="ابحث في المنتجات المنشورة">
             </div>
         </header>
 
         <main class="content">
-            <p style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">معاينة اختبار فقط: المنتجات والأسعار والتقييمات تجريبية؛ لا يوجد بيع أو دفع أو توصيل.</p>
-            <div style="display:flex;gap:10px;margin:0 0 14px;">
-                <button type="button" onclick="navigateTo('page-offers')" style="flex:1;padding:10px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;">العروض</button>
-                <button type="button" onclick="navigateTo('page-rewards')" style="flex:1;padding:10px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;">النقاط والمكافآت</button>
-            </div>
+            <p style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">الكتالوج يعرض البيانات المنشورة الصالحة فقط؛ إرسال الطلب لا يعني تحصيل الدفع أو توفر التوصيل.</p>
+            <p class="customer-feature-status" role="note">العروض والنقاط غير مفعّلة حاليًا؛ لن تظهر أرصدة أو خصومات غير حقيقية.</p>
             <!-- الفئات -->
             <div class="section-title">
                 <h2>الفئات</h2>
@@ -727,32 +735,13 @@ window.addEventListener('load', () => {
                 <div class="cat-item" data-category="إلكترونيات" onclick="selectCategory(this)"><i class="fa-solid fa-laptop"></i><span>إلكترونيات</span></div>
                 <div class="cat-item" data-category="ملابس" onclick="selectCategory(this)"><i class="fa-solid fa-shirt"></i><span>ملابس</span></div>
                 <div class="cat-item" data-category="بيت وحديقة" onclick="selectCategory(this)"><i class="fa-solid fa-leaf"></i><span>بيت وحديقة</span></div>
-                <div class="cat-item" data-category="عروض" onclick="selectCategory(this)"><i class="fa-solid fa-tag"></i><span>عروض</span></div>
                 <div class="cat-item" data-category="جمال" onclick="selectCategory(this)"><i class="fa-solid fa-spray-can"></i><span>جمال</span></div>
             </div>
 
-            <!-- المتاجر المميزة -->
-            <div class="section-title">
-                <h2>المتاجر المميزة</h2>
-                <a href="#" onclick="navigateTo('page-stores')">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
-            </div>
-            <div class="stores-scroll">
-                <div class="store-card" onclick="navigateTo('page-stores')">
-                    <img loading="lazy" decoding="async" src="https://placehold.co/100x100/eee/999?text=Store" alt="متجر">
-                    <h4>متجر النور</h4>
-                    <p>توصيل مجاني • 4.8</p>
-                </div>
-                <div class="store-card" onclick="navigateTo('page-stores')">
-                    <img loading="lazy" decoding="async" src="https://placehold.co/100x100/eee/999?text=Store" alt="متجر">
-                    <h4>متجر الأناقة</h4>
-                    <p>عروض خاصة • 4.6</p>
-                </div>
-                <div class="store-card" onclick="navigateTo('page-stores')">
-                    <img loading="lazy" decoding="async" src="https://placehold.co/100x100/eee/999?text=Store" alt="متجر">
-                    <h4>متجر التقنية</h4>
-                    <p>شحن سريع • 4.9</p>
-                </div>
-            </div>
+            <section class="customer-empty-state" aria-labelledby="customer-stores-title">
+                <h2 id="customer-stores-title">المتاجر</h2>
+                <p>عرض المتاجر ومعلوماتها غير موصول ببيانات موثوقة بعد؛ لذلك لا نعرض أسماء أو تقييمات تجريبية.</p>
+            </section>
 
             <!-- منتجات مختارة لك -->
             <div class="section-title">
@@ -766,68 +755,30 @@ window.addEventListener('load', () => {
 
     <!-- ================= 1. صفحة المتاجر الرئيسية ================= -->
     <div id="page-stores" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button><h2>المتاجر</h2><button><i class="fa-solid fa-gear"></i></button></header>
-        <main class="content" style="padding-top:0">
-            <div class="search-bar" style="margin:15px"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="اكتشف أفضل المتاجر القريبة منك" onkeydown="if(event.key==='Enter')navigateTo('page-store-search')"></div>
-            <div class="store-categories-nav">
-                <div class="store-cat-btn active"><div class="store-cat-icon"><i class="fa-solid fa-border-all"></i></div><span>الكل</span></div>
-                <div class="store-cat-btn"><div class="store-cat-icon" style="color:#ff6b00"><i class="fa-solid fa-bread-slice"></i></div><span>مخابز</span></div>
-                <div class="store-cat-btn"><div class="store-cat-icon" style="color:#4caf50"><i class="fa-solid fa-apple-whole"></i></div><span>فواكه وخضار</span></div>
-                <div class="store-cat-btn"><div class="store-cat-icon" style="color:#2196f3"><i class="fa-solid fa-pills"></i></div><span>صيدليات</span></div>
-            </div>
-            <div class="store-grid">
-                <div class="store-card-v2" onclick="navigateTo('page-store-details')"><div class="store-img-wrapper"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&amp;q=80" alt="Bakery"><div class="store-img-overlay"></div><div class="store-img-title">Bakery</div></div><div class="store-card-info"><h4>مخبز المدينة</h4><div class="store-card-rating"><i class="fa-solid fa-star"></i> 4.8 • 320+ تقييم</div><div class="store-card-delivery"><i class="fa-solid fa-motorcycle"></i> 15-25 دقيقة</div><button class="btn-store-details">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div>
-                <div class="store-card-v2" onclick="navigateTo('page-store-details')"><div class="store-img-wrapper"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&amp;q=80" alt="Fruits"><div class="store-img-overlay"></div><div class="store-img-title">Fruits</div></div><div class="store-card-info"><h4>متجر الفواكه الطازجة</h4><div class="store-card-rating"><i class="fa-solid fa-star"></i> 4.6 • 150+ تقييم</div><div class="store-card-delivery"><i class="fa-solid fa-motorcycle"></i> 20-30 دقيقة</div><button class="btn-store-details">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div>
-                <div class="store-card-v2" onclick="navigateTo('page-store-details')"><div class="store-img-wrapper"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&amp;q=80" alt="Pharmacy"><div class="store-img-overlay"></div><div class="store-img-title">Pharmacy</div></div><div class="store-card-info"><h4>صيدلية الدواء</h4><div class="store-card-rating"><i class="fa-solid fa-star"></i> 4.7 • 210+ تقييم</div><div class="store-card-delivery"><i class="fa-solid fa-motorcycle"></i> 30-40 دقيقة</div><button class="btn-store-details">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div>
-                <div class="store-card-v2" onclick="navigateTo('page-store-details')"><div class="store-img-wrapper"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&amp;q=80" alt="Grocery"><div class="store-img-overlay"></div><div class="store-img-title">Grocery</div></div><div class="store-card-info"><h4>محل البقالة الحديث</h4><div class="store-card-rating"><i class="fa-solid fa-star"></i> 4.5 • 98+ تقييم</div><div class="store-card-delivery"><i class="fa-solid fa-motorcycle"></i> 25-35 دقيقة</div><button class="btn-store-details">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div>
-            </div>
-        </main>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-home')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>المتاجر</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>لا توجد متاجر موثقة للعرض بعد</h3><p>قسم اكتشاف المتاجر وتقييماتها وساعاتها لم يُربط ببيانات المتاجر الحقيقية.</p><button type="button" onclick="navigateTo('page-home')">تصفح المنتجات المنشورة</button></main>
     </div>
 
-    <!-- ================= 2. صفحة تفاصيل المتجر ================= -->
     <div id="page-store-details" class="page">
-        <div class="store-header-cover"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&amp;q=80" alt="Cover"><div class="store-header-back" onclick="navigateTo('page-stores')"><i class="fa-solid fa-arrow-right"></i></div><div class="store-logo-overlap"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/3014/3014519.png" alt="Logo"></div></div>
-        <div class="store-main-info"><h2>مخبز المدينة</h2><div class="rating"><i class="fa-solid fa-star"></i> 4.8 (320 تقييم)</div><p class="desc">خبز طازج يومياً بأفضل جودة</p><div class="store-meta-tags"><div class="meta-tag"><i class="fa-solid fa-motorcycle"></i> 15-25 دقيقة</div><div class="meta-tag"><i class="fa-solid fa-location-dot"></i> 2.5 كم</div></div></div>
-        <div class="store-tabs"><div class="store-tab active" onclick="navigateTo('page-store-products')">المنتجات</div><div class="store-tab" onclick="navigateTo('page-store-info')">المعلومات</div><div class="store-tab">التقييمات</div></div>
-        <div class="store-products-grid">
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200&amp;q=80" alt="Bread"><h4>خبز عادي طازج</h4><div class="store-product-price-row"><div class="store-product-price">1,000 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&amp;q=80" alt="Croissant"><h4>خبز برجر</h4><div class="store-product-price-row"><div class="store-product-price">1,500 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=200&amp;q=80" alt="Cake"><h4>معجنات متنوعة</h4><div class="store-product-price-row"><div class="store-product-price">2,500 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&amp;q=80" alt="Chocolate"><h4>كيك صغير</h4><div class="store-product-price-row"><div class="store-product-price">3,000 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-        </div><div class="floating-cart-btn" onclick="navigateTo('page-cart')"><i class="fa-solid fa-cart-shopping"></i> عرض السلة (0)</div>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل المتجر</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
     </div>
 
-    <!-- ================= 3. صفحة منتجات المتجر ================= -->
     <div id="page-store-products" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-store-details')"><i class="fa-solid fa-arrow-right"></i></button><h2>منتجات المتجر</h2><button><i class="fa-solid fa-arrow-up-from-bracket"></i></button></header>
-        <div style="background:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee"><div style="display:flex;align-items:center;gap:10px"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/3014/3014519.png" style="width:40px;height:40px;border-radius:50%"><div><h3 style="font-size:16px;margin-bottom:3px">مخبز المدينة</h3><div style="font-size:12px;color:#777"><i class="fa-solid fa-star" style="color:#ffc107"></i> 4.8 (320 تقييم)</div></div></div><button style="background:var(--primary-light);color:var(--primary);border:none;padding:8px 15px;border-radius:20px;font-weight:700;display:flex;align-items:center;gap:5px" onclick="navigateTo('page-store-info')"><i class="fa-solid fa-plus"></i> متابعة</button></div>
-        <div class="store-tabs" style="margin-bottom:0;overflow-x:auto;white-space:nowrap"><div class="store-tab active">الكل</div><div class="store-tab">خبز</div><div class="store-tab">معجنات</div><div class="store-tab">حلويات</div></div>
-        <div class="store-products-grid" style="padding-top:15px">
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=200&amp;q=80" alt="Bread"><h4>خبز فرنسي</h4><div class="store-product-price-row"><div class="store-product-price">2,000 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&amp;q=80" alt="Croissant"><h4>كرواسون طازج</h4><div class="store-product-price-row"><div class="store-product-price">2,500 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=200&amp;q=80" alt="Cake"><h4>معجنات مشكلة</h4><div class="store-product-price-row"><div class="store-product-price">3,500 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-            <div class="store-product-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200&amp;q=80" alt="Chocolate"><h4>كيك بالشوكولاتة</h4><div class="store-product-price-row"><div class="store-product-price">4,000 د.ع</div><button class="btn-add-store-product"><i class="fa-solid fa-plus"></i></button></div></div>
-        </div>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>منتجات المتجر</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
     </div>
 
-    <!-- ================= 4. صفحة البحث عن المتاجر ================= -->
     <div id="page-store-search" class="page">
-        <header class="page-header"><button class="back-btn" onclick="navigateTo('page-stores')"><i class="fa-solid fa-arrow-right"></i></button><h2>نتائج البحث</h2></header>
-        <div style="padding:15px"><div class="search-bar" style="margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.05)"><i class="fa-solid fa-magnifying-glass"></i><input type="text" value="مخبز"></div>
-            <div style="display:flex;gap:10px;margin-bottom:20px"><div style="flex:1;text-align:center;padding:10px;background:var(--primary);color:#fff;border-radius:10px;font-weight:700;font-size:14px">جميع النتائج</div><div style="flex:1;text-align:center;padding:10px;background:#f0f0f0;color:#777;border-radius:10px;font-weight:700;font-size:14px">المتاجر</div><div style="flex:1;text-align:center;padding:10px;background:#f0f0f0;color:#777;border-radius:10px;font-weight:700;font-size:14px">المنتجات</div></div>
-            <div class="store-grid" style="padding:0"><div class="store-card-v2" onclick="navigateTo('page-store-details')"><div class="store-img-wrapper"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&amp;q=80" alt="Bakery"></div><div class="store-card-info"><h4>مخبز المدينة</h4><div class="store-card-rating"><i class="fa-solid fa-star"></i> 4.8 • 320+ تقييم</div><div class="store-card-delivery"><i class="fa-solid fa-motorcycle"></i> 15-25 دقيقة</div><button class="btn-store-details">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div>
-            <div class="store-card-v2" onclick="navigateTo('page-store-details')"><div class="store-img-wrapper"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&amp;q=80" alt="Grocery"></div><div class="store-card-info"><h4>مخبز الخير</h4><div class="store-card-rating"><i class="fa-solid fa-star"></i> 4.5 • 120+ تقييم</div><div class="store-card-delivery"><i class="fa-solid fa-motorcycle"></i> 20-30 دقيقة</div><button class="btn-store-details">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div></div>
-        </div>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>بحث المتاجر</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>بحث المتاجر غير متاح بعد</h3><p>البحث الحالي يدعم المنتجات المنشورة فقط؛ لا نستطيع تقديم نتائج متاجر تجريبية.</p><button type="button" onclick="navigateTo('page-home')">العودة للمنتجات</button></main>
     </div>
 
-    <!-- ================= 5. صفحة معلومات المتجر ================= -->
     <div id="page-store-info" class="page">
-        <div class="store-header-cover"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&amp;q=80" alt="Cover"><div class="store-header-back" onclick="navigateTo('page-store-details')"><i class="fa-solid fa-arrow-right"></i></div><div class="store-logo-overlap"><img loading="lazy" decoding="async" src="https://cdn-icons-png.flaticon.com/512/3014/3014519.png" alt="Logo"></div></div>
-        <div class="store-main-info" style="text-align:center;padding-top:50px"><h2>مخبز المدينة</h2><div class="rating" style="justify-content:center"><i class="fa-solid fa-star"></i> 4.8 (320 تقييم)</div><button class="btn-follow-store"><i class="fa-solid fa-star"></i> متابعة</button></div>
-        <div class="store-info-card"><div class="store-info-tabs"><div class="store-info-tab active">نبذة عنا</div><div class="store-info-tab">موقعنا</div><div class="store-info-tab">أوقات العمل</div></div><p class="store-info-text">مخبز المدينة يقدم لكم أفضل أنواع الخبز والمعجنات بجودة عالية وطعم مميز. نعمل يومياً لتقديم كل ما هو طازج ولذيذ لعملائنا الكرام.</p><div style="background:#f8f9fa;padding:15px;border-radius:10px;margin-bottom:15px"><div class="store-info-row"><span>الموقع</span><span>الموصل - قرب المبنى</span></div><div class="store-info-row"><span>أوقات العمل</span><span>من 7 صباحاً حتى 10 مساءً</span></div></div><button class="btn-contact-store"><i class="fa-solid fa-phone"></i> الإتصال بالمتجر</button></div>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>معلومات المتجر</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
     </div>
 
-    <!-- ================= صفحة تفاصيل المنتج ================= -->
     <div id="page-product" class="page">
         <header class="product-header">
             <button onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
@@ -887,7 +838,7 @@ window.addEventListener('load', () => {
             <button><i class="fa-solid fa-bag-shopping"></i></button>
         </header>
         <main class="content">
-            <p id="testModeNotice" style="margin:0 0 14px;color:#38546a;background:#edf5fa;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">تُرسل الطلبات المسجلة إلى المتجر. الدفع الإلكتروني ورسوم وخدمة التوصيل غير مفعّلة هنا.</p>
+            <p id="testModeNotice" style="margin:0 0 14px;color:#38546a;background:#edf5fa;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">يحاول زر الإرسال تسجيل الطلب في قاعدة MADAR. الدفع الإلكتروني ورسوم وخدمة التوصيل غير مفعّلة هنا.</p>
             <!-- حاوية ديناميكية سيتم تعبئتها بالمنتجات برمجياً -->
             <div id="cartItemsContainer"></div>
 
@@ -921,7 +872,7 @@ window.addEventListener('load', () => {
         </main>
     </div>
 
-    <!-- ================= صفحة تتبع طلب الاختبار ================= -->
+    <!-- ================= عرض الطلب المحفوظ للمستخدم ================= -->
     <div id="page-tracking" class="page">
         <header class="page-header">
             <button class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-arrow-right"></i></button>
@@ -929,8 +880,7 @@ window.addEventListener('load', () => {
             <button><i class="fa-regular fa-bell"></i></button>
         </header>
         <main class="content">
-            <div class="feature-demo-note">التتبع المباشر أدناه واجهة توضيحية فقط؛ لا توجد بيانات سائق أو موقع حي.</div>
-            <button type="button" onclick="navigateTo('page-live-tracking')" style="width:100%;padding:12px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;margin:0 0 16px;">معاينة التتبع المباشر</button>
+            <p class="customer-feature-status" role="note">التوصيل والتتبع المباشر غير متصلين؛ حالة الطلب المعروضة هي فقط ما حُفظ في طلبك.</p>
             <div id="trackingNoOrderMessage" style="text-align:center;margin-top:45px;color:#777;">
                 <i class="fa-solid fa-box-open" style="font-size:44px;color:#ccc;margin-bottom:15px;"></i>
                 <h3>لا يوجد طلب محفوظ لهذا الحساب</h3>
@@ -960,23 +910,31 @@ window.addEventListener('load', () => {
     <!-- حساب الزبون: الواجهة الأصلية -->
     <div id="page-account" class="page">
         <header class="page-header account-page-header">
-            <button class="account-header-back" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
+            <button class="account-header-back" type="button" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
             <h2>حسابي</h2>
-            <button class="account-header-gear" onclick="navigateTo('page-account-profile')" aria-label="الملف الشخصي"><i class="fa-solid fa-gear"></i></button>
+            <button class="account-header-gear" type="button" onclick="navigateTo('page-account-profile')" aria-label="بيانات الحساب"><i class="fa-solid fa-gear"></i></button>
         </header>
         <main class="content account-content">
-            <section class="account-profile-card" role="link" tabindex="0" onclick="navigateTo('page-account-profile')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-account-profile')}">
-                <div class="account-avatar" aria-hidden="true">م</div>
-                <div><span class="account-demo-badge"><i class="fa-solid fa-crown"></i> عضو مميز — مثال</span><h3 style="margin-top:8px">اسم تجريبي</h3><p>example@demo.test</p></div>
+            <section class="account-profile-card" aria-label="حساب الزبون">
+                <div class="account-avatar" id="customer-account-avatar" aria-hidden="true">ز</div>
+                <div><span class="account-demo-badge" id="customer-account-state">حساب الزبون</span><h3 id="customer-account-name" style="margin-top:8px">سجّل الدخول لعرض حسابك</h3><p id="customer-account-email"></p></div>
+            </section>
+            <section class="customer-journey-card" aria-labelledby="customer-journey-title">
+                <h3 id="customer-journey-title">رحلة الزبون</h3>
+                <ol>
+                    <li><span>1</span><div><strong>تصفّح المنتجات</strong><small>لا يظهر إلا المنتج المنشور بصورته الصالحة.</small></div></li>
+                    <li><span>2</span><div><strong>راجع السلة</strong><small>تحقق من السعر وبيانات المستلم قبل الإرسال.</small></div></li>
+                    <li><span>3</span><div><strong>أرسل الطلب</strong><small>يلزم تسجيل الدخول؛ الدفع الإلكتروني والتوصيل غير مفعّلين.</small></div></li>
+                    <li><span>4</span><div><strong>تابع «طلباتي»</strong><small>تُعرض الطلبات المرتبطة بحسابك فقط.</small></div></li>
+                </ol>
             </section>
             <div class="account-menu-list">
-                <button class="account-menu-item" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>الطلبات المرتبطة بحسابك</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>عناوين توضيحية غير محفوظة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-account-favorites')"><span class="account-menu-icon"><i class="fa-solid fa-heart"></i></span><span class="account-menu-text"><strong>المفضلة</strong><small>واجهة عرض فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" onclick="navigateTo('page-sell-start')"><span class="account-menu-icon"><i class="fa-solid fa-store"></i></span><span class="account-menu-text"><strong>ابدأ البيع</strong><small>معاينة تجريبية — لا يوجد متجر بائع فعلي</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" type="button" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>طلبات حسابك فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" type="button" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>حفظ العناوين غير متاح بعد</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" type="button" onclick="navigateTo('page-account-profile')"><span class="account-menu-icon"><i class="fa-solid fa-user"></i></span><span class="account-menu-text"><strong>بيانات الحساب</strong><small>الاسم والبريد من جلسة MADAR</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
             </div>
-            <button class="account-logout" disabled><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج — غير متاح بالمعاينة</button>
+            <button id="customer-account-login" class="account-logout" type="button" onclick="navigateTo('page-customer-login')"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+            <button id="customer-account-logout" class="account-logout" type="button" onclick="signOutCustomer()" hidden><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button>
         </main>
     </div>
 
@@ -1111,310 +1069,89 @@ window.addEventListener('load', () => {
 
     <!-- ================= صفحة عناوين التوصيل ================= -->
     <div id="page-account-addresses" class="page">
-        <header class="page-header">
-            <button class="back-header-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button>
-            <h2>عناوين التوصيل</h2>
-            <button><i class="fa-solid fa-gear"></i></button>
-        </header>
+        <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-account')" aria-label="العودة للحساب"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><span aria-hidden="true"></span></header>
         <main class="address-page-container">
-            <button class="btn-add-new-address"><i class="fa-solid fa-plus"></i> إضافة عنوان جديد</button>
-
-            <!-- عنوان افتراضي -->
-            <div class="address-card-new default-address">
-                <div class="address-icon-wrapper"><i class="fa-solid fa-house"></i></div>
-                <div class="address-details">
-                    <div class="address-title-row">
-                        <h4>المنزل</h4>
-                        <span class="badge-default">الافتراضي</span>
-                    </div>
-                    <p class="address-text">الموصل - وادي حجر<br>شارع الرئيسي، قرب الجامعة</p>
-                    <div class="address-actions-row">
-                        <button class="btn-edit-address"><i class="fa-solid fa-pen"></i></button>
-                        <button class="btn-delete-address"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                </div>
-                <input type="radio" name="default_address" class="address-radio-btn" checked>
-            </div>
-
-            <!-- عنوان العمل -->
-            <div class="address-card-new">
-                <div class="address-icon-wrapper"><i class="fa-solid fa-briefcase"></i></div>
-                <div class="address-details">
-                    <div class="address-title-row">
-                        <h4>العمل</h4>
-                    </div>
-                    <p class="address-text">الموصل - حي الوحدة<br>شارع الاستقلال</p>
-                    <div class="address-actions-row">
-                        <button class="btn-edit-address"><i class="fa-solid fa-pen"></i></button>
-                        <button class="btn-delete-address"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                </div>
-                <input type="radio" name="default_address" class="address-radio-btn">
-            </div>
-
-            <!-- صندوق المعلومات -->
-            <div class="info-box-address">
-                <i class="fa-solid fa-circle-info"></i> يمكنك اختيار العنوان الافتراضي من هنا
-            </div>
+            <section class="customer-address-unavailable" role="status"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h3>لا توجد عناوين محفوظة</h3><p>أدخل عنوان الاستلام عند إرسال الطلب. حفظه للطلبات القادمة غير متاح حاليًا.</p></section>
+            <button class="btn-add-new-address" type="button" disabled aria-disabled="true"><i class="fa-solid fa-plus"></i> حفظ عنوان — غير متاح بعد</button>
         </main>
     </div>
 
 <!-- ================= صفحة طرق الدفع ================= -->
     <div id="page-account-payments" class="page">
-        <header class="page-header">
-            <button class="back-header-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button>
-            <h2>طرق الدفع</h2>
-            <button><i class="fa-solid fa-gear"></i></button>
-        </header>
-        <main class="payment-page-container">
-            <!-- بطاقة المحفظة -->
-            <div class="wallet-card-new">
-                <div class="wallet-info-left">
-                    <h4>محفظة مدار</h4>
-                    <div class="wallet-balance">25,000 <span>د.ع</span></div>
-                    <button class="btn-charge-wallet">شحن المحفظة</button>
-                </div>
-                <div class="wallet-icon-right">
-                    <i class="fa-solid fa-wallet"></i>
-                </div>
-            </div>
-
-            <h3 class="section-title-payment">طرق الدفع المتاحة</h3>
-
-            <!-- مدى -->
-            <div class="payment-method-card">
-                <div class="payment-method-right">
-                    <input type="radio" name="payment_method">
-                    <label>مدى</label>
-                </div>
-                <!-- شعار مدى (رابط خارجي أو صورة محلية) -->
-                <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Mada_Logo.svg/512px-Mada_Logo.svg.png" alt="Mada" class="payment-logo">
-            </div>
-
-            <!-- Apple Pay -->
-            <div class="payment-method-card">
-                <div class="payment-method-right">
-                    <input type="radio" name="payment_method">
-                    <label>Apple Pay</label>
-                </div>
-                <i class="fa-brands fa-apple" style="font-size: 22px; color: #000;"></i>
-            </div>
-
-            <!-- الدفع عند الاستلام -->
-            <div class="payment-method-card">
-                <div class="payment-method-right">
-                    <input type="radio" name="payment_method" checked>
-                    <label>الدفع عند الاستلام</label>
-                </div>
-                <i class="fa-solid fa-money-bill-wave" style="font-size: 20px; color: #28a745;"></i>
-            </div>
-
-            <!-- ملاحظة -->
-            <div class="payment-note-box">
-                <i class="fa-solid fa-circle-info"></i> الدفع متاح حالياً عند الاستلام
-            </div>
-        </main>
+        <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-account')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>طرق الدفع</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>غير متاح بعد</h3><p>لا توجد وسيلة دفع أو محفظة مرتبطة بحسابك. الدفع الإلكتروني والدفع عند الاستلام غير مفعّلين.</p><button type="button" onclick="navigateTo('page-account')">رجوع</button></main>
     </div>
 
-<!-- ================= صفحة الملف الشخصي ================= -->
     <div id="page-account-profile" class="page">
-        <header class="page-header">
-            <button class="back-header-btn" onclick="navigateTo('page-account')"><i class="fa-solid fa-arrow-right"></i></button>
-            <h2>ملفك الشخصي</h2>
-            <button><i class="fa-solid fa-gear"></i></button>
-        </header>
-        <main class="profile-vip-container">
-            <!-- بطاقة العضوية الذهبية -->
-            <div class="vip-gold-card">
-                <div class="vip-header-curve"></div>
-                <i class="fa-solid fa-crown vip-crown"></i>
-                <h3 class="vip-title-gold">عضو مميز</h3>
-                <p class="vip-subtitle-gold">مزايا حصرية وتجربة أفضل</p>
-
-                <div class="vip-avatar-circle">أ</div>
-                <h2 class="vip-user-name">أحمد العتيبي</h2>
-                <p class="vip-user-email">ahmed.otaibi@example.com</p>
-            </div>
-
-            <!-- قائمة الخيارات -->
-            <div class="profile-menu-list">
-                <div class="profile-list-item">
-                    <div class="profile-list-item-right">
-                        <i class="fa-solid fa-user"></i> معلومات الحساب
-                    </div>
-                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
-                </div>
-
-                <div class="profile-list-item">
-                    <div class="profile-list-item-right">
-                        <i class="fa-solid fa-lock"></i> تغيير كلمة المرور
-                    </div>
-                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
-                </div>
-
-                <div class="profile-list-item">
-                    <div class="profile-list-item-right">
-                        <i class="fa-solid fa-bell"></i> الإشعارات
-                    </div>
-                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
-                </div>
-
-                <div class="profile-list-item">
-                    <div class="profile-list-item-right">
-                        <i class="fa-solid fa-headset"></i> المساعدة والدعم
-                    </div>
-                    <div class="profile-list-item-left"><i class="fa-solid fa-chevron-left"></i></div>
-                </div>
-            </div>
+        <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-account')" aria-label="العودة للحساب"><i class="fa-solid fa-arrow-right"></i></button><h2>بيانات الحساب</h2><span aria-hidden="true"></span></header>
+        <main class="profile-vip-container customer-profile-container">
+            <section class="customer-profile-card" aria-labelledby="customer-profile-title">
+                <div class="customer-profile-avatar" id="customer-profile-avatar" aria-hidden="true">ز</div>
+                <h2 id="customer-profile-title">حساب الزبون</h2>
+                <p>البيانات من جلسة MADAR؛ تعديلها غير متاح في هذه الصفحة.</p>
+                <dl><div><dt>الاسم</dt><dd id="customer-profile-name">غير متاح قبل تسجيل الدخول</dd></div><div><dt>البريد الإلكتروني</dt><dd id="customer-profile-email">—</dd></div></dl>
+                <p id="customer-profile-session-note" class="customer-profile-note" role="status">سجّل الدخول لعرض بيانات حسابك.</p>
+                <button type="button" class="account-menu-item" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>الطلبات المرتبطة بحسابك</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button id="customer-profile-signout" type="button" class="account-logout" onclick="signOutCustomer()" hidden><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button>
+            </section>
         </main>
     </div>
 
     <div id="page-account-favorites" class="page">
-        <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>المفضلة</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
-        <main class="content account-content"><div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>المفضلة غير مرتبطة بحساب؛ هذه صفحة توضيحية فقط.</span></div><section class="account-detail-box" style="text-align:center;padding:28px"><i class="fa-solid fa-heart" style="font-size:28px;color:var(--primary)"></i><h3 style="margin-top:10px">لا توجد عناصر محفوظة</h3></section></main>
+        <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-home')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>المفضلة</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>غير متاح بعد</h3><p>حفظ المفضلة ومزامنتها مع حسابك غير متاحين؛ لن نظهر قائمة محفوظات فارغة أو غير حقيقية.</p><button type="button" onclick="navigateTo('page-home')">رجوع</button></main>
     </div>
 
-    <!-- ================= شريط التنقل السفلي الثابت ================= -->
-    <!-- ================= 1. صفحة العروض (محتوى توضيحي) ================= -->
     <div id="page-offers" class="page">
-        <header class="offers-header">
-            <div class="badge-new">جديد<br>ميزة جديدة</div>
-            <div class="back-btn" onclick="navigateTo('page-home')"><i class="fa-solid fa-chevron-right"></i></div>
-            <h1>العروض</h1>
-        </header>
-        <div class="feature-demo-note">معاينة توضيحية: الأكواد والخصومات والمدة غير فعلية ولا تُسترد.</div>
-        <main class="offers-content">
-            <h2 class="offers-title">كوبونات وخصومات</h2>
-            <p class="offers-subtitle">استخدم الكوبونات واحصل على خصومات حصرية</p>
-            <div class="offer-card">
-                <div class="offer-card-top"><div class="offer-discount-circle">20%</div><div class="offer-info"><h3>خصم 20%</h3><p>على جميع الطلبات | عند الشراء بقيمة 100 د.إ أو أكثر</p></div></div>
-                <div class="offer-code-box"><span>الكود: MADAR20</span><i class="fa-regular fa-copy"></i></div>
-                <div class="offer-bottom"><div class="offer-timer"><i class="fa-regular fa-clock"></i> ينتهي خلال 02:14:35</div><button class="btn-claim" type="button">استرداد</button></div>
-            </div>
-            <div class="offer-card">
-                <div class="offer-card-top"><div class="offer-discount-circle"><i class="fa-solid fa-truck-fast"></i></div><div class="offer-info"><h3>توصيل مجاني</h3><p>توصيل مجاني لجميع الطلبات | بدون حد أدنى</p></div></div>
-                <div class="offer-code-box"><span>الكود: FREEDEL</span><i class="fa-regular fa-copy"></i></div>
-                <div class="offer-bottom"><div class="offer-timer"><i class="fa-regular fa-clock"></i> ينتهي خلال 1 يوم 05:22</div><button class="btn-claim" type="button">استرداد</button></div>
-            </div>
-        </main>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>العروض</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد عروض موثقة موصولة بقاعدة المتجر حتى الآن.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <!-- ================= 2. صفحة التتبع المباشر (واجهة توضيحية) ================= -->
-    <div id="page-live-tracking" class="page delivery-demo-page">
-        <header class="tracking-header">
-            <div class="back-btn" onclick="navigateTo('page-tracking')"><i class="fa-solid fa-arrow-right"></i></div>
-            <h1>تتبع مباشر <br><span style="font-size:12px;font-weight:400;">LIVE TRACKING • ميزة جديدة</span></h1>
-            <button class="refresh-btn" type="button" onclick="showToast('هذه معاينة ثابتة؛ لا توجد بيانات حية لتحديثها.')" aria-label="تحديث توضيحي"><i class="fa-solid fa-rotate-right"></i></button>
-        </header>
-        <div class="feature-demo-note">هذه خريطة وبيانات سائق ثابتة للعرض فقط؛ لا يوجد تتبع حي أو اتصال فعلي.</div>
-        <div class="tracking-map-container">
-            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&amp;q=80" alt="خريطة توضيحية">
-            <div class="map-marker-user"><i class="fa-solid fa-location-dot"></i> وجهتك</div>
-            <div class="map-marker-driver"><i class="fa-solid fa-motorcycle"></i> السائق • يتحرك الآن</div>
-            <div class="map-controls"><button type="button" onclick="showToast('الخريطة للتوضيح فقط؛ التحكم غير متاح.')"><i class="fa-solid fa-plus"></i></button><button type="button" onclick="showToast('الخريطة للتوضيح فقط؛ التحكم غير متاح.')"><i class="fa-solid fa-minus"></i></button><button type="button" style="margin-top:10px;color:var(--primary);" onclick="showToast('لا تتم مشاركة موقعك في هذه المعاينة.')"><i class="fa-solid fa-crosshairs"></i></button></div>
-            <div class="driver-bottom-card">
-                <div class="logo"><i class="fa-solid fa-motorcycle"></i> MADAR</div>
-                <div class="driver-profile"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&amp;q=80" alt="صورة توضيحية"><div class="driver-profile-info"><h3>خالد</h3><p>⭐ 4.8 • تقييم 4 الآن</p></div></div>
-                <div class="driver-eta"><h4><i class="fa-regular fa-clock"></i> الوصول خلال 12 دقيقة</h4><p>المسافة المتبقية 2.3 كم في الطريق الآن</p></div>
-                <div class="driver-actions-row"><button class="btn-call-driver" type="button" onclick="showToast('الاتصال بالسائق غير متاح في المعاينة.')"><i class="fa-solid fa-phone"></i> اتصال — غير متاح</button><button class="btn-chat-driver" type="button" onclick="navigateTo('page-chat')"><i class="fa-solid fa-comment-dots"></i> محادثة توضيحية</button></div><div class="delivery-nav-row"><button type="button" onclick="navigateTo('page-driver-details')">تفاصيل السائق</button><button type="button" onclick="navigateTo('page-confirm-receipt')">معاينة تأكيد الاستلام</button></div>
-                <p class="driver-note">الاسم والمسافة والوقت أمثلة؛ لا يوجد سائق أو تواصل فعلي.</p>
-            </div>
-        </div>
+    <div id="page-live-tracking" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>التتبع المباشر</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>التتبع المباشر والسائق والتواصل غير متصلين بالطلبات حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <!-- ================= 3. صفحة النقاط والمكافآت (بيانات توضيحية) ================= -->
     <div id="page-rewards" class="page">
-        <header class="rewards-header"><div style="font-size:20px;cursor:pointer;" onclick="navigateTo('page-home')"><i class="fa-solid fa-chevron-right"></i></div><h1><span class="badge-new">ميزة جديدة</span> نقاط و المكافآت</h1><div style="width:20px;"></div></header>
-        <div class="feature-demo-note">الرصيد والمكافآت المعروضة أمثلة فقط؛ لا يوجد حساب نقاط أو استبدال فعلي.</div>
-        <main class="rewards-content">
-            <div class="rewards-main-card"><i class="fa-solid fa-coins icon-coin"></i><i class="fa-regular fa-star icon-star"></i><h2>1250 نقطة</h2><p>رصيد نقاطك الحالي</p></div>
-            <h3 class="rewards-progress-text">التقدم نحو المكافأة التالية</h3><div class="rewards-progress-bar"><div class="rewards-progress-fill"></div></div>
-            <div class="rewards-progress-labels"><span style="color:var(--primary);">1250 نقطة</span><span>2000 نقطة</span></div>
-            <h3 class="rewards-section-title">المكافآت المتاحة</h3>
-            <div class="reward-item-card"><div class="reward-icon"><i class="fa-solid fa-truck"></i></div><div class="reward-info"><h3>توصيل مجاني</h3><p>استمتع بتوصيل مجاني على طلبك القادم</p><div class="reward-cost"><i class="fa-solid fa-coins"></i> 500 نقطة</div></div><button class="btn-redeem" type="button">استبدال</button></div>
-            <div class="reward-item-card"><div class="reward-icon"><i class="fa-solid fa-percent"></i></div><div class="reward-info"><h3>خصم 10%</h3><p>خصم 10% على مشترياتك القادمة</p><div class="reward-cost"><i class="fa-solid fa-coins"></i> 1000 نقطة</div></div><button class="btn-redeem" type="button">استبدال</button></div>
-        </main>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>النقاط والمكافآت</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا يوجد رصيد نقاط أو نظام استبدال موصول بحسابك حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <!-- ================= 4. صفحة الدردشة (واجهة توضيحية فقط) ================= -->
-    <div id="page-chat" class="page delivery-demo-page">
-        <header class="chat-header"><button class="back-btn" type="button" onclick="navigateTo('page-live-tracking')" aria-label="رجوع للخريطة"><i class="fa-solid fa-chevron-right"></i></button><div class="chat-store-info"><img loading="lazy" decoding="async" src="https://placehold.co/40x40" alt="أيقونة توضيحية"><div><h3>محادثة السائق — مثال</h3><p style="color:#8a4b00">معاينة فقط • غير متصل</p></div></div><div class="chat-header-actions"><button type="button" onclick="showToast('الاتصال غير متاح في المعاينة.')" aria-label="اتصال غير متاح"><i class="fa-solid fa-phone"></i></button><button type="button" onclick="navigateTo('page-driver-details')" aria-label="تفاصيل السائق"><i class="fa-solid fa-user"></i></button></div></header>
-        <div class="feature-demo-note">هذه محادثة نموذجية وليست مع سائق حقيقي؛ لا تُرسل الرسائل أو الموقع من هنا.</div>
-        <div class="delivery-chat-actions"><button type="button" onclick="navigateTo('page-live-tracking')">العودة للخريطة التوضيحية</button><button type="button" onclick="navigateTo('page-confirm-receipt')">معاينة تأكيد الاستلام</button></div>
-        <div class="chat-bg">
-            <div class="chat-bubble chat-bubble-received">مثال: أنا في الطريق.<span class="chat-time">وقت توضيحي</span></div>
-            <div class="chat-bubble chat-bubble-sent">مثال: شكرًا، هذه معاينة فقط.<span class="chat-time">وقت توضيحي</span></div>
-            <div class="chat-bubble chat-bubble-received">لا توجد رسائل أو تحديثات فعلية مرتبطة بطلب.<span class="chat-time">رسالة نموذجية</span></div>
-        </div>
-        <div class="chat-input-area"><button type="button" class="chat-attach" onclick="showToast('إرفاق الملفات غير متاح في المعاينة.')" aria-label="مرفقات غير متاحة"><i class="fa-solid fa-paperclip"></i></button><input type="text" placeholder="الإرسال غير متاح في المعاينة" aria-label="إرسال غير متاح" disabled><button type="button" onclick="showToast('لم تُرسل أي رسالة؛ الدردشة تجريبية فقط.')" aria-label="إرسال غير متاح"><i class="fa-solid fa-paper-plane"></i></button></div>
+    <div id="page-chat" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>محادثة الطلب</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد خدمة محادثة موصولة بالطلب حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <!-- ================= 5. صفحة التقييمات (بيانات توضيحية) ================= -->
     <div id="page-reviews" class="page">
-        <header class="reviews-header"><div style="font-size:20px;cursor:pointer;" onclick="navigateTo('page-product')"><i class="fa-solid fa-chevron-right"></i></div><h1><span style="background:var(--primary);color:white;padding:2px 8px;border-radius:5px;font-size:12px;margin-left:10px;">جديد</span> التقييمات والمراجعات</h1><div style="width:20px;"></div></header>
-        <div class="feature-demo-note">التقييمات والأسماء والأرقام أدناه نماذج توضيحية؛ لا تُرسل مراجعتك من هذه الصفحة.</div>
-        <main class="reviews-content">
-            <div class="reviews-summary-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;"><div style="display:flex;align-items:center;gap:10px;"><div style="background:var(--primary);color:white;width:30px;height:30px;border-radius:8px;display:flex;justify-content:center;align-items:center;"><i class="fa-solid fa-location-dot"></i></div><span style="font-weight:900;font-size:20px;">MADAR</span></div></div>
-                <h2>4.8 <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span></h2><p>1,246 تقييم • 4.8 من 5</p>
-                <div class="rating-bar-row"><span>5 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:78%;"></div></div><span>78%</span></div><div class="rating-bar-row"><span>4 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:15%;"></div></div><span>15%</span></div><div class="rating-bar-row"><span>3 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:5%;"></div></div><span>5%</span></div><div class="rating-bar-row"><span>1 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:1%;"></div></div><span>1%</span></div>
-            </div>
-            <div class="write-review-card"><h3>اكتب مراجعتك: <span style="color:#ffc107;font-size:20px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span></h3><textarea placeholder="اكتب مراجعتك هنا..."></textarea><button class="btn-submit-review" type="button">إرسال</button></div>
-            <h3 style="font-size:16px;margin-bottom:15px;display:flex;justify-content:space-between;"><span>آراء العملاء</span><span style="color:var(--text-gray);font-size:13px;font-weight:400;">1,246 مراجعة</span></h3>
-            <div class="review-list-card"><div class="review-user-info"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&amp;q=80" alt="صورة توضيحية"><div><h4>سارة العلي</h4><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div></div><p class="review-text">منتج ممتاز وجودة عالية، التوصيل كان سريع والتغليف مرتب. أنصح فيه بقوة!</p><div class="review-footer"><span>منذ يومين</span><span><i class="fa-regular fa-thumbs-up"></i> 24 مفيد</span></div></div>
-            <div class="review-list-card"><div class="review-user-info"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&amp;q=80" alt="صورة توضيحية"><div><h4>خالد المطيري</h4><div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div></div><p class="review-text">تجربة جيدة بشكل عام، المنتج مطابق للوصف لكن أتمنى تحسين التطبيق يكون أسرع.</p><div class="review-footer"><span>منذ 5 أيام</span><span><i class="fa-regular fa-thumbs-up"></i> 12 مفيد</span></div></div>
-        </main>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>التقييمات</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد تقييمات موثقة أو إرسال تقييم موصول بهذا القسم حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <!-- ================= مسار التوصيل: شاشات توضيحية فقط ================= -->
-    <div id="page-driver-details" class="page delivery-demo-page">
-        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-live-tracking')"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل السائق — مثال</h2><button type="button" onclick="showToast('المعلومات هنا نموذجية وليست لسائق حقيقي.')"><i class="fa-solid fa-circle-info"></i></button></header>
-        <div class="feature-demo-note">بيانات السائق والتقييمات أدناه أمثلة خيالية للواجهة؛ لا توجد خدمة توصيل أو اتصال فعلية.</div>
-        <main class="driver-details-content">
-            <section class="driver-main-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&amp;q=80" alt="صورة نموذجية غير مرتبطة بسائق"><span class="demo-pill">مثال توضيحي</span><h2>سائق توضيحي</h2><p>الخبرة والرحلات والتقييم غير متاحة كبيانات حقيقية.</p><div class="driver-tags"><span class="driver-tag"><i class="fa-solid fa-motorcycle"></i> مركبة: مثال فقط</span><span class="driver-tag"><i class="fa-solid fa-id-card"></i> لا توجد بيانات لوحة</span></div><div class="driver-contact-row"><button type="button" class="btn-call-driver" onclick="showToast('لا يوجد رقم اتصال حقيقي.')"><i class="fa-solid fa-phone"></i> اتصال غير متاح</button><button type="button" class="btn-chat-driver" onclick="navigateTo('page-chat')"><i class="fa-solid fa-comment-dots"></i> محادثة توضيحية</button></div></section>
-            <section class="driver-rating-section"><h3>التقييمات — أمثلة</h3><div class="stars">★★★★★</div><p>لا توجد مراجعات حقيقية مرتبطة بهذه المعاينة.</p></section>
-            <div class="delivery-demo-actions"><button class="btn-rate-driver-full" type="button" onclick="navigateTo('page-rate-driver')">معاينة تقييم السائق</button><button class="btn-report-issue-full" type="button" onclick="navigateTo('page-report-issue')"><i class="fa-solid fa-flag"></i> معاينة الإبلاغ عن مشكلة</button><button class="delivery-secondary" type="button" onclick="navigateTo('page-confirm-receipt')">معاينة تأكيد الاستلام</button></div>
-        </main>
+    <div id="page-driver-details" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>بيانات السائق</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد بيانات سائق حقيقية مرتبطة بطلبك.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <div id="page-rate-driver" class="page delivery-demo-page">
-        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-driver-details')"><i class="fa-solid fa-arrow-right"></i></button><h2>تقييم السائق — معاينة</h2><span></span></header>
-        <main class="rate-driver-content"><div class="feature-demo-note">التقييم والإكرامية لا يُحفظان ولا يُرسلان؛ استخدم الأزرار للتجربة البصرية فقط.</div>
-            <div class="success-delivery-box"><i class="fa-solid fa-circle-info"></i><h3>نموذج تجربة توضيحي</h3><p>لا يعني هذا أن طلبًا سُلّم أو أن السائق حقيقي.</p></div>
-            <div class="rate-driver-card"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&amp;q=80" alt="صورة نموذجية"><h3>سائق توضيحي</h3><p>لا يوجد طلب أو تسليم حقيقي</p></div>
-            <h3 style="font-size:16px;margin-bottom:12px;text-align:center">كيف كانت تجربتك؟ — مثال</h3><div class="rating-stars-large" aria-label="اختيار تقييم توضيحي"><button type="button" data-demo-star="1" aria-label="نجمة واحدة">★</button><button type="button" data-demo-star="2" aria-label="نجمتان">★</button><button type="button" data-demo-star="3" aria-label="ثلاث نجوم">★</button><button type="button" data-demo-star="4" aria-label="أربع نجوم">★</button><button type="button" data-demo-star="5" aria-label="خمس نجوم">★</button></div>
-            <div class="rating-tags"><button type="button" class="rating-tag">محترف — مثال</button><button type="button" class="rating-tag">سريع — مثال</button><button type="button" class="rating-tag">متعاون — مثال</button></div><textarea class="rating-textarea" placeholder="التعليق غير قابل للإرسال في المعاينة" disabled></textarea>
-            <div class="tip-section"><h3>الإكرامية غير مفعّلة</h3><p style="font-size:12px;color:var(--text-gray);text-align:center">لن يتم تحصيل أو إرسال أموال.</p><div class="tip-options"><button type="button" class="tip-option" onclick="showToast('الإكرامية غير متاحة؛ لم يتم دفع أي مبلغ.')">5 د.ع — مثال</button><button type="button" class="tip-option" onclick="showToast('الإكرامية غير متاحة؛ لم يتم دفع أي مبلغ.')">10 د.ع — مثال</button></div></div>
-            <button class="btn-save-orange" type="button" onclick="showToast('لم يُرسل أي تقييم؛ هذه معاينة فقط.')">تجربة زر إرسال التقييم</button><button class="delivery-secondary" type="button" onclick="navigateTo('page-thankyou')">متابعة لمسار الشكر التوضيحي</button>
-        </main>
+    <div id="page-rate-driver" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تقييم الطلب</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>إرسال تقييم بعد الطلب غير متاح حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <div id="page-report-issue" class="page delivery-demo-page">
-        <header class="tracking-header delivery-report-header"><button class="back-btn" type="button" onclick="navigateTo('page-driver-details')"><i class="fa-solid fa-arrow-right"></i></button><h1>الإبلاغ عن مشكلة — معاينة</h1><button class="refresh-btn" type="button" onclick="showToast('الدعم غير متصل بهذه المعاينة.')"><i class="fa-regular fa-circle-question"></i></button></header>
-        <main class="report-issue-content"><div class="feature-demo-note">هذا النموذج غير متصل بالدعم: البلاغات والصور وطرق التواصل لن تُرسل أو تُحفظ.</div><div class="issue-header-info"><i class="fa-solid fa-circle-info"></i> طلب وسائق وهميان لأغراض العرض فقط</div>
-            <h3 style="font-size:16px;margin-bottom:12px">نوع المشكلة — اختر للمعاينة</h3><div class="issue-type-list"><button class="issue-type-btn active" type="button">تأخر التوصيل — مثال <i class="fa-regular fa-clock"></i></button><button class="issue-type-btn" type="button">منتج تالف — مثال <i class="fa-solid fa-box-open"></i></button><button class="issue-type-btn" type="button">مشكلة أخرى — مثال <i class="fa-solid fa-ellipsis"></i></button></div>
-            <textarea class="issue-textarea" placeholder="الوصف غير قابل للإرسال في المعاينة" disabled></textarea><div class="report-note">لا توجد جهة دعم أو مهلة رد مرتبطة بهذا النموذج.</div><div class="report-actions"><button class="btn-cancel-report" type="button" onclick="navigateTo('page-driver-details')">رجوع</button><button class="btn-submit-report" type="button" onclick="showToast('لم يُرسل أي بلاغ؛ هذه معاينة فقط.')"><i class="fa-solid fa-paper-plane"></i> تجربة زر البلاغ</button></div>
-        </main>
+    <div id="page-report-issue" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>الإبلاغ عن مشكلة</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>إرسال البلاغات إلى الدعم غير موصول حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <div id="page-confirm-receipt" class="page delivery-demo-page">
-        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-live-tracking')"><i class="fa-solid fa-arrow-right"></i></button><h2>تأكيد الاستلام — معاينة</h2><span></span></header>
-        <main class="confirm-delivery-content"><div class="feature-demo-note">هذه شاشة شكلية فقط؛ لا تؤكد استلام طلب أو دفع ولا تغيّر حالة طلب.</div><div class="delivery-illustration"><i class="fa-solid fa-box-open"></i></div><h2>مثال: هل استلمت طلبك؟</h2>
-            <div class="driver-delivery-card"><div class="delivery-avatar"><i class="fa-solid fa-motorcycle"></i></div><h3>بيانات التوصيل — مثال</h3><p><i class="fa-regular fa-clock"></i> لا يوجد وقت وصول حقيقي</p></div>
-            <div class="confirm-code-box"><h3>رمز تجريبي غير صالح للتسليم</h3><div class="code-inputs"><span>•</span><span>•</span><span>•</span><span>•</span></div></div>
-            <div class="delivery-items-list"><h3>منتجات افتراضية</h3><div class="delivery-item"><i class="fa-solid fa-circle-info"></i> لا توجد منتجات مرتبطة بطلب حقيقي</div></div>
-            <div class="payment-info-box">لا توجد مدفوعات في هذه المعاينة.</div><button class="btn-confirm-receipt" type="button" onclick="showToast('لم يتم تأكيد أو تغيير أي طلب. هذه معاينة فقط.');navigateTo('page-thankyou')">عرض شاشة الشكر التوضيحية</button><button class="btn-not-received" type="button" onclick="navigateTo('page-report-issue')">معاينة الإبلاغ عن مشكلة</button>
-        </main>
+    <div id="page-confirm-receipt" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تأكيد الاستلام</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>تأكيد الاستلام غير موصول بحالة الطلب حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <div id="page-thankyou" class="page delivery-demo-page">
-        <main class="thankyou-content"><div class="feature-demo-note">شاشة نموذجية فقط — لا يوجد طلب أو استلام أو دفع حقيقي.</div><div class="thankyou-logo">MADAR <i class="fa-solid fa-circle-info"></i></div><div class="thankyou-check"><i class="fa-solid fa-check"></i></div><h1 class="thankyou-title">شكرًا لزيارتك!</h1><p class="thankyou-subtitle">هذه رسالة واجهة توضيحية وليست تأكيد استلام</p><p class="thankyou-order-num">لا يوجد رقم طلب حقيقي</p>
-            <div class="summary-card"><h3>ملخص توضيحي</h3><div class="summary-row"><span>الدفع</span><strong>غير منفذ</strong></div><div class="summary-row"><span>التوصيل</span><strong>لا يوجد تتبع</strong></div><div class="summary-row"><span>التقييم</span><strong>لم يُرسل</strong></div></div>
-            <div class="thankyou-actions"><button class="btn-rate-orange" type="button" onclick="navigateTo('page-rate-driver')">معاينة تقييم السائق</button><button class="btn-track-green" type="button" onclick="navigateTo('page-tracking')">العودة إلى تتبع الاختبار</button><button class="btn-shop-green" type="button" onclick="navigateTo('page-home')">العودة للرئيسية</button></div>
-            <button class="btn-home-return" type="button" onclick="navigateTo('page-home')">العودة للرئيسية</button>
-        </main>
+    <div id="page-thankyou" class="page">
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>حالة الطلب</h2><span></span></header>
+        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>تفاصيل هذه الصفحة تظهر فقط عندما تكون مرتبطة بطلب حقيقي محفوظ.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
-    <!-- ================= شاشات البائع (معاينة تجريبية فقط) ================= -->
     <div id="page-sell-start" class="page seller-page">
         <header class="sell-start-header">
             <div class="logo-icon"><i class="fa-solid fa-layer-group"></i> MADAR</div>
@@ -1601,7 +1338,7 @@ window.addEventListener('load', () => {
 
             <div class="role-alert-box" role="note">
                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                <div>هذه معاينة للواجهات؛ دخول الزبون والهاتف يتطلب إعداد SMS؛ مسارات التاجر والمالك معاينات فقط ولا تنفذ مصادقة حقيقية.</div>
+                <div>تسجيل الزبون بالبريد وكلمة المرور؛ قد يتطلب الحساب الجديد تأكيد البريد. اختر نوع الحساب المناسب.</div>
             </div>
 
             <div class="role-cards-container">
@@ -1630,109 +1367,48 @@ window.addEventListener('load', () => {
                 </section>
             </div>
 
-            <div class="role-footer-text">ليس لديك حساب؟ <button type="button" onclick="openCustomerSignupPreview()">أنشئ حساباً جديداً.</button></div>
+            <div class="role-footer-text">ليس لديك حساب؟ <button type="button" onclick="openCustomerSignup()">أنشئ حساباً جديداً.</button></div>
         </div>
     </div>
 
     <div id="page-customer-login" class="page">
         <main class="login-content">
             <button class="login-back-link" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right"></i> اختيار نوع الحساب</button>
-            <div class="login-top-tabs" role="group" aria-label="نوع الحساب">
-                <button class="login-tab active" type="button" aria-current="page">زبون</button>
-                <button class="login-tab" type="button" onclick="showToast('تسجيل دخول التاجر غير متاح في هذه المعاينة.')">تاجر</button>
-                <button class="login-tab" type="button" onclick="showToast('تسجيل دخول مالك التطبيق غير متاح في هذه المعاينة.')">مالك التطبيق</button>
-            </div>
             <h1 class="login-title" id="login-title">تسجيل الدخول</h1>
             <p class="login-subtitle">مرحبًا بعودتك! يرجى تسجيل الدخول للمتابعة</p>
-            <p class="login-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> تسجيل الهاتف الحقيقي يتطلب تفعيل مزوّد الهاتف وإعداد SMS في قاعدة MADAR.</p>
+            <p class="login-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> الدخول عبر البريد وكلمة المرور. قد يتطلب الحساب الجديد تأكيد البريد الإلكتروني.</p>
             <form class="customer-login-form" onsubmit="handleCustomerAuth(event)" autocomplete="on">
                 <div class="login-input-group">
-                    <label for="customer-login-phone">رقم الهاتف</label>
-                    <div class="login-input-wrapper"><input id="customer-login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+964 770 000 0000"></div>
+                    <label for="customer-login-email">البريد الإلكتروني</label>
+                    <div class="login-input-wrapper"><input id="customer-login-email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com" required></div>
                 </div>
                 <div class="login-input-group">
                     <label for="customer-login-password">كلمة السر</label>
                     <div class="login-input-wrapper"><input id="customer-login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••"><button class="eye-icon" type="button" onclick="toggleCustomerPassword()" aria-label="إظهار أو إخفاء كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
                 </div>
-                <div class="login-options" id="customer-login-options">
-                    <label class="remember-me" for="customer-login-remember"><input type="checkbox" id="customer-login-remember" checked> <span>تذكرني</span></label>
-                    <button class="forgot-pass" type="button" onclick="showToast('استعادة كلمة السر غير مفعّلة بعد.')">نسيت كلمة السر؟</button>
-                </div>
-                <div class="login-input-group customer-otp-group" id="customer-otp-group" hidden>
-                    <label for="customer-login-otp">رمز التحقق المرسل إلى هاتفك</label>
-                    <div class="login-input-wrapper"><input id="customer-login-otp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل رمز SMS"></div>
-                    <button class="btn-login-main customer-otp-verify" type="button" onclick="verifyCustomerPhoneOtp()">تحقق وأكمل التسجيل</button>
-                </div>
                 <p class="customer-auth-status" id="customer-auth-status" role="status" aria-live="polite" hidden></p>
                 <button class="btn-login-main" id="customer-auth-submit" type="submit">تسجيل الدخول</button>
             </form>
-            <div class="login-divider" id="customer-login-divider">أو دخول عبر</div>
-            <div class="social-login-row" id="customer-login-social">
-                <button class="social-btn" type="button" onclick="showToast('الدخول عبر Google غير مفعّل في هذا المشروع.')"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button>
-                <button class="social-btn" type="button" onclick="showToast('الدخول عبر Facebook غير مفعّل في هذا المشروع.')"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt=""> Facebook</button>
-            </div>
-            <div class="login-footer"><span>ليس لديك حساب؟</span><br><button type="button" class="role-inline-link" onclick="openCustomerSignupPreview()">أنشئ حسابًا جديدًا</button><br><button type="button" class="role-inline-link" onclick="navigateTo('page-role-selection')">العودة لاختيار نوع الحساب</button></div>
-            <div class="login-security-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> يتم التحقق عبر حسابات قاعدة MADAR عند تفعيل SMS.</div>
+            <div class="login-footer"><span>ليس لديك حساب؟</span><br><button type="button" class="role-inline-link" onclick="openCustomerSignup()">أنشئ حسابًا جديدًا</button><br><button type="button" class="role-inline-link" onclick="navigateTo('page-role-selection')">العودة لاختيار نوع الحساب</button></div>
+            <div class="login-security-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> تتم المصادقة عبر حساب MADAR؛ لا تشارك كلمة مرورك.</div>
         </main>
     </div>
 
-    <!-- إنشاء حساب الزبون: معاينة محلية، بلا إرسال بيانات أو OTP -->
+    <!-- إنشاء حساب الزبون عبر مصادقة البريد في MADAR -->
     <div id="page-customer-signup" class="page customer-signup-page">
         <main class="signup-shell" dir="rtl">
             <button class="signup-back" type="button" onclick="navigateTo('page-customer-login')" aria-label="العودة لتسجيل الدخول"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>تسجيل الدخول</span></button>
-            <header class="signup-brand">
-                <div class="signup-wordmark"><i class="fa-solid fa-cube" aria-hidden="true"></i><span>MADAR</span></div>
-                <p class="signup-step-label" id="signup-step-label">المرحلة 1 من 2</p>
-                <h1 id="signup-title">إنشاء حساب زبون</h1>
-                <p class="signup-lead" id="signup-lead">انضم إلى MADAR واطلب بسهولة.</p>
-            </header>
-            <div class="signup-preview-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>معاينة فقط؛ لا تُحفظ البيانات ولا يُرسل رمز SMS أو يُنشأ حساب.</span></div>
-
-            <form id="customer-signup-form" class="signup-form" onsubmit="startCustomerSignupPreview(event)" autocomplete="off" novalidate>
-                <label class="signup-field">
-                    <span>الاسم الكامل</span><span class="signup-input-wrap"><i class="fa-regular fa-user" aria-hidden="true"></i><input id="signup-full-name" name="fullName" type="text" autocomplete="name" placeholder="الاسم الكامل" required></span>
-                </label>
-                <label class="signup-field">
-                    <span>رقم الهاتف</span><span class="signup-input-wrap signup-phone-wrap"><i class="fa-solid fa-phone" aria-hidden="true"></i><span class="signup-country-code" aria-label="رمز العراق">+964</span><input id="signup-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="770 000 0000" maxlength="12" required></span>
-                </label>
-                <label class="signup-field">
-                    <span>كلمة السر</span><span class="signup-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="أنشئ كلمة سر" minlength="8" required><button class="signup-password-toggle" type="button" onclick="toggleSignupPassword()" aria-label="إظهار كلمة السر"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></span>
-                    <span class="signup-strength-row"><span class="signup-strength-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="signup-strength-label">قوة كلمة السر</span></span>
-                </label>
-                <label class="signup-field">
-                    <span>المدينة</span><span class="signup-input-wrap"><i class="fa-solid fa-city" aria-hidden="true"></i><select id="signup-city" name="city" required><option value="">اختر المدينة</option><option>بغداد</option><option>الموصل</option><option>أربيل</option><option>البصرة</option><option>النجف</option><option>كربلاء</option><option>مدينة أخرى</option></select></span>
-                </label>
-                <label class="signup-field signup-address-field">
-                    <span>العنوان التفصيلي</span><span class="signup-input-wrap"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><textarea id="signup-address" name="address" rows="2" placeholder="الحي والشارع" required></textarea></span>
-                </label>
-                <button class="signup-map-button" type="button" onclick="showToast('الخريطة وتحديد الموقع غير متصلين في هذه المعاينة؛ لم نصل إلى موقعك.')"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> موقع على الخريطة <small>غير متاح في المعاينة</small></button>
-                <label class="signup-terms"><input id="signup-terms" type="checkbox" required><span>أوافق على شروط MADAR وسياسة الخصوصية</span></label>
-                <p id="signup-form-error" class="signup-form-error" role="alert" hidden></p>
-                <button class="signup-primary-button" type="submit">إرسال رمز التحقق <span>معاينة</span></button>
-                <div class="signup-divider"><span>أو إنشاء عبر</span></div>
-                <div class="signup-social-row">
-                    <button type="button" onclick="showToast('إنشاء الحساب عبر Google غير مفعّل؛ لم يحدث تسجيل دخول.')"><i class="fa-brands fa-google" aria-hidden="true"></i> Google <small>غير متاح</small></button>
-                    <button type="button" onclick="showToast('إنشاء الحساب عبر Facebook غير مفعّل؛ لم يحدث تسجيل دخول.')"><i class="fa-brands fa-facebook" aria-hidden="true"></i> Facebook <small>غير متاح</small></button>
-                </div>
-                <p class="signup-existing-account">لديك حساب؟ <button type="button" onclick="navigateTo('page-customer-login')">تسجيل دخول</button></p>
+            <header class="signup-brand"><div class="signup-wordmark"><i class="fa-solid fa-cube" aria-hidden="true"></i><span>MADAR</span></div><h1>إنشاء حساب زبون</h1><p class="signup-lead">سجّل بالبريد لمتابعة طلباتك في حسابك.</p></header>
+            <p class="signup-preview-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>يُنشأ الحساب عبر خدمة MADAR؛ قد يصلك بريد لتأكيده قبل تسجيل الدخول.</span></p>
+            <form id="customer-signup-form" class="signup-form" onsubmit="startCustomerSignup(event)" autocomplete="on">
+                <label class="signup-field"><span>الاسم الكامل</span><span class="signup-input-wrap"><i class="fa-regular fa-user" aria-hidden="true"></i><input id="signup-full-name" name="fullName" type="text" autocomplete="name" placeholder="الاسم الكامل" maxlength="120" required></span></label>
+                <label class="signup-field"><span>البريد الإلكتروني</span><span class="signup-input-wrap"><i class="fa-regular fa-envelope" aria-hidden="true"></i><input id="signup-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required></span></label>
+                <label class="signup-field"><span>كلمة المرور</span><span class="signup-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="أنشئ كلمة مرور" minlength="8" required><button class="signup-password-toggle" type="button" onclick="toggleSignupPassword()" aria-label="إظهار كلمة المرور"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></span><span class="signup-strength-row"><span class="signup-strength-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="signup-strength-label">قوة كلمة المرور</span></span></label>
+                <p id="signup-form-error" class="signup-form-error" role="status" aria-live="polite" hidden></p>
+                <button class="signup-primary-button" type="submit" id="customer-signup-submit">إنشاء الحساب</button>
+                <p id="customer-signup-status" class="customer-auth-status" role="status" aria-live="polite" hidden></p>
+                <p class="signup-existing-account">لديك حساب؟ <button type="button" onclick="navigateTo('page-customer-login')">تسجيل الدخول</button></p>
             </form>
-            <section id="customer-otp-preview" class="signup-otp-view" hidden aria-labelledby="otp-title">
-                <div class="otp-message-icon"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i></div>
-                <h2 id="otp-title">رمز التحقق</h2>
-                <p class="otp-destination">أدخل رمز التحقق المكوّن من 4 أرقام.</p>
-                <div class="otp-digit-row" dir="ltr" aria-label="رمز التحقق من أربعة أرقام">
-                    <input class="signup-otp-digit" aria-label="الرقم الأول" inputmode="numeric" autocomplete="one-time-code" maxlength="1">
-                    <input class="signup-otp-digit" aria-label="الرقم الثاني" inputmode="numeric" maxlength="1">
-                    <input class="signup-otp-digit" aria-label="الرقم الثالث" inputmode="numeric" maxlength="1">
-                    <input class="signup-otp-digit" aria-label="الرقم الرابع" inputmode="numeric" maxlength="1">
-                </div>
-                <p class="otp-countdown" id="signup-otp-countdown">مؤقت المعاينة: 00:59</p>
-                <button class="otp-resend-link" id="signup-otp-resend" type="button" disabled onclick="resendCustomerOtpPreview()">إعادة إرسال الرمز — غير متاحة</button>
-                <button class="signup-primary-button otp-confirm-button" type="button" onclick="confirmCustomerOtpPreview()">تأكيد وإنشاء الحساب</button>
-                <button class="otp-change-phone" type="button" onclick="changeCustomerSignupPhone()">تغيير رقم الهاتف</button>
-                <p class="signup-otp-status" id="signup-otp-status" role="status" aria-live="polite" hidden></p>
-                <div class="otp-security-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> خطوة معاينة؛ لم يتم التحقق أو إنشاء الحساب.</div>
-            </section>
         </main>
     </div>
 
@@ -2415,9 +2091,9 @@ window.addEventListener('load', () => {
                 <i class="fa-solid fa-cart-shopping"></i>
             </div>
         </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-tracking', true); setActiveNav(this);">
-            <i class="fa-solid fa-truck-fast"></i>
-            <span>الطلبات</span>
+        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account-orders', true); setActiveNav(this);">
+            <i class="fa-solid fa-box-open"></i>
+            <span>طلباتي</span>
         </a>
         <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account', true); setActiveNav(this);">
             <i class="fa-solid fa-user"></i>
@@ -2456,6 +2132,7 @@ window.addEventListener('load', () => {
 
         if (supabaseClient) {
             supabaseClient.auth.onAuthStateChange((event, session) => {
+                updateCustomerAccountUI(session || null);
                 if (event !== 'INITIAL_SESSION') ownerSessionRestorePromise = null;
                 if (event === 'SIGNED_OUT') ownerRoleVerified = false;
                 if (event === 'PASSWORD_RECOVERY') {
@@ -2852,46 +2529,21 @@ window.addEventListener('load', () => {
             }
         }
 
-        let customerAuthMode = 'signin';
-        let pendingCustomerPhone = '';
-
         function setCustomerAuthStatus(message, isError = false) {
             const status = document.getElementById('customer-auth-status');
             if (!status) return;
-            status.textContent = message;
-            status.hidden = !message;
+            status.textContent = message; status.hidden = !message;
             status.classList.toggle('is-error', isError);
         }
 
-        function toggleCustomerAuthMode() {
-            openCustomerSignupPreview();
-        }
-
-        let signupOtpTimer = null;
-        let signupOtpSeconds = 59;
-
-        function openCustomerSignupPreview() {
-            resetCustomerSignupPreview();
-            navigateTo('page-customer-signup');
-        }
-
-        function resetCustomerSignupPreview() {
+        function openCustomerSignup() {
             const form = document.getElementById('customer-signup-form');
-            if (form) form.hidden = false;
-            const otp = document.getElementById('customer-otp-preview');
-            if (otp) otp.hidden = true;
+            if (form) form.reset();
+            const status = document.getElementById('customer-signup-status');
+            if (status) { status.hidden = true; status.textContent = ''; }
             const error = document.getElementById('signup-form-error');
             if (error) { error.hidden = true; error.textContent = ''; }
-            const otpStatus = document.getElementById('signup-otp-status');
-            if (otpStatus) { otpStatus.hidden = true; otpStatus.textContent = ''; }
-            document.getElementById('signup-step-label').textContent = 'المرحلة 1 من 2';
-            document.getElementById('signup-title').textContent = 'إنشاء حساب زبون';
-            document.getElementById('signup-lead').textContent = 'انضم إلى MADAR واطلب بسهولة.';
-            if (signupOtpTimer) { clearInterval(signupOtpTimer); signupOtpTimer = null; }
-            signupOtpSeconds = 59;
-            document.getElementById('signup-otp-countdown').textContent = 'مؤقت المعاينة: 00:59';
-            document.getElementById('signup-otp-resend').disabled = true;
-            document.querySelectorAll('.signup-otp-digit').forEach(input => { input.value = ''; });
+            navigateTo('page-customer-signup');
         }
 
         function updateSignupPasswordStrength() {
@@ -2899,13 +2551,11 @@ window.addEventListener('load', () => {
             const label = document.getElementById('signup-strength-label');
             const bars = document.querySelectorAll('.signup-strength-bars i');
             if (!input || !label) return;
-            const value = input.value;
-            let score = 0;
+            const value = input.value; let score = 0;
             if (value.length >= 8) score++;
             if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
             if (/\d/.test(value) || /[^A-Za-z0-9]/.test(value)) score++;
-            const labels = ['قوة كلمة السر', 'ضعيفة', 'متوسطة', 'قوية'];
-            label.textContent = labels[score];
+            label.textContent = ['قوة كلمة المرور', 'ضعيفة', 'متوسطة', 'قوية'][score];
             bars.forEach((bar, index) => bar.classList.toggle('filled', index < score));
         }
 
@@ -2913,91 +2563,35 @@ window.addEventListener('load', () => {
             const input = document.getElementById('signup-password');
             const button = document.querySelector('.signup-password-toggle');
             if (!input || !button) return;
-            const showing = input.type === 'password';
-            input.type = showing ? 'text' : 'password';
-            button.setAttribute('aria-label', showing ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+            const showing = input.type === 'password'; input.type = showing ? 'text' : 'password';
+            button.setAttribute('aria-label', showing ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
         }
 
-        function startCustomerSignupPreview(event) {
+        async function startCustomerSignup(event) {
             event.preventDefault();
-            const form = document.getElementById('customer-signup-form');
-            const error = document.getElementById('signup-form-error');
-            const required = [...form.querySelectorAll('[required]')];
-            const invalid = required.find(field => field.type === 'checkbox' ? !field.checked : !field.value.trim());
-            if (invalid) {
-                error.textContent = invalid.type === 'checkbox' ? 'وافق على الشروط للمتابعة في هذه المعاينة.' : 'أكمل الحقول المطلوبة أولاً.';
-                error.hidden = false;
-                invalid.focus();
-                return;
-            }
-            if (document.getElementById('signup-password').value.length < 8) {
-                error.textContent = 'كلمة السر يجب أن تتكون من 8 أحرف على الأقل.';
-                error.hidden = false;
-                document.getElementById('signup-password').focus();
-                return;
-            }
-            const phone = document.getElementById('signup-phone').value.replace(/\D/g, '');
-            if (phone.length < 9 || phone.length > 11) {
-                error.textContent = 'أدخل رقم هاتف عراقي صحيحًا بعد رمز +964.';
-                error.hidden = false;
-                document.getElementById('signup-phone').focus();
-                return;
-            }
-            error.hidden = true;
-            form.hidden = true;
-            document.getElementById('customer-otp-preview').hidden = false;
-            document.getElementById('signup-step-label').textContent = 'المرحلة 2 من 2';
-            document.getElementById('signup-title').textContent = 'تأكيد رقم الهاتف';
-            document.getElementById('signup-lead').textContent = 'خدمة الهاتف غير مفعّلة؛ لم يُرسل رمز SMS.';
-            startSignupOtpPreviewTimer();
-            const firstDigit = document.querySelector('.signup-otp-digit');
-            if (firstDigit) firstDigit.focus();
-        }
-
-        function startSignupOtpPreviewTimer() {
-            if (signupOtpTimer) clearInterval(signupOtpTimer);
-            signupOtpSeconds = 59;
-            const countdown = document.getElementById('signup-otp-countdown');
-            const resend = document.getElementById('signup-otp-resend');
-            resend.disabled = true;
-            const update = () => {
-                const minutes = String(Math.floor(signupOtpSeconds / 60)).padStart(2, '0');
-                const seconds = String(signupOtpSeconds % 60).padStart(2, '0');
-                countdown.textContent = `مؤقت المعاينة: ${minutes}:${seconds}`;
-                if (signupOtpSeconds <= 0) {
-                    clearInterval(signupOtpTimer);
-                    signupOtpTimer = null;
-                    resend.disabled = false;
-                    countdown.textContent = 'انتهى مؤقت المعاينة؛ إعادة الإرسال ما زالت غير متاحة.';
-                    return;
+            const errorBox = document.getElementById('signup-form-error');
+            const status = document.getElementById('customer-signup-status');
+            const name = document.getElementById('signup-full-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            if (!name || !email || !password) { errorBox.textContent = 'أكمل الاسم والبريد وكلمة المرور.'; errorBox.hidden = false; return; }
+            if (password.length < 8) { errorBox.textContent = 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.'; errorBox.hidden = false; return; }
+            if (!supabaseClient?.auth) { errorBox.textContent = 'خدمة الحساب غير متاحة الآن.'; errorBox.hidden = false; return; }
+            const button = document.getElementById('customer-signup-submit');
+            button.disabled = true; errorBox.hidden = true; status.hidden = true;
+            try {
+                const {data, error} = await supabaseClient.auth.signUp({email, password, options:{data:{full_name:name}}});
+                if (error) throw error;
+                if (data?.session?.user) {
+                    status.textContent = 'تم إنشاء حسابك وتسجيل الدخول.'; status.hidden = false;
+                    updateCustomerAccountUI(data.session); navigateTo('page-home');
+                } else {
+                    status.textContent = 'تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. أكّد البريد ثم سجّل الدخول.'; status.hidden = false;
                 }
-                signupOtpSeconds--;
-            };
-            update();
-            signupOtpTimer = setInterval(update, 1000);
-        }
-
-        function resendCustomerOtpPreview() {
-            const status = document.getElementById('signup-otp-status');
-            status.textContent = 'إعادة إرسال SMS غير مفعّلة؛ لم يُرسل أي رمز.';
-            status.hidden = false;
-        }
-
-        function changeCustomerSignupPhone() {
-            if (signupOtpTimer) { clearInterval(signupOtpTimer); signupOtpTimer = null; }
-            document.getElementById('customer-otp-preview').hidden = true;
-            document.getElementById('customer-signup-form').hidden = false;
-            document.getElementById('signup-step-label').textContent = 'المرحلة 1 من 2';
-            document.getElementById('signup-title').textContent = 'إنشاء حساب زبون';
-            document.getElementById('signup-lead').textContent = 'انضم إلى MADAR واطلب بسهولة.';
-            const phone = document.getElementById('signup-phone');
-            phone.focus();
-        }
-
-        function confirmCustomerOtpPreview() {
-            const status = document.getElementById('signup-otp-status');
-            status.textContent = 'التحقق وإنشاء الحساب يتطلبان تفعيل خدمة الهاتف وSMS؛ لم يُنشأ حساب.';
-            status.hidden = false;
+            } catch (error) {
+                console.error('MADAR customer signup failed:', error);
+                errorBox.textContent = customerAuthError(error); errorBox.hidden = false;
+            } finally { button.disabled = false; }
         }
 
         function setOwnerLoginStatus(message) {
@@ -3431,117 +3025,45 @@ window.addEventListener('load', () => {
                 if (event.target.value && index < digits.length - 1) digits[index + 1].focus();
             }
             if (event.target && event.target.id === 'signup-password') updateSignupPasswordStrength();
-            if (event.target && event.target.classList.contains('signup-otp-digit')) {
-                event.target.value = event.target.value.replace(/\D/g, '').slice(0, 1);
-                const digits = [...document.querySelectorAll('.signup-otp-digit')];
-                const index = digits.indexOf(event.target);
-                if (event.target.value && index < digits.length - 1) digits[index + 1].focus();
-            }
         });
         document.addEventListener('keydown', event => {
-            if (event.target && event.target.classList.contains('owner-otp-digit')) {
-                const ownerDigits = [...document.querySelectorAll('.owner-otp-digit')];
-                const ownerIndex = ownerDigits.indexOf(event.target);
-                if (event.key === 'Backspace' && !event.target.value && ownerIndex > 0) ownerDigits[ownerIndex - 1].focus();
-                return;
-            }
-            if (!event.target || !event.target.classList.contains('signup-otp-digit')) return;
-            const digits = [...document.querySelectorAll('.signup-otp-digit')];
-            const index = digits.indexOf(event.target);
-            if (event.key === 'Backspace' && !event.target.value && index > 0) digits[index - 1].focus();
-        });
-        document.addEventListener('paste', event => {
-            if (!event.target || !event.target.classList.contains('signup-otp-digit')) return;
-            const value = (event.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
-            if (!value) return;
-            event.preventDefault();
-            document.querySelectorAll('.signup-otp-digit').forEach((input, index) => { input.value = value[index] || ''; });
-            const digits = document.querySelectorAll('.signup-otp-digit');
-            digits[Math.min(value.length, digits.length - 1)].focus();
+            if (!event.target || !event.target.classList.contains('owner-otp-digit')) return;
+            const ownerDigits = [...document.querySelectorAll('.owner-otp-digit')];
+            const ownerIndex = ownerDigits.indexOf(event.target);
+            if (event.key === 'Backspace' && !event.target.value && ownerIndex > 0) ownerDigits[ownerIndex - 1].focus();
         });
 
-        function getCustomerAuthError(error) {
-            const message = String(error && error.message || '').toLowerCase();
-            const code = String(error && error.code || '').toLowerCase();
-            if (code === 'invalid_credentials' || message.includes('invalid login credentials')) return 'رقم الهاتف أو كلمة السر غير صحيحة.';
-            if (message.includes('phone provider') || message.includes('phone signups') || message.includes('phone auth') || message.includes('phone number changed')) return 'تسجيل الهاتف غير مفعّل أو إعداد التحقق من الرقم غير مكتمل في المشروع.';
-            if (message.includes('sms') || message.includes('twilio') || message.includes('message provider')) return 'إعداد مزوّد الرسائل النصية غير مكتمل في المشروع.';
-            if (message.includes('already registered') || message.includes('already been registered')) return 'هذا الرقم مسجّل مسبقًا؛ جرّب تسجيل الدخول.';
-            return 'تعذّر إكمال الطلب من خدمة الحسابات. تحقق من إعداد الهاتف والاتصال ثم حاول لاحقًا.';
+        function customerAuthError(error) {
+            const message = String(error?.message || '').toLowerCase();
+            const code = String(error?.code || '').toLowerCase();
+            if (code === 'invalid_credentials' || message.includes('invalid login credentials')) return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+            if (message.includes('email not confirmed')) return 'أكد بريدك الإلكتروني من الرسالة التي أُرسلت إليك ثم سجّل الدخول.';
+            if (message.includes('already registered') || message.includes('already been registered')) return 'هذا البريد مسجّل مسبقًا؛ جرّب تسجيل الدخول.';
+            return 'تعذّر إكمال العملية. تحقق من البيانات والاتصال ثم حاول مجددًا.';
         }
 
         async function handleCustomerAuth(event) {
             event.preventDefault();
-            const phone = document.getElementById('customer-login-phone').value.trim();
-            const password = document.getElementById('customer-login-password').value;
-            if (!phone || !password) { setCustomerAuthStatus('أدخل رقم الهاتف وكلمة السر.', true); return; }
-            if (!supabaseClient || !supabaseClient.auth) { setCustomerAuthStatus('مكتبة الاتصال بقاعدة MADAR غير متاحة.', true); return; }
-            const button = document.getElementById('customer-auth-submit');
-            button.disabled = true;
-            setCustomerAuthStatus(customerAuthMode === 'signup' ? 'جارٍ طلب التحقق من الرقم…' : 'جارٍ التحقق من بيانات الحساب…');
+            const email = document.getElementById('customer-login-email')?.value.trim();
+            const password = document.getElementById('customer-login-password')?.value;
+            if (!email || !password) { setCustomerAuthStatus('أدخل البريد الإلكتروني وكلمة المرور.', true); return; }
+            if (!supabaseClient?.auth) { setCustomerAuthStatus('خدمة الحساب غير متاحة الآن.', true); return; }
+            const button = document.getElementById('customer-auth-submit'); button.disabled = true;
+            setCustomerAuthStatus('جارٍ التحقق من بيانات الحساب…');
             try {
-                if (customerAuthMode === 'signup') {
-                    if (pendingCustomerPhone && pendingCustomerPhone !== phone) {
-                        throw new Error('The phone number changed while an OTP is pending.');
-                    }
-                    if (pendingCustomerPhone) {
-                        const { error } = await supabaseClient.auth.resend({ type: 'sms', phone: pendingCustomerPhone });
-                        if (error) throw error;
-                        setCustomerAuthStatus('تم طلب رمز SMS جديد؛ أدخله لإكمال إنشاء الحساب.');
-                    } else {
-                        const { data, error } = await supabaseClient.auth.signUp({ phone, password });
-                        if (error) throw error;
-                        if (data && data.session) {
-                            setCustomerAuthStatus('تم إنشاء الحساب والتحقق منه بنجاح.');
-                            navigateTo('page-home');
-                            return;
-                        }
-                        pendingCustomerPhone = phone;
-                        document.getElementById('customer-otp-group').hidden = false;
-                        document.getElementById('customer-login-otp').focus();
-                        button.textContent = 'إعادة إرسال رمز التحقق';
-                        setCustomerAuthStatus('تم طلب رمز SMS؛ أدخله لإكمال إنشاء الحساب.');
-                    }
-                } else {
-                    const { data, error } = await supabaseClient.auth.signInWithPassword({ phone, password });
-                    if (error) throw error;
-                    if (!data || !data.session || !data.user) throw new Error('Authentication did not return an active session.');
-                    setCustomerAuthStatus('تم التحقق من الحساب بنجاح.');
-                    navigateTo('page-home');
-                }
-            } catch (error) {
-                console.error('MADAR customer authentication failed:', error);
-                setCustomerAuthStatus(getCustomerAuthError(error), true);
-            } finally {
-                button.disabled = false;
-            }
-        }
-
-        async function verifyCustomerPhoneOtp() {
-            const token = document.getElementById('customer-login-otp').value.trim();
-            if (!pendingCustomerPhone || !token) { setCustomerAuthStatus('أدخل رمز التحقق الذي وصلك برسالة SMS.', true); return; }
-            const button = document.querySelector('.customer-otp-verify');
-            button.disabled = true;
-            setCustomerAuthStatus('جارٍ التحقق من الرمز…');
-            try {
-                const { data, error } = await supabaseClient.auth.verifyOtp({ phone: pendingCustomerPhone, token, type: 'sms' });
+                const {data, error} = await supabaseClient.auth.signInWithPassword({email, password});
                 if (error) throw error;
-                if (!data || !data.session || !data.user) throw new Error('OTP verification did not return an active session.');
-                pendingCustomerPhone = '';
-                setCustomerAuthStatus('تم تأكيد رقم الهاتف وإنشاء الحساب.');
-                navigateTo('page-home');
+                if (!data?.session?.user) throw new Error('Authentication did not return an active session.');
+                setCustomerAuthStatus('تم تسجيل الدخول.'); navigateTo('page-home');
             } catch (error) {
-                console.error('MADAR phone verification failed:', error);
-                setCustomerAuthStatus(getCustomerAuthError(error), true);
-            } finally {
-                button.disabled = false;
-            }
+                console.error('MADAR customer sign-in failed:', error);
+                setCustomerAuthStatus(customerAuthError(error), true);
+            } finally { button.disabled = false; }
         }
 
         function toggleCustomerPassword() {
             const input = document.getElementById('customer-login-password');
-            if (!input) return;
-            input.type = input.type === 'password' ? 'text' : 'password';
+            if (input) input.type = input.type === 'password' ? 'text' : 'password';
         }
 
         // دالة التنقل بين الصفحات
@@ -3616,7 +3138,7 @@ window.addEventListener('load', () => {
             // إبقاء سلوك شريط التنقل الحالي كما هو.
             const bottomNav = document.getElementById('bottomNav');
             if (bottomNav) {
-                if (['page-home', 'page-stores', 'page-account', 'page-account-main', 'page-tracking', 'page-sell-start', 'page-manage-store'].includes(pageId)) {
+                if (['page-home', 'page-stores', 'page-account', 'page-account-main', 'page-account-orders', 'page-tracking', 'page-sell-start', 'page-manage-store'].includes(pageId)) {
                     bottomNav.style.display = 'flex';
                 } else {
                     bottomNav.style.display = 'none';
@@ -3709,12 +3231,8 @@ window.addEventListener('load', () => {
 
         // ================= تفعيل المفضلة (القلب) =================
         function toggleFavorite(btn) {
-            btn.classList.toggle('active');
-            if (btn.classList.contains('active')) {
-                showToast('تمت الإضافة إلى المفضلة');
-            } else {
-                showToast('تمت الإزالة من المفضلة');
-            }
+            if (btn) btn.classList.remove('active');
+            showToast('حفظ المنتجات في المفضلة غير متاح بعد.');
         }
 
         // ================= دوال السلة (إضافة وشراء) =================
@@ -3995,6 +3513,34 @@ window.addEventListener('load', () => {
             return article;
         }
 
+        function updateCustomerAccountUI(session) {
+            const user = session?.user && !session.user.is_anonymous ? session.user : null;
+            const name = String(user?.user_metadata?.full_name || user?.user_metadata?.name || '').trim();
+            const email = String(user?.email || '').trim();
+            const displayName = name || (email ? 'زبون MADAR' : 'سجّل الدخول لعرض حسابك');
+            const initial = [...(name || email || 'ز')][0] || 'ز';
+            const set = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
+            set('customer-account-name', displayName); set('customer-account-email', email);
+            set('customer-account-state', user ? 'حساب زبون مسجّل' : 'حساب الزبون');
+            set('customer-account-avatar', initial);
+            set('customer-profile-name', user ? (name || 'لم يُضف اسم للحساب') : 'غير متاح قبل تسجيل الدخول');
+            set('customer-profile-email', email || '—'); set('customer-profile-avatar', initial);
+            set('customer-profile-session-note', user ? 'البيانات من جلسة MADAR؛ تعديل الملف غير متاح حاليًا.' : 'سجّل الدخول لعرض بيانات حسابك.');
+            const login = document.getElementById('customer-account-login');
+            const logout = document.getElementById('customer-account-logout');
+            const profileLogout = document.getElementById('customer-profile-signout');
+            if (login) login.hidden = Boolean(user);
+            if (logout) logout.hidden = !user;
+            if (profileLogout) profileLogout.hidden = !user;
+        }
+
+        async function signOutCustomer() {
+            if (!supabaseClient?.auth) return;
+            const {error} = await supabaseClient.auth.signOut();
+            if (error) { showToast('تعذّر تسجيل الخروج الآن.'); return; }
+            updateCustomerAccountUI(null); navigateTo('page-role-selection');
+        }
+
         async function loadCustomerAccountOrders() {
             const version = ++accountOrdersRequestVersion;
             const list = document.getElementById('accountOrdersList');
@@ -4006,7 +3552,12 @@ window.addEventListener('load', () => {
                 const {data:sessionData, error:sessionError} = await supabaseClient.auth.getSession();
                 if (sessionError) throw sessionError;
                 const user = sessionData?.session?.user;
-                if (!user || user.is_anonymous) { setAccountOrdersState('سجّل الدخول لعرض الطلبات المرتبطة بحسابك.'); return; }
+                if (!user || user.is_anonymous) {
+                    setAccountOrdersState('سجّل الدخول بالبريد لعرض طلبات حسابك فقط.');
+                    const signIn = document.createElement('button'); signIn.type = 'button'; signIn.textContent = 'تسجيل الدخول';
+                    signIn.addEventListener('click', () => navigateTo('page-customer-login')); list.append(signIn);
+                    return;
+                }
                 const {data, error} = await supabaseClient.from('orders')
                     .select('id,order_number,total_price,status,created_at,items')
                     .eq('customer_id', user.id)
@@ -4108,14 +3659,15 @@ window.addEventListener('load', () => {
         }
 
         if (supabaseClient) {
-            supabaseClient.auth.getSession().then(({data})=>updateOrderAuthUI(data?.session||null));
-            supabaseClient.auth.onAuthStateChange((_event,session)=>updateOrderAuthUI(session||null));
+            supabaseClient.auth.getSession().then(({data})=>{updateOrderAuthUI(data?.session||null);updateCustomerAccountUI(data?.session||null);});
+            supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOrderAuthUI(session||null);updateCustomerAccountUI(session||null);});
         }
 
         // إعدادات مبدئية عند تحميل الموقع
         document.addEventListener('DOMContentLoaded', () => {
             // لا تظهر واجهة المتجر أو شريطه قبل المرور بمسار الدخول.
             document.getElementById('bottomNav').style.display = 'none';
+            updateCustomerAccountUI(null);
 
             loadPublishedProducts();
         });

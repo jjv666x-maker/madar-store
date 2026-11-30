@@ -854,15 +854,15 @@ window.addEventListener('load', () => {
         <main class="product-details">
             <h1 id="productName">سماعات رأس لاسلكية</h1>
             <p class="subtitle" id="productSubtitle">سماعات MADAR - عزل ضوضاء نشط | بلوتوث 5.3</p>
-            
+
             <div class="price-rating-row">
                 <div class="price-big" id="productPrice">160,819 د.ع</div>
                 <div class="rating-big"><span id="productRating">⭐ 4.8 (120 تقييم)</span></div>
             </div>
-            
+
             <h3 class="section-title-detail">الوصف</h3>
             <p class="description" id="productDescription">سماعات رأس لاسلكية بجودة صوت عالية وتقنية عزل الضوضاء النشط لعزل الأصوات المحيطة. بطارية تدوم حتى 30 ساعة، مريحة للاستخدام طوال اليوم مع وسائد أذن ناعمة ومقاومة للعرق.</p>
-            
+
             <div class="quantity-section">
                 <h3>الكمية</h3>
                 <div class="quantity-control">
@@ -871,12 +871,12 @@ window.addEventListener('load', () => {
                     <button onclick="updateQty(1)">+</button>
                 </div>
             </div>
-            
+
             <div class="badges">
                 <span><i class="fa-solid fa-truck"></i> توصيل مجاني</span>
                 <span><i class="fa-solid fa-shield-halved"></i> ضمان سنة</span>
             </div>
-            
+
             <button type="button" onclick="navigateTo('page-reviews')" style="width:100%;margin:14px 0;padding:11px;border:1px solid var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-weight:700;">التقييمات والمراجعات (معاينة)</button>
             <div class="action-buttons">
                 <button class="btn-add-cart" id="addToCartBtn" onclick="addToCart('سماعات لاسلكية', 60055, 1)">
@@ -1003,7 +1003,7 @@ window.addEventListener('load', () => {
             <section class="customer-account-section" aria-labelledby="customer-account-tools-title">
                 <div class="customer-section-heading compact"><span class="customer-section-icon"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span><div><h3 id="customer-account-tools-title">إدارة حسابك</h3><p>بياناتك والعناوين المستخدمة للطلب</p></div></div>
                 <div class="account-menu-list">
-                    <button class="account-menu-item" type="button" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span class="account-menu-text"><strong>عناوين الاستلام</strong><small>أدخل العنوان عند الطلب؛ الحفظ للمرات القادمة غير متاح</small></span><i class="fa-solid fa-chevron-left account-chevron" aria-hidden="true"></i></button>
+                    <button class="account-menu-item" type="button" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span class="account-menu-text"><strong>عناوين الاستلام</strong><small>عناوينك المحفوظة لحسابك</small></span><i class="fa-solid fa-chevron-left account-chevron" aria-hidden="true"></i></button>
                     <button class="account-menu-item" type="button" onclick="navigateTo('page-account-profile')"><span class="account-menu-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="account-menu-text"><strong>بيانات الحساب</strong><small>الاسم والبريد من جلسة MADAR</small></span><i class="fa-solid fa-chevron-left account-chevron" aria-hidden="true"></i></button>
                 </div>
             </section>
@@ -1145,8 +1145,15 @@ window.addEventListener('load', () => {
     <div id="page-account-addresses" class="page">
         <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-account')" aria-label="العودة للحساب"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><span aria-hidden="true"></span></header>
         <main class="address-page-container">
-            <section class="customer-address-unavailable" role="status"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h3>لا توجد عناوين محفوظة</h3><p>أدخل عنوان الاستلام عند إرسال الطلب. حفظه للطلبات القادمة غير متاح حاليًا.</p></section>
-            <button class="btn-add-new-address" type="button" disabled aria-disabled="true"><i class="fa-solid fa-plus"></i> حفظ عنوان — غير متاح بعد</button>
+            <p id="customer-address-status" class="customer-feature-status" role="status" aria-live="polite">سجّل الدخول لحفظ عناوينك في حسابك.</p>
+            <form id="customer-address-form" class="customer-address-form" onsubmit="saveCustomerAddress(event)">
+                <label>اسم العنوان<input id="saved-address-label" maxlength="60" required value="المنزل"></label>
+                <label>اسم المستلم<input id="saved-address-recipient" maxlength="120" autocomplete="name" required></label>
+                <label>رقم الهاتف<input id="saved-address-phone" maxlength="30" type="tel" autocomplete="tel" required></label>
+                <label>عنوان التوصيل<input id="saved-address-text" maxlength="500" autocomplete="street-address" required></label>
+                <button class="btn-add-new-address" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ العنوان في حسابي</button>
+            </form>
+            <div id="customer-address-list" aria-live="polite"></div>
         </main>
     </div>
 
@@ -1173,7 +1180,7 @@ window.addEventListener('load', () => {
 
     <div id="page-account-favorites" class="page">
         <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-home')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>المفضلة</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>غير متاح بعد</h3><p>حفظ المفضلة ومزامنتها مع حسابك غير متاحين؛ لن نظهر قائمة محفوظات فارغة أو غير حقيقية.</p><button type="button" onclick="navigateTo('page-home')">رجوع</button></main>
+        <main class="customer-favorites-container"><p id="customer-favorites-status" class="customer-feature-status" role="status" aria-live="polite">سجّل الدخول لمزامنة المنتجات المحفوظة.</p><div id="customer-favorites-list" class="customer-favorites-list"></div></main>
     </div>
 
     <div id="page-offers" class="page">
@@ -1553,17 +1560,17 @@ window.addEventListener('load', () => {
     <div id="page-owner-dashboard" class="page owner-dashboard-page">
         <main class="owner-dashboard-shell" dir="rtl" id="owner-dashboard-top">
             <header class="owner-dashboard-header">
-                <div class="owner-dashboard-status"><span>12:30</span><span aria-label="إشارة اتصال تجريبية"><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
+
                 <div class="owner-dashboard-toolbar">
-                    <button class="owner-avatar" type="button" onclick="showToast('صورة رمزية للمعاينة فقط؛ لا توجد جلسة مالك.')" aria-label="حساب المالك التوضيحي"><i class="fa-solid fa-user"></i></button>
-                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="فتح التنبيهات التجريبية"><i class="fa-solid fa-bell"></i><span>3</span></button>
-                    <div class="owner-dashboard-greeting"><h1>أهلاً بك، مالك MADAR</h1><p><i class="fa-solid fa-location-dot"></i> الموصل، العراق <small>نص تجريبي</small></p></div>
+                    <button class="owner-avatar" type="button" onclick="openOwnerAccount()" aria-label="حساب المالك"><i class="fa-solid fa-user"></i></button>
+                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="حالة التنبيهات"><i class="fa-solid fa-bell"></i></button>
+                    <div class="owner-dashboard-greeting"><h1>لوحة مالك MADAR</h1><p>إدارة الأقسام المرتبطة بقاعدة البيانات</p></div>
                 </div>
-                <label class="owner-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><input id="owner-dashboard-query" type="search" placeholder="بحث باسم التاجر أو رقم الطلب أو البلاغ" aria-label="بحث محلي في أمثلة لوحة المالك" oninput="filterOwnerDashboard(this.value)"><button type="button" onclick="filterOwnerDashboard(document.getElementById('owner-dashboard-query').value)" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
+
                 <div id="owner-search-status" class="owner-search-status" aria-live="polite"></div>
             </header>
             <div class="owner-dashboard-content">
-                <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>بعض أقسام اللوحة ما زالت تجريبية</strong><span>الإحصاءات والطلبات والبلاغات أمثلة. إدارة المنتجات أدناه تحفظ المنتجات عبر قاعدة البيانات عند تطبيق مخططها.</span></div></div>
+                <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>بيانات وإجراءات صادقة فقط</strong><span>تظهر المنتجات والتجار والطلبات المسجلة. لا يوجد مزود دفع أو توصيل أو مصدر بلاغات موصول؛ لذلك لا تعرض اللوحة أرباحًا أو بلاغات وهمية.</span></div></div>
                 <section class="owner-product-management" id="owner-product-management" hidden aria-labelledby="owner-products-title">
                     <div class="owner-section-heading"><h2 id="owner-products-title">منتجات المتجر</h2><span id="owner-products-count">—</span></div>
                     <form id="owner-product-form" class="owner-product-form" onsubmit="saveOwnerProduct(event)">
@@ -1689,73 +1696,17 @@ window.addEventListener('load', () => {
                         <button type="button" data-notification-filter="merchant" onclick="filterOwnerNotifications('merchant',this)">تجار</button>
                         <button type="button" data-notification-filter="report" onclick="filterOwnerNotifications('report',this)">بلاغات</button>
                     </div>
-                    <div class="owner-notification-list" id="owner-notification-list">
-                        <article class="owner-notification-item" data-kind="merchant"><i class="fa-solid fa-circle-user"></i><div><strong>طلب تاجر جديد للموافقة</strong><span>متجر النور للعطور • منذ ساعتين — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('merchant')">عرض الطلب</button></article>
-                        <article class="owner-notification-item" data-kind="report"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>بلاغ جديد</strong><span>تأخر توصيل • البلاغ #B-102 — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('report')">عرض البلاغ</button></article>
-                        <article class="owner-notification-item" data-kind="order"><i class="fa-solid fa-bag-shopping"></i><div><strong>طلب جديد #12458</strong><span>50,000 د.ع • منذ 20 دقيقة — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('order')">عرض الطلب</button></article>
-                        <article class="owner-notification-item" data-kind="customer"><i class="fa-solid fa-users"></i><div><strong>زبون جديد</strong><span>سجل زبون تجريبي • الموصل — مثال توضيحي</span></div><button type="button" onclick="openOwnerNotificationTarget('customer')">عرض الملخص</button></article>
-                    </div>
+                    <div class="owner-notification-list" id="owner-notification-list"><p class="owner-notifications-empty">التنبيهات غير مرتبطة بمصدر أحداث حقيقي بعد.</p></div>
                     <p class="owner-notifications-empty" id="owner-notifications-empty" hidden>لا توجد أمثلة ضمن هذا التصنيف.</p>
                 </section>
                 <div class="owner-dashboard-main-content" id="owner-dashboard-main-content">
-                <div class="owner-date-filters" role="group" aria-label="الفترة التجريبية">
-                    <button type="button" class="active" onclick="selectOwnerPeriod(this)">اليوم</button><button type="button" onclick="selectOwnerPeriod(this)">الأسبوع</button><button type="button" onclick="selectOwnerPeriod(this)">الشهر</button><button type="button" onclick="selectOwnerPeriod(this)">الكل</button>
-                </div>
-                <section class="owner-stats-section" aria-labelledby="owner-stats-title">
-                    <h2 id="owner-stats-title">الإحصائيات <span>بيانات توضيحية</span></h2>
-                    <div class="owner-stats-grid">
-                        <article class="owner-stat-card owner-commission-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-wallet"></i></span><div><h3>عمولتي اليوم</h3><strong>125,000 د.ع</strong><small>عينة توضيحية</small><button type="button" onclick="showToast('السحب غير متاح؛ لا يوجد رصيد فعلي.')"><i class="fa-solid fa-download"></i> سحب الأرباح</button></div></article>
-                        <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-regular fa-money-bill-1"></i></span><div><h3>إجمالي المبيعات</h3><strong>1,250,000 د.ع</strong><small>عينة توضيحية</small></div></article>
-                        <article class="owner-stat-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-store"></i></span><div><h3>عدد التجار</h3><strong>32 تاجر</strong><small>مثال</small></div></article>
-                        <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-solid fa-bag-shopping"></i></span><div><h3>عدد الطلبات</h3><strong>48 طلب</strong><small>مثال</small></div></article>
-                    </div>
-                    <div class="owner-customers-strip" id="owner-customers"><i class="fa-solid fa-user-circle"></i><span><strong>عدد الزبائن</strong><small>1,240 زبون • 28 جديد اليوم — أمثلة</small></span></div>
-                </section>
-                <section class="owner-weekly-card" aria-labelledby="owner-weekly-title">
-                    <div class="owner-section-heading"><h2 id="owner-weekly-title">مبيعات الأسبوع</h2><i class="fa-solid fa-chart-column"></i></div>
-                    <p class="owner-chart-demo-label">آخر 7 أيام • بيانات عينة — لا تمثل مبيعات فعلية</p>
-                    <div class="owner-weekly-chart" role="img" aria-label="أعمدة توضيحية لمبيعات سبعة أيام، بيانات تجريبية">
-                        <div><i style="--bar:22%"></i><span>سبت</span></div><div class="peak"><i style="--bar:88%"></i><span>أحد</span></div><div><i style="--bar:34%"></i><span>اثنين</span></div><div><i style="--bar:42%"></i><span>ثلاثاء</span></div><div><i style="--bar:52%"></i><span>أربعاء</span></div><div><i style="--bar:45%"></i><span>خميس</span></div><div><i style="--bar:28%"></i><span>جمعة</span></div>
-                    </div>
-                </section>
-                <section class="owner-requests-section" id="owner-requests" aria-labelledby="owner-requests-title">
-                    <div class="owner-section-heading"><h2 id="owner-requests-title">طلبات تحتاج موافقة</h2><button type="button" onclick="showToast('قائمة المعاينة فقط؛ لا توجد طلبات حقيقية للموافقة.')">عرض الكل</button></div>
-                    <article class="owner-approval-card">
-                        <div class="owner-approval-accent"></div><div class="owner-approval-store-icon"><i class="fa-solid fa-flask"></i></div>
-                        <div class="owner-approval-copy"><strong>متجر النور للعطور <small>مثال تجريبي</small></strong><span>طلب فتح متجر • بيانات توضيحية</span></div>
-                        <button type="button" class="owner-store-detail-trigger" aria-expanded="false" aria-controls="owner-store-details" onclick="openOwnerStoreDetails()">تفاصيل طلب المتجر <i class="fa-solid fa-arrow-left"></i></button>
-                        <div class="owner-approval-actions"><button type="button" class="owner-reject-demo" onclick="showToast('زر توضيحي فقط؛ لم يُرفض أي طلب.')"><i class="fa-regular fa-circle-xmark"></i> رفض</button><button type="button" class="owner-accept-demo" onclick="showToast('زر توضيحي فقط؛ لم تتم الموافقة على أي متجر.')"><i class="fa-regular fa-circle-check"></i> قبول</button></div>
-                    </article>
-                    <section class="owner-store-detail-panel" id="owner-store-details" aria-labelledby="owner-store-detail-title" hidden>
-                        <div class="owner-store-detail-heading"><h3 id="owner-store-detail-title">تفاصيل طلب المتجر</h3><div><span>تجريبي • لا ينفذ إجراءات</span><button type="button" class="owner-store-detail-back" onclick="closeOwnerStoreDetails()"><i class="fa-solid fa-arrow-right"></i> رجوع للمتاجر</button></div></div>
-                        <div class="owner-store-detail-summary">
-                            <div class="owner-store-detail-name"><span class="owner-store-detail-icon"><i class="fa-solid fa-store"></i></span><strong>متجر النور للعطور</strong></div>
-                            <dl><div><dt>صاحب المتجر</dt><dd>علي أحمد <small>اسم افتراضي</small></dd></div><div><dt>الهاتف</dt><dd>0770 ••• •••• <small>رقم مخفي للتوضيح</small></dd></div><div><dt>المدينة</dt><dd>الموصل</dd></div><div><dt>نوع المتجر</dt><dd>عطور</dd></div><div><dt>تاريخ التقديم</dt><dd>اليوم، 10:30 ص <small>وقت عينة</small></dd></div></dl>
-                        </div>
-                        <section class="owner-store-documents" aria-labelledby="owner-store-documents-title"><h4 id="owner-store-documents-title">المستندات <small>ملفات غير مرفقة — عرض توضيحي</small></h4><div class="owner-store-document-list">
-                            <div><span><i class="fa-regular fa-file-lines"></i> هوية التاجر</span><button type="button" onclick="showToast('لا توجد وثيقة فعلية؛ هذا زر للمعاينة فقط.')">عرض</button></div>
-                            <div><span><i class="fa-regular fa-file-lines"></i> واجهة المتجر</span><button type="button" onclick="showToast('لا توجد صورة فعلية؛ هذا زر للمعاينة فقط.')">عرض</button></div>
-                            <div><span><i class="fa-regular fa-file-lines"></i> إجازة المحل</span><button type="button" onclick="showToast('لا يوجد مستند فعلي؛ هذا زر للمعاينة فقط.')">عرض</button></div>
-                        </div></section>
-                        <div class="owner-store-detail-meta"><div><strong><i class="fa-solid fa-star"></i> تقييم متوقع</strong><b dir="ltr">4.7 / 5.0</b><small>تقييم أولي افتراضي بناءً على المستندات</small></div><div><strong><i class="fa-solid fa-location-dot"></i> العنوان</strong><span>حي النور - شارع الرئيسي</span><small>عنوان تجريبي</small></div></div>
-                        <label class="owner-store-reject-reason" for="owner-store-reject-reason"><span>رفض مع سبب</span><textarea id="owner-store-reject-reason" rows="2" placeholder="اكتب سبب الرفض — لا يُرسل أو يُحفظ"></textarea></label>
-                        <div class="owner-store-review-actions"><button type="button" class="owner-store-accept" onclick="showToast('معاينة فقط؛ لم تتم الموافقة على أي متجر.')"><i class="fa-regular fa-circle-check"></i> قبول المتجر</button><button type="button" class="owner-store-reject" onclick="showToast('معاينة فقط؛ لم يُرفض أي طلب ولم يُرسل السبب.')"><i class="fa-solid fa-xmark"></i> رفض مع سبب</button></div>
+                    <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>لوحة المالك مرتبطة بالسجلات المتاحة</strong><span>إدارة المنتجات والتجار والطلبات تقرأ قاعدة MADAR. لا يوجد مزود دفع أو توصيل أو مصدر بلاغات متصل؛ لذلك لا نعرض أرقامًا أو إجراءات وهمية.</span></div></div>
+                    <section class="owner-dashboard-lower-grid" aria-label="الأقسام الحقيقية">
+                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>الطلبات</h2></div><p>سجلات الطلبات الفعلية وإحصاءاتها.</p><button type="button" onclick="openOwnerOrders()">فتح إدارة الطلبات</button></article>
+                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>التجار والمنتجات</h2></div><p>حسابات التجار، مراجعة المنتجات، وطلبات الانضمام المسجلة.</p><button type="button" onclick="openOwnerMerchants()">فتح إدارة التجار</button></article>
+                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>مراجعة المنتجات</h2></div><p>اعتماد المنتجات المرسلة قبل ظهورها للزبائن.</p><button type="button" onclick="openOwnerMerchants();setTimeout(()=>showMerchantTab('products'),0)">فتح المنتجات المعلقة</button></article>
+                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>البلاغات</h2></div><p>قسم البلاغات لا يملك مصدر بيانات موثوقًا بعد.</p><button type="button" onclick="openOwnerReports('overview')">عرض حالة القسم</button></article>
                     </section>
-                    <aside class="owner-approval-summary"><div class="owner-section-heading"><h3>طلبات تحتاج موافقة</h3><button type="button" onclick="showToast('عدد توضيحي فقط؛ لا توجد طلبات موافقة فعلية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><strong>1,240</strong><span>عدد الطلبات — قيمة عينة</span></aside>
-                </section>
-                <div class="owner-dashboard-lower-grid">
-                    <section class="owner-report-card" id="owner-reports" aria-labelledby="owner-reports-title"><div class="owner-section-heading"><h2 id="owner-reports-title">البلاغات</h2><button type="button" onclick="toggleOwnerReportDetails()">عرض التفاصيل <i class="fa-solid fa-arrow-left"></i></button></div><article class="owner-report-preview"><span class="owner-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>بلاغ تجريبي #B-102</strong><p>تأخر في التوصيل • متجر النور للعطور</p><small>نموذج توضيحي فقط — لا يوجد بلاغ فعلي</small></div><button class="owner-report-open" type="button" aria-expanded="false" aria-controls="owner-report-details" onclick="toggleOwnerReportDetails()">عرض البلاغ</button>
-                        <div id="owner-report-details" class="owner-report-details" hidden>
-                            <div class="owner-report-details-title"><div><h3>تفاصيل البلاغ</h3><span class="owner-report-demo-id">بلاغ تجريبي #B-102</span></div><button type="button" class="owner-report-back" onclick="closeOwnerReportDetails()"><i class="fa-solid fa-arrow-right"></i> العودة إلى البلاغات</button></div>
-                            <dl><div><dt>من</dt><dd>سارة محمد <small>اسم افتراضي — مثال فقط</small></dd></div><div><dt>على متجر</dt><dd>متجر النور للعطور <small>متجر تجريبي</small></dd></div><div><dt>نوع البلاغ</dt><dd>تأخر في التوصيل <small>بيانات عينة</small></dd></div><div><dt>التاريخ</dt><dd>اليوم 11:00 <small>وقت تجريبي</small></dd></div><div><dt>الطلب المرتبط</dt><dd>#12458 • 50,000 د.ع <small>رقم ومبلغ تجريبيان</small></dd></div></dl>
-                            <div class="owner-report-message"><strong>وصف الزبون — نص تجريبي</strong><p>«الطلب تأخر أكثر من ساعتين ولم يرد التاجر.»</p><small>محتوى افتراضي للمعاينة، وليس بلاغًا حقيقيًا.</small></div>
-                            <div class="owner-report-message"><strong>رد التاجر — نص تجريبي</strong><p>«كان هناك ضغط طلبات.»</p><small>رد افتراضي للمعاينة فقط.</small></div>
-                            <div class="owner-report-attachments"><strong>أدلة توضيحية — لا توجد ملفات فعلية</strong><span><i class="fa-regular fa-comments"></i> محادثة <small>نموذج فقط</small></span><span><i class="fa-regular fa-image"></i> صورة الطلب <small>نموذج فقط</small></span></div>
-                            <div class="owner-report-actions"><strong>إجراءات شكلية — لن تغيّر أي سجل</strong><div class="owner-moderation-actions"><button type="button" onclick="showToast('معاينة فقط؛ لم يُرسل تحذير ولم يتغير أي حساب.')">تحذير</button><button type="button" onclick="showToast('معاينة فقط؛ لم يُحظر أي حساب.')">حظر مؤقت 7 أيام</button><button type="button" onclick="showToast('معاينة فقط؛ لم يُحظر أي حساب.')">حظر نهائي</button><button type="button" onclick="showToast('معاينة فقط؛ لم يُغلق أي بلاغ.')">إغلاق البلاغ</button></div></div>
-                        </div>
-                    </article></section>
-                    <section class="owner-orders-card" id="owner-orders" aria-labelledby="owner-orders-title"><div class="owner-section-heading"><h2 id="owner-orders-title">أحدث الطلبات</h2><button type="button" onclick="showToast('كل الطلبات الظاهرة أمثلة وليست سجلات حقيقية.')">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-order-id">مثال • ID</span><strong>طلب #12458 — 50,000 د.ع</strong><p>متجر توضيحي • الموصل</p><span class="owner-order-status"><i class="fa-solid fa-truck-fast"></i> قيد التوصيل — مثال</span></article></section>
-                </div>
                 </div>
                 <section id="owner-reports-module" class="owner-reports-module" dir="rtl" hidden aria-labelledby="reports-admin-title">
                     <header class="reports-admin-header"><button type="button" class="reports-admin-back" onclick="closeOwnerReports()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-right"></i></button><div><h2 id="reports-admin-title">إدارة البلاغات</h2><p>قسم مستقل للبلاغات — دون تغيير بقية أقسام اللوحة</p></div><span class="reports-admin-mark"><i class="fa-solid fa-triangle-exclamation"></i></span></header>
@@ -1798,9 +1749,9 @@ window.addEventListener('load', () => {
                         <div class="reports-admin-tools"><button type="button" class="reports-admin-outline" onclick="printOwnerReports()" disabled><i class="fa-solid fa-print"></i> طباعة التقرير</button><button type="button" class="reports-admin-outline" onclick="exportOwnerReports()" disabled><i class="fa-solid fa-file-excel"></i> تصدير Excel</button></div>
                     </section>
                 </section>
-                <footer class="owner-dashboard-footer"><button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-arrow-right-from-bracket"></i> رجوع لشاشة المالك</button><span>لوحة MADAR • نموذج تجريبي غير متصل</span></footer>
+                <footer class="owner-dashboard-footer"><button type="button" onclick="navigateTo('page-owner-login')"><i class="fa-solid fa-arrow-right-from-bracket"></i> رجوع لشاشة المالك</button><span>لوحة MADAR • إدارة سجلات حقيقية</span></footer>
             </div>
-            <nav class="owner-dashboard-nav" aria-label="تنقل لوحة المالك التجريبية">
+            <nav class="owner-dashboard-nav" aria-label="تنقل لوحة المالك">
                 <button type="button" class="active" data-owner-section="owner-dashboard-top" onclick="ownerDashboardNavigate(this)"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
                 <button type="button" data-owner-section="owner-requests" onclick="openOwnerMerchants()"><i class="fa-solid fa-store"></i><span>التجار</span></button>
                 <button type="button" data-owner-section="owner-orders" onclick="openOwnerOrders()"><i class="fa-solid fa-clipboard-list"></i><span>الطلبات</span></button>
@@ -1835,16 +1786,14 @@ window.addEventListener('load', () => {
     </div>
 
     <div id="page-merchant-home" class="page merchant-ui merchant-dashboard-page">
-        <header class="merchant-app-header"><button type="button" aria-label="عودة لاختيار الحساب" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><h2>الرئيسية</h2><i class="fa-regular fa-bell" aria-hidden="true"></i></header>
-        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> بيانات وأرقام نموذجية للعرض فقط؛ لا تمثل متجراً أو طلبات حقيقية.</div>
-        <div class="merchant-store-mini"><img src="https://via.placeholder.com/100/eee/999?text=Store" alt="صورة متجر نموذجية"><div><h3>صيدلية مدار الطبية <i class="fa-solid fa-circle-check" aria-hidden="true"></i></h3><span class="merchant-status">متجر نموذجي</span><div class="merchant-rating"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.8 — تقييم توضيحي</div></div></div>
-        <div class="merchant-stats-row"><div><i class="fa-solid fa-cart-shopping"></i><strong>48</strong><span>طلب اليوم</span></div><div><i class="fa-solid fa-chart-line"></i><strong>12,850</strong><span>مبيعات نموذجية</span></div><div><i class="fa-solid fa-box"></i><strong>236</strong><span>منتج نموذجي</span></div></div>
-        <div class="merchant-alert"><i class="fa-solid fa-triangle-exclamation"></i><span>تنبيه توضيحي: نفاد مخزون في 3 منتجات نموذجية</span></div>
-        <div class="merchant-section-heading"><h3>الطلبات الأخيرة</h3><button type="button" onclick="navigateTo('page-merchant-orders')">عرض الكل</button></div>
-        <div class="merchant-recent-order"><div><strong>#10045</strong><small>مثال توضيحي · منذ 10 دقائق</small></div><span class="merchant-badge green">جديد</span></div>
-        <div class="merchant-recent-order"><div><strong>#10044</strong><small>مثال توضيحي · منذ ساعة</small></div><span class="merchant-badge blue">قيد التجهيز</span></div>
-        <div class="merchant-recent-order"><div><strong>#10043</strong><small>مثال توضيحي · منذ ساعتين</small></div><span class="merchant-badge gray">مكتمل</span></div>
-        <button class="merchant-primary-button merchant-wide-button" type="button" onclick="navigateTo('page-merchant-products')"><i class="fa-solid fa-plus"></i> إضافة منتج جديد — معاينة</button>
+        <header class="merchant-app-header"><button type="button" aria-label="عودة لاختيار الحساب" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><h2>لوحة متجري</h2><i class="fa-solid fa-store" aria-hidden="true"></i></header>
+        <p id="merchant-home-status" class="merchant-page-note" role="status" aria-live="polite">سجّل الدخول بحساب تاجر نشط لعرض بيانات متجرك.</p>
+        <section class="merchant-store-mini" id="merchant-home-profile" hidden><div><h3 id="merchant-home-store-name">—</h3><span id="merchant-home-store-status" class="merchant-status">—</span></div></section>
+        <div class="merchant-stats-row" id="merchant-home-metrics"><div><i class="fa-solid fa-cart-shopping"></i><strong id="merchant-home-order-count">—</strong><span>طلبات تخص منتجات متجرك</span></div><div><i class="fa-solid fa-box"></i><strong id="merchant-home-product-count">—</strong><span>منتجاتك المسجلة</span></div><div><i class="fa-solid fa-clock"></i><strong id="merchant-home-pending-count">—</strong><span>بانتظارك</span></div></div>
+        <div class="merchant-alert"><i class="fa-solid fa-circle-info"></i><span>الدفع والتوصيل غير مفعّلين؛ لا توجد أرباح أو تتبّع محسوب هنا.</span></div>
+        <div class="merchant-section-heading"><h3>الإجراءات</h3></div>
+        <button class="merchant-primary-button merchant-wide-button" type="button" onclick="navigateTo('page-merchant-products')"><i class="fa-solid fa-box"></i> إدارة منتجاتي</button>
+        <button class="merchant-primary-button merchant-wide-button" type="button" onclick="navigateTo('page-merchant-orders')"><i class="fa-solid fa-clipboard-list"></i> طلبات منتجاتي</button>
     </div>
 
     <div id="page-merchant-products" class="page merchant-ui merchant-dashboard-page">
@@ -1876,71 +1825,21 @@ window.addEventListener('load', () => {
     </div>
 
     <div id="page-merchant-orders" class="page merchant-ui merchant-dashboard-page">
-        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2 id="mo-title">طلباتي</h2><button type="button" aria-label="لوحة التاجر" onclick="merchantOrdersShow('dashboard')"><i class="fa-solid fa-store"></i></button></header>
-        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> معاينة واجهة التاجر فقط؛ كل الطلبات والأسماء والأرقام والمبالغ أمثلة، ولا توجد قراءة أو كتابة لبيانات حقيقية.</div>
+        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2>طلبات منتجاتي</h2><button type="button" aria-label="تحديث الطلبات" onclick="loadMerchantOrders()"><i class="fa-solid fa-rotate"></i></button></header>
+        <p id="merchant-orders-status" class="merchant-page-note" role="status" aria-live="polite">تظهر هنا الطلبات التي تحتوي على منتجات متجرك فقط.</p>
         <main class="mo-content">
-            <!-- لوحة الطلبات -->
-            <section class="mo-view" data-mo-view="dashboard" aria-label="لوحة الطلبات">
-                <div class="mo-summary-grid"><button type="button" data-mo-filter-shortcut="جديد" onclick="merchantOrdersShow('list','جديد')"><strong>48</strong><span>جديد — مثال</span></button><button type="button" data-mo-filter-shortcut="قيد المعالجة" onclick="merchantOrdersShow('list','قيد المعالجة')"><strong>37</strong><span>قيد المعالجة — مثال</span></button><button type="button" data-mo-filter-shortcut="قيد التوصيل" onclick="merchantOrdersShow('list','قيد التوصيل')"><strong>29</strong><span>قيد التوصيل — مثال</span></button></div>
-                <section class="mo-card"><div class="mo-section-heading"><h3>إحصائيات الطلبات</h3><button type="button" onclick="merchantOrdersShow('reports')">التقارير</button></div><div class="mo-chart" role="img" aria-label="رسم توضيحي لعدد الطلبات خلال سبعة أيام"><svg viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"><path class="mo-chart-fill" d="M8 108 L58 82 L108 66 L158 82 L208 48 L258 43 L312 18 L312 120 L8 120 Z"></path><path class="mo-chart-line" d="M8 108 L58 82 L108 66 L158 82 L208 48 L258 43 L312 18"></path><g class="mo-chart-dots"><circle cx="8" cy="108" r="4"/><circle cx="58" cy="82" r="4"/><circle cx="108" cy="66" r="4"/><circle cx="158" cy="82" r="4"/><circle cx="208" cy="48" r="4"/><circle cx="258" cy="43" r="4"/><circle cx="312" cy="18" r="4"/></g></svg><div class="mo-chart-days"><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span></div><small>رسم توضيحي — لا يستند إلى مبيعات فعلية</small></div></section>
-                <div class="mo-section-heading"><h3>أحدث الطلبات</h3><button type="button" onclick="merchantOrdersShow('list')">عرض الكل</button></div>
-                <div class="mo-order-list" data-mo-recent></div>
-                <button class="mo-primary" type="button" onclick="merchantOrdersShow('list')">عرض جميع الطلبات</button>
-            </section>
-            <!-- قائمة الطلبات -->
-            <section class="mo-view" data-mo-view="list" hidden aria-label="جميع الطلبات">
-                <div class="mo-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="mo-search" type="search" placeholder="البحث برقم الطلب أو العميل..." oninput="merchantOrdersFilter()"></div>
-                <div class="mo-filter-tabs" role="tablist" aria-label="حالات الطلبات"><button type="button" class="active" data-mo-filter="الكل" onclick="merchantOrdersSetFilter('الكل',this)">الكل (5 أمثلة)</button><button type="button" data-mo-filter="جديد" onclick="merchantOrdersSetFilter('جديد',this)">جديد</button><button type="button" data-mo-filter="قيد المعالجة" onclick="merchantOrdersSetFilter('قيد المعالجة',this)">قيد المعالجة</button><button type="button" data-mo-filter="قيد التوصيل" onclick="merchantOrdersSetFilter('قيد التوصيل',this)">قيد التوصيل</button><button type="button" data-mo-filter="مكتمل" onclick="merchantOrdersSetFilter('مكتمل',this)">مكتمل</button><button type="button" data-mo-filter="ملغي" onclick="merchantOrdersSetFilter('ملغي',this)">ملغي</button></div>
-                <div class="mo-extra-filters" aria-label="خيارات تصفية الطلبات"><label><span>الفترة</span><select id="mo-date-range"><option value="all">كل الفترات</option><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option><option value="90">آخر 90 يومًا</option></select></label><label><span>الترتيب</span><select id="mo-sort"><option value="newest">الأحدث</option><option value="oldest">الأقدم</option><option value="highest">الأعلى قيمة</option></select></label><button id="mo-clear-filters" type="button">مسح الفلاتر</button></div>
-                <p class="mo-results-count" id="mo-results-count" aria-live="polite"></p>
-                <div class="mo-order-list" data-mo-list></div><div class="mo-empty" data-mo-empty hidden><p>ما لقينا طلبات تطابق هذه الخيارات.</p><button type="button" onclick="document.getElementById('mo-clear-filters')?.click()">امسح البحث والفلاتر</button></div>
-            </section>
-            <!-- تفاصيل الطلب -->
-            <section class="mo-view" data-mo-view="details" hidden aria-label="تفاصيل الطلب">
-                <div class="mo-detail-status"><span data-mo-detail-status>جديد — مثال</span><strong data-mo-detail-number>#10045</strong><small>2026/11/21 · 12:30 م — تاريخ توضيحي</small></div>
-                <section class="mo-card"><h3><i class="fa-solid fa-user"></i> معلومات العميل — مثال</h3><p><strong data-mo-customer>أحمد محمد</strong></p><p>0781234567 — رقم تجريبي</p><p>الموصل، العراق — عنوان توضيحي</p></section>
-                <section class="mo-card"><h3><i class="fa-solid fa-store"></i> معلومات المتجر</h3><p>صيدلية مدار الطبية — متجر نموذجي</p><p>التقييم 4.8 — مثال</p></section>
-                <section class="mo-card"><h3><i class="fa-solid fa-box"></i> المنتجات (2) — أمثلة</h3><div class="mo-detail-item"><span>كمامات طبية عالية الجودة × 2</span><strong>40,000 د.ع</strong></div><div class="mo-detail-item"><span>معقم اليدين × 1</span><strong>38,000 د.ع</strong></div></section>
-                <section class="mo-card mo-totals"><h3>تفاصيل المبلغ — مثال</h3><p><span>المجموع الفرعي</span><strong>78,000 د.ع</strong></p><p><span>التوصيل</span><strong>5,000 د.ع</strong></p><p><span>الإجمالي</span><strong>83,000 د.ع</strong></p></section>
-                <div class="mo-action-row"><button type="button" onclick="merchantOrdersShow('tracking')"><i class="fa-solid fa-truck"></i> تتبع الطلب</button><button type="button" onclick="merchantOrdersShow('manage')"><i class="fa-solid fa-gear"></i> إدارة الطلب</button></div>
-            </section>
-            <!-- تتبع الطلب -->
-            <section class="mo-view" data-mo-view="tracking" hidden aria-label="تتبع الطلب">
-                <div class="mo-card"><div class="mo-section-heading"><h3>تتبع الطلب <span data-mo-detail-number>#10045</span></h3><span class="mo-demo-pill">بيانات نموذجية</span></div><div class="mo-steps"><div class="done"><i>✓</i><b>جديد</b></div><div class="done"><i>✓</i><b>قيد التجهيز</b></div><div class="active"><i>3</i><b>قيد التوصيل</b></div><div><i>4</i><b>تم الاستلام</b></div></div></div>
-                <div class="mo-map-illustration" role="img" aria-label="مسار توصيل توضيحي"><span class="mo-map-road road-a"></span><span class="mo-map-road road-b"></span><span class="mo-map-route"></span><i class="fa-solid fa-location-dot"></i><i class="fa-solid fa-motorcycle"></i><small>مسار توضيحي — لا يوجد موقع حي</small></div>
-                <section class="mo-card"><h3><i class="fa-solid fa-person-biking"></i> المندوب — مثال</h3><p>علي كريم · 0781234567 (رقم تجريبي)</p><button class="mo-secondary" type="button" onclick="showToast('التواصل مع المندوب غير متاح في هذه المعاينة.')">التواصل غير متاح</button></section>
-                <section class="mo-card"><h3>ملاحظات التوصيل</h3><p>في الطريق إلى موقع العميل — مثال فقط</p></section>
-                <button class="mo-secondary" type="button" onclick="merchantOrdersShow('details')">العودة إلى التفاصيل</button>
-            </section>
-            <!-- تحديث الحالة -->
-            <section class="mo-view" data-mo-view="update" hidden aria-label="تحديث حالة الطلب">
-                <div class="mo-detail-status"><strong data-mo-detail-number>#10045</strong><span data-mo-detail-status>جديد — مثال</span><p data-mo-customer>أحمد محمد</p></div>
-                <section class="mo-card"><p>الحالة الحالية</p><strong data-mo-current-status>جديد</strong><label class="mo-form-label" for="mo-next-status">اختر الحالة الجديدة</label><select id="mo-next-status"><option value="قيد المعالجة">قيد المعالجة</option><option value="مرفوض">مرفوض</option><option value="جاهز للتوصيل">جاهز للتوصيل</option><option value="قيد التوصيل">قيد التوصيل</option><option value="مكتمل">مكتمل</option><option value="ملغي">ملغي</option></select><label class="mo-form-label" for="mo-status-note">ملاحظة (اختيارية)</label><textarea id="mo-status-note" placeholder="مثال: جاري تجهيز الطلب..."></textarea><small>هذا تعديل محلي مؤقت للمعاينة، ولا يُحفظ بعد إغلاق الصفحة.</small></section>
-                <button class="mo-primary" type="button" onclick="merchantOrdersUpdateStatus()">تحديث الحالة — معاينة</button><button class="mo-secondary" type="button" onclick="merchantOrdersShow('manage')">رجوع</button>
-            </section>
-            <!-- إجراءات الطلب -->
-            <section class="mo-view" data-mo-view="manage" hidden aria-label="إدارة الطلب">
-                <div class="mo-detail-status"><strong data-mo-detail-number>#10045</strong><span data-mo-detail-status>جديد — مثال</span><p data-mo-customer>أحمد محمد</p></div>
-                <div class="mo-actions-list mo-action-groups">
-                    <section class="mo-action-section" aria-labelledby="mo-action-decision"><h3 id="mo-action-decision">قرار الطلب</h3><div class="mo-action-buttons"><button type="button" onclick="merchantOrdersApplyAction('قيد المعالجة','تم قبول الطلب في نموذج المعاينة.')"><i class="fa-solid fa-circle-check"></i><span>قبول الطلب</span></button><button class="danger" type="button" onclick="merchantOrdersApplyAction('مرفوض','تم تسجيل الرفض محليًا في المعاينة فقط.')"><i class="fa-solid fa-circle-xmark"></i><span>رفض الطلب</span></button></div></section>
-                    <section class="mo-action-section" aria-labelledby="mo-action-prep"><h3 id="mo-action-prep">التجهيز</h3><div class="mo-action-buttons"><button type="button" onclick="merchantOrdersApplyAction('قيد التجهيز','تم تحويل الحالة إلى قيد التجهيز في المعاينة.')"><i class="fa-solid fa-box-open"></i><span>تجهيز الطلب</span></button></div></section>
-                    <section class="mo-action-section" aria-labelledby="mo-action-delivery"><h3 id="mo-action-delivery">التوصيل والتسليم</h3><div class="mo-action-buttons"><button type="button" onclick="merchantOrdersApplyAction('قيد التوصيل','تمت محاكاة إرسال الطلب للتوصيل فقط.')"><i class="fa-solid fa-truck"></i><span>إرسال للتوصيل</span></button><button type="button" onclick="merchantOrdersApplyAction('مكتمل','تمت محاكاة تأكيد الاستلام فقط.')"><i class="fa-solid fa-circle-check"></i><span>تم التسليم — معاينة</span></button></div></section>
-                    <section class="mo-action-section" aria-labelledby="mo-action-cancel"><h3 id="mo-action-cancel">الإلغاء</h3><div class="mo-action-buttons"><button class="danger" type="button" onclick="merchantOrdersShow('cancel')"><i class="fa-solid fa-trash"></i><span>إلغاء الطلب</span></button></div></section>
-                </div>
-                <div class="mo-callout">كل الإجراءات شكلية؛ لن يُرسل إشعار للتاجر أو العميل ولن تتغير قاعدة البيانات.</div><button class="mo-secondary" type="button" onclick="merchantOrdersShow('update')">تحديث الحالة يدوياً</button>
-            </section>
-            <!-- تفاصيل الإلغاء -->
-            <section class="mo-view" data-mo-view="cancel" hidden aria-label="تفاصيل إلغاء الطلب">
-                <div class="mo-cancel-banner"><i class="fa-solid fa-circle-xmark"></i><h3>إلغاء الطلب — معاينة</h3><strong data-mo-detail-number>#10045</strong><p>لا يوجد إلغاء حقيقي أو طلب فعلي.</p></div>
-                <section class="mo-card"><h3>معلومات الطلب — أمثلة</h3><p>من: <span data-mo-customer>أحمد محمد</span></p><p>التاريخ: 2026/11/18 · 05:20 م — مثال</p><p>المبلغ: 55,000 د.ع — توضيحي</p><label class="mo-form-label" for="mo-cancel-reason">سبب الإلغاء</label><select id="mo-cancel-reason"><option>اختر السبب</option><option>طلب العميل</option><option>عدم توفر المنتج</option><option>تعذر التواصل</option><option>سبب آخر</option></select><label class="mo-form-label" for="mo-cancel-note">تفاصيل إضافية</label><textarea id="mo-cancel-note" placeholder="اكتب تفاصيل الإلغاء — لا تُحفظ"></textarea><button class="mo-secondary" type="button" onclick="merchantOrdersShow('details')">عرض التفاصيل</button></section>
-                <button class="mo-primary mo-danger-button" type="button" onclick="showToast('لم يُلغَ أي طلب؛ الإلغاء غير متصل في المعاينة.')">تأكيد الإلغاء — معاينة فقط</button><button class="mo-secondary" type="button" onclick="merchantOrdersShow('manage')">العودة لإدارة الطلب</button>
-            </section>
-            <!-- التقارير -->
-            <section class="mo-view" data-mo-view="reports" hidden aria-label="تقارير وإحصائيات الطلبات">
-                <div class="mo-filter-tabs mo-period-tabs" role="tablist" aria-label="الفترة"><button type="button" data-mo-period="7" onclick="merchantOrdersSetPeriod('7',this)">7 أيام</button><button type="button" class="active" data-mo-period="30" onclick="merchantOrdersSetPeriod('30',this)">30 يوم</button><button type="button" data-mo-period="90" onclick="merchantOrdersSetPeriod('90',this)">90 يوم</button></div>
-                <section class="mo-card"><h3>تقارير وإحصائيات — أرقام توضيحية</h3><div class="mo-report-chart" role="img" aria-label="رسم توضيحي للطلبات خلال الفترة المختارة"><span style="height:45%"></span><span style="height:48%"></span><span style="height:75%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:62%"></span><span style="height:96%"></span></div><div class="mo-chart-days"><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span></div><small>الرسم والأرقام أمثلة ثابتة وليست تقارير فعلية.</small></section>
-                <div class="mo-summary-grid mo-report-metrics"><article><strong data-mo-report-orders>248</strong><span>عدد الطلبات — مثال</span></article><article><strong data-mo-report-sales>2,850,000 د.ع</strong><span>إجمالي المبيعات — مثال</span></article><article><strong>11,492 د.ع</strong><span>متوسط قيمة الطلب — مثال</span></article></div>
-                <section class="mo-card"><h3>أكثر المنتجات مبيعاً — مثال</h3><div class="mo-detail-item"><span>كمامات طبية عالية الجودة</span><strong>1,250 مبيعة</strong></div><div class="mo-detail-item"><span>معقم اليدين</span><strong>840 مبيعة</strong></div><div class="mo-detail-item"><span>قفازات طبية</span><strong>610 مبيعة</strong></div><small>المنتجات والمبيعات المعروضة بيانات نموذجية.</small></section>
+            <div class="mo-summary-grid"><article><strong id="merchant-order-total">—</strong><span>طلبات متجرك</span></article><article><strong id="merchant-order-pending">—</strong><span>بانتظار المعالجة</span></article><article><strong id="merchant-order-preparing">—</strong><span>قيد التجهيز</span></article></div>
+            <div class="mo-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="mo-search" type="search" placeholder="البحث برقم الطلب أو العميل" oninput="renderMerchantOrders()"></div>
+            <div id="merchant-orders-list" class="mo-order-list" aria-live="polite"></div>
+            <p id="merchant-orders-empty" class="mo-empty" hidden>لا توجد طلبات مرتبطة بمنتجات متجرك.</p>
+            <section id="merchant-order-detail" class="mo-card" hidden aria-labelledby="merchant-order-detail-title">
+                <div class="mo-section-heading"><h3 id="merchant-order-detail-title">تفاصيل الطلب</h3><span class="mo-badge" id="merchant-order-detail-status">—</span></div>
+                <p>رقم الطلب: <strong id="merchant-order-detail-number">—</strong></p><p>التاريخ: <span id="merchant-order-detail-date">—</span></p>
+                <p>المستلم: <strong id="merchant-order-detail-customer">—</strong></p><p>الهاتف: <a id="merchant-order-detail-phone" href="#">—</a></p><p>عنوان التوصيل: <span id="merchant-order-detail-address">—</span></p>
+                <div id="merchant-order-detail-items"></div><p><strong>الإجمالي المسجل: <span id="merchant-order-detail-total">—</span></strong></p>
+                <p class="mo-callout">تحديث الحالة يُحفظ في سجل الطلب. التوصيل والتتبع والدفع غير مرتبطين.</p>
+                <div class="mo-action-buttons"><button id="merchant-order-accept" type="button" onclick="updateMerchantOrderStatus('قيد المعالجة')">قبول الطلب</button><button id="merchant-order-prepare" type="button" onclick="updateMerchantOrderStatus('قيد التجهيز')">بدء التجهيز</button></div>
+                <button type="button" class="mo-secondary" onclick="closeMerchantOrderDetail()">العودة للقائمة</button>
             </section>
         </main>
     </div>
@@ -2408,6 +2307,8 @@ window.addEventListener('load', () => {
         function openProductDetails(productId) {
             const product = productsData.find(item => item.id === productId);
             if (!product) return;
+            favoriteProductId = product.id;
+            loadFavoriteButtonState();
 
             const productImage = document.getElementById('productImage');
             productImage.src = product.image && /^https?:\/\//i.test(product.image)
@@ -3151,6 +3052,10 @@ window.addEventListener('load', () => {
 
             if (fromBottomNav) targetPage.classList.add('bottom-nav-enter');
             targetPage.classList.add('active');
+            if (pageId === 'page-account-addresses') window.loadCustomerAddresses?.();
+            if (pageId === 'page-account-favorites') window.loadCustomerFavorites?.();
+            if (pageId === 'page-merchant-home') window.loadMerchantHome?.();
+            if (pageId === 'page-merchant-orders') window.loadMerchantOrders?.();
             window.scrollTo(0, 0);
 
             // إبقاء سلوك شريط التنقل الحالي كما هو.
@@ -3217,11 +3122,11 @@ window.addEventListener('load', () => {
         function showToast(message) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMessage');
-            
+
             if (toast && toastMsg) {
                 toastMsg.textContent = message;
                 toast.classList.add('show');
-                
+
                 // إخفاء التنبيه بعد 3 ثواني
                 clearTimeout(toastTimeout);
                 toastTimeout = setTimeout(() => {
@@ -3263,14 +3168,14 @@ window.addEventListener('load', () => {
             }
             // التحقق إذا كان المنتج موجوداً مسبقاً في السلة
             const existingItem = cart.find(item => item.productId === productId);
-            
+
             if (existingItem) {
                 existingItem.qty += quantity; // زيادة الكمية
             } else {
                 // إضافة منتج جديد
                 cart.push({ productId: String(productId), name: name, price: Number(price), qty: quantity });
             }
-            
+
             const saved = saveCartLocally();
             showToast(saved
                 ? 'تمت إضافة المنتج إلى السلة وحفظها على هذا الجهاز.'
@@ -3550,6 +3455,8 @@ window.addEventListener('load', () => {
             if (login) login.hidden = Boolean(user);
             if (logout) logout.hidden = !user;
             if (profileLogout) profileLogout.hidden = !user;
+            if (user) { loadCustomerAddresses(); loadCustomerFavorites(); }
+            else { customerMessage('customer-address-status','سجّل الدخول لحفظ عناوينك في حسابك.'); customerMessage('customer-favorites-status','سجّل الدخول لمزامنة المنتجات المحفوظة.'); }
         }
 
         async function signOutCustomer() {
@@ -3679,6 +3586,98 @@ window.addEventListener('load', () => {
         if (supabaseClient) {
             supabaseClient.auth.getSession().then(({data})=>{updateOrderAuthUI(data?.session||null);updateCustomerAccountUI(data?.session||null);});
             supabaseClient.auth.onAuthStateChange((_event,session)=>{updateOrderAuthUI(session||null);updateCustomerAccountUI(session||null);});
+        }
+
+        // Customer-owned addresses and favorites; every read/write is enforced by RLS.
+        let favoriteProductId = null;
+        function customerMessage(id, text, error=false) {
+            const el=document.getElementById(id); if(!el)return; el.textContent=text; el.classList.toggle('is-error',error);
+        }
+        async function customerSessionUser() {
+            if(!supabaseClient?.auth) return null;
+            const {data,error}=await supabaseClient.auth.getSession();
+            if(error || !data?.session?.user || data.session.user.is_anonymous) return null;
+            return data.session.user;
+        }
+        function customerLoginHint(id) {
+            customerMessage(id,'سجّل الدخول بحساب MADAR من شاشة الطلبات لاستخدام هذه الميزة.',true);
+        }
+        window.loadCustomerAddresses=async function() {
+            const list=document.getElementById('customer-address-list'); if(!list)return;
+            list.replaceChildren();
+            const user=await customerSessionUser();
+            if(!user){customerLoginHint('customer-address-status');return;}
+            customerMessage('customer-address-status','جار تحميل عناوين حسابك…');
+            const {data,error}=await supabaseClient.from('madar_customer_addresses').select('id,label,recipient,phone,address,created_at').order('created_at',{ascending:false});
+            if(error){customerMessage('customer-address-status','تعذّر تحميل العناوين؛ تحقق من إعداد قاعدة البيانات.',true);return;}
+            customerMessage('customer-address-status',data?.length?`لديك ${data.length} عنوان محفوظ في حسابك.`:'لا توجد عناوين محفوظة بعد.');
+            for(const row of data||[]) {
+                const card=document.createElement('article'); card.className='account-address-card';
+                const icon=document.createElement('span'); icon.className='account-address-icon'; icon.innerHTML='<i class="fa-solid fa-location-dot" aria-hidden="true"></i>';
+                const info=document.createElement('div'); info.className='account-address-info';
+                const head=document.createElement('div'); head.className='account-address-head'; const title=document.createElement('strong'); title.textContent=row.label; head.append(title);
+                const details=document.createElement('p'); details.textContent=`${row.recipient} · ${row.phone}\n${row.address}`;
+                const actions=document.createElement('div'); actions.className='account-address-actions';
+                const use=document.createElement('button'); use.type='button'; use.textContent='استخدمه في الطلب'; use.addEventListener('click',()=>{document.getElementById('customerOrderName').value=row.recipient;document.getElementById('customerOrderPhone').value=row.phone;document.getElementById('customerOrderAddress').value=row.address;navigateTo('page-cart');document.getElementById('customerOrderName').scrollIntoView({behavior:'smooth',block:'center'});});
+                const remove=document.createElement('button'); remove.type='button'; remove.textContent='حذف'; remove.addEventListener('click',()=>deleteCustomerAddress(row.id));
+                actions.append(use,remove); info.append(head,details,actions); card.append(icon,info); list.append(card);
+            }
+        };
+        window.saveCustomerAddress=async function(event) {
+            event.preventDefault(); const user=await customerSessionUser();
+            if(!user){customerLoginHint('customer-address-status');return;}
+            const row={customer_id:user.id,label:document.getElementById('saved-address-label').value.trim(),recipient:document.getElementById('saved-address-recipient').value.trim(),phone:document.getElementById('saved-address-phone').value.trim(),address:document.getElementById('saved-address-text').value.trim()};
+            if(row.label.length<1||row.recipient.length<2||row.phone.length<7||row.address.length<5){customerMessage('customer-address-status','أكمل بيانات العنوان بشكل صحيح.',true);return;}
+            const button=event.submitter; if(button)button.disabled=true;
+            try {const {error}=await supabaseClient.from('madar_customer_addresses').insert(row);if(error)throw error;document.getElementById('customer-address-form').reset();document.getElementById('saved-address-label').value='المنزل';customerMessage('customer-address-status','حُفظ العنوان في حسابك.');await loadCustomerAddresses();}
+            catch(_){customerMessage('customer-address-status','لم يُحفظ العنوان؛ تحقق من الاتصال أو إعداد القاعدة.',true);}
+            finally{if(button)button.disabled=false;}
+        };
+        async function deleteCustomerAddress(id) {
+            const user=await customerSessionUser();if(!user){customerLoginHint('customer-address-status');return;}
+            customerMessage('customer-address-status','جار حذف العنوان…');
+            const {error}=await supabaseClient.from('madar_customer_addresses').delete().eq('id',id);
+            if(error){customerMessage('customer-address-status','تعذّر حذف العنوان.',true);return;}
+            customerMessage('customer-address-status','حُذف العنوان من حسابك.');await loadCustomerAddresses();
+        }
+        window.loadCustomerFavorites=async function() {
+            const list=document.getElementById('customer-favorites-list');if(!list)return;list.replaceChildren();
+            const user=await customerSessionUser();if(!user){customerLoginHint('customer-favorites-status');return;}
+            customerMessage('customer-favorites-status','جار تحميل المفضلة المحفوظة…');
+            const {data:favorites,error}=await supabaseClient.from('madar_customer_favorites').select('product_id').order('created_at',{ascending:false});
+            if(error){customerMessage('customer-favorites-status','تعذّر تحميل المفضلة؛ تحقق من إعداد قاعدة البيانات.',true);return;}
+            const ids=(favorites||[]).map(x=>x.product_id);if(!ids.length){customerMessage('customer-favorites-status','لا توجد منتجات محفوظة في المفضلة.');return;}
+            const {data:rows,error:productsError}=await supabaseClient.from('products').select('id,name,category,price_iqd,image_url,description').in('id',ids).eq('is_published',true);
+            if(productsError){customerMessage('customer-favorites-status','تعذّر تحميل المنتجات المحفوظة.',true);return;}
+            const products=(rows||[]).map(mapStoredProduct);customerMessage('customer-favorites-status',`${products.length} منتج محفوظ في حسابك.`);
+            for(const product of products){const card=document.createElement('article');card.className='customer-favorite-card';const image=document.createElement('img');image.src=product.image||'./images/product-placeholder.svg';image.alt=product.name;const name=document.createElement('strong');name.textContent=product.name;const price=document.createElement('span');price.textContent=formatIQD(product.price);const open=document.createElement('button');open.type='button';open.textContent='عرض المنتج';open.addEventListener('click',()=>openProductDetails(product.id));const remove=document.createElement('button');remove.type='button';remove.textContent='إزالة';remove.addEventListener('click',()=>removeFavorite(product.id));card.append(image,name,price,open,remove);list.append(card);}
+        };
+        async function removeFavorite(id) {
+            const user=await customerSessionUser();if(!user){customerLoginHint('customer-favorites-status');return;}
+            const {error}=await supabaseClient.from('madar_customer_favorites').delete().eq('product_id',id);
+            if(error){customerMessage('customer-favorites-status','تعذّر إزالة المنتج من المفضلة.',true);return;}
+            await loadCustomerFavorites();if(favoriteProductId===id)syncFavoriteButton(false);
+        }
+        function syncFavoriteButton(isFavorite) {
+            const btn=document.getElementById('favBtn');if(!btn)return;
+            btn.classList.toggle('active',Boolean(isFavorite));const icon=btn.querySelector('i');if(icon)icon.className=isFavorite?'fa-solid fa-heart':'fa-regular fa-heart';
+            btn.setAttribute('aria-pressed',String(Boolean(isFavorite)));
+        }
+        async function loadFavoriteButtonState() {
+            const id=favoriteProductId;const user=await customerSessionUser();if(!id||!user){syncFavoriteButton(false);return;}
+            const {data,error}=await supabaseClient.from('madar_customer_favorites').select('product_id').eq('product_id',id).maybeSingle();
+            if(!error&&id===favoriteProductId)syncFavoriteButton(Boolean(data));
+        }
+        async function toggleFavorite(btn) {
+            const user=await customerSessionUser();if(!user){showToast('سجّل الدخول بحساب MADAR لحفظ المفضلة.');return;}
+            const id=favoriteProductId;if(!id){showToast('تعذّر تحديد المنتج الحالي.');return;}
+            if(btn)btn.disabled=true;
+            try {
+                const {data:existing,error:readError}=await supabaseClient.from('madar_customer_favorites').select('product_id').eq('product_id',id).maybeSingle();if(readError)throw readError;
+                if(existing){const {error}=await supabaseClient.from('madar_customer_favorites').delete().eq('product_id',id);if(error)throw error;syncFavoriteButton(false);showToast('أُزيل المنتج من المفضلة.');}
+                else {const {error}=await supabaseClient.from('madar_customer_favorites').insert({customer_id:user.id,product_id:id});if(error)throw error;syncFavoriteButton(true);showToast('حُفظ المنتج في مفضلتك.');}
+            }catch(_){showToast('تعذّر حفظ المفضلة؛ تأكد من اتصال الحساب.');}
+            finally{if(btn)btn.disabled=false;}
         }
 
         // إعدادات مبدئية عند تحميل الموقع
@@ -3836,163 +3835,77 @@ document.addEventListener('click', function(event) {
 })();
 </script>
 <script>
-// Merchant Orders prototype: sample-only in-memory interactions; never calls Supabase or storage.
-(function(){
-    const root=document.getElementById('page-merchant-orders'); if(!root)return;
-    const orders=[
-      {id:'10045',customer:'أحمد محمد',amount:'83,000 د.ع',amountValue:83000,date:'2026-11-30',status:'جديد',time:'12:30 م',item:'كمامات طبية'},
-      {id:'10044',customer:'سارة كريم',amount:'62,000 د.ع',amountValue:62000,date:'2026-11-28',status:'قيد المعالجة',time:'11:45 ص',item:'معقم اليدين'},
-      {id:'10043',customer:'علي حسين',amount:'95,000 د.ع',amountValue:95000,date:'2026-11-22',status:'قيد التوصيل',time:'10:20 ص',item:'ميزان حرارة'},
-      {id:'10042',customer:'زينب طالب',amount:'55,000 د.ع',amountValue:55000,date:'2026-11-05',status:'مكتمل',time:'أمس',item:'ضمادات طبية'},
-      {id:'10041',customer:'محمد علي',amount:'55,000 د.ع',amountValue:55000,date:'2026-10-01',status:'ملغي',time:'أمس',item:'قفازات طبية'}
-    ];
-    let selected=orders[0], filter='الكل', period='30';
-    const titleMap={dashboard:'طلباتي',list:'جميع الطلبات',details:'تفاصيل الطلب',tracking:'تتبع الطلب',update:'تحديث حالة الطلب',manage:'إدارة الطلب',cancel:'الطلبات الملغاة',reports:'التقارير والإحصائيات'};
-    function showToastSafe(text){if(typeof window.showToast==='function')window.showToast(text);}
-    function updateSelected(){root.querySelectorAll('[data-mo-detail-number]').forEach(el=>el.textContent='#'+selected.id);root.querySelectorAll('[data-mo-customer]').forEach(el=>el.textContent=selected.customer);root.querySelectorAll('[data-mo-detail-status]').forEach(el=>{el.textContent=selected.status+' — مثال';el.dataset.status=selected.status;});root.querySelectorAll('[data-mo-current-status]').forEach(el=>el.textContent=selected.status);}
-    function card(o){const photo=o.id==='10045'?'./images/account-mask.jpg':o.id==='10044'?'./images/account-sanitizer.jpg':'./images/account-gloves.jpg';return `<article class="mo-order-card" data-order-id="${o.id}" data-order-status="${o.status}" data-order-date="${o.date}" data-order-value="${o.amountValue}" data-order-search="${o.id} ${o.customer} ${o.item}" role="button" tabindex="0" onclick="merchantOrdersOpen('${o.id}')"><div><div class="mo-order-top"><h4>#${o.id}</h4><span class="mo-badge" data-status="${o.status}">${o.status} — مثال</span></div><p>${o.customer} — عميل نموذجي</p><p>${o.time} · ${o.item} — مثال</p><strong>${o.amount}</strong></div><div class="mo-order-thumb"><img src="${photo}" alt="صورة منتج توضيحية"></div></article>`;}
-    function render(){const all=root.querySelector('[data-mo-list]'),recent=root.querySelector('[data-mo-recent]');if(all)all.innerHTML=orders.map(card).join('');if(recent)recent.innerHTML=orders.slice(0,3).map(card).join('');merchantOrdersFilter();}
-    window.merchantOrdersShow=function(view,status){if(!titleMap[view])return;root.querySelectorAll('[data-mo-view]').forEach(el=>{el.hidden=el.dataset.moView!==view;});const title=root.querySelector('#mo-title');if(title)title.textContent=titleMap[view];const headerButtons=root.querySelectorAll('.merchant-app-header > button');if(headerButtons.length===2){headerButtons[0].hidden=view==='dashboard';headerButtons[0].querySelector('i').className='fa-solid fa-arrow-left';headerButtons[1].querySelector('i').className=view==='dashboard'?'fa-solid fa-store':'fa-solid fa-arrow-right';headerButtons[1].setAttribute('aria-label','لوحة الطلبات');}if(status){window.merchantOrdersSetFilter(status,root.querySelector(`[data-mo-filter="${status}"]`));}updateSelected();window.scrollTo(0,0);};
-    window.merchantOrdersOpen=function(id){selected=orders.find(o=>o.id===String(id))||orders[0];updateSelected();window.merchantOrdersShow('details');};
-    window.merchantOrdersSetFilter=function(value,button){filter=value;const tabs=root.querySelectorAll('[data-mo-filter]');tabs.forEach(tab=>tab.classList.toggle('active',tab===button));window.merchantOrdersFilter();};
-    window.merchantOrdersFilter=function(){const q=(root.querySelector('#mo-search')?.value||'').trim().toLowerCase();let shown=0;root.querySelectorAll('[data-mo-list] .mo-order-card').forEach(card=>{const matchStatus=filter==='الكل'||card.dataset.orderStatus===filter;const matchText=card.dataset.orderSearch.toLowerCase().includes(q);card.hidden=!(matchStatus&&matchText);if(!card.hidden)shown++;});const empty=root.querySelector('[data-mo-empty]');if(empty)empty.hidden=shown!==0;};
-    window.merchantOrdersApplyAction=function(status,message){selected.status=status;updateSelected();render();showToastSafe(message+' (بيانات تجريبية غير محفوظة).');window.merchantOrdersShow('details');};
-    window.merchantOrdersUpdateStatus=function(){const value=root.querySelector('#mo-next-status')?.value;if(!value)return;window.merchantOrdersApplyAction(value,'تم تحديث الحالة في الذاكرة المؤقتة للمعاينة.');};
-    window.merchantOrdersSetPeriod=function(value,button){period=value;root.querySelectorAll('[data-mo-period]').forEach(tab=>tab.classList.toggle('active',tab===button));const numbers={7:['62','620,000 د.ع'],30:['248','2,850,000 د.ع'],90:['684','7,920,000 د.ع']};const row=numbers[period];root.querySelector('[data-mo-report-orders]').textContent=row[0];root.querySelector('[data-mo-report-sales]').textContent=row[1];};
-    render();
-})();
-</script>
-
-<script id="mo-preview-enhancements-script">
-// Isolated Orders preview add-ons: filters, clearer action grouping, and guarded demo transitions.
+// Authenticated merchant orders are scoped server-side to the active merchant's catalog.
 (function(){
   const root=document.getElementById('page-merchant-orders'); if(!root)return;
-  const list=root.querySelector('[data-mo-list]');
-  const tabs=root.querySelector('.mo-filter-tabs[aria-label="حالات الطلبات"]');
-  if(!list||!tabs)return;
-  const dateSelect=root.querySelector('#mo-date-range');
-  const sortSelect=root.querySelector('#mo-sort');
-  const search=root.querySelector('#mo-search');
-  const count=root.querySelector('#mo-results-count');
-  const clear=root.querySelector('#mo-clear-filters');
-  const baseFilter=window.merchantOrdersFilter;
-  const dayMs=86400000;
-  const sampleEnd=Date.parse('2026-11-30T23:59:59Z');
-  const originalOrder=()=>[...list.querySelectorAll('.mo-order-card')];
-  function applyExtras(){
-    if(typeof baseFilter==='function')baseFilter();
-    const days=dateSelect?.value==='all'?0:Number(dateSelect?.value||0);
-    const cutoff=days?sampleEnd-(days-1)*dayMs:0;
-    const cards=originalOrder();
-    const mode=sortSelect?.value||'newest';
-    cards.sort((a,b)=>{
-      if(mode==='highest')return Number(b.dataset.orderValue||0)-Number(a.dataset.orderValue||0);
-      const delta=(Date.parse(a.dataset.orderDate||'')||0)-(Date.parse(b.dataset.orderDate||'')||0);
-      return mode==='oldest'?delta:-delta;
-    }).forEach(card=>list.appendChild(card));
-    let visible=0;
-    for(const card of originalOrder()){
-      const date=Date.parse((card.dataset.orderDate||'')+'T00:00:00Z')||0;
-      const matchesDate=!cutoff||date>=cutoff;
-      if(!matchesDate)card.hidden=true;
-      if(!card.hidden)visible++;
-    }
-    const total=originalOrder().length;
-    if(count)count.textContent=`يعرض ${visible} من ${total} طلبات نموذجية — بيانات هذه المعاينة فقط`;
-    const empty=root.querySelector('[data-mo-empty]'); if(empty)empty.hidden=visible!==0;
+  let rows=[],selected=null,loading=false;
+  const money=value=>`${Number(value||0).toLocaleString('en-US')} د.ع`;
+  const safe=value=>escapeHtml(value??'');
+  function msg(text,error=false){const el=document.getElementById('merchant-orders-status');if(el){el.textContent=text;el.classList.toggle('is-error',error);}}
+  function sessionUser(){return supabaseClient?.auth?.getSession().then(({data,error})=>error?null:(data?.session?.user&&!data.session.user.is_anonymous?data.session.user:null))||Promise.resolve(null);}
+  function statusLabel(status){return status==='بانتظار التأكيد'?'بانتظار التأكيد':status||'—';}
+  function filtered(){const q=(root.querySelector('#mo-search')?.value||'').trim().toLocaleLowerCase();return rows.filter(o=>`${o.order_number||''} ${o.customer_name||''} ${o.customer_phone||''}`.toLocaleLowerCase().includes(q));}
+  function render(){
+    const list=document.getElementById('merchant-orders-list');if(!list)return;
+    const show=filtered();list.innerHTML=show.map(o=>`<button type="button" class="mo-order-card merchant-real-order" data-order-id="${safe(o.id)}"><span><strong>#${safe(o.order_number)}</strong><span class="mo-badge">${safe(statusLabel(o.status))}</span><small>${safe(o.customer_name)} · ${safe(new Date(o.created_at).toLocaleString('ar-IQ'))}</small><b>${money(o.merchant_total)}</b></span></button>`).join('');
+    const empty=document.getElementById('merchant-orders-empty');if(empty)empty.hidden=show.length>0;
+    document.getElementById('merchant-order-total').textContent=String(rows.length);
+    document.getElementById('merchant-order-pending').textContent=String(rows.filter(o=>o.status==='بانتظار التأكيد').length);
+    document.getElementById('merchant-order-preparing').textContent=String(rows.filter(o=>o.status==='قيد التجهيز').length);
+    list.querySelectorAll('[data-order-id]').forEach(button=>button.addEventListener('click',()=>openDetail(button.dataset.orderId)));
   }
-  window.merchantOrdersFilter=applyExtras;
-  dateSelect?.addEventListener('change',applyExtras);
-  sortSelect?.addEventListener('change',applyExtras);
-  clear?.addEventListener('click',()=>{
-    if(search)search.value='';
-    if(dateSelect)dateSelect.value='all';
-    if(sortSelect)sortSelect.value='newest';
-    const all=tabs.querySelector('[data-mo-filter="الكل"]');
-    window.merchantOrdersSetFilter?.('الكل',all);
-    applyExtras();
-  });
-
-  // Reorganize existing buttons only; no new order endpoint or external request is introduced.
-  const actions=root.querySelector('.mo-actions-list');
-  const groupRules=[
-    ['قبول الطلب','رفض الطلب'],
-    ['تجهيز الطلب'],
-    ['إرسال للتوصيل','تم التسليم'],
-    ['إلغاء الطلب']
-  ];
-  if(actions){
-    const buttons=[...actions.querySelectorAll(':scope > button')];
-    buttons.forEach(button=>{
-      const label=button.querySelector('span')?.textContent.trim()||'';
-      const index=groupRules.findIndex(group=>group.some(name=>label.includes(name)));
-      const target=actions.querySelectorAll('.mo-action-buttons')[Math.max(index,0)];
-      target?.appendChild(button);
-    });
+  function openDetail(id){
+    selected=rows.find(o=>o.id===id);if(!selected)return;
+    const detail=document.getElementById('merchant-order-detail');detail.hidden=false;
+    document.getElementById('merchant-order-detail-status').textContent=statusLabel(selected.status);
+    document.getElementById('merchant-order-detail-number').textContent=selected.order_number||'—';
+    document.getElementById('merchant-order-detail-date').textContent=new Date(selected.created_at).toLocaleString('ar-IQ');
+    document.getElementById('merchant-order-detail-customer').textContent=selected.customer_name||'—';
+    const phone=String(selected.customer_phone||'');const phoneLink=document.getElementById('merchant-order-detail-phone');phoneLink.textContent=phone||'—';phoneLink.href=phone?`tel:${phone.replace(/[^+0-9]/g,'')}`:'#';
+    document.getElementById('merchant-order-detail-address').textContent=selected.customer_address||'—';
+    document.getElementById('merchant-order-detail-total').textContent=money(selected.merchant_total);
+    const items=document.getElementById('merchant-order-detail-items');items.replaceChildren();
+    for(const item of Array.isArray(selected.items)?selected.items:[]){const row=document.createElement('div');row.className='mo-detail-item';const name=document.createElement('span');name.textContent=`${item.name||'منتج'} × ${Number(item.qty)||0}`;const price=document.createElement('strong');price.textContent=money(item.line_total);row.append(name,price);items.append(row);}
+    document.getElementById('merchant-order-accept').hidden=selected.status!=='بانتظار التأكيد';
+    document.getElementById('merchant-order-prepare').hidden=selected.status!=='قيد المعالجة';
+    detail.scrollIntoView({behavior:'smooth',block:'start'});
   }
-
-  const transitions={
-    'جديد':['قيد المعالجة','مرفوض','ملغي'],
-    'قيد المعالجة':['قيد التجهيز','مرفوض','ملغي'],
-    'قيد التجهيز':['قيد التوصيل','ملغي'],
-    'جاهز للتوصيل':['قيد التوصيل','ملغي'],
-    'قيد التوصيل':['مكتمل','ملغي'],
-    'مكتمل':[], 'ملغي':[], 'مرفوض':[]
+  window.closeMerchantOrderDetail=function(){selected=null;document.getElementById('merchant-order-detail').hidden=true;};
+  window.renderMerchantOrders=render;
+  window.loadMerchantOrders=async function(){
+    if(loading)return;loading=true;msg('جار تحميل طلبات منتجات متجرك…');
+    try{
+      const user=await sessionUser();if(!user){rows=[];render();msg('سجّل الدخول بحساب التاجر لعرض الطلبات.',true);return;}
+      const {data,error}=await supabaseClient.rpc('madar_merchant_orders');if(error)throw error;
+      rows=Array.isArray(data)?data:[];render();msg(rows.length?`تم تحميل ${rows.length} طلب مرتبط بمنتجات متجرك من قاعدة MADAR.`:'لا توجد طلبات تحتوي على منتجات منشورة من متجرك.');
+      if(selected){const fresh=rows.find(x=>x.id===selected.id);if(fresh)openDetail(fresh.id);else closeMerchantOrderDetail();}
+    }catch(_){rows=[];render();msg('تعذّر تحميل الطلبات؛ تحقق من تحديث قاعدة البيانات وصلاحيات التاجر.',true);}
+    finally{loading=false;}
   };
-  function currentStatus(){
-    const node=root.querySelector('[data-mo-current-status]')||root.querySelector('[data-mo-detail-status]');
-    return (node?.textContent||'جديد').split('—')[0].trim();
-  }
-  function refreshActions(){
-    const current=currentStatus();
-    const allowed=transitions[current]||[];
-    const labelToStatus={
-      'قبول الطلب':'قيد المعالجة','رفض الطلب':'مرفوض','تجهيز الطلب':'قيد التجهيز',
-      'إرسال للتوصيل':'قيد التوصيل','تم التسليم':'مكتمل'
-    };
-    actions?.querySelectorAll('button').forEach(button=>{
-      const label=button.querySelector('span')?.textContent.trim()||'';
-      const next=Object.entries(labelToStatus).find(([key])=>label.includes(key))?.[1];
-      const isCancel=label.includes('إلغاء الطلب');
-      const usable=next?allowed.includes(next):isCancel?allowed.includes('ملغي'):false;
-      button.disabled=!usable;
-      button.setAttribute('aria-label',usable?label:`${label} — غير متاح من حالة ${current}`);
-    });
-    const select=root.querySelector('#mo-next-status');
-    if(select){
-      [...select.options].forEach(option=>{option.disabled=!(allowed.includes(option.value));});
-      select.disabled=allowed.length===0;
-    }
-  }
-  const originalShow=window.merchantOrdersShow;
-  if(typeof originalShow==='function')window.merchantOrdersShow=function(view,...args){
-    const result=originalShow.call(this,view,...args);
-    refreshActions();
-    return result;
+  window.updateMerchantOrderStatus=async function(next){
+    if(!selected)return;const button=next==='قيد المعالجة'?document.getElementById('merchant-order-accept'):document.getElementById('merchant-order-prepare');if(button)button.disabled=true;
+    try{const {data,error}=await supabaseClient.rpc('madar_merchant_update_order',{p_order_id:selected.id,p_new_status:next,p_note:''});if(error)throw error;if(data!==next)throw new Error('status mismatch');msg(`حُفظت حالة الطلب: ${next}.`);await window.loadMerchantOrders();}
+    catch(_){msg('لم تتغير حالة الطلب؛ راجع صلاحيات الحساب أو تحديث القاعدة.',true);}
+    finally{if(button)button.disabled=false;}
   };
-  const originalApply=window.merchantOrdersApplyAction;
-  if(typeof originalApply==='function')window.merchantOrdersApplyAction=function(next,message){
-    const current=currentStatus();
-    if(!(transitions[current]||[]).includes(next)){
-      if(typeof window.showToast==='function')window.showToast(`لا يمكن نقل الطلب من «${current}» إلى «${next}» في هذا المسار التجريبي.`);
-      return false;
-    }
-    const result=originalApply.call(this,next,message);
-    refreshActions();
-    return result;
+  window.loadMerchantHome=async function(){
+    const status=document.getElementById('merchant-home-status');if(!status)return;
+    status.textContent='جار تحميل بيانات متجرك الفعلية…';
+    try{const user=await sessionUser();if(!user)throw new Error('login');
+      const [{data:merchant,error:merchantError},{data:orders,error:ordersError},{count:productCount,error:productError}]=await Promise.all([
+        supabaseClient.from('madar_merchants').select('id,store_name,status').eq('auth_user_id',user.id).eq('status','active').maybeSingle(),
+        supabaseClient.rpc('madar_merchant_orders'),
+        supabaseClient.from('madar_merchant_products').select('id',{count:'exact',head:true})
+      ]);
+      if(merchantError||ordersError||productError||!merchant)throw new Error('load');
+      document.getElementById('merchant-home-store-name').textContent=merchant.store_name;
+      document.getElementById('merchant-home-store-status').textContent='متجر نشط';document.getElementById('merchant-home-profile').hidden=false;
+      const list=Array.isArray(orders)?orders:[];document.getElementById('merchant-home-order-count').textContent=String(list.length);document.getElementById('merchant-home-pending-count').textContent=String(list.filter(x=>x.status==='بانتظار التأكيد').length);document.getElementById('merchant-home-product-count').textContent=String(productCount??0);
+      status.textContent='هذه الأرقام من سجلات متجرك وطلباته؛ لا تشمل أرباحًا أو خدمات توصيل غير مفعّلة.';
+    }catch(_){status.textContent='تعذّر تحميل بيانات التاجر الفعلية؛ سجّل الدخول وتحقق من إعداد الصلاحيات.';status.classList.add('is-error');}
   };
-  const cancelButton=root.querySelector('.mo-danger-button');
-  if(cancelButton)cancelButton.onclick=function(){
-    const reason=root.querySelector('#mo-cancel-reason')?.value||'';
-    if(!reason||reason==='اختر السبب'){
-      if(typeof window.showToast==='function')window.showToast('اختر سبب الإلغاء أولًا — لن يتغير أي طلب حقيقي.');
-      return;
-    }
-    window.merchantOrdersApplyAction?.('ملغي','تمت محاكاة الإلغاء بسبب: '+reason+'.');
-  };
-  refreshActions();
-  applyExtras();
-
+  root.querySelector('#mo-search')?.addEventListener('input',render);
+  document.addEventListener('DOMContentLoaded',()=>{window.loadMerchantOrders();window.loadMerchantHome();});
 })();
 </script>
 

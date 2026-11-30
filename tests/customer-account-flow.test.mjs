@@ -22,7 +22,8 @@ test('customer account is personal and omits seller, fake profile and disconnect
   assert.doesNotMatch(account, /page-sell-start|page-account-favorites|page-account-payments|example@demo\.test|عضو مميز|اسم تجريبي/);
   assert.doesNotMatch(payments, /25,000|محفظة مدار|Apple Pay|مدى/);
   assert.match(payments, /لا توجد وسيلة دفع/);
-  assert.match(favorites, /حفظ المفضلة ومزامنتها مع حسابك غير متاحين/);
+  assert.match(favorites, /customer-favorites-list/);
+  assert.match(favorites, /customer-favorites-status/);
 });
 
 test('customer account shortcuts navigate only to useful customer routes and the journey names real limits', () => {
@@ -38,11 +39,20 @@ test('customer account shortcuts navigate only to useful customer routes and the
   assert.match(html, /prefers-reduced-motion:reduce/);
 });
 
-test('address screen does not invent saved addresses or offer fake writes', () => {
-  assert.match(addresses, /لا توجد عناوين محفوظة/);
-  assert.match(addresses, /حفظه للطلبات القادمة غير متاح/);
-  assert.match(addresses, /disabled aria-disabled="true"/);
-  assert.doesNotMatch(addresses, /وادي حجر|حي الوحدة|default_address|btn-edit-address|btn-delete-address/);
+test('addresses are entered by the customer and loaded from their authenticated account', () => {
+  assert.match(addresses, /customer-address-form/);
+  assert.match(addresses, /saveCustomerAddress\(event\)/);
+  assert.match(html, /madar_customer_addresses/);
+  assert.match(html, /customer_id:user\.id/);
+  assert.match(html, /deleteCustomerAddress/);
+  assert.doesNotMatch(addresses, /حي الوحدة|default_address/);
+});
+
+test('favorites persist per customer and display only published catalog products', () => {
+  assert.match(html, /madar_customer_favorites/);
+  assert.match(html, /loadCustomerFavorites/);
+  assert.match(html, /toggleFavorite/);
+  assert.match(html, /eq\('is_published',true\)/);
 });
 
 test('profile shows only authenticated session data and a real sign-out action', () => {

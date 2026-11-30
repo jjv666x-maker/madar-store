@@ -568,7 +568,84 @@ input:checked + .slider:before { transform: translateX(20px); }
 .cart-item-qty button { background: none; border: none; font-size: 16px; cursor: pointer; color: var(--text-dark); }
 .cart-item-qty span { font-weight: 600; font-size: 14px; min-width: 15px; text-align: center; }
 .remove-item { background: none; border: none; color: var(--red); font-size: 18px; margin-left: 10px; cursor: pointer; }
-    </style>
+
+/* Merchant Orders replica styling, scoped to this page and its own fixed merchant nav. */
+#page-merchant-orders .merchant-app-header{direction:ltr;background:linear-gradient(135deg,#102f73,#173f8c);color:#fff;box-shadow:0 4px 14px rgba(14,43,99,.16);}
+#page-merchant-orders .merchant-app-header button{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.12);}
+#page-merchant-orders .merchant-app-header h2{flex:1;text-align:center;direction:rtl;font-size:16px;font-weight:900;}
+#page-merchant-orders .merchant-app-header button[hidden]{display:none;}
+#page-merchant-orders .merchant-page-note{padding:8px 10px;font-size:10px;line-height:1.5;}
+body:has(#page-merchant-orders.active) #merchantNav button{color:#18386f;}
+body:has(#page-merchant-orders.active) #merchantNav button.active{color:#f58216;}
+#page-merchant-orders .mo-content{padding:0 14px 92px;}
+#page-merchant-orders .mo-view[hidden]{display:none!important;}
+#page-merchant-orders .mo-view{display:block;}
+#page-merchant-orders .mo-card{background:#fff;border:1px solid #edf0f5;border-radius:15px;padding:14px;margin:0 0 12px;box-shadow:0 3px 12px rgba(22,45,82,.045);}
+#page-merchant-orders .mo-card h3{font-size:14px;color:#142e60;margin:0 0 11px;font-weight:900;}
+#page-merchant-orders .mo-card p{font-size:12px;line-height:1.8;margin:4px 0;color:#526078;}
+#page-merchant-orders .mo-card h3 i{color:#ff7900;margin-left:5px;}
+#page-merchant-orders .mo-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;direction:ltr;}
+#page-merchant-orders .mo-summary-grid>button,#page-merchant-orders .mo-summary-grid>article{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;border:1px solid #e6ebf4;border-radius:14px;background:#f7f9ff;color:#13366c;padding:8px 4px;font-family:inherit;}
+#page-merchant-orders .mo-summary-grid>button:nth-child(2){background:#fff8ed;color:#dd6d00;}#page-merchant-orders .mo-summary-grid>button:nth-child(3){background:#eff9f3;color:#19844b;}
+#page-merchant-orders .mo-summary-grid strong{font-size:22px;font-weight:900;}#page-merchant-orders .mo-summary-grid span{font-size:10px;font-weight:800;text-align:center;}
+#page-merchant-orders .mo-section-heading{display:flex;align-items:center;justify-content:space-between;margin:13px 1px 8px;color:#172f5d;}
+#page-merchant-orders .mo-section-heading h3{font-size:14px;font-weight:900;margin:0;}#page-merchant-orders .mo-section-heading button{border:0;background:transparent;color:#1760c8;font:800 12px inherit;cursor:pointer;}
+#page-merchant-orders .mo-chart{padding:3px 2px 0;}#page-merchant-orders .mo-chart svg{display:block;width:100%;height:105px;border-bottom:1px dashed #d8dfed;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,#edf0f6 25px);}
+#page-merchant-orders .mo-chart-fill{fill:rgba(255,122,0,.12)}#page-merchant-orders .mo-chart-line{fill:none;stroke:#ef7200;stroke-width:3}#page-merchant-orders .mo-chart-dots{fill:#ef7200;}
+#page-merchant-orders .mo-chart-days{display:flex;justify-content:space-between;gap:3px;color:#748097;font-size:8px;margin:5px 0;}
+#page-merchant-orders .mo-card small{font-size:10px;color:#78849a;}
+#page-merchant-orders .mo-order-list{display:flex;flex-direction:column;gap:9px;margin-bottom:10px;}
+#page-merchant-orders .mo-order-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:7px;background:#fff;border:1px solid #edf0f5;border-radius:14px;padding:12px;box-shadow:0 2px 9px rgba(22,45,82,.04);cursor:pointer;direction:ltr;}
+#page-merchant-orders .mo-order-card>div:first-child{direction:rtl;text-align:right;}
+#page-merchant-orders .mo-order-card h4{margin:0 0 4px;color:#172f5d;font-size:14px;font-weight:900;}#page-merchant-orders .mo-order-card p{margin:3px 0;color:#67748c;font-size:11px;}
+#page-merchant-orders .mo-order-card[hidden]{display:none!important;}
+#page-merchant-orders .mo-order-card strong{font-size:13px;color:#162e5b;}#page-merchant-orders .mo-order-thumb{width:58px;height:58px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:linear-gradient(145deg,#fff3e2,#f0f4fa);}
+#page-merchant-orders .mo-order-thumb img{width:100%;height:100%;object-fit:cover;}
+#page-merchant-orders .mo-order-top{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+#page-merchant-orders .mo-badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff1dd;color:#d56a00;font-size:10px;font-weight:900;white-space:nowrap;}
+#page-merchant-orders .mo-badge[data-status="قيد المعالجة"],#page-merchant-orders .mo-badge[data-status="قيد التجهيز"]{background:#eaf1ff;color:#2860bd;}#page-merchant-orders .mo-badge[data-status="قيد التوصيل"]{background:#e8f7ed;color:#20874d;}#page-merchant-orders .mo-badge[data-status="مكتمل"]{background:#f1eaff;color:#7851b5;}#page-merchant-orders .mo-badge[data-status="ملغي"],#page-merchant-orders .mo-badge[data-status="مرفوض"]{background:#fff0f0;color:#c63d3d;}
+#page-merchant-orders .mo-search{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #edf0f5;border-radius:12px;padding:11px 13px;margin-bottom:10px;color:#6480a9;}
+#page-merchant-orders .mo-search input{width:100%;border:0;outline:0;background:transparent;font:12px 'Tajawal',sans-serif;color:#24334e;}
+#page-merchant-orders .mo-filter-tabs{display:flex;gap:7px;overflow:auto;margin:0 -1px 12px;padding:0 0 5px;scrollbar-width:none;direction:ltr;}
+#page-merchant-orders .mo-filter-tabs button{direction:rtl;}#page-merchant-orders .mo-filter-tabs::-webkit-scrollbar{display:none;}
+#page-merchant-orders .mo-filter-tabs button{flex:none;border:1px solid #e7ecf5;border-radius:20px;background:#fff;color:#51627e;padding:7px 11px;font:800 10px 'Tajawal',sans-serif;white-space:nowrap;}
+#page-merchant-orders .mo-filter-tabs button.active{background:#f58216;border-color:#f58216;color:#fff;}
+#page-merchant-orders .mo-empty{text-align:center;padding:20px;color:#718096;font-size:13px;}
+#page-merchant-orders .mo-primary,#page-merchant-orders .mo-secondary{width:100%;min-height:43px;border:0;border-radius:11px;padding:10px 14px;font:800 13px 'Tajawal',sans-serif;cursor:pointer;margin:4px 0 9px;}
+#page-merchant-orders .mo-primary{background:#f58216;color:#fff;box-shadow:0 4px 10px rgba(245,130,22,.18);}#page-merchant-orders .mo-secondary{background:#f2f5fb;color:#28436f;border:1px solid #e4e9f2;}
+#page-merchant-orders .mo-detail-status{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;background:#fff;border:1px solid #edf0f5;border-radius:15px;padding:14px;margin-bottom:11px;}
+#page-merchant-orders .mo-detail-status strong{font-size:19px;color:#112d60;font-weight:900;}#page-merchant-orders .mo-detail-status span{font-size:11px;color:#238850;background:#eaf8ee;padding:4px 12px;border-radius:16px;font-weight:900;}#page-merchant-orders .mo-detail-status small,#page-merchant-orders .mo-detail-status p{font-size:10px;color:#758198;margin:0;}
+#page-merchant-orders .mo-detail-item{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #f0f2f6;padding:9px 0;font-size:11px;color:#45536c;}#page-merchant-orders .mo-detail-item strong{color:#142e60;white-space:nowrap;}
+#page-merchant-orders .mo-totals p{display:flex;justify-content:space-between;margin:7px 0;}#page-merchant-orders .mo-totals p:last-child{padding-top:7px;border-top:1px solid #e9edf4;font-weight:900;color:#142e60;}
+#page-merchant-orders .mo-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}#page-merchant-orders .mo-action-row button{border:1px solid #e6ebf4;border-radius:11px;background:#fff;color:#17376e;padding:11px 7px;font:800 11px 'Tajawal',sans-serif;}#page-merchant-orders .mo-action-row i{margin-left:5px;color:#f58216;}
+#page-merchant-orders .mo-demo-pill{font-size:9px;color:#c36a10;background:#fff4e7;border-radius:12px;padding:4px 8px;}
+#page-merchant-orders .mo-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:17px 0 7px;text-align:center;}
+#page-merchant-orders .mo-steps>div{position:relative;display:flex;align-items:center;flex-direction:column;gap:6px;color:#77839a;font-size:9px;}
+#page-merchant-orders .mo-steps>div:not(:last-child)::after{content:"";position:absolute;top:12px;right:62%;width:76%;height:2px;background:#dfe5ee;z-index:0;}
+#page-merchant-orders .mo-steps i{z-index:1;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8edf5;color:#71809a;font-style:normal;font-weight:900;}
+#page-merchant-orders .mo-steps .done i,#page-merchant-orders .mo-steps .active i{background:#2a9a61;color:white;}#page-merchant-orders .mo-steps .active i{background:#f58216;}
+#page-merchant-orders .mo-steps b{font-weight:800;}
+#page-merchant-orders .mo-map-illustration{height:190px;position:relative;overflow:hidden;border-radius:15px;margin-bottom:11px;background:linear-gradient(35deg,#e5efdf 0 15%,transparent 15% 23%,#e5efdf 23% 37%,transparent 37% 44%,#e5efdf 44% 62%,transparent 62% 70%,#e5efdf 70%),linear-gradient(120deg,#f3f0df,#e5f1e9 40%,#f1efde 70%,#e1eee5);border:1px solid #e2e8db;}
+#page-merchant-orders .mo-map-road{position:absolute;display:block;background:#fff;opacity:.8;border:1px solid #d7e1df;transform:rotate(-23deg);width:140%;height:13px;left:-15%;top:38%;}#page-merchant-orders .mo-map-road.road-b{transform:rotate(28deg);top:70%;left:-10%;width:130%;}
+#page-merchant-orders .mo-map-route{position:absolute;left:20%;bottom:23%;width:54%;height:53%;border-right:4px solid #2674ed;border-top:4px solid #2674ed;border-radius:0 24px 0 0;transform:skewY(-17deg);}
+#page-merchant-orders .mo-map-illustration .fa-location-dot{position:absolute;left:16%;bottom:16%;font-size:23px;color:#216be1;}#page-merchant-orders .mo-map-illustration .fa-motorcycle{position:absolute;right:23%;top:26%;font-size:22px;color:#e98016;}#page-merchant-orders .mo-map-illustration small{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#536179;background:rgba(255,255,255,.78);font-size:9px;padding:3px;}
+#page-merchant-orders .mo-form-label{display:block;margin:12px 0 5px;color:#304462;font-size:11px;font-weight:900;}
+#page-merchant-orders select,#page-merchant-orders textarea{width:100%;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#34445f;padding:10px;font:12px 'Tajawal',sans-serif;}
+#page-merchant-orders textarea{min-height:70px;resize:vertical;}#page-merchant-orders .mo-card>small{display:block;margin-top:7px;}
+#page-merchant-orders .mo-actions-list{display:flex;flex-direction:column;gap:8px;margin-bottom:11px;}
+#page-merchant-orders .mo-actions-list button{display:flex;align-items:center;gap:11px;min-height:48px;border:1px solid #e8edf5;border-radius:12px;background:#fff;padding:10px 13px;text-align:right;color:#20395f;font:800 12px 'Tajawal',sans-serif;}
+#page-merchant-orders .mo-actions-list button i{font-size:18px;color:#239a5c;}#page-merchant-orders .mo-actions-list button.danger i{color:#da4b4b;}#page-merchant-orders .mo-actions-list button.danger{background:#fffafa;}
+#page-merchant-orders .mo-callout{background:#eef4ff;border:1px solid #d9e5fb;border-radius:11px;padding:10px;margin:5px 0 9px;color:#35527e;font-size:10px;line-height:1.7;}
+#page-merchant-orders .mo-cancel-banner{text-align:center;margin-bottom:12px;padding:17px 12px;border:1px solid #f5d4d4;border-radius:15px;background:#fff1f1;color:#9f3030;}
+#page-merchant-orders .mo-cancel-banner i{font-size:27px;color:#df3737;}#page-merchant-orders .mo-cancel-banner h3{margin:7px 0;font-size:16px;}#page-merchant-orders .mo-cancel-banner p{font-size:11px;margin:6px 0 0;}
+#page-merchant-orders .mo-danger-button{background:#df4e43;}
+#page-merchant-orders .mo-period-tabs{display:grid;grid-template-columns:repeat(3,1fr);}#page-merchant-orders .mo-period-tabs button{width:100%;}
+#page-merchant-orders .mo-report-chart{height:120px;display:flex;align-items:end;justify-content:space-around;gap:9px;padding:10px 5px 0;border-bottom:1px solid #e3e8f0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,#edf0f5 29px);}
+#page-merchant-orders .mo-report-chart span{width:8%;max-width:28px;border-radius:4px 4px 0 0;background:linear-gradient(#5792ed,#3473d4);}
+#page-merchant-orders .mo-report-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}#page-merchant-orders .mo-report-metrics>article:last-child{grid-column:1/-1;}
+@media(max-width:360px){#page-merchant-orders .mo-summary-grid>button,#page-merchant-orders .mo-summary-grid>article{min-height:68px;}#page-merchant-orders .mo-summary-grid strong{font-size:19px;}#page-merchant-orders .mo-order-card{grid-template-columns:minmax(0,1fr) 50px;padding:10px;}#page-merchant-orders .mo-order-card img{width:48px;height:48px;}}
+
+</style>
     <link rel="stylesheet" href="./style.css?v=merchant-products-20261130-1">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
@@ -2078,12 +2155,66 @@ window.addEventListener('load', () => {
     </div>
 
     <div id="page-merchant-orders" class="page merchant-ui merchant-dashboard-page">
-        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2>الطلبات</h2><i class="fa-regular fa-bell"></i></header>
-        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info"></i> هذه أمثلة شكلية؛ لم تُقرأ طلبات متجر أو بيانات عملاء.</div>
-        <label class="merchant-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="البحث برقم الطلب..."></label>
-        <div class="merchant-filter-tabs" aria-label="تصفية الطلبات"><button class="active" type="button">الكل</button><button type="button">جديد</button><button type="button">قيد التجهيز</button><button type="button">جاهز للتسليم</button></div>
-        <article class="merchant-order-card"><div class="merchant-order-top"><div><h3>#10045</h3><p>عميل نموذجي: أحمد محمد</p></div><span class="merchant-badge green">جديد — مثال</span></div><div class="merchant-order-bottom"><div><strong>32,000 د.ع</strong><small>مبلغ توضيحي · منذ 10 دقائق</small></div><img src="https://via.placeholder.com/50/eee/999?text=Item" alt="صورة منتج نموذجي"></div><button type="button" onclick="showToast('لا توجد تفاصيل طلب حقيقي لعرضها.')"><i class="fa-regular fa-eye"></i> عرض توضيحي</button></article>
-        <article class="merchant-order-card"><div class="merchant-order-top"><div><h3>#10044</h3><p>عميلة نموذجية: سارة كريم</p></div><span class="merchant-badge blue">قيد التجهيز — مثال</span></div><div class="merchant-order-bottom"><div><strong>48,000 د.ع</strong><small>مبلغ توضيحي · منذ ساعة</small></div><img src="https://via.placeholder.com/50/eee/999?text=Item" alt="صورة منتج نموذجي"></div><button type="button" onclick="showToast('لا توجد تفاصيل طلب حقيقي لعرضها.')"><i class="fa-regular fa-eye"></i> عرض توضيحي</button></article>
+        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2 id="mo-title">طلباتي</h2><button type="button" aria-label="لوحة التاجر" onclick="merchantOrdersShow('dashboard')"><i class="fa-solid fa-store"></i></button></header>
+        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> معاينة واجهة التاجر فقط؛ كل الطلبات والأسماء والأرقام والمبالغ أمثلة، ولا توجد قراءة أو كتابة لبيانات حقيقية.</div>
+        <main class="mo-content">
+            <!-- لوحة الطلبات -->
+            <section class="mo-view" data-mo-view="dashboard" aria-label="لوحة الطلبات">
+                <div class="mo-summary-grid"><button type="button" data-mo-filter-shortcut="جديد" onclick="merchantOrdersShow('list','جديد')"><strong>48</strong><span>جديد — مثال</span></button><button type="button" data-mo-filter-shortcut="قيد المعالجة" onclick="merchantOrdersShow('list','قيد المعالجة')"><strong>37</strong><span>قيد المعالجة — مثال</span></button><button type="button" data-mo-filter-shortcut="قيد التوصيل" onclick="merchantOrdersShow('list','قيد التوصيل')"><strong>29</strong><span>قيد التوصيل — مثال</span></button></div>
+                <section class="mo-card"><div class="mo-section-heading"><h3>إحصائيات الطلبات</h3><button type="button" onclick="merchantOrdersShow('reports')">التقارير</button></div><div class="mo-chart" role="img" aria-label="رسم توضيحي لعدد الطلبات خلال سبعة أيام"><svg viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true"><path class="mo-chart-fill" d="M8 108 L58 82 L108 66 L158 82 L208 48 L258 43 L312 18 L312 120 L8 120 Z"></path><path class="mo-chart-line" d="M8 108 L58 82 L108 66 L158 82 L208 48 L258 43 L312 18"></path><g class="mo-chart-dots"><circle cx="8" cy="108" r="4"/><circle cx="58" cy="82" r="4"/><circle cx="108" cy="66" r="4"/><circle cx="158" cy="82" r="4"/><circle cx="208" cy="48" r="4"/><circle cx="258" cy="43" r="4"/><circle cx="312" cy="18" r="4"/></g></svg><div class="mo-chart-days"><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span></div><small>رسم توضيحي — لا يستند إلى مبيعات فعلية</small></div></section>
+                <div class="mo-section-heading"><h3>أحدث الطلبات</h3><button type="button" onclick="merchantOrdersShow('list')">عرض الكل</button></div>
+                <div class="mo-order-list" data-mo-recent></div>
+                <button class="mo-primary" type="button" onclick="merchantOrdersShow('list')">عرض جميع الطلبات</button>
+            </section>
+            <!-- قائمة الطلبات -->
+            <section class="mo-view" data-mo-view="list" hidden aria-label="جميع الطلبات">
+                <div class="mo-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="mo-search" type="search" placeholder="البحث برقم الطلب أو العميل..." oninput="merchantOrdersFilter()"></div>
+                <div class="mo-filter-tabs" role="tablist" aria-label="حالات الطلبات"><button type="button" class="active" data-mo-filter="الكل" onclick="merchantOrdersSetFilter('الكل',this)">الكل (114)</button><button type="button" data-mo-filter="جديد" onclick="merchantOrdersSetFilter('جديد',this)">جديد (48)</button><button type="button" data-mo-filter="قيد المعالجة" onclick="merchantOrdersSetFilter('قيد المعالجة',this)">قيد المعالجة (37)</button><button type="button" data-mo-filter="قيد التوصيل" onclick="merchantOrdersSetFilter('قيد التوصيل',this)">قيد التوصيل (29)</button><button type="button" data-mo-filter="مكتمل" onclick="merchantOrdersSetFilter('مكتمل',this)">مكتمل</button><button type="button" data-mo-filter="ملغي" onclick="merchantOrdersSetFilter('ملغي',this)">ملغي</button></div>
+                <div class="mo-order-list" data-mo-list></div><p class="mo-empty" data-mo-empty hidden>لا توجد طلبات تطابق البحث أو الحالة.</p>
+            </section>
+            <!-- تفاصيل الطلب -->
+            <section class="mo-view" data-mo-view="details" hidden aria-label="تفاصيل الطلب">
+                <div class="mo-detail-status"><span data-mo-detail-status>جديد — مثال</span><strong data-mo-detail-number>#10045</strong><small>2026/11/21 · 12:30 م — تاريخ توضيحي</small></div>
+                <section class="mo-card"><h3><i class="fa-solid fa-user"></i> معلومات العميل — مثال</h3><p><strong data-mo-customer>أحمد محمد</strong></p><p>0781234567 — رقم تجريبي</p><p>الموصل، العراق — عنوان توضيحي</p></section>
+                <section class="mo-card"><h3><i class="fa-solid fa-store"></i> معلومات المتجر</h3><p>صيدلية مدار الطبية — متجر نموذجي</p><p>التقييم 4.8 — مثال</p></section>
+                <section class="mo-card"><h3><i class="fa-solid fa-box"></i> المنتجات (2) — أمثلة</h3><div class="mo-detail-item"><span>كمامات طبية عالية الجودة × 2</span><strong>40,000 د.ع</strong></div><div class="mo-detail-item"><span>معقم اليدين × 1</span><strong>38,000 د.ع</strong></div></section>
+                <section class="mo-card mo-totals"><h3>تفاصيل المبلغ — مثال</h3><p><span>المجموع الفرعي</span><strong>78,000 د.ع</strong></p><p><span>التوصيل</span><strong>5,000 د.ع</strong></p><p><span>الإجمالي</span><strong>83,000 د.ع</strong></p></section>
+                <div class="mo-action-row"><button type="button" onclick="merchantOrdersShow('tracking')"><i class="fa-solid fa-truck"></i> تتبع الطلب</button><button type="button" onclick="merchantOrdersShow('manage')"><i class="fa-solid fa-gear"></i> إدارة الطلب</button></div>
+            </section>
+            <!-- تتبع الطلب -->
+            <section class="mo-view" data-mo-view="tracking" hidden aria-label="تتبع الطلب">
+                <div class="mo-card"><div class="mo-section-heading"><h3>تتبع الطلب <span data-mo-detail-number>#10045</span></h3><span class="mo-demo-pill">بيانات نموذجية</span></div><div class="mo-steps"><div class="done"><i>✓</i><b>جديد</b></div><div class="done"><i>✓</i><b>قيد التجهيز</b></div><div class="active"><i>3</i><b>قيد التوصيل</b></div><div><i>4</i><b>تم الاستلام</b></div></div></div>
+                <div class="mo-map-illustration" role="img" aria-label="مسار توصيل توضيحي"><span class="mo-map-road road-a"></span><span class="mo-map-road road-b"></span><span class="mo-map-route"></span><i class="fa-solid fa-location-dot"></i><i class="fa-solid fa-motorcycle"></i><small>مسار توضيحي — لا يوجد موقع حي</small></div>
+                <section class="mo-card"><h3><i class="fa-solid fa-person-biking"></i> المندوب — مثال</h3><p>علي كريم · 0781234567 (رقم تجريبي)</p><button class="mo-secondary" type="button" onclick="showToast('التواصل مع المندوب غير متاح في هذه المعاينة.')">التواصل غير متاح</button></section>
+                <section class="mo-card"><h3>ملاحظات التوصيل</h3><p>في الطريق إلى موقع العميل — مثال فقط</p></section>
+                <button class="mo-secondary" type="button" onclick="merchantOrdersShow('details')">العودة إلى التفاصيل</button>
+            </section>
+            <!-- تحديث الحالة -->
+            <section class="mo-view" data-mo-view="update" hidden aria-label="تحديث حالة الطلب">
+                <div class="mo-detail-status"><strong data-mo-detail-number>#10045</strong><span data-mo-detail-status>جديد — مثال</span><p data-mo-customer>أحمد محمد</p></div>
+                <section class="mo-card"><p>الحالة الحالية</p><strong data-mo-current-status>جديد</strong><label class="mo-form-label" for="mo-next-status">اختر الحالة الجديدة</label><select id="mo-next-status"><option value="قيد المعالجة">قيد المعالجة</option><option value="جاهز للتوصيل">جاهز للتوصيل</option><option value="قيد التوصيل">قيد التوصيل</option><option value="مكتمل">مكتمل</option><option value="ملغي">ملغي</option></select><label class="mo-form-label" for="mo-status-note">ملاحظة (اختيارية)</label><textarea id="mo-status-note" placeholder="مثال: جاري تجهيز الطلب..."></textarea><small>هذا تعديل محلي مؤقت للمعاينة، ولا يُحفظ بعد إغلاق الصفحة.</small></section>
+                <button class="mo-primary" type="button" onclick="merchantOrdersUpdateStatus()">تحديث الحالة — معاينة</button><button class="mo-secondary" type="button" onclick="merchantOrdersShow('manage')">رجوع</button>
+            </section>
+            <!-- إجراءات الطلب -->
+            <section class="mo-view" data-mo-view="manage" hidden aria-label="إدارة الطلب">
+                <div class="mo-detail-status"><strong data-mo-detail-number>#10045</strong><span data-mo-detail-status>جديد — مثال</span><p data-mo-customer>أحمد محمد</p></div>
+                <div class="mo-actions-list"><button type="button" onclick="merchantOrdersApplyAction('قيد المعالجة','تم قبول الطلب في نموذج المعاينة.')"><i class="fa-solid fa-circle-check"></i><span>قبول الطلب</span></button><button class="danger" type="button" onclick="merchantOrdersApplyAction('مرفوض','تم تسجيل الرفض محليًا في المعاينة فقط.')"><i class="fa-solid fa-circle-xmark"></i><span>رفض الطلب</span></button><button type="button" onclick="merchantOrdersApplyAction('قيد التجهيز','تم تحويل الحالة إلى قيد التجهيز في المعاينة.')"><i class="fa-solid fa-box-open"></i><span>تجهيز الطلب</span></button><button type="button" onclick="merchantOrdersApplyAction('قيد التوصيل','تمت محاكاة إرسال الطلب للتوصيل فقط.')"><i class="fa-solid fa-truck"></i><span>إرسال للتوصيل</span></button><button type="button" onclick="merchantOrdersApplyAction('مكتمل','تمت محاكاة تأكيد الاستلام فقط.')"><i class="fa-solid fa-circle-check"></i><span>تم التسليم — معاينة</span></button><button class="danger" type="button" onclick="merchantOrdersShow('cancel')"><i class="fa-solid fa-trash"></i><span>إلغاء الطلب</span></button></div>
+                <div class="mo-callout">كل الإجراءات شكلية؛ لن يُرسل إشعار للتاجر أو العميل ولن تتغير قاعدة البيانات.</div><button class="mo-secondary" type="button" onclick="merchantOrdersShow('update')">تحديث الحالة يدوياً</button>
+            </section>
+            <!-- تفاصيل الإلغاء -->
+            <section class="mo-view" data-mo-view="cancel" hidden aria-label="تفاصيل إلغاء الطلب">
+                <div class="mo-cancel-banner"><i class="fa-solid fa-circle-xmark"></i><h3>إلغاء الطلب — معاينة</h3><strong data-mo-detail-number>#10045</strong><p>لا يوجد إلغاء حقيقي أو طلب فعلي.</p></div>
+                <section class="mo-card"><h3>معلومات الطلب — أمثلة</h3><p>من: <span data-mo-customer>أحمد محمد</span></p><p>التاريخ: 2026/11/18 · 05:20 م — مثال</p><p>المبلغ: 55,000 د.ع — توضيحي</p><label class="mo-form-label" for="mo-cancel-reason">سبب الإلغاء</label><select id="mo-cancel-reason"><option>اختر السبب</option><option>طلب العميل</option><option>عدم توفر المنتج</option><option>تعذر التواصل</option><option>سبب آخر</option></select><label class="mo-form-label" for="mo-cancel-note">تفاصيل إضافية</label><textarea id="mo-cancel-note" placeholder="اكتب تفاصيل الإلغاء — لا تُحفظ"></textarea><button class="mo-secondary" type="button" onclick="merchantOrdersShow('details')">عرض التفاصيل</button></section>
+                <button class="mo-primary mo-danger-button" type="button" onclick="showToast('لم يُلغَ أي طلب؛ الإلغاء غير متصل في المعاينة.')">تأكيد الإلغاء — معاينة فقط</button><button class="mo-secondary" type="button" onclick="merchantOrdersShow('manage')">العودة لإدارة الطلب</button>
+            </section>
+            <!-- التقارير -->
+            <section class="mo-view" data-mo-view="reports" hidden aria-label="تقارير وإحصائيات الطلبات">
+                <div class="mo-filter-tabs mo-period-tabs" role="tablist" aria-label="الفترة"><button type="button" data-mo-period="7" onclick="merchantOrdersSetPeriod('7',this)">7 أيام</button><button type="button" class="active" data-mo-period="30" onclick="merchantOrdersSetPeriod('30',this)">30 يوم</button><button type="button" data-mo-period="90" onclick="merchantOrdersSetPeriod('90',this)">90 يوم</button></div>
+                <section class="mo-card"><h3>تقارير وإحصائيات — أرقام توضيحية</h3><div class="mo-report-chart" role="img" aria-label="رسم توضيحي للطلبات خلال الفترة المختارة"><span style="height:45%"></span><span style="height:48%"></span><span style="height:75%"></span><span style="height:54%"></span><span style="height:82%"></span><span style="height:62%"></span><span style="height:96%"></span></div><div class="mo-chart-days"><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span></div><small>الرسم والأرقام أمثلة ثابتة وليست تقارير فعلية.</small></section>
+                <div class="mo-summary-grid mo-report-metrics"><article><strong data-mo-report-orders>248</strong><span>عدد الطلبات — مثال</span></article><article><strong data-mo-report-sales>2,850,000 د.ع</strong><span>إجمالي المبيعات — مثال</span></article><article><strong>11,492 د.ع</strong><span>متوسط قيمة الطلب — مثال</span></article></div>
+                <section class="mo-card"><h3>أكثر المنتجات مبيعاً — مثال</h3><div class="mo-detail-item"><span>كمامات طبية عالية الجودة</span><strong>1,250 مبيعة</strong></div><div class="mo-detail-item"><span>معقم اليدين</span><strong>840 مبيعة</strong></div><div class="mo-detail-item"><span>قفازات طبية</span><strong>610 مبيعة</strong></div><small>المنتجات والمبيعات المعروضة بيانات نموذجية.</small></section>
+            </section>
+        </main>
     </div>
 
     <div id="page-merchant-wallet" class="page merchant-ui merchant-dashboard-page">
@@ -3880,6 +4011,33 @@ document.addEventListener('click', function(event) {
         const statusEmpty = root.querySelector('#mp-status-empty');
         if (statusEmpty) statusEmpty.hidden = statusVisible !== 0;
     };
+})();
+</script>
+<script>
+// Merchant Orders prototype: sample-only in-memory interactions; never calls Supabase or storage.
+(function(){
+    const root=document.getElementById('page-merchant-orders'); if(!root)return;
+    const orders=[
+      {id:'10045',customer:'أحمد محمد',amount:'83,000 د.ع',status:'جديد',time:'12:30 م',item:'كمامات طبية'},
+      {id:'10044',customer:'سارة كريم',amount:'62,000 د.ع',status:'قيد المعالجة',time:'11:45 ص',item:'معقم اليدين'},
+      {id:'10043',customer:'علي حسين',amount:'95,000 د.ع',status:'قيد التوصيل',time:'10:20 ص',item:'ميزان حرارة'},
+      {id:'10042',customer:'زينب طالب',amount:'55,000 د.ع',status:'مكتمل',time:'أمس',item:'ضمادات طبية'},
+      {id:'10041',customer:'محمد علي',amount:'55,000 د.ع',status:'ملغي',time:'أمس',item:'قفازات طبية'}
+    ];
+    let selected=orders[0], filter='الكل', period='30';
+    const titleMap={dashboard:'طلباتي',list:'جميع الطلبات',details:'تفاصيل الطلب',tracking:'تتبع الطلب',update:'تحديث حالة الطلب',manage:'إدارة الطلب',cancel:'الطلبات الملغاة',reports:'التقارير والإحصائيات'};
+    function showToastSafe(text){if(typeof window.showToast==='function')window.showToast(text);}
+    function updateSelected(){root.querySelectorAll('[data-mo-detail-number]').forEach(el=>el.textContent='#'+selected.id);root.querySelectorAll('[data-mo-customer]').forEach(el=>el.textContent=selected.customer);root.querySelectorAll('[data-mo-detail-status]').forEach(el=>{el.textContent=selected.status+' — مثال';el.dataset.status=selected.status;});root.querySelectorAll('[data-mo-current-status]').forEach(el=>el.textContent=selected.status);}
+    function card(o){const photo=o.id==='10045'?'./images/account-mask.jpg':o.id==='10044'?'./images/account-sanitizer.jpg':'./images/account-gloves.jpg';return `<article class="mo-order-card" data-order-id="${o.id}" data-order-status="${o.status}" data-order-search="${o.id} ${o.customer} ${o.item}" role="button" tabindex="0" onclick="merchantOrdersOpen('${o.id}')"><div><div class="mo-order-top"><h4>#${o.id}</h4><span class="mo-badge" data-status="${o.status}">${o.status} — مثال</span></div><p>${o.customer} — عميل نموذجي</p><p>${o.time} · ${o.item} — مثال</p><strong>${o.amount}</strong></div><div class="mo-order-thumb"><img src="${photo}" alt="صورة منتج توضيحية"></div></article>`;}
+    function render(){const all=root.querySelector('[data-mo-list]'),recent=root.querySelector('[data-mo-recent]');if(all)all.innerHTML=orders.map(card).join('');if(recent)recent.innerHTML=orders.slice(0,3).map(card).join('');merchantOrdersFilter();}
+    window.merchantOrdersShow=function(view,status){if(!titleMap[view])return;root.querySelectorAll('[data-mo-view]').forEach(el=>{el.hidden=el.dataset.moView!==view;});const title=root.querySelector('#mo-title');if(title)title.textContent=titleMap[view];const headerButtons=root.querySelectorAll('.merchant-app-header > button');if(headerButtons.length===2){headerButtons[0].hidden=view==='dashboard';headerButtons[0].querySelector('i').className='fa-solid fa-arrow-left';headerButtons[1].querySelector('i').className=view==='dashboard'?'fa-solid fa-store':'fa-solid fa-arrow-right';headerButtons[1].setAttribute('aria-label','لوحة الطلبات');}if(status){window.merchantOrdersSetFilter(status,root.querySelector(`[data-mo-filter="${status}"]`));}updateSelected();window.scrollTo(0,0);};
+    window.merchantOrdersOpen=function(id){selected=orders.find(o=>o.id===String(id))||orders[0];updateSelected();window.merchantOrdersShow('details');};
+    window.merchantOrdersSetFilter=function(value,button){filter=value;const tabs=root.querySelectorAll('[data-mo-filter]');tabs.forEach(tab=>tab.classList.toggle('active',tab===button));window.merchantOrdersFilter();};
+    window.merchantOrdersFilter=function(){const q=(root.querySelector('#mo-search')?.value||'').trim().toLowerCase();let shown=0;root.querySelectorAll('[data-mo-list] .mo-order-card').forEach(card=>{const matchStatus=filter==='الكل'||card.dataset.orderStatus===filter;const matchText=card.dataset.orderSearch.toLowerCase().includes(q);card.hidden=!(matchStatus&&matchText);if(!card.hidden)shown++;});const empty=root.querySelector('[data-mo-empty]');if(empty)empty.hidden=shown!==0;};
+    window.merchantOrdersApplyAction=function(status,message){selected.status=status;updateSelected();render();showToastSafe(message+' (بيانات تجريبية غير محفوظة).');window.merchantOrdersShow('details');};
+    window.merchantOrdersUpdateStatus=function(){const value=root.querySelector('#mo-next-status')?.value;if(!value)return;window.merchantOrdersApplyAction(value,'تم تحديث الحالة في الذاكرة المؤقتة للمعاينة.');};
+    window.merchantOrdersSetPeriod=function(value,button){period=value;root.querySelectorAll('[data-mo-period]').forEach(tab=>tab.classList.toggle('active',tab===button));const numbers={7:['62','620,000 د.ع'],30:['248','2,850,000 د.ع'],90:['684','7,920,000 د.ع']};const row=numbers[period];root.querySelector('[data-mo-report-orders]').textContent=row[0];root.querySelector('[data-mo-report-sales]').textContent=row[1];};
+    render();
 })();
 </script>
 

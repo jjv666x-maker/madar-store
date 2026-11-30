@@ -1145,14 +1145,18 @@ window.addEventListener('load', () => {
     <div id="page-account-addresses" class="page">
         <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-account')" aria-label="العودة للحساب"><i class="fa-solid fa-arrow-right"></i></button><h2>عناوين التوصيل</h2><span aria-hidden="true"></span></header>
         <main class="address-page-container">
-            <p id="customer-address-status" class="customer-feature-status" role="status" aria-live="polite">سجّل الدخول لحفظ عناوينك في حسابك.</p>
-            <form id="customer-address-form" class="customer-address-form" onsubmit="saveCustomerAddress(event)">
-                <label>اسم العنوان<input id="saved-address-label" maxlength="60" required value="المنزل"></label>
-                <label>اسم المستلم<input id="saved-address-recipient" maxlength="120" autocomplete="name" required></label>
-                <label>رقم الهاتف<input id="saved-address-phone" maxlength="30" type="tel" autocomplete="tel" required></label>
-                <label>عنوان التوصيل<input id="saved-address-text" maxlength="500" autocomplete="street-address" required></label>
-                <button class="btn-add-new-address" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ العنوان في حسابي</button>
-            </form>
+            <section class="customer-address-unavailable">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <h3>عناوين التوصيل</h3>
+                <p id="customer-address-status" role="status" aria-live="polite">سجّل الدخول لحفظ عناوينك في حسابك.</p>
+                <form id="customer-address-form" class="seller-page" onsubmit="saveCustomerAddress(event)">
+                    <div class="form-group"><label for="saved-address-label">اسم العنوان</label><input id="saved-address-label" maxlength="60" required value="المنزل"></div>
+                    <div class="form-group"><label for="saved-address-recipient">اسم المستلم</label><input id="saved-address-recipient" maxlength="120" autocomplete="name" required></div>
+                    <div class="form-group"><label for="saved-address-phone">رقم الهاتف</label><input id="saved-address-phone" maxlength="30" type="tel" autocomplete="tel" required></div>
+                    <div class="form-group"><label for="saved-address-text">عنوان التوصيل</label><input id="saved-address-text" maxlength="500" autocomplete="street-address" required></div>
+                    <button class="btn-add-new-address" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ العنوان في حسابي</button>
+                </form>
+            </section>
             <div id="customer-address-list" aria-live="polite"></div>
         </main>
     </div>
@@ -1180,7 +1184,7 @@ window.addEventListener('load', () => {
 
     <div id="page-account-favorites" class="page">
         <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-home')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>المفضلة</h2><span></span></header>
-        <main class="customer-favorites-container"><p id="customer-favorites-status" class="customer-feature-status" role="status" aria-live="polite">سجّل الدخول لمزامنة المنتجات المحفوظة.</p><div id="customer-favorites-list" class="customer-favorites-list"></div></main>
+        <main class="address-page-container"><p id="customer-favorites-status" class="customer-feature-status" role="status" aria-live="polite">سجّل الدخول لمزامنة المنتجات المحفوظة.</p><div id="customer-favorites-list" class="products-grid" aria-live="polite"></div></main>
     </div>
 
     <div id="page-offers" class="page">
@@ -1560,13 +1564,13 @@ window.addEventListener('load', () => {
     <div id="page-owner-dashboard" class="page owner-dashboard-page">
         <main class="owner-dashboard-shell" dir="rtl" id="owner-dashboard-top">
             <header class="owner-dashboard-header">
-
+                <div class="owner-dashboard-status"><span>MADAR Store</span><span aria-label="لوحة MADAR"><i class="fa-solid fa-store"></i></span></div>
                 <div class="owner-dashboard-toolbar">
                     <button class="owner-avatar" type="button" onclick="openOwnerAccount()" aria-label="حساب المالك"><i class="fa-solid fa-user"></i></button>
-                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="حالة التنبيهات"><i class="fa-solid fa-bell"></i></button>
-                    <div class="owner-dashboard-greeting"><h1>لوحة مالك MADAR</h1><p>إدارة الأقسام المرتبطة بقاعدة البيانات</p></div>
+                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="فتح التنبيهات"><i class="fa-solid fa-bell"></i></button>
+                    <div class="owner-dashboard-greeting"><h1>أهلاً بك، مالك MADAR</h1><p>إدارة المتاجر والطلبات المسجلة</p></div>
                 </div>
-
+                <label class="owner-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><input id="owner-dashboard-query" type="search" placeholder="بحث في أقسام اللوحة" aria-label="بحث في أقسام لوحة المالك" oninput="filterOwnerDashboard(this.value)"><button type="button" onclick="filterOwnerDashboard(document.getElementById('owner-dashboard-query').value)" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
                 <div id="owner-search-status" class="owner-search-status" aria-live="polite"></div>
             </header>
             <div class="owner-dashboard-content">
@@ -1689,7 +1693,7 @@ window.addEventListener('load', () => {
                 </section>
                 <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
                     <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
-                    <p class="owner-notifications-demo-note">تنبيهات تجريبية — بيانات وأزرار توضيحية فقط</p>
+                    <p class="owner-notifications-demo-note">تظهر التنبيهات عند توصيل مصدر أحداث موثوق.</p>
                     <div class="owner-notification-filters" role="group" aria-label="تصفية التنبيهات">
                         <button type="button" class="active" data-notification-filter="all" onclick="filterOwnerNotifications('all',this)">الكل</button>
                         <button type="button" data-notification-filter="order" onclick="filterOwnerNotifications('order',this)">طلبات</button>
@@ -1697,16 +1701,38 @@ window.addEventListener('load', () => {
                         <button type="button" data-notification-filter="report" onclick="filterOwnerNotifications('report',this)">بلاغات</button>
                     </div>
                     <div class="owner-notification-list" id="owner-notification-list"><p class="owner-notifications-empty">التنبيهات غير مرتبطة بمصدر أحداث حقيقي بعد.</p></div>
-                    <p class="owner-notifications-empty" id="owner-notifications-empty" hidden>لا توجد أمثلة ضمن هذا التصنيف.</p>
+                    <p class="owner-notifications-empty" id="owner-notifications-empty" hidden>لا توجد تنبيهات من مصدر موصول.</p>
                 </section>
                 <div class="owner-dashboard-main-content" id="owner-dashboard-main-content">
-                    <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>لوحة المالك مرتبطة بالسجلات المتاحة</strong><span>إدارة المنتجات والتجار والطلبات تقرأ قاعدة MADAR. لا يوجد مزود دفع أو توصيل أو مصدر بلاغات متصل؛ لذلك لا نعرض أرقامًا أو إجراءات وهمية.</span></div></div>
-                    <section class="owner-dashboard-lower-grid" aria-label="الأقسام الحقيقية">
-                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>الطلبات</h2></div><p>سجلات الطلبات الفعلية وإحصاءاتها.</p><button type="button" onclick="openOwnerOrders()">فتح إدارة الطلبات</button></article>
-                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>التجار والمنتجات</h2></div><p>حسابات التجار، مراجعة المنتجات، وطلبات الانضمام المسجلة.</p><button type="button" onclick="openOwnerMerchants()">فتح إدارة التجار</button></article>
-                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>مراجعة المنتجات</h2></div><p>اعتماد المنتجات المرسلة قبل ظهورها للزبائن.</p><button type="button" onclick="openOwnerMerchants();setTimeout(()=>showMerchantTab('products'),0)">فتح المنتجات المعلقة</button></article>
-                        <article class="owner-orders-card"><div class="owner-section-heading"><h2>البلاغات</h2></div><p>قسم البلاغات لا يملك مصدر بيانات موثوقًا بعد.</p><button type="button" onclick="openOwnerReports('overview')">عرض حالة القسم</button></article>
+                    <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>بيانات موثوقة فقط</strong><span>تظهر السجلات المسجلة في قاعدة MADAR. لا يوجد مزود دفع أو توصيل أو مصدر بلاغات متصل بعد.</span></div></div>
+                    <div class="owner-date-filters" role="group" aria-label="الفترة الزمنية للإحصاءات"><button type="button" class="active" onclick="selectOwnerPeriod(this)">اليوم</button><button type="button" onclick="selectOwnerPeriod(this)">الأسبوع</button><button type="button" onclick="selectOwnerPeriod(this)">الشهر</button><button type="button" onclick="selectOwnerPeriod(this)">الكل</button></div>
+                    <section class="owner-stats-section" aria-labelledby="owner-stats-title">
+                        <h2 id="owner-stats-title">الإحصائيات <span>من السجلات المتاحة</span></h2>
+                        <div class="owner-stats-grid">
+                            <article class="owner-stat-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-wallet"></i></span><div><h3>الأرباح</h3><strong>غير متاح</strong><small>لا يوجد مزود دفع موصول</small><button type="button" disabled aria-disabled="true"><i class="fa-solid fa-lock"></i> السحب غير متاح</button></div></article>
+                            <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-regular fa-money-bill-1"></i></span><div><h3>إجمالي المبيعات</h3><strong>غير متاح</strong><small>لا توجد سجلات دفع موصولة</small></div></article>
+                            <article class="owner-stat-card"><span class="owner-stat-icon lavender"><i class="fa-solid fa-store"></i></span><div><h3>التجار</h3><strong>—</strong><small>افتح إدارة التجار لعرض السجلات</small></div></article>
+                            <article class="owner-stat-card"><span class="owner-stat-icon peach"><i class="fa-solid fa-bag-shopping"></i></span><div><h3>الطلبات</h3><strong>—</strong><small>افتح إدارة الطلبات لعرض السجلات</small></div></article>
+                        </div>
+                        <div class="owner-customers-strip" id="owner-customers"><i class="fa-solid fa-user-circle"></i><span><strong>حسابات الزبائن</strong><small>المؤشرات تظهر عند ربط مصدر الحسابات</small></span></div>
                     </section>
+                    <section class="owner-weekly-card" aria-labelledby="owner-weekly-title">
+                        <div class="owner-section-heading"><h2 id="owner-weekly-title">مبيعات الأسبوع</h2><i class="fa-solid fa-chart-column"></i></div>
+                        <p class="owner-chart-demo-label">لا توجد بيانات مبيعات موصولة للرسم بعد.</p>
+                        <div class="owner-weekly-chart" role="img" aria-label="لا توجد بيانات مبيعات موصولة بعد"><p class="owner-chart-demo-label">سيظهر الرسم عند توفر سجلات مبيعات موثوقة.</p></div>
+                    </section>
+                    <section class="owner-requests-section" id="owner-requests" aria-labelledby="owner-requests-title">
+                        <div class="owner-section-heading"><h2 id="owner-requests-title">طلبات تحتاج مراجعة</h2><button type="button" onclick="openOwnerMerchants();setTimeout(()=>showMerchantTab('applications'),0)">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div>
+                        <article class="owner-approval-card">
+                            <div class="owner-approval-accent"></div><div class="owner-approval-store-icon"><i class="fa-solid fa-store"></i></div>
+                            <div class="owner-approval-copy"><strong>طلبات الانضمام</strong><span>راجع الطلبات المسجلة من إدارة التجار.</span></div>
+                            <button type="button" class="owner-store-detail-trigger" onclick="openOwnerMerchants();setTimeout(()=>showMerchantTab('applications'),0)">فتح الطلبات <i class="fa-solid fa-arrow-left"></i></button>
+                        </article>
+                    </section>
+                    <div class="owner-dashboard-lower-grid">
+                        <section class="owner-report-card" id="owner-reports" aria-labelledby="owner-reports-title"><div class="owner-section-heading"><h2 id="owner-reports-title">البلاغات</h2><button type="button" onclick="openOwnerReports('overview')">عرض التفاصيل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><div><strong>مصدر البلاغات غير موصول</strong><p>لا توجد سجلات موثوقة لعرضها بعد.</p></div><button class="owner-report-open" type="button" onclick="openOwnerReports('overview')">فتح القسم</button></article></section>
+                        <section class="owner-orders-card" id="owner-orders" aria-labelledby="owner-orders-title"><div class="owner-section-heading"><h2 id="owner-orders-title">أحدث الطلبات</h2><button type="button" onclick="openOwnerOrders()">عرض الكل <i class="fa-solid fa-arrow-left"></i></button></div><article><span class="owner-order-id">السجلات</span><strong>طلبات MADAR</strong><p>افتح الإدارة لعرض الطلبات المحفوظة.</p><button type="button" onclick="openOwnerOrders()">فتح الطلبات</button></article></section>
+                    </div>
                 </div>
                 <section id="owner-reports-module" class="owner-reports-module" dir="rtl" hidden aria-labelledby="reports-admin-title">
                     <header class="reports-admin-header"><button type="button" class="reports-admin-back" onclick="closeOwnerReports()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-right"></i></button><div><h2 id="reports-admin-title">إدارة البلاغات</h2><p>قسم مستقل للبلاغات — دون تغيير بقية أقسام اللوحة</p></div><span class="reports-admin-mark"><i class="fa-solid fa-triangle-exclamation"></i></span></header>
@@ -1838,7 +1864,7 @@ window.addEventListener('load', () => {
                 <p>المستلم: <strong id="merchant-order-detail-customer">—</strong></p><p>الهاتف: <a id="merchant-order-detail-phone" href="#">—</a></p><p>عنوان التوصيل: <span id="merchant-order-detail-address">—</span></p>
                 <div id="merchant-order-detail-items"></div><p><strong>الإجمالي المسجل: <span id="merchant-order-detail-total">—</span></strong></p>
                 <p class="mo-callout">تحديث الحالة يُحفظ في سجل الطلب. التوصيل والتتبع والدفع غير مرتبطين.</p>
-                <div class="mo-action-buttons"><button id="merchant-order-accept" type="button" onclick="updateMerchantOrderStatus('قيد المعالجة')">قبول الطلب</button><button id="merchant-order-prepare" type="button" onclick="updateMerchantOrderStatus('قيد التجهيز')">بدء التجهيز</button></div>
+                <div class="mo-action-buttons"><button id="merchant-order-accept" class="mo-primary" type="button" onclick="updateMerchantOrderStatus('قيد المعالجة')">قبول الطلب</button><button id="merchant-order-prepare" class="mo-primary" type="button" onclick="updateMerchantOrderStatus('قيد التجهيز')">بدء التجهيز</button></div>
                 <button type="button" class="mo-secondary" onclick="closeMerchantOrderDetail()">العودة للقائمة</button>
             </section>
         </main>
@@ -2788,7 +2814,7 @@ window.addEventListener('load', () => {
         function selectOwnerPeriod(button) {
             document.querySelectorAll('.owner-date-filters button').forEach(item => item.classList.remove('active'));
             button.classList.add('active');
-            showToast('تم تحديد الفترة للمعاينة؛ الأرقام والرسم بيانات عينة ثابتة وليست مبيعات فعلية.');
+            showToast('إحصاءات المبيعات غير متاحة حتى يتصل مصدر بيانات موثوق.');
         }
 
         function filterOwnerDashboard(value) {
@@ -2806,7 +2832,7 @@ window.addEventListener('load', () => {
                 if (match && document.getElementById('owner-notifications-view') && !document.getElementById('owner-notifications-view').hidden) visible++;
             });
             const status = document.getElementById('owner-search-status');
-            if (status) status.textContent = query ? (visible ? `نتائج ضمن بيانات المعاينة: ${visible}` : 'لا توجد مطابقة ضمن أمثلة المعاينة.') : '';
+            if (status) status.textContent = query ? (visible ? `نتائج ضمن الأقسام الظاهرة: ${visible}` : 'لا توجد مطابقة ضمن الأقسام الظاهرة.') : '';
         }
 
         function openOwnerReportDetails() {
@@ -2894,9 +2920,9 @@ window.addEventListener('load', () => {
         function openOwnerNotificationTarget(kind) {
             closeOwnerNotifications();
             if (kind === 'report') openOwnerReportDetails();
-            else if (kind === 'order') document.getElementById('owner-orders').scrollIntoView({behavior:'smooth', block:'start'});
-            else if (kind === 'merchant') document.getElementById('owner-requests').scrollIntoView({behavior:'smooth', block:'start'});
-            else document.getElementById('owner-customers').scrollIntoView({behavior:'smooth', block:'center'});
+            else if (kind === 'order') openOwnerOrders();
+            else if (kind === 'merchant') openOwnerMerchants();
+            else openOwnerMerchants();
         }
 
         async function openOwnerAccount() {
@@ -3650,7 +3676,16 @@ window.addEventListener('load', () => {
             const {data:rows,error:productsError}=await supabaseClient.from('products').select('id,name,category,price_iqd,image_url,description').in('id',ids).eq('is_published',true);
             if(productsError){customerMessage('customer-favorites-status','تعذّر تحميل المنتجات المحفوظة.',true);return;}
             const products=(rows||[]).map(mapStoredProduct);customerMessage('customer-favorites-status',`${products.length} منتج محفوظ في حسابك.`);
-            for(const product of products){const card=document.createElement('article');card.className='customer-favorite-card';const image=document.createElement('img');image.src=product.image||'./images/product-placeholder.svg';image.alt=product.name;const name=document.createElement('strong');name.textContent=product.name;const price=document.createElement('span');price.textContent=formatIQD(product.price);const open=document.createElement('button');open.type='button';open.textContent='عرض المنتج';open.addEventListener('click',()=>openProductDetails(product.id));const remove=document.createElement('button');remove.type='button';remove.textContent='إزالة';remove.addEventListener('click',()=>removeFavorite(product.id));card.append(image,name,price,open,remove);list.append(card);}
+            for(const product of products){
+                const card=document.createElement('article');card.className='product-card';
+                const image=document.createElement('img');image.src=product.image||'./images/product-placeholder.svg';image.alt=product.name;image.loading='lazy';image.decoding='async';
+                const name=document.createElement('h4');name.textContent=product.name;
+                const priceRow=document.createElement('div');priceRow.className='price-row';const price=document.createElement('span');price.className='price';price.textContent=formatIQD(product.price);priceRow.append(price);
+                const category=document.createElement('div');category.className='rating';category.textContent=product.category||'';
+                const open=document.createElement('button');open.type='button';open.className='account-outline-button';open.textContent='عرض المنتج';open.addEventListener('click',()=>openProductDetails(product.id));
+                const remove=document.createElement('button');remove.type='button';remove.className='account-add-button';remove.textContent='إزالة من المفضلة';remove.addEventListener('click',()=>removeFavorite(product.id));
+                card.append(image,name,priceRow,category,open,remove);list.append(card);
+            }
         };
         async function removeFavorite(id) {
             const user=await customerSessionUser();if(!user){customerLoginHint('customer-favorites-status');return;}
@@ -3847,12 +3882,24 @@ document.addEventListener('click', function(event) {
   function filtered(){const q=(root.querySelector('#mo-search')?.value||'').trim().toLocaleLowerCase();return rows.filter(o=>`${o.order_number||''} ${o.customer_name||''} ${o.customer_phone||''}`.toLocaleLowerCase().includes(q));}
   function render(){
     const list=document.getElementById('merchant-orders-list');if(!list)return;
-    const show=filtered();list.innerHTML=show.map(o=>`<button type="button" class="mo-order-card merchant-real-order" data-order-id="${safe(o.id)}"><span><strong>#${safe(o.order_number)}</strong><span class="mo-badge">${safe(statusLabel(o.status))}</span><small>${safe(o.customer_name)} · ${safe(new Date(o.created_at).toLocaleString('ar-IQ'))}</small><b>${money(o.merchant_total)}</b></span></button>`).join('');
+    const show=filtered();list.replaceChildren();
+    for(const order of show){
+      const items=Array.isArray(order.items)?order.items:[];
+      const firstItem=items[0];
+      const itemSummary=firstItem?.name|| (items.length?`${items.length} منتجات`:'تفاصيل الطلب');
+      const card=document.createElement('article');card.className='mo-order-card';card.dataset.orderId=String(order.id);card.dataset.status=String(order.status||'');card.setAttribute('role','button');card.tabIndex=0;
+      const copy=document.createElement('div');
+      const top=document.createElement('div');top.className='mo-order-top';const number=document.createElement('h4');number.textContent=`#${order.order_number||'—'}`;const badge=document.createElement('span');badge.className='mo-badge';badge.dataset.status=String(order.status||'');badge.textContent=statusLabel(order.status);top.append(number,badge);
+      const customer=document.createElement('p');customer.textContent=order.customer_name||'—';
+      const detail=document.createElement('p');detail.textContent=`${new Date(order.created_at).toLocaleString('ar-IQ')} · ${itemSummary}`;
+      const total=document.createElement('strong');total.textContent=money(order.merchant_total);copy.append(top,customer,detail,total);
+      const thumb=document.createElement('div');thumb.className='mo-order-thumb';thumb.setAttribute('aria-hidden','true');thumb.innerHTML='<i class="fa-solid fa-bag-shopping"></i>';
+      card.append(copy,thumb);card.addEventListener('click',()=>openDetail(String(order.id)));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetail(String(order.id));}});list.append(card);
+    }
     const empty=document.getElementById('merchant-orders-empty');if(empty)empty.hidden=show.length>0;
     document.getElementById('merchant-order-total').textContent=String(rows.length);
     document.getElementById('merchant-order-pending').textContent=String(rows.filter(o=>o.status==='بانتظار التأكيد').length);
     document.getElementById('merchant-order-preparing').textContent=String(rows.filter(o=>o.status==='قيد التجهيز').length);
-    list.querySelectorAll('[data-order-id]').forEach(button=>button.addEventListener('click',()=>openDetail(button.dataset.orderId)));
   }
   function openDetail(id){
     selected=rows.find(o=>o.id===id);if(!selected)return;

@@ -50,8 +50,22 @@ test('owner dashboard directs to real merchant and order modules, while unsuppor
   assert.match(owner,/openOwnerOrders\(\)/);
   assert.match(owner,/openOwnerMerchants\(\)/);
   assert.match(owner,/لا يوجد مزود دفع أو توصيل أو مصدر بلاغات متصل/);
-  assert.doesNotMatch(owner,/1,250,000|32 تاجر|1,240 زبون|متجر النور للعطور/);
+  assert.match(owner,/owner-stats-section/);
+  assert.match(owner,/owner-weekly-card/);
+  assert.match(owner,/owner-requests-section/);
+  assert.match(owner,/owner-report-card/);
+  assert.match(owner,/owner-orders-card/);
+  assert.doesNotMatch(owner,/1,250,000|32 تاجر|1,240 زبون|متجر النور للعطور|125,000 د\.ع/);
   assert.match(html,/owner-role-verified|madar_is_owner|openOwnerOrders/);
+});
+
+test('role UI restoration preserves established customer and merchant card patterns',()=>{
+  assert.match(html,/id="customer-address-form" class="seller-page"/);
+  assert.match(html,/id="customer-favorites-list" class="products-grid"/);
+  assert.match(html,/card\.className='product-card'/);
+  assert.doesNotMatch(html,/customer-favorite-card|merchant-real-order/);
+  assert.match(behavior,/card\.className='mo-order-card'/);
+  assert.match(behavior,/mo-order-thumb/);
 });
 
  test('merchant section route remains in the established navigation',()=>{

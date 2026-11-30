@@ -2395,23 +2395,3 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 #productsGrid .products-empty-state { margin:0; padding:17px 12px; border:1px solid #eee; border-radius:13px; background:#fff; color:#777; font-size:13px; line-height:1.7; text-align:center; }
 @keyframes madar-product-shimmer { to { background-position-x:-220%; } }
 @media (prefers-reduced-motion:reduce) { #productsGrid .product-skeleton-image, #productsGrid .product-skeleton-line { animation:none; } }
-
-/* Customer-owned MADAR account data */
-.customer-address-form{display:grid;gap:11px;margin:14px 0 20px;padding:16px;border:1px solid #e8edf0;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(26,40,52,.04)}
-.customer-address-form label{display:grid;gap:6px;color:#24334e;font-size:13px;font-weight:800}
-.customer-address-form input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #e1e7eb;border-radius:11px;background:#fbfcfd;font:inherit;font-size:14px;direction:rtl}
-.customer-address-form .btn-add-new-address{border:0;background:var(--primary);color:#fff;padding:12px;font-weight:800}
-.account-address-actions button,.customer-favorite-card button{border:0;border-radius:9px;background:#fff3e5;color:#a94e00;padding:8px 10px;font:inherit;font-size:12px;font-weight:700}
-.account-address-info p{white-space:pre-line}
-.customer-favorites-container{padding:15px 14px 100px}
-.customer-favorites-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.customer-favorite-card{display:grid;gap:7px;align-content:start;background:#fff;border:1px solid #edf0f2;border-radius:14px;padding:10px;box-shadow:0 3px 10px rgba(26,40,52,.05);font-size:12px}
-.customer-favorite-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#f5f6f7}
-.customer-favorite-card span{color:#cf6500;font-weight:800}
-.customer-favorite-card button{min-height:34px}
-.merchant-real-order{width:100%;text-align:right;font:inherit;border:1px solid #edf0f5}
-.merchant-real-order>span{display:grid;gap:7px;width:100%}
-.merchant-real-order small{color:#68758b;font-size:10px}
-#merchant-order-detail .mo-action-buttons{margin:10px 0}
-#merchant-order-detail .mo-action-buttons button{background:#f58216;color:#fff;border:0;border-radius:10px;min-height:42px;font:800 12px 'Tajawal',sans-serif}
-#merchant-order-detail .mo-action-buttons button[hidden]{display:none}

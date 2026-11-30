@@ -2551,6 +2551,16 @@ window.addEventListener('load', () => {
             };
         }
 
+        function isGoogleSearchProductImage(value) {
+            try {
+                const url = new URL(String(value || ''), window.location.href);
+                const host = url.hostname.toLowerCase();
+                return (host === 'google.com' || host.endsWith('.google.com')) && /^\/search\/?$/i.test(url.pathname);
+            } catch (_) {
+                return false;
+            }
+        }
+
         function renderProductsLoading() {
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
@@ -2582,11 +2592,10 @@ window.addEventListener('load', () => {
                     .order('created_at', { ascending: false });
                 if (error) throw error;
                 productsData = (Array.isArray(data) ? data : []).map(mapStoredProduct)
-                    .filter(product => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) && product.name && Number.isFinite(product.price) && product.price > 0);
+                    .filter(product => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) && product.name && Number.isFinite(product.price) && product.price > 0 && !isGoogleSearchProductImage(product.image));
                 productsLoaded = true;
                 renderProducts(productsData);
                 restoreCartLocally();
-                restorePendingTestCart();
             } catch (_) {
                 productsData = [];
                 productsLoadError = true;

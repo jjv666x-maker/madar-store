@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../style.css', import.meta.url), 'utf8');
@@ -25,4 +26,21 @@ test('empty catalog and no-match search remain distinct, and motion respects acc
   assert.match(html, /لا توجد منتجات مطابقة للبحث/);
   assert.match(css, /#productsGrid \.product-skeleton/);
   assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+test('published database products are not discarded by an undefined test-cart restore hook', () => {
+  assert.doesNotMatch(html, /restorePendingTestCart\s*\(/);
+  assert.match(html, /renderProducts\(productsData\);\s*restoreCartLocally\(\);/);
+});
+
+test('catalog never presents a Google Search results page as a product photograph', () => {
+  const guard = html.match(/function isGoogleSearchProductImage\(value\) \{[\s\S]*?\n        \}/)?.[0];
+  assert.ok(guard, 'catalog image guard exists');
+  const isGoogleSearchProductImage = runInNewContext(`(${guard})`, {
+    URL,
+    window: { location: { href: 'https://jjv666x-maker.github.io/madar-store/' } }
+  });
+  assert.equal(isGoogleSearchProductImage('https://www.google.com/search?q=Yikg'), true);
+  assert.equal(isGoogleSearchProductImage('https://cdn.example.com/products/item.jpg'), false);
+  assert.match(html, /!isGoogleSearchProductImage\(product\.image\)/);
 });

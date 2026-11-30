@@ -386,6 +386,13 @@ body {
 .account-tab{flex:1;text-align:center;white-space:nowrap;padding:10px 6px;border-radius:22px;background:#f1f2f4;color:#555;font-size:12px;font-weight:700}
 .account-tab.active{background:var(--primary);color:#fff}
 .account-order-card{padding:12px;margin-bottom:11px;border:1px solid #e9e9e9;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.035)}
+.account-orders-state{padding:14px;margin-bottom:12px;border:1px solid #e9e9e9;border-radius:13px;background:#fff;color:#536078;font-size:12px;line-height:1.7}
+.account-orders-state button{margin-right:8px;border:0;border-radius:9px;background:var(--primary);color:#fff;padding:7px 11px;font:700 11px 'Tajawal',sans-serif;cursor:pointer}
+.account-order-items-summary{margin:0 0 7px;color:var(--text-gray);font-size:11px;line-height:1.7}
+.account-real-order-items{display:flex;flex-direction:column;gap:8px}
+.account-real-order-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f1f1f1;font-size:12px}
+.account-real-order-item:last-child{border-bottom:0}
+.account-order-unavailable-note{padding:11px;border-radius:11px;background:#fff5df;color:#795318;font-size:11px;line-height:1.7}
 .account-order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
 .account-order-head strong{font-size:14px}
 .account-order-date{display:flex;align-items:center;gap:5px;margin-top:5px;color:var(--text-gray);font-size:11px}
@@ -963,7 +970,7 @@ window.addEventListener('load', () => {
                 <div><span class="account-demo-badge"><i class="fa-solid fa-crown"></i> عضو مميز — مثال</span><h3 style="margin-top:8px">اسم تجريبي</h3><p>example@demo.test</p></div>
             </section>
             <div class="account-menu-list">
-                <button class="account-menu-item" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>تتبع الطلبات وسجل المشتريات — أمثلة فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
+                <button class="account-menu-item" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>الطلبات المرتبطة بحسابك</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
                 <button class="account-menu-item" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>عناوين توضيحية غير محفوظة</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
                 <button class="account-menu-item" onclick="navigateTo('page-account-favorites')"><span class="account-menu-icon"><i class="fa-solid fa-heart"></i></span><span class="account-menu-text"><strong>المفضلة</strong><small>واجهة عرض فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
                 <button class="account-menu-item" onclick="navigateTo('page-account-payments')"><span class="account-menu-icon"><i class="fa-solid fa-credit-card"></i></span><span class="account-menu-text"><strong>طرق الدفع</strong><small>خيارات شكلية — الدفع غير مفعل</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
@@ -1079,22 +1086,26 @@ window.addEventListener('load', () => {
     <div id="page-account-orders" class="page">
         <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>طلباتي</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-demo-note"><i class="fa-solid fa-circle-info"></i><span>الطلبات الثلاثة التالية أمثلة مرئية فقط، وليست مشتريات أو توصيلات حقيقية.</span></div>
-            <div class="account-tabs"><span class="account-tab active">جميع الطلبات</span><span class="account-tab">قيد المعالجة</span><span class="account-tab">تم التوصيل</span></div>
-            <article class="account-order-card"><div class="account-order-head"><div><strong>طلب توضيحي #10045</strong><div class="account-order-date">2026/11/18 <i class="fa-regular fa-calendar"></i></div></div><span class="account-status delivered"><i class="fa-solid fa-circle-check"></i> مثال: تم التوصيل</span></div><div class="account-order-body"><img loading="lazy" decoding="async" class="account-order-img" src="./images/account-mask.jpg" alt="صورة توضيحية لقناع طبي"><div class="account-order-info"><h4>كمامات طبية عالية الجودة</h4><div class="account-order-price">65,000 د.ع</div><a class="account-detail-link" href="javascript:void(0)" onclick="navigateTo('page-account-order-details')">عرض التفاصيل</a></div></div></article>
-            <article class="account-order-card"><div class="account-order-head"><div><strong>طلب توضيحي #10044</strong><div class="account-order-date">2026/11/17 <i class="fa-regular fa-calendar"></i></div></div><span class="account-status processing"><i class="fa-solid fa-spinner"></i> مثال: قيد المعالجة</span></div><div class="account-order-body"><img loading="lazy" decoding="async" class="account-order-img" src="./images/account-gloves.jpg" alt="صورة توضيحية لقفازات طبية"><div class="account-order-info"><h4>قفازات طبية</h4><div class="account-order-price">48,000 د.ع</div><a class="account-detail-link" href="javascript:void(0)" onclick="navigateTo('page-account-order-details')">عرض التفاصيل</a></div></div></article>
-            <article class="account-order-card"><div class="account-order-head"><div><strong>طلب توضيحي #10043</strong><div class="account-order-date">2026/11/15 <i class="fa-regular fa-calendar"></i></div></div><span class="account-status cancelled"><i class="fa-solid fa-circle-xmark"></i> مثال: ملغي</span></div><div class="account-order-body"><img loading="lazy" decoding="async" class="account-order-img" src="./images/account-sanitizer.jpg" alt="صورة توضيحية لعبوة معقم"><div class="account-order-info"><h4>معقم يدين</h4><div class="account-order-price">32,000 د.ع</div><a class="account-detail-link" href="javascript:void(0)" onclick="navigateTo('page-account-order-details')">عرض التفاصيل</a></div></div></article>
+            <div id="accountOrdersState" class="account-orders-state" role="status" aria-live="polite">جارٍ تحميل طلبات حسابك…</div>
+            <div id="accountOrdersList"></div>
         </main>
     </div>
 
     <div id="page-account-order-details" class="page">
         <header class="page-header account-page-header"><button class="account-header-back" onclick="navigateTo('page-account-orders')" aria-label="العودة إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل الطلب</h2><button class="account-header-gear" disabled aria-label="الإعدادات غير مفعلة"><i class="fa-solid fa-gear"></i></button></header>
         <main class="content account-content">
-            <div class="account-detail-banner"><i class="fa-solid fa-circle-check"></i><div><strong>مثال: تم التوصيل بنجاح</strong><small>حالة توضيحية — لم يحدث توصيل فعلي</small></div></div>
-            <section class="account-detail-box"><div class="account-detail-row"><span>رقم الطلب</span><strong>#10045 (مثال)</strong></div><div class="account-detail-row"><span>تاريخ الطلب</span><strong>2026/11/18 (مثال)</strong></div><div class="account-detail-row"><span>حالة الطلب</span><strong class="account-status delivered">مثال: تم التوصيل</strong></div></section>
-            <h3 class="account-block-title">المنتجات — مثال</h3><section class="account-product-box"><div class="account-product-row"><img loading="lazy" decoding="async" src="./images/account-mask.jpg" alt="صورة توضيحية لقناع طبي"><div><h4>كمامات طبية عالية الجودة</h4><p>الكمية: 1 (مثال)</p><strong>65,000 د.ع</strong></div></div></section>
-            <h3 class="account-block-title">ملخص الطلب — مثال</h3><section class="account-summary-box"><div class="account-detail-row"><span>المجموع الفرعي</span><strong>65,000 د.ع</strong></div><div class="account-detail-row"><span>رسوم التوصيل</span><strong>0 د.ع</strong></div><div class="account-detail-row"><span>المجموع الكلي</span><strong>65,000 د.ع</strong></div></section>
-            <button class="account-outline-button" disabled><i class="fa-solid fa-truck-fast"></i> تتبع الطلب — غير مرتبط</button><p class="account-disclaimer">كل الأرقام والحالات في هذه الصفحة للعرض فقط ولا تمثل طلب عميل.</p>
+            <div id="accountOrderDetailsState" class="account-orders-state" role="status" aria-live="polite">اختر طلبًا من القائمة لعرض تفاصيله.</div>
+            <div id="accountOrderDetailsContent" hidden>
+                <section class="account-detail-box">
+                    <div class="account-detail-row"><span>رقم الطلب</span><strong id="accountOrderNumber">—</strong></div>
+                    <div class="account-detail-row"><span>تاريخ الطلب</span><strong id="accountOrderDate">—</strong></div>
+                    <div class="account-detail-row"><span>حالة الطلب</span><strong id="accountOrderStatus" class="account-status">—</strong></div>
+                </section>
+                <h3 class="account-block-title">المنتجات</h3>
+                <section class="account-product-box"><div id="accountOrderItems" class="account-real-order-items"></div></section>
+                <section class="account-summary-box"><div class="account-detail-row"><span>إجمالي الطلب</span><strong id="accountOrderTotal">—</strong></div></section>
+                <p class="account-order-unavailable-note">التتبع المباشر وخدمة التوصيل غير مرتبطين حاليًا.</p>
+            </div>
         </main>
     </div>
 
@@ -3629,6 +3640,12 @@ window.addEventListener('load', () => {
             if (pageId === 'page-tracking' && typeof loadSavedRealOrder === 'function') {
                 loadSavedRealOrder();
             }
+            if (pageId === 'page-account-orders' && typeof loadCustomerAccountOrders === 'function') {
+                loadCustomerAccountOrders();
+            }
+            if (pageId === 'page-account-order-details' && typeof loadCustomerOrderDetails === 'function') {
+                loadCustomerOrderDetails();
+            }
             if (pageId === 'page-owner-dashboard') {
                 if (ownerRoleVerified) loadOwnerProductsPanel();
                 else {
@@ -3900,6 +3917,162 @@ window.addEventListener('load', () => {
             const items = document.getElementById('trackingOrderItems'); items.replaceChildren();
             (Array.isArray(order.items) ? order.items : []).forEach(item => { const row=document.createElement('div'); row.className='cart-item'; const label=document.createElement('div'); label.className='cart-item-info'; const name=document.createElement('h4'); name.textContent=String(item.name||'منتج'); const price=document.createElement('div'); price.className='item-price'; price.textContent=`${Number(item.qty)||0} × ${formatIQD(item.unit_price)}`; label.append(name,price); row.append(label); items.append(row); });
             noOrder.style.display='none'; details.style.display='block';
+        }
+
+        // سجل طلبات الزبون: قراءة حقيقية ومقيدة بهوية الجلسة، دون عرض سجلات الاختبار.
+        let accountOrdersRequestVersion = 0;
+        let accountOrderDetailsRequestVersion = 0;
+        let selectedAccountOrderId = '';
+
+        function clearlySyntheticOrder(order) {
+            return /^test(?:[-_#\s]|$)/i.test(String(order?.order_number || '').trim());
+        }
+
+        function customerOrderStatusPresentation(value) {
+            const label = String(value || '').trim() || 'الحالة غير محددة';
+            const normalized = label.toLowerCase();
+            if (/(delivered|completed|تم التوصيل|مكتمل)/.test(normalized)) return {label, className:'account-status delivered'};
+            if (/(cancel|رفض|ملغ)/.test(normalized)) return {label, className:'account-status cancelled'};
+            if (/(pending|process|قيد|جديد)/.test(normalized)) return {label, className:'account-status processing'};
+            return {label, className:'account-status'};
+        }
+
+        function formatAccountOrderDate(value) {
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? 'التاريخ غير متاح' : date.toLocaleString('ar-IQ', {dateStyle:'medium', timeStyle:'short'});
+        }
+
+        function formatAccountOrderAmount(value) {
+            const amount = Number(value);
+            return Number.isFinite(amount) ? `${amount.toLocaleString('en-US', {maximumFractionDigits:2})} د.ع` : 'المبلغ غير متاح';
+        }
+
+        function setAccountOrdersState(message, retry) {
+            const state = document.getElementById('accountOrdersState');
+            if (!state) return;
+            state.replaceChildren(document.createTextNode(message));
+            if (retry) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = 'إعادة المحاولة';
+                button.addEventListener('click', loadCustomerAccountOrders);
+                state.append(' ', button);
+            }
+        }
+
+        function orderItemsForDisplay(order) {
+            return Array.isArray(order?.items) ? order.items.filter(item => item && typeof item === 'object') : [];
+        }
+
+        function renderCustomerOrderCard(order) {
+            const article = document.createElement('article');
+            article.className = 'account-order-card';
+            const head = document.createElement('div'); head.className = 'account-order-head';
+            const numberAndDate = document.createElement('div');
+            const number = document.createElement('strong');
+            number.textContent = `طلب #${String(order.order_number || order.id || '').trim() || '—'}`;
+            const date = document.createElement('div'); date.className = 'account-order-date';
+            date.textContent = formatAccountOrderDate(order.created_at);
+            numberAndDate.append(number, date);
+            const statusInfo = customerOrderStatusPresentation(order.status);
+            const status = document.createElement('span'); status.className = statusInfo.className; status.textContent = statusInfo.label;
+            head.append(numberAndDate, status);
+
+            const body = document.createElement('div'); body.className = 'account-order-body';
+            const info = document.createElement('div'); info.className = 'account-order-info';
+            const summary = document.createElement('p'); summary.className = 'account-order-items-summary';
+            const items = orderItemsForDisplay(order);
+            summary.textContent = items.length
+                ? items.slice(0, 2).map(item => `${String(item.name || 'منتج')} × ${Math.max(0, Number(item.qty) || 0)}`).join('، ') + (items.length > 2 ? `، و${items.length - 2} أخرى` : '')
+                : 'تفاصيل المنتجات غير محفوظة لهذا الطلب.';
+            const amount = document.createElement('div'); amount.className = 'account-order-price'; amount.textContent = formatAccountOrderAmount(order.total_price);
+            const detailsButton = document.createElement('button'); detailsButton.type = 'button'; detailsButton.className = 'account-detail-link'; detailsButton.textContent = 'عرض التفاصيل';
+            detailsButton.addEventListener('click', () => {
+                selectedAccountOrderId = String(order.id || '');
+                navigateTo('page-account-order-details');
+            });
+            info.append(summary, amount, detailsButton); body.append(info); article.append(head, body);
+            return article;
+        }
+
+        async function loadCustomerAccountOrders() {
+            const version = ++accountOrdersRequestVersion;
+            const list = document.getElementById('accountOrdersList');
+            if (!list) return;
+            list.replaceChildren();
+            setAccountOrdersState('جارٍ تحميل طلبات حسابك…');
+            if (!supabaseClient?.auth) { setAccountOrdersState('خدمة الحساب غير متاحة الآن.', true); return; }
+            try {
+                const {data:sessionData, error:sessionError} = await supabaseClient.auth.getSession();
+                if (sessionError) throw sessionError;
+                const user = sessionData?.session?.user;
+                if (!user || user.is_anonymous) { setAccountOrdersState('سجّل الدخول لعرض الطلبات المرتبطة بحسابك.'); return; }
+                const {data, error} = await supabaseClient.from('orders')
+                    .select('id,order_number,total_price,status,created_at,items')
+                    .eq('customer_id', user.id)
+                    .order('created_at', {ascending:false})
+                    .limit(100);
+                if (error) throw error;
+                if (version !== accountOrdersRequestVersion || !document.getElementById('page-account-orders')?.classList.contains('active')) return;
+                const realOrders = (Array.isArray(data) ? data : []).filter(order => order && !clearlySyntheticOrder(order));
+                if (!realOrders.length) { setAccountOrdersState('لا توجد طلبات حقيقية مرتبطة بهذا الحساب حتى الآن.'); return; }
+                setAccountOrdersState(`طلباتك الحقيقية (${realOrders.length})`);
+                realOrders.forEach(order => list.append(renderCustomerOrderCard(order)));
+            } catch (error) {
+                console.error('Customer order history could not be loaded:', error);
+                if (version === accountOrdersRequestVersion) setAccountOrdersState('تعذّر تحميل الطلبات الآن.', true);
+            }
+        }
+
+        function setAccountOrderDetailsState(message, retry) {
+            const state = document.getElementById('accountOrderDetailsState');
+            const content = document.getElementById('accountOrderDetailsContent');
+            if (state) { state.hidden = false; state.replaceChildren(document.createTextNode(message)); }
+            if (content) content.hidden = true;
+            if (retry && state) {
+                const button = document.createElement('button'); button.type='button'; button.textContent='إعادة المحاولة';
+                button.addEventListener('click', loadCustomerOrderDetails); state.append(' ', button);
+            }
+        }
+
+        async function loadCustomerOrderDetails() {
+            const version = ++accountOrderDetailsRequestVersion;
+            setAccountOrderDetailsState('جارٍ تحميل تفاصيل الطلب…');
+            if (!selectedAccountOrderId || !supabaseClient?.auth) { setAccountOrderDetailsState('افتح التفاصيل من طلب موجود في قائمتك.'); return; }
+            try {
+                const {data:sessionData, error:sessionError} = await supabaseClient.auth.getSession();
+                if (sessionError) throw sessionError;
+                const user = sessionData?.session?.user;
+                if (!user || user.is_anonymous) { setAccountOrderDetailsState('سجّل الدخول لعرض تفاصيل طلبك.'); return; }
+                const {data:order, error} = await supabaseClient.from('orders')
+                    .select('id,order_number,total_price,status,created_at,items')
+                    .eq('id', selectedAccountOrderId)
+                    .eq('customer_id', user.id)
+                    .maybeSingle();
+                if (error) throw error;
+                if (version !== accountOrderDetailsRequestVersion || !document.getElementById('page-account-order-details')?.classList.contains('active')) return;
+                if (!order || clearlySyntheticOrder(order)) { setAccountOrderDetailsState('لم نعثر على طلب حقيقي متاح لهذا الحساب.'); return; }
+                document.getElementById('accountOrderNumber').textContent = String(order.order_number || order.id || '—');
+                document.getElementById('accountOrderDate').textContent = formatAccountOrderDate(order.created_at);
+                const statusInfo = customerOrderStatusPresentation(order.status);
+                const status = document.getElementById('accountOrderStatus'); status.textContent = statusInfo.label; status.className = statusInfo.className;
+                const itemList = document.getElementById('accountOrderItems'); itemList.replaceChildren();
+                const items = orderItemsForDisplay(order);
+                items.forEach(item => {
+                    const row = document.createElement('div'); row.className='account-real-order-item';
+                    const name = document.createElement('span'); name.textContent = `${String(item.name || 'منتج')} × ${Math.max(0, Number(item.qty) || 0)}`;
+                    const unitPrice = Number(item.unit_price);
+                    const price = document.createElement('strong'); price.textContent = Number.isFinite(unitPrice) ? `سعر الوحدة: ${formatAccountOrderAmount(unitPrice)}` : 'سعر الوحدة غير متاح';
+                    row.append(name, price); itemList.append(row);
+                });
+                if (!items.length) { const empty=document.createElement('p'); empty.textContent='لا توجد تفاصيل منتجات محفوظة لهذا الطلب.'; itemList.append(empty); }
+                document.getElementById('accountOrderTotal').textContent = formatAccountOrderAmount(order.total_price);
+                document.getElementById('accountOrderDetailsState').hidden = true;
+                document.getElementById('accountOrderDetailsContent').hidden = false;
+            } catch (error) {
+                console.error('Customer order detail could not be loaded:', error);
+                if (version === accountOrderDetailsRequestVersion) setAccountOrderDetailsState('تعذّر تحميل تفاصيل الطلب الآن.', true);
+            }
         }
 
         async function confirmRealOrder() {

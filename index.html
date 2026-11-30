@@ -1821,11 +1821,13 @@ window.addEventListener('load', () => {
             <button class="merchant-back-role" type="button" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> اختيار نوع الحساب</button>
             <h1>مرحباً بك تاجراً في MADAR</h1>
             <p>سجل دخولك لإدارة متجرك بكل سهولة</p>
-            <div class="merchant-demo-note" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> هذه واجهة تجريبية؛ تسجيل الدخول غير مربوط بحساب تاجر حقيقي.</div>
-            <label class="merchant-login-field"><span>البريد الإلكتروني أو رقم الهاتف</span><span class="merchant-login-input"><i class="fa-solid fa-envelope" aria-hidden="true"></i><input type="text" autocomplete="username" placeholder="أدخل البريد أو رقم الهاتف"></span></label>
-            <label class="merchant-login-field"><span>كلمة المرور</span><span class="merchant-login-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"></span></label>
+            <form id="merchant-login-form" onsubmit="merchantLogin(event)">
+            <label class="merchant-login-field"><span>البريد الإلكتروني أو رقم الهاتف</span><span class="merchant-login-input"><i class="fa-solid fa-envelope" aria-hidden="true"></i><input id="merchant-login-identity" type="text" autocomplete="username" required placeholder="أدخل البريد أو رقم الهاتف"></span></label>
+            <label class="merchant-login-field"><span>كلمة المرور</span><span class="merchant-login-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="merchant-login-password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور"></span></label>
             <div class="merchant-login-options"><label><input type="checkbox"> تذكرني</label><button type="button" onclick="navigateTo('page-forgot-pass-1')">نسيت كلمة المرور؟</button></div>
-            <button class="merchant-primary-button" type="button" onclick="navigateTo('page-merchant-home')">دخول كتاجر <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
+            <p id="merchant-login-status" class="mp-feedback" role="status" aria-live="polite"></p>
+            <button class="merchant-primary-button" id="merchant-login-submit" type="submit">دخول كتاجر <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
+            </form>
             <div class="merchant-or-divider"><span>أو</span></div>
             <button class="merchant-outline-button" type="button" onclick="navigateTo('page-merchant-register-1')">إنشاء حساب تاجر جديد <i class="fa-solid fa-store" aria-hidden="true"></i></button>
             <div class="merchant-secure-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> حساب آمن ومحمي — عرض فقط</div>
@@ -1846,88 +1848,30 @@ window.addEventListener('load', () => {
     </div>
 
     <div id="page-merchant-products" class="page merchant-ui merchant-dashboard-page">
-        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button><h2 id="mp-current-title">منتجاتي</h2><button type="button" class="mp-icon-button" onclick="showToast('الإشعارات غير مربوطة في هذه المعاينة.')" aria-label="الإشعارات"><i class="fa-regular fa-bell"></i></button></header>
-        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> قسم المنتجات للتاجر فقط. البيانات نموذجية؛ الإضافة والتعديل والمخزون والحفظ غير متصلة بقاعدة البيانات.</div>
-
-        <!-- 1. قائمة منتجاتي -->
+        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button><h2 id="mp-current-title">منتجاتي</h2><span class="mp-icon-button" aria-hidden="true"><i class="fa-solid fa-box"></i></span></header>
+        <p id="mp-page-status" class="mp-feedback merchant-page-note" role="status" aria-live="polite">سجّل الدخول بحساب تاجر معتمد لعرض منتجات متجرك.</p>
         <section class="mp-view" data-mp-view="list" aria-label="قائمة منتجات التاجر">
-            <div class="mp-banner"><img src="https://via.placeholder.com/100/eee/999?text=Store" alt="صورة متجر نموذجية"><div><h3>إدارة منتجات متجرك</h3><button class="mp-primary" type="button" onclick="merchantProductsShow('add')"><i class="fa-solid fa-plus"></i> إضافة منتج جديد</button></div></div>
-            <div class="mp-tools"><label class="mp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="mp-search" type="search" placeholder="البحث باسم المنتج..." oninput="merchantProductsFilter()"></label><button class="mp-filter" type="button" onclick="merchantProductsShow('categories')" aria-label="إدارة التصنيفات"><i class="fa-solid fa-filter"></i></button></div>
-            <div class="mp-quick-links" aria-label="أدوات المنتجات"><button type="button" onclick="merchantProductsShow('categories')"><i class="fa-solid fa-layer-group"></i> التصنيفات</button><button type="button" onclick="merchantProductsShow('stock')"><i class="fa-solid fa-boxes-stacked"></i> المخزون</button><button type="button" onclick="merchantProductsShow('status')"><i class="fa-solid fa-list-check"></i> الحالات</button><button type="button" onclick="merchantProductsShow('stats')"><i class="fa-solid fa-chart-line"></i> الإحصائيات</button></div>
-            <div class="mp-tabs" role="tablist" aria-label="تصفية حالة المنتجات"><button class="active" type="button" data-mp-filter="all" onclick="merchantProductsSetFilter('all',this)">الكل</button><button type="button" data-mp-filter="published" onclick="merchantProductsSetFilter('published',this)">منشور</button><button type="button" data-mp-filter="pending" onclick="merchantProductsSetFilter('pending',this)">بانتظار المراجعة</button><button type="button" data-mp-filter="suspended" onclick="merchantProductsSetFilter('suspended',this)">معلق</button><button type="button" data-mp-filter="rejected" onclick="merchantProductsSetFilter('rejected',this)">مرفوض</button><button type="button" data-mp-filter="draft" onclick="merchantProductsSetFilter('draft',this)">مسودة</button></div>
-            <div id="mp-product-list">
-                <article class="mp-product-row" data-name="كمامات طبية عالية الجودة" data-status="published" onclick="merchantProductsShow('details','mask')"><i class="fa-solid fa-grip-vertical mp-drag" aria-hidden="true"></i><img src="https://via.placeholder.com/100/eee/999?text=Mask" alt="صورة كمامات نموذجية"><div class="mp-product-info"><span class="mp-badge published">منشور</span><h4>كمامات طبية عالية الجودة</h4><div class="mp-price-line"><strong>12,000 د.ع</strong><span><i class="fa-solid fa-star"></i> 4.8 — مثال</span></div><small>المخزون: 250 قطعة — مثال</small></div></article>
-                <article class="mp-product-row" data-name="معقم اليدين" data-status="published" onclick="merchantProductsShow('details','sanitizer')"><i class="fa-solid fa-grip-vertical mp-drag" aria-hidden="true"></i><img src="https://via.placeholder.com/100/eee/999?text=Sanitizer" alt="صورة معقم نموذجية"><div class="mp-product-info"><span class="mp-badge published">منشور</span><h4>معقم اليدين</h4><div class="mp-price-line"><strong>8,000 د.ع</strong><span><i class="fa-solid fa-star"></i> 4.7 — مثال</span></div><small>المخزون: 8 قطع — مثال</small></div></article>
-                <article class="mp-product-row" data-name="قفازات طبية" data-status="pending" onclick="merchantProductsShow('details','gloves')"><i class="fa-solid fa-grip-vertical mp-drag" aria-hidden="true"></i><img src="https://via.placeholder.com/100/eee/999?text=Gloves" alt="صورة قفازات نموذجية"><div class="mp-product-info"><span class="mp-badge pending">بانتظار المراجعة</span><h4>قفازات طبية</h4><div class="mp-price-line"><strong>25,000 د.ع</strong><span><i class="fa-solid fa-star"></i> لا تقييم بعد</span></div><small>المخزون: 12 قطعة — مثال</small></div></article>
-                <article class="mp-product-row" data-name="ميزان حرارة رقمي" data-status="rejected" onclick="merchantProductsShow('details','thermometer')"><i class="fa-solid fa-grip-vertical mp-drag" aria-hidden="true"></i><img src="https://via.placeholder.com/100/eee/999?text=Thermometer" alt="صورة ميزان حرارة نموذجية"><div class="mp-product-info"><span class="mp-badge rejected">مرفوض</span><h4>ميزان حرارة رقمي</h4><div class="mp-price-line"><strong>18,000 د.ع</strong><span>سبب الرفض ظاهر في الحالات</span></div><small>المخزون: 0 — مثال</small></div></article>
-                <article class="mp-product-row" data-name="ضمادات طبية" data-status="draft" onclick="merchantProductsShow('details','bandage')"><i class="fa-solid fa-grip-vertical mp-drag" aria-hidden="true"></i><img src="https://via.placeholder.com/100/eee/999?text=Bandage" alt="صورة ضمادات نموذجية"><div class="mp-product-info"><span class="mp-badge pending">مسودة</span><h4>ضمادات طبية</h4><div class="mp-price-line"><strong>6,000 د.ع</strong><span>غير منشور</span></div><small>المخزون: 40 قطعة — مثال</small></div></article>
-                <article class="mp-product-row" data-name="جهاز قياس الضغط" data-status="suspended" onclick="merchantProductsShow('details','pressure')"><i class="fa-solid fa-grip-vertical mp-drag" aria-hidden="true"></i><img src="https://via.placeholder.com/100/eee/999?text=Pressure" alt="صورة جهاز ضغط نموذجية"><div class="mp-product-info"><span class="mp-badge pending">معلق</span><h4>جهاز قياس الضغط</h4><div class="mp-price-line"><strong>45,000 د.ع</strong><span>موقوف مؤقتاً — مثال</span></div><small>المخزون: 4 قطع — مثال</small></div></article>
-            </div>
-            <p id="mp-empty" class="mp-empty" hidden>لا توجد منتجات تطابق البحث أو الحالة.</p>
-            <button class="mp-secondary-wide" type="button" onclick="showToast('هذه القائمة تعرض مجموعة نموذجية فقط؛ لا توجد منتجات حقيقية محمّلة.')">عرض المزيد — معاينة فقط</button>
+            <div class="mp-banner"><div class="mp-banner-mark"><i class="fa-solid fa-store"></i></div><div><h3>إدارة منتجات متجرك</h3><button class="mp-primary" type="button" onclick="merchantProductsShow('add')"><i class="fa-solid fa-plus"></i> إضافة منتج جديد</button></div></div>
+            <div class="mp-tools"><label class="mp-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="mp-search" type="search" placeholder="البحث باسم المنتج..." oninput="merchantProductsFilter()"></label></div>
+            <div class="mp-tabs" role="tablist" aria-label="تصفية حالة المنتجات"><button class="active" type="button" data-mp-filter="all" onclick="merchantProductsSetFilter('all',this)">الكل</button><button type="button" data-mp-filter="pending" onclick="merchantProductsSetFilter('pending',this)">بانتظار المراجعة</button><button type="button" data-mp-filter="approved" onclick="merchantProductsSetFilter('approved',this)">منشور</button><button type="button" data-mp-filter="changes_requested" onclick="merchantProductsSetFilter('changes_requested',this)">تعديل مطلوب</button><button type="button" data-mp-filter="rejected" onclick="merchantProductsSetFilter('rejected',this)">مرفوض</button><button type="button" data-mp-filter="draft" onclick="merchantProductsSetFilter('draft',this)">مسودة</button></div>
+            <div id="mp-product-list" aria-live="polite"></div>
+            <p id="mp-empty" class="mp-empty" hidden>لا توجد منتجات محفوظة في هذا القسم بعد.</p>
         </section>
-
-        <!-- 2. إضافة منتج جديد -->
         <section class="mp-view" data-mp-view="add" hidden aria-label="إضافة منتج">
             <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إضافة منتج جديد</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <label class="mp-upload"><input type="file" accept="image/*" multiple hidden onchange="merchantProductsImagePreview(this)"><i class="fa-solid fa-camera"></i><strong>اختيار صور المنتج من الهاتف</strong><small>حتى 5 صور — اختيار محلي للمعاينة فقط، دون رفع</small></label>
-            <div class="mp-form-card"><label>اسم المنتج <em>*</em><input placeholder="أدخل اسم المنتج"></label><label>الوصف التفصيلي <em>*</em><textarea placeholder="أدخل وصف المنتج بالتفصيل..."></textarea></label><label>التصنيف الرئيسي <em>*</em><select><option>اختر التصنيف</option><option>مستلزمات طبية</option><option>أجهزة طبية</option><option>أدوية ومكملات</option></select></label><label>التصنيف الفرعي<select><option>اختر التصنيف الفرعي</option><option>كمامات</option><option>أجهزة قياس</option></select></label><div class="mp-form-columns"><label>سعر البيع <em>*</em><input inputmode="decimal" placeholder="0 د.ع"></label><label>سعر الجملة <small>(اختياري)</small><input inputmode="decimal" placeholder="0 د.ع"></label></div><div class="mp-form-columns"><label>الكمية المتوفرة <em>*</em><input type="number" min="0" placeholder="0"></label><label>رمز المنتج SKU <small>(اختياري)</small><input placeholder="SKU"></label></div><label>الباركود <small>(اختياري)</small><input inputmode="numeric" placeholder="أدخل الباركود"></label></div>
-            <button class="mp-primary mp-save" type="button" onclick="showToast('مسودة معاينة فقط؛ لم يُحفظ أي منتج.')"><i class="fa-solid fa-floppy-disk"></i> حفظ كمسودة — معاينة</button>
-            <button class="mp-secondary-wide" type="button" onclick="showToast('الإرسال للمراجعة تجريبي؛ لم يُرسل المنتج لأي جهة.')"><i class="fa-solid fa-paper-plane"></i> إرسال للمراجعة — معاينة</button>
-        </section>
-
-        <!-- 3. تفاصيل المنتج -->
-        <section class="mp-view" data-mp-view="details" hidden aria-label="تفاصيل المنتج">
-            <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>تفاصيل المنتج</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <div class="mp-gallery"><div><img id="mp-detail-image" src="https://via.placeholder.com/300/eee/999?text=Mask" alt="صورة منتج نموذجي"><span>1/5</span></div><div><img src="https://via.placeholder.com/100/eee/999?text=Mask" alt="صورة مصغرة 1"><img src="https://via.placeholder.com/100/eee/999?text=Mask2" alt="صورة مصغرة 2"><img src="https://via.placeholder.com/100/eee/999?text=Mask3" alt="صورة مصغرة 3"><img src="https://via.placeholder.com/100/eee/999?text=Mask4" alt="صورة مصغرة 4"></div></div>
-            <div class="mp-details"><span id="mp-detail-badge" class="mp-badge published">منشور</span><h2 id="mp-detail-name">كمامات طبية عالية الجودة</h2><p class="mp-rating"><i class="fa-solid fa-star"></i> <span id="mp-detail-rating">4.8 (120 تقييم) — مثال</span></p><div class="mp-large-price"><strong id="mp-detail-price">12,000 د.ع</strong><del>15,000 د.ع — مثال</del></div><p id="mp-rejection-detail" hidden></p></div>
-            <div class="mp-info-card"><h4>معلومات المنتج</h4><p><span>التصنيف:</span><strong id="mp-detail-category">مستلزمات طبية — مثال</strong></p><p><span>المخزون:</span><strong id="mp-detail-stock">250 قطعة — مثال</strong></p><p><span>SKU / الباركود:</span><strong>غير مدخل — مثال</strong></p><p><span>حالة النشر:</span><strong id="mp-detail-publish">منشور — مثال</strong></p><p><span>تاريخ الإضافة:</span><strong>2026/11/20 — مثال</strong></p></div>
-            <div class="mp-actions"><button type="button" onclick="merchantProductsShow('edit')"><i class="fa-solid fa-pen"></i> تعديل</button><button type="button" onclick="showToast('الإيقاف غير متصل؛ لم تتغير حالة منتج.')"><i class="fa-solid fa-pause"></i> إيقاف</button><button type="button" onclick="showToast('الحذف الآمن غير متصل؛ لم يُحذف شيء أو يُمس سجل الطلبات.')"><i class="fa-solid fa-trash"></i> حذف</button></div>
-        </section>
-
-        <!-- 4. تعديل المنتج -->
-        <section class="mp-view" data-mp-view="edit" hidden aria-label="تعديل المنتج">
-            <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('details')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>تعديل المنتج</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <label class="mp-upload mp-edit-image"><input type="file" accept="image/*" multiple hidden onchange="merchantProductsImagePreview(this)"><img src="https://via.placeholder.com/300/eee/999?text=Mask" alt="صورة منتج نموذجية"><span><i class="fa-solid fa-camera"></i> اختيار صور جديدة — معاينة</span></label>
-            <div class="mp-form-card"><label>اسم المنتج <em>*</em><input id="mp-edit-name" value="كمامات طبية عالية الجودة"></label><label>الوصف التفصيلي <em>*</em><textarea>كمامات طبية ثلاثية الطبقات لحماية أفضل وجودة عالية</textarea></label><label>التصنيف الرئيسي <em>*</em><select><option>مستلزمات طبية</option><option>أجهزة طبية</option><option>أدوية ومكملات</option></select></label><label>التصنيف الفرعي<select><option>كمامات</option><option>أجهزة قياس</option></select></label><div class="mp-form-columns"><label>سعر البيع <em>*</em><input id="mp-edit-price" value="12,000 د.ع"></label><label>سعر الجملة <small>(اختياري)</small><input value="غير محدد"></label></div><div class="mp-form-columns"><label>الكمية المتوفرة <em>*</em><input type="number" value="250"></label><label>رمز SKU <small>(اختياري)</small><input value="MD-MASK-01"></label></div><label>الباركود <small>(اختياري)</small><input placeholder="غير محدد"></label><label class="mp-inline-toggle">حالة النشر — معاينة<input type="checkbox" checked></label></div>
-            <button class="mp-primary mp-save" type="button" onclick="showToast('التعديلات تجريبية؛ لم يُحفظ أي تغيير.')"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات — معاينة</button>
-            <button class="mp-secondary-wide" type="button" onclick="showToast('إعادة الإرسال تجريبية؛ لم يُرسل المنتج للمراجعة.')"><i class="fa-solid fa-rotate"></i> إعادة الإرسال للمراجعة — معاينة</button>
-        </section>
-
-        <!-- 5. إدارة التصنيفات -->
-        <section class="mp-view" data-mp-view="categories" hidden aria-label="إدارة التصنيفات">
-            <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إدارة التصنيفات</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <button class="mp-primary mp-category-add" type="button" onclick="showToast('إضافة وتعديل التصنيفات غير متصلين؛ لم يتغير شيء.')"><i class="fa-solid fa-plus"></i> إضافة تصنيف جديد — معاينة</button>
-            <div class="mp-category" role="button" tabindex="0" onclick="showToast('التصنيفات الفرعية والتعديل تجريبيان؛ لم يُحفظ شيء.')"><span><i class="fa-solid fa-stethoscope"></i> مستلزمات طبية — كمامات وضمادات (أمثلة)</span><i class="fa-solid fa-chevron-left"></i></div><div class="mp-category" role="button" tabindex="0" onclick="showToast('التصنيفات الفرعية والتعديل تجريبيان؛ لم يُحفظ شيء.')"><span><i class="fa-solid fa-desktop"></i> أجهزة طبية — أجهزة قياس (مثال)</span><i class="fa-solid fa-chevron-left"></i></div><div class="mp-category" role="button" tabindex="0" onclick="showToast('التصنيفات الفرعية والتعديل تجريبيان؛ لم يُحفظ شيء.')"><span><i class="fa-solid fa-pills"></i> أدوية ومكملات — مثال</span><i class="fa-solid fa-chevron-left"></i></div><div class="mp-category" role="button" tabindex="0" onclick="showToast('التصنيفات الفرعية والتعديل تجريبيان؛ لم يُحفظ شيء.')"><span><i class="fa-solid fa-scissors"></i> مستلزمات جراحية — مثال</span><i class="fa-solid fa-chevron-left"></i></div><div class="mp-category" role="button" tabindex="0" onclick="showToast('التصنيفات الفرعية والتعديل تجريبيان؛ لم يُحفظ شيء.')"><span><i class="fa-solid fa-vial"></i> أدوات فحص — مثال</span><i class="fa-solid fa-chevron-left"></i></div>
-            <div class="mp-form-card"><h4>ربط المنتج بالتصنيف — معاينة</h4><label>المنتج<select><option>اختر منتجاً</option><option>كمامات طبية</option><option>معقم اليدين</option></select></label><label>التصنيف الفرعي<select><option>اختر تصنيفاً فرعياً</option><option>كمامات</option><option>أجهزة قياس</option></select></label></div>
-        </section>
-
-        <!-- 6. إدارة المخزون -->
-        <section class="mp-view" data-mp-view="stock" hidden aria-label="إدارة المخزون">
-            <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إدارة المخزون</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <div class="mp-warning"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>تنبيهات مخزون — أمثلة</strong><small>مخزون منخفض في منتجين، ومنتج نموذجي نافد.</small></div></div>
-            <div class="mp-stock"><span>كمامات طبية — مثال</span><strong>5 قطع · منخفض</strong></div><div class="mp-stock"><span>معقم اليدين — مثال</span><strong>8 قطع · منخفض</strong></div><div class="mp-stock"><span>ميزان حرارة رقمي — مثال</span><strong>0 · نافد</strong></div><div class="mp-stock"><span>قفازات طبية — مثال</span><strong>12 قطعة</strong></div>
-            <div class="mp-form-card"><h4><i class="fa-solid fa-boxes-stacked"></i> تحديث المخزون — معاينة فقط</h4><label>المنتج<select><option>اختر المنتج</option><option>كمامات طبية</option><option>معقم اليدين</option></select></label><label>الكمية الجديدة<input type="number" min="0" placeholder="أدخل الكمية"></label><button class="mp-primary" type="button" onclick="showToast('المخزون غير متصل؛ لم يتغير أي سجل.')"><i class="fa-solid fa-rotate"></i> تحديث المخزون</button></div>
-            <div class="mp-form-card"><h4>سجل حركات المخزون — أمثلة</h4><p>2026/11/29 · كمامات طبية · إضافة 20 قطعة — توضيحي</p><p>2026/11/27 · معقم اليدين · خصم 2 قطعة — توضيحي</p><small>في النظام الفعلي يلزم ربط الخصم بتأكيد الطلب والحجز لمنع البيع المزدوج؛ هذا السجل غير متصل.</small></div>
-        </section>
-
-        <!-- 7. حالات المنتجات -->
-        <section class="mp-view" data-mp-view="status" hidden aria-label="حالة المنتجات">
-            <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>حالة المنتجات</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <div class="mp-tabs mp-status-tabs" role="tablist" aria-label="حالات المراجعة"><button class="active" type="button" data-mp-filter="all" onclick="merchantProductsSetFilter('all',this)">الكل</button><button type="button" data-mp-filter="published" onclick="merchantProductsSetFilter('published',this)">منشور</button><button type="button" data-mp-filter="pending" onclick="merchantProductsSetFilter('pending',this)">بانتظار المراجعة</button><button type="button" data-mp-filter="suspended" onclick="merchantProductsSetFilter('suspended',this)">معلق</button><button type="button" data-mp-filter="rejected" onclick="merchantProductsSetFilter('rejected',this)">مرفوض</button><button type="button" data-mp-filter="draft" onclick="merchantProductsSetFilter('draft',this)">مسودة</button></div>
-            <div class="mp-status-row" data-status="published" onclick="merchantProductsShow('details','mask')"><div><h4><i class="published"></i> كمامات طبية عالية الجودة — مثال</h4><strong>12,000 د.ع</strong></div><span class="published-text">منشور</span></div><div class="mp-status-row" data-status="published" onclick="merchantProductsShow('details','sanitizer')"><div><h4><i class="published"></i> معقم اليدين — مثال</h4><strong>8,000 د.ع</strong></div><span class="published-text">منشور</span></div><div class="mp-status-row" data-status="pending" onclick="merchantProductsShow('details','gloves')"><div><h4><i class="pending"></i> قفازات طبية — مثال</h4><strong>25,000 د.ع</strong></div><span class="pending-text">بانتظار المراجعة</span></div><div class="mp-status-row" data-status="rejected" onclick="merchantProductsShow('details','thermometer')"><div><h4><i class="rejected"></i> ميزان حرارة رقمي — مثال</h4><strong>18,000 د.ع</strong><small>سبب الرفض: صورة المنتج غير واضحة — مثال</small></div><span class="rejected-text">مرفوض<br><button type="button" onclick="event.stopPropagation();merchantProductsShow('edit','thermometer')">تعديل وإعادة إرسال</button></span></div><div class="mp-status-row" data-status="draft" onclick="merchantProductsShow('details','bandage')"><div><h4>ضمادات طبية — مثال</h4><strong>6,000 د.ع</strong></div><span>مسودة</span></div><div class="mp-status-row" data-status="suspended" onclick="merchantProductsShow('details','pressure')"><div><h4>جهاز قياس الضغط — مثال</h4><strong>45,000 د.ع</strong></div><span>معلق</span></div>
-            <p class="mp-empty" id="mp-status-empty" hidden>لا توجد منتجات بهذه الحالة.</p>
-            <div class="mp-form-card"><small>الاعتماد والنشر وإعادة المراجعة هنا أمثلة للواجهة فقط؛ لا يُرسل أو يُنشر أي منتج فعلي.</small></div>
-        </section>
-
-        <!-- 8. إحصائيات المنتجات -->
-        <section class="mp-view" data-mp-view="stats" hidden aria-label="إحصائيات المنتجات">
-            <div class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إحصائيات المنتجات</h3><i class="fa-solid fa-ellipsis-vertical"></i></div>
-            <div class="mp-tabs mp-stats-tabs" role="tablist" aria-label="فترة الإحصائيات"><button type="button" data-stats-days="7" onclick="merchantProductsSelectTab(this)">7 أيام</button><button class="active" type="button" data-stats-days="30" onclick="merchantProductsSelectTab(this)">30 يوم</button><button type="button" data-stats-days="90" onclick="merchantProductsSelectTab(this)">90 يوم</button></div>
-            <div class="mp-chart"><h4>إجمالي المبيعات — بيانات نموذجية</h4><strong id="mp-stats-total">540,000 د.ع</strong><span id="mp-stats-sold">42 منتجاً مبيعاً — مثال توضيحي</span><div class="mp-chart-visual"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-label="رسم توضيحي للمبيعات"><path d="M0,40 Q15,30 30,30 T60,15 T100,10" fill="none" stroke="#ff6b00" stroke-width="2"/><circle cx="0" cy="40" r="3" fill="white" stroke="#ff6b00" stroke-width="2"/><circle cx="30" cy="30" r="3" fill="white" stroke="#ff6b00" stroke-width="2"/><circle cx="60" cy="15" r="3" fill="white" stroke="#ff6b00" stroke-width="2"/><circle cx="100" cy="10" r="3" fill="white" stroke="#ff6b00" stroke-width="2"/></svg><div><span>1 أسبوع</span><span>2 أسبوع</span><span>3 أسبوع</span><span>4 أسبوع</span></div></div></div>
-            <h4 class="mp-top-label">الأكثر مبيعاً — أمثلة</h4><div class="mp-top-product"><img src="https://via.placeholder.com/100/eee/999?text=Mask" alt="صورة كمامات نموذجية"><div><strong>كمامات طبية عالية الجودة</strong><small>240 مبيعة — رقم توضيحي</small></div></div>
-            <h4 class="mp-top-label">الأقل حركة — مثال</h4><div class="mp-top-product"><img src="https://via.placeholder.com/100/eee/999?text=Thermometer" alt="صورة ميزان حرارة نموذجية"><div><strong>ميزان حرارة رقمي</strong><small>مبيعات قليلة — توضيحي</small></div></div>
-            <div class="mp-form-card"><small>إحصاءات 7/30/90 يوماً ورسومها غير متصلة بمبيعات فعلية.</small></div>
+            <label class="mp-upload" for="mp-images"><input id="mp-images" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onchange="merchantProductsImagePreview(this)"><i class="fa-solid fa-camera"></i><strong>اختيار صور المنتج من الهاتف</strong><small>حتى 5 صور · JPG أو PNG أو WebP · 5 ميغابايت كحد أقصى للصورة</small></label>
+            <div id="mp-image-previews" class="mp-image-previews" aria-live="polite"></div>
+            <form id="mp-product-form" class="mp-form-card" onsubmit="event.preventDefault(); submitMerchantProduct('pending')">
+              <label>اسم المنتج <em>*</em><input id="mp-name" maxlength="160" required placeholder="أدخل اسم المنتج"></label>
+              <label>الوصف التفصيلي <em>*</em><textarea id="mp-description" maxlength="2000" required placeholder="أدخل وصف المنتج بالتفصيل..."></textarea></label>
+              <label>التصنيف الرئيسي <em>*</em><input id="mp-category" maxlength="100" required placeholder="مثال: مستلزمات طبية"></label>
+              <div class="mp-form-columns"><label>سعر البيع بالدينار <em>*</em><input id="mp-price" type="number" inputmode="decimal" min="1" step="0.01" required placeholder="0"></label><label>سعر الجملة <small>(اختياري)</small><input id="mp-wholesale" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0"></label></div>
+              <div class="mp-form-columns"><label>الكمية المتوفرة <em>*</em><input id="mp-stock" type="number" min="0" step="1" required placeholder="0"></label><label>رمز المنتج SKU <small>(اختياري)</small><input id="mp-sku" maxlength="100" placeholder="SKU"></label></div>
+              <label>الباركود <small>(اختياري)</small><input id="mp-barcode" maxlength="100" inputmode="numeric" placeholder="أدخل الباركود"></label>
+              <p id="mp-form-status" class="mp-feedback" role="status" aria-live="polite"></p>
+              <button id="mp-save-draft" class="mp-primary mp-save" type="button" onclick="submitMerchantProduct('draft')"><i class="fa-solid fa-floppy-disk"></i> حفظ كمسودة</button>
+              <button class="mp-secondary-wide" id="mp-submit-review" type="submit"><i class="fa-solid fa-paper-plane"></i> إرسال للمراجعة والنشر</button>
+            </form>
         </section>
     </div>
 
@@ -2016,7 +1960,7 @@ window.addEventListener('load', () => {
         <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info"></i> معلومات المتجر والتقييم هنا نموذجية، وليست ملف تاجر حقيقي.</div>
         <section class="merchant-profile-card"><img src="https://via.placeholder.com/100/eee/999?text=Store" alt="صورة متجر نموذجية"><h2>صيدلية مدار الطبية <i class="fa-solid fa-circle-check"></i></h2><span class="merchant-status">متجر نموذجي</span><p><i class="fa-solid fa-star"></i> 4.8 — تقييم توضيحي</p></section>
         <div class="merchant-settings-list"><div><span><i class="fa-solid fa-store"></i> بيانات المتجر</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-solid fa-user"></i> بياناتي الشخصية</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-regular fa-clock"></i> ساعات العمل والتوصيل</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-regular fa-bell"></i> إعدادات الإشعارات</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-solid fa-shield-halved"></i> الأمان وكلمة المرور</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-solid fa-headset"></i> الدعم والمساعدة</span><i class="fa-solid fa-chevron-left"></i></div></div>
-        <button class="merchant-logout-button" type="button" onclick="navigateTo('page-merchant-login')"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج من المعاينة</button>
+        <button class="merchant-logout-button" type="button" onclick="merchantLogout()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button>
     </div>
 
     <div id="page-forgot-pass-1" class="page merchant-flow-page">
@@ -3775,103 +3719,120 @@ document.addEventListener('click', function(event) {
     <script src="./reports-admin.js?v=20261128-reports-admin-1" defer></script>
 
 <script>
-// Trader product-management prototype; all interactions stay within the merchant Products page.
+// Authenticated merchant product management. Database RLS is the authority boundary.
 (function () {
-    const titles = {list:'منتجاتي', add:'إضافة منتج جديد', details:'تفاصيل المنتج', edit:'تعديل المنتج', categories:'إدارة التصنيفات', stock:'إدارة المخزون', status:'حالة المنتجات', stats:'إحصائيات المنتجات'};
-    const sampleProducts = {
-        mask: {name:'كمامات طبية عالية الجودة', price:'12,000 د.ع', image:'https://via.placeholder.com/300/eee/999?text=Mask', status:'published', statusLabel:'منشور', stock:'250 قطعة — مثال', category:'مستلزمات طبية — مثال', rating:'4.8 (120 تقييم) — مثال'},
-        sanitizer: {name:'معقم اليدين', price:'8,000 د.ع', image:'https://via.placeholder.com/300/eee/999?text=Sanitizer', status:'published', statusLabel:'منشور', stock:'8 قطع — مثال', category:'مستلزمات طبية — مثال', rating:'4.7 (98 تقييم) — مثال'},
-        gloves: {name:'قفازات طبية', price:'25,000 د.ع', image:'https://via.placeholder.com/300/eee/999?text=Gloves', status:'pending', statusLabel:'بانتظار المراجعة', stock:'12 قطعة — مثال', category:'مستلزمات طبية — مثال', rating:'لا تقييم بعد — مثال'},
-        thermometer: {name:'ميزان حرارة رقمي', price:'18,000 د.ع', image:'https://via.placeholder.com/300/eee/999?text=Thermometer', status:'rejected', statusLabel:'مرفوض', stock:'0 — مثال', category:'أجهزة طبية — مثال', rating:'لا تقييم بعد — مثال', rejection:'سبب الرفض: صورة المنتج غير واضحة — مثال. التعديل وإعادة الإرسال تجريبيان.'},
-        bandage: {name:'ضمادات طبية', price:'6,000 د.ع', image:'https://via.placeholder.com/300/eee/999?text=Bandage', status:'draft', statusLabel:'مسودة', stock:'40 قطعة — مثال', category:'مستلزمات جراحية — مثال', rating:'لا تقييم بعد — مثال'},
-        pressure: {name:'جهاز قياس الضغط', price:'45,000 د.ع', image:'https://via.placeholder.com/300/eee/999?text=Pressure', status:'suspended', statusLabel:'معلق', stock:'4 قطع — مثال', category:'أجهزة طبية — مثال', rating:'4.5 — مثال'}
+    const root = document.getElementById('page-merchant-products');
+    if (!root) return;
+    const bucket = 'madar-product-images';
+    const state = { merchant: null, products: [], filter: 'all', loading: false };
+    const label = {draft:'مسودة محفوظة', pending:'بانتظار مراجعة المالك', approved:'منشور في المتجر', rejected:'مرفوض', changes_requested:'التعديلات مطلوبة'};
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = value => `${Number(value || 0).toLocaleString('en-US')} د.ع`;
+    function status(message, error=false, target='mp-page-status') {
+      const el=document.getElementById(target); if(!el)return;
+      el.textContent=message || ''; el.classList.toggle('is-error',error); el.hidden=!message;
+    }
+    async function resolveMerchant() {
+      if (!supabaseClient) throw new Error('connection');
+      const {data:auth,error:authError}=await supabaseClient.auth.getSession();
+      const user=auth?.session?.user;
+      if(authError || !user) throw new Error('sign_in');
+      const {data,error}=await supabaseClient.from('madar_merchants').select('id,store_name,status,auth_user_id').eq('auth_user_id',user.id).eq('status','active').maybeSingle();
+      if(error) throw new Error('schema');
+      if(!data) throw new Error('unmapped');
+      state.merchant=data; return data;
+    }
+    function errorText(error) {
+      if(error?.message==='sign_in')return 'سجّل الدخول بحساب تاجر معتمد أولاً.';
+      if(error?.message==='unmapped')return 'هذا الحساب غير مربوط بمتجر تاجر نشط؛ يلزم ربطه من إدارة المالك.';
+      if(error?.message==='schema')return 'لم يكتمل إعداد مخطط التاجر أو صلاحياته الآمنة بعد.';
+      if(error?.message==='connection')return 'تعذر الاتصال بخدمة المتجر الآن.';
+      return 'تعذر إتمام العملية. لم يتم تأكيد الحفظ؛ راجع الاتصال والصلاحيات ثم أعد المحاولة.';
+    }
+    function statusLabel(value) { return label[value] || 'حالة غير معروفة'; }
+    function render() {
+      const list=document.getElementById('mp-product-list'); if(!list)return;
+      const query=(document.getElementById('mp-search')?.value||'').trim().toLocaleLowerCase();
+      const rows=state.products.filter(p=>(state.filter==='all'||p.status===state.filter)&&String(p.name||'').toLocaleLowerCase().includes(query));
+      list.innerHTML=rows.map(p=>`<article class="mp-product-row" data-name="${esc(p.name)}" data-status="${esc(p.status)}"><img src="${esc(p.image_url||'./images/product-placeholder.svg')}" alt="${esc(p.name)}"><div class="mp-product-info"><span class="mp-badge ${p.status==='approved'?'published':p.status==='rejected'?'rejected':'pending'}">${esc(statusLabel(p.status))}</span><h4>${esc(p.name)}</h4><div class="mp-price-line"><strong>${money(p.price_iqd)}</strong><span>${esc(p.category)}</span></div><small>المخزون: ${Number(p.stock||0).toLocaleString('en-US')} · ${new Date(p.created_at).toLocaleDateString('ar-IQ')}</small>${p.reviewer_note?`<small class="mp-review-note">ملاحظة المراجعة: ${esc(p.reviewer_note)}</small>`:''}</div></article>`).join('');
+      const empty=document.getElementById('mp-empty'); if(empty)empty.hidden=rows.length!==0;
+    }
+    async function load() {
+      if(state.loading)return; state.loading=true; status('جار تحميل منتجات متجرك…');
+      try {
+        const merchant=await resolveMerchant();
+        const {data,error}=await supabaseClient.from('madar_merchant_products').select('id,name,category,price_iqd,image_url,image_urls,status,reviewer_note,created_at,stock').eq('merchant_id',merchant.id).order('created_at',{ascending:false});
+        if(error)throw new Error('load');
+        state.products=Array.isArray(data)?data:[]; render();
+        status(state.products.length?`متجر ${merchant.store_name} · ${state.products.length} منتج محفوظ في قاعدة البيانات.`:`متجر ${merchant.store_name} · لا توجد منتجات محفوظة بعد.`);
+      } catch(error) { state.products=[];render();status(errorText(error),true); }
+      finally {state.loading=false;}
+    }
+    window.merchantProductsShow=function(view){
+      root.querySelectorAll('[data-mp-view]').forEach(el=>{el.hidden=el.dataset.mpView!==view;});
+      const title=root.querySelector('#mp-current-title'); if(title)title.textContent=view==='add'?'إضافة منتج جديد':'منتجاتي';
+      if(view==='list')load(); window.scrollTo(0,0);
     };
-    const sampleStats = {
-        7: ['126,000 د.ع', '9 منتجات مبيعة — مثال توضيحي'],
-        30: ['540,000 د.ع', '42 منتجاً مبيعاً — مثال توضيحي'],
-        90: ['1,420,000 د.ع', '118 منتجاً مبيعاً — مثال توضيحي']
+    window.merchantProductsSetFilter=function(filter,button){
+      state.filter=filter; const parent=button?.parentElement;
+      if(parent)parent.querySelectorAll('button').forEach(el=>el.classList.toggle('active',el===button)); render();
     };
-    let selectedProduct = 'mask';
-    let currentFilter = 'all';
-    window.merchantProductsShow = function (view, product) {
-        const root = document.getElementById('page-merchant-products');
-        if (!root) return;
-        if (product && sampleProducts[product]) selectedProduct = product;
-        root.querySelectorAll('[data-mp-view]').forEach(el => { el.hidden = el.dataset.mpView !== view; });
-        const title = root.querySelector('#mp-current-title');
-        if (title) title.textContent = titles[view] || titles.list;
-        if (view === 'details' || view === 'edit') {
-            const item = sampleProducts[selectedProduct] || sampleProducts.mask;
-            const name = root.querySelector('#mp-detail-name');
-            const price = root.querySelector('#mp-detail-price');
-            const image = root.querySelector('#mp-detail-image');
-            if (name) name.textContent = item.name;
-            if (price) price.textContent = item.price;
-            if (image) { image.src = item.image; image.alt = 'صورة نموذجية: ' + item.name; }
-            const badge = root.querySelector('#mp-detail-badge');
-            if (badge) { badge.className = 'mp-badge ' + (item.status === 'published' ? 'published' : item.status === 'rejected' ? 'rejected' : 'pending'); badge.textContent = item.statusLabel; }
-            const rating = root.querySelector('#mp-detail-rating');
-            if (rating) rating.textContent = item.rating;
-            const stock = root.querySelector('#mp-detail-stock');
-            if (stock) stock.textContent = item.stock;
-            const category = root.querySelector('#mp-detail-category');
-            if (category) category.textContent = item.category;
-            const publish = root.querySelector('#mp-detail-publish');
-            if (publish) publish.textContent = item.statusLabel + ' — مثال';
-            const rejection = root.querySelector('#mp-rejection-detail');
-            if (rejection) { rejection.hidden = !item.rejection; rejection.textContent = item.rejection || ''; }
-            const editName = root.querySelector('#mp-edit-name');
-            const editPrice = root.querySelector('#mp-edit-price');
-            if (editName) editName.value = item.name;
-            if (editPrice) editPrice.value = item.price;
+    window.merchantProductsFilter=render;
+    window.merchantProductsImagePreview=function(input){
+      const files=[...(input?.files||[])], preview=document.getElementById('mp-image-previews');
+      if(files.length>5){input.value='';status('اختر خمس صور كحد أقصى.',true,'mp-form-status');return;}
+      if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5242880)){input.value='';status('استخدم صور JPG أو PNG أو WebP، بحد أقصى 5 ميغابايت لكل صورة.',true,'mp-form-status');return;}
+      if(preview)preview.innerHTML=files.map(f=>`<figure><img src="${URL.createObjectURL(f)}" alt="معاينة ${esc(f.name)}"><figcaption>${esc(f.name)}</figcaption></figure>`).join('');
+      status(files.length?`تم اختيار ${files.length} صورة؛ تُرفع مع حفظ المنتج.`:'','', 'mp-form-status');
+    };
+    window.submitMerchantProduct=async function(kind){
+      const form=document.getElementById('mp-product-form'); if(!form||state.loading)return;
+      const name=document.getElementById('mp-name').value.trim(), description=document.getElementById('mp-description').value.trim(), category=document.getElementById('mp-category').value.trim();
+      const price=Number(document.getElementById('mp-price').value), wholesaleRaw=document.getElementById('mp-wholesale').value, wholesale=wholesaleRaw?Number(wholesaleRaw):null, stock=Number(document.getElementById('mp-stock').value);
+      const files=[...(document.getElementById('mp-images')?.files||[])];
+      if(!name||!category||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0|| (kind==='pending'&&!description)){status('أكمل الاسم والتصنيف والسعر والكمية والوصف قبل الإرسال.',true,'mp-form-status');return;}
+      if(kind==='pending'&&!files.length){status('أرفق صورة واحدة على الأقل قبل إرسال المنتج للمراجعة.',true,'mp-form-status');return;}
+      if(wholesale!==null&&(!Number.isFinite(wholesale)||wholesale<=0)){status('أدخل سعر جملة صحيحًا أو اتركه فارغًا.',true,'mp-form-status');return;}
+      if(files.length>5||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5242880)){status('تحقق من الصور: حتى 5 صور، JPG/PNG/WebP، 5 ميغابايت للصورة.',true,'mp-form-status');return;}
+      const button=document.getElementById(kind==='draft'?'mp-save-draft':'mp-submit-review');
+      state.loading=true; if(button)button.disabled=true; status('جار رفع الصور وحفظ بيانات المنتج…',false,'mp-form-status');
+      const uploaded=[];
+      try{
+        const merchant=await resolveMerchant(); const urls=[];
+        for(const file of files){
+          const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+          const path=`${merchant.id}/${crypto.randomUUID()}.${ext}`;
+          const {error}=await supabaseClient.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
+          if(error)throw new Error('upload'); uploaded.push(path);
+          const {data}=supabaseClient.storage.from(bucket).getPublicUrl(path); if(!data?.publicUrl)throw new Error('upload'); urls.push(data.publicUrl);
         }
-        window.scrollTo(0, 0);
+        const row={merchant_id:merchant.id,name,description,category,price_iqd:price,wholesale_price_iqd:wholesale,stock,sku:document.getElementById('mp-sku').value.trim(),barcode:document.getElementById('mp-barcode').value.trim(),image_url:urls[0]||null,image_urls:urls,status:kind==='draft'?'draft':'pending'};
+        const {data,error}=await supabaseClient.from('madar_merchant_products').insert(row).select('id').single();
+        if(error||!data)throw new Error('save');
+        form.reset(); const preview=document.getElementById('mp-image-previews');if(preview)preview.innerHTML='';
+        status(kind==='draft'?'حُفظت المسودة في قاعدة البيانات.':'وصل المنتج إلى قاعدة البيانات وهو بانتظار مراجعة المالك قبل ظهوره للزبائن.',false,'mp-form-status');
+        state.loading=false; await load(); window.merchantProductsShow('list');
+      }catch(error){
+        if(uploaded.length&&supabaseClient)try{await supabaseClient.storage.from(bucket).remove(uploaded);}catch(_){}
+        status(errorText(error),true,'mp-form-status');
+      }finally{state.loading=false;if(button)button.disabled=false;}
     };
-    window.merchantProductsSetFilter = function (filter, button) {
-        currentFilter = filter;
-        const parent = button && button.parentElement;
-        if (parent) parent.querySelectorAll('button').forEach(el => el.classList.toggle('active', el === button));
-        merchantProductsFilter();
+    window.merchantLogin=async function(event){
+      event.preventDefault();const identity=document.getElementById('merchant-login-identity').value.trim(),password=document.getElementById('merchant-login-password').value,button=document.getElementById('merchant-login-submit');
+      const out=document.getElementById('merchant-login-status');if(!supabaseClient){if(out)out.textContent='خدمة الدخول غير متاحة الآن.';return;}
+      if(button)button.disabled=true;if(out)out.textContent='جار التحقق من الحساب…';
+      try{
+        const credentials=identity.includes('@')?{email:identity,password}:{phone:identity,password};
+        const {error}=await supabaseClient.auth.signInWithPassword(credentials);if(error)throw error;
+        try{await resolveMerchant();navigateTo('page-merchant-products');window.merchantProductsShow('list');}
+        catch(error){if(out)out.textContent=errorText(error);}
+      }catch(_){if(out)out.textContent='تعذر تسجيل الدخول بهذه البيانات؛ تحقق من البريد أو رقم الهاتف وكلمة المرور.';}
+      finally{if(button)button.disabled=false;}
     };
-    window.merchantProductsSelectTab = function (button) {
-        const parent = button && button.parentElement;
-        if (parent) parent.querySelectorAll('button').forEach(el => el.classList.toggle('active', el === button));
-        const days = Number(button && button.dataset.statsDays);
-        if (days && sampleStats[days]) {
-            const root = document.getElementById('page-merchant-products');
-            const total = root && root.querySelector('#mp-stats-total');
-            const sold = root && root.querySelector('#mp-stats-sold');
-            if (total) total.textContent = sampleStats[days][0];
-            if (sold) sold.textContent = sampleStats[days][1];
-        }
+    window.merchantLogout=async function(){
+      try{if(supabaseClient)await supabaseClient.auth.signOut();}finally{state.merchant=null;state.products=[];navigateTo('page-merchant-login');}
     };
-    window.merchantProductsImagePreview = function (input) {
-        const count = input && input.files ? input.files.length : 0;
-        if (count) showToast(`تم اختيار ${count} صورة للمعاينة فقط؛ لم تُرفع إلى المتجر.`);
-    };
-    window.merchantProductsFilter = function () {
-        const root = document.getElementById('page-merchant-products');
-        if (!root) return;
-        const query = (root.querySelector('#mp-search')?.value || '').trim().toLocaleLowerCase();
-        let visible = 0;
-        root.querySelectorAll('#mp-product-list .mp-product-row').forEach(row => {
-            const matchesText = (row.dataset.name || '').toLocaleLowerCase().includes(query);
-            const matchesFilter = currentFilter === 'all' || row.dataset.status === currentFilter;
-            row.hidden = !(matchesText && matchesFilter);
-            if (!row.hidden) visible++;
-        });
-        const empty = root.querySelector('#mp-empty');
-        if (empty) empty.hidden = visible !== 0;
-        let statusVisible = 0;
-        root.querySelectorAll('.mp-status-row').forEach(row => {
-            const matchesText = (row.textContent || '').toLocaleLowerCase().includes(query);
-            const matchesFilter = currentFilter === 'all' || row.dataset.status === currentFilter;
-            row.hidden = !(matchesText && matchesFilter);
-            if (!row.hidden) statusVisible++;
-        });
-        const statusEmpty = root.querySelector('#mp-status-empty');
-        if (statusEmpty) statusEmpty.hidden = statusVisible !== 0;
-    };
+    window.addEventListener('focus',()=>{if(document.getElementById('page-merchant-products')?.classList.contains('active'))load();});
 })();
 </script>
 <script>

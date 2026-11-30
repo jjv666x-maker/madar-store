@@ -968,7 +968,7 @@
 .role-top-bar i { font-size: 18px; }
 .role-header { text-align: center; margin-bottom: 25px; }
 .role-logo-text {
-    color: #f37021; font-size: 36px; font-weight: 900; display: flex;
+    color: #b34800; font-size: 36px; font-weight: 900; display: flex;
     justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px; letter-spacing: -1px;
 }
 .role-logo-text i { font-size: 32px; }
@@ -987,26 +987,26 @@
 }
 .role-card-content { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .role-card-text { text-align: right; }
-.role-card-text h3 { font-size: 22px; font-weight: 800; color: #1a1a1a; margin: 0 0 5px; }
+.role-card-text h2 { font-size: 22px; font-weight: 800; color: #1a1a1a; margin: 0 0 5px; }
 .role-card-text p { font-size: 14px; color: #666; font-weight: 600; margin: 0; }
 .role-icon-wrapper {
     width: 65px; height: 65px; flex: 0 0 65px; border-radius: 50%; background-color: #fff;
     display: flex; justify-content: center; align-items: center; font-size: 26px;
     border: 2px solid transparent; transition: all .3s ease;
 }
-.role-card-item.active-customer .role-icon-wrapper { border-color: #f37021; color: #f37021; }
+.role-card-item.active-customer .role-icon-wrapper { border-color: #b34800; color: #b34800; }
 .role-card-item.inactive .role-icon-wrapper { border-color: #999; color: #666; }
 .role-btn-action {
     width: 100%; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700;
     text-align: center; cursor: pointer; font-family: inherit; transition: all .2s ease;
 }
-.role-btn-action.btn-solid { background-color: #f37021; color: #fff; border: none; box-shadow: 0 4px 10px rgba(243,112,33,.2); }
+.role-btn-action.btn-solid { background-color: #b34800; color: #fff; border: none; box-shadow: 0 4px 10px rgba(179,72,0,.2); }
 .role-btn-action.btn-solid:active { transform: scale(.98); }
-.role-btn-action.btn-outline { background-color: transparent; color: #f37021; border: 1.5px solid #f37021; }
+.role-btn-action.btn-outline { background-color: transparent; color: #b34800; border: 1.5px solid #b34800; }
 .role-btn-action.btn-outline:active { background-color: rgba(243,112,33,.1); }
 .role-footer-text { text-align: center; font-size: 16px; font-weight: 600; color: #333; margin-top: auto; padding-bottom: 30px; }
 .role-footer-text button {
-    padding: 0; border: 0; background: transparent; color: #f37021; text-decoration: underline;
+    padding: 0; border: 0; background: transparent; color: #b34800; text-decoration: underline;
     text-underline-offset: 5px; cursor: pointer; font: inherit; font-weight: 800;
 }
 .login-back-link {

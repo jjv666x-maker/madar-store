@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MADAR | متجر مدار</title>
+    <meta name="description" content="متجر مدار لعرض وطلب المستلزمات الطبية ومنتجات العناية والجمال.">
     <!-- الخط والأيقونات تحسينات اختيارية؛ لا تحجب رسم الصفحة إذا تعذر اتصال خارجي. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -472,7 +473,7 @@ body {
 
 /* --- شريط التنقل السفلي --- */
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: white; display: flex; justify-content: space-around; align-items: center; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); border-top-left-radius: 20px; border-top-right-radius: 20px; z-index: 1000; }
-.nav-item { text-decoration: none; color: var(--text-gray); display: flex; flex-direction: column; align-items: center; font-size: 11px; gap: 5px; cursor: pointer; transition: 0.2s; }
+.nav-item { appearance: none; border: 0; padding: 0; background: transparent; font-family: inherit; text-decoration: none; color: var(--text-gray); display: flex; flex-direction: column; align-items: center; font-size: 11px; gap: 5px; cursor: pointer; transition: 0.2s; }
 .nav-item i { font-size: 20px; }
 .nav-item.active { color: var(--primary); font-weight: 700; }
 .add-btn { position: relative; top: -20px; }
@@ -818,27 +819,27 @@ window.addEventListener('load', () => {
     <!-- ================= 1. صفحة المتاجر الرئيسية ================= -->
     <div id="page-stores" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-home')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>المتاجر</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>لا توجد متاجر موثقة للعرض بعد</h3><p>قسم اكتشاف المتاجر وتقييماتها وساعاتها لم يُربط ببيانات المتاجر الحقيقية.</p><button type="button" onclick="navigateTo('page-home')">تصفح المنتجات المنشورة</button></main>
+        <main class="customer-empty-state"><h3>لا توجد متاجر موثقة للعرض بعد</h3><p>قسم اكتشاف المتاجر وتقييماتها وساعاتها لم يُربط ببيانات المتاجر الحقيقية.</p><button type="button" onclick="navigateTo('page-home')">تصفح المنتجات المنشورة</button></main>
     </div>
 
     <div id="page-store-details" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل المتجر</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
+        <main class="customer-empty-state"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
     </div>
 
     <div id="page-store-products" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>منتجات المتجر</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
+        <main class="customer-empty-state"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
     </div>
 
     <div id="page-store-search" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>بحث المتاجر</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>بحث المتاجر غير متاح بعد</h3><p>البحث الحالي يدعم المنتجات المنشورة فقط؛ لا نستطيع تقديم نتائج متاجر تجريبية.</p><button type="button" onclick="navigateTo('page-home')">العودة للمنتجات</button></main>
+        <main class="customer-empty-state"><h3>بحث المتاجر غير متاح بعد</h3><p>البحث الحالي يدعم المنتجات المنشورة فقط؛ لا نستطيع تقديم نتائج متاجر تجريبية.</p><button type="button" onclick="navigateTo('page-home')">العودة للمنتجات</button></main>
     </div>
 
     <div id="page-store-info" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>معلومات المتجر</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
+        <main class="customer-empty-state"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
     </div>
 
     <div id="page-product" class="page">
@@ -1167,7 +1168,7 @@ window.addEventListener('load', () => {
 <!-- ================= صفحة طرق الدفع ================= -->
     <div id="page-account-payments" class="page">
         <header class="page-header"><button class="back-header-btn" type="button" onclick="navigateTo('page-account')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>طرق الدفع</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>غير متاح بعد</h3><p>لا توجد وسيلة دفع أو محفظة مرتبطة بحسابك. الدفع الإلكتروني والدفع عند الاستلام غير مفعّلين.</p><button type="button" onclick="navigateTo('page-account')">رجوع</button></main>
+        <main class="customer-empty-state"><h3>غير متاح بعد</h3><p>لا توجد وسيلة دفع أو محفظة مرتبطة بحسابك. الدفع الإلكتروني والدفع عند الاستلام غير مفعّلين.</p><button type="button" onclick="navigateTo('page-account')">رجوع</button></main>
     </div>
 
     <div id="page-account-profile" class="page">
@@ -1192,52 +1193,52 @@ window.addEventListener('load', () => {
 
     <div id="page-offers" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>العروض</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد عروض موثقة موصولة بقاعدة المتجر حتى الآن.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>لا توجد عروض موثقة موصولة بقاعدة المتجر حتى الآن.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-live-tracking" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>التتبع المباشر</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>التتبع المباشر والسائق والتواصل غير متصلين بالطلبات حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>التتبع المباشر والسائق والتواصل غير متصلين بالطلبات حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-rewards" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>النقاط والمكافآت</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا يوجد رصيد نقاط أو نظام استبدال موصول بحسابك حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>لا يوجد رصيد نقاط أو نظام استبدال موصول بحسابك حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-chat" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>محادثة الطلب</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد خدمة محادثة موصولة بالطلب حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>لا توجد خدمة محادثة موصولة بالطلب حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-reviews" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>التقييمات</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد تقييمات موثقة أو إرسال تقييم موصول بهذا القسم حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>لا توجد تقييمات موثقة أو إرسال تقييم موصول بهذا القسم حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-driver-details" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>بيانات السائق</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>لا توجد بيانات سائق حقيقية مرتبطة بطلبك.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>لا توجد بيانات سائق حقيقية مرتبطة بطلبك.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-rate-driver" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تقييم الطلب</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>إرسال تقييم بعد الطلب غير متاح حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>إرسال تقييم بعد الطلب غير متاح حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-report-issue" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>الإبلاغ عن مشكلة</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>إرسال البلاغات إلى الدعم غير موصول حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>إرسال البلاغات إلى الدعم غير موصول حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-confirm-receipt" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>تأكيد الاستلام</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>تأكيد الاستلام غير موصول بحالة الطلب حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>تأكيد الاستلام غير موصول بحالة الطلب حاليًا.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-thankyou" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-account-orders')" aria-label="رجوع إلى طلباتي"><i class="fa-solid fa-arrow-right"></i></button><h2>حالة الطلب</h2><span></span></header>
-        <main class="customer-empty-state" role="status"><h3>القسم غير مفعّل</h3><p>تفاصيل هذه الصفحة تظهر فقط عندما تكون مرتبطة بطلب حقيقي محفوظ.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
+        <main class="customer-empty-state"><h3>القسم غير مفعّل</h3><p>تفاصيل هذه الصفحة تظهر فقط عندما تكون مرتبطة بطلب حقيقي محفوظ.</p><button type="button" onclick="navigateTo('page-account-orders')">العودة إلى طلباتي</button></main>
     </div>
 
     <div id="page-sell-start" class="page seller-page">
@@ -1411,7 +1412,7 @@ window.addEventListener('load', () => {
 
     <!-- شاشة اختيار نوع الحساب بعد المقدمة -->
     <div id="page-role-selection" class="page role-screen-page">
-        <div class="role-page-wrapper">
+        <main class="role-page-wrapper">
             <div class="role-top-bar">
                 <button type="button" onclick="replayIntro()" aria-label="العودة إلى المقدمة">
                     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> العودة
@@ -1432,7 +1433,7 @@ window.addEventListener('load', () => {
             <div class="role-cards-container">
                 <section class="role-card-item active-customer" aria-labelledby="role-customer-title">
                     <div class="role-card-content">
-                        <div class="role-card-text"><h3 id="role-customer-title">زبون</h3><p>تسوق واطلب</p></div>
+                        <div class="role-card-text"><h2 id="role-customer-title">زبون</h2><p>تسوق واطلب</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></div>
                     </div>
                     <button class="role-btn-action btn-solid" type="button" onclick="navigateTo('page-customer-login')">دخول كزبون</button>
@@ -1440,7 +1441,7 @@ window.addEventListener('load', () => {
 
                 <section class="role-card-item inactive" aria-labelledby="role-merchant-title">
                     <div class="role-card-content">
-                        <div class="role-card-text"><h3 id="role-merchant-title">تاجر</h3><p>بيع منتجاتك</p></div>
+                        <div class="role-card-text"><h2 id="role-merchant-title">تاجر</h2><p>بيع منتجاتك</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
                     </div>
                     <button class="role-btn-action btn-outline" type="button" onclick="navigateTo('page-merchant-login')">دخول كتاجر</button>
@@ -1448,7 +1449,7 @@ window.addEventListener('load', () => {
 
                 <section class="role-card-item inactive" aria-labelledby="role-owner-title">
                     <div class="role-card-content">
-                        <div class="role-card-text"><h3 id="role-owner-title">مالك التطبيق</h3><p>إدارة MADAR</p></div>
+                        <div class="role-card-text"><h2 id="role-owner-title">مالك التطبيق</h2><p>إدارة MADAR</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
                     </div>
                     <button class="role-btn-action btn-outline" type="button" onclick="navigateTo('page-owner-login')">دخول كمالك</button>
@@ -1456,7 +1457,7 @@ window.addEventListener('load', () => {
             </div>
 
             <div class="role-footer-text">ليس لديك حساب؟ <button type="button" onclick="openCustomerSignup()">أنشئ حساباً جديداً.</button></div>
-        </div>
+        </main>
     </div>
 
     <div id="page-customer-login" class="page">
@@ -2024,27 +2025,27 @@ window.addEventListener('load', () => {
     </nav>
 
     <nav class="bottom-nav" id="bottomNav">
-        <a href="javascript:void(0)" class="nav-item active" onclick="navigateTo('page-home', true); setActiveNav(this);">
+        <button type="button" class="nav-item active" onclick="navigateTo('page-home', true); setActiveNav(this);">
             <i class="fa-solid fa-house"></i>
             <span>الرئيسية</span>
-        </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-stores', true); setActiveNav(this);">
+        </button>
+        <button type="button" class="nav-item" onclick="navigateTo('page-stores', true); setActiveNav(this);">
             <i class="fa-solid fa-store"></i>
             <span>المتاجر</span>
-        </a>
-        <a href="javascript:void(0)" class="nav-item add-btn" onclick="navigateTo('page-cart', true)">
+        </button>
+        <button type="button" aria-label="فتح عربة التسوق" class="nav-item add-btn" onclick="navigateTo('page-cart', true)">
             <div class="plus-circle">
                 <i class="fa-solid fa-cart-shopping"></i>
             </div>
-        </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account-orders', true); setActiveNav(this);">
+        </button>
+        <button type="button" class="nav-item" onclick="navigateTo('page-account-orders', true); setActiveNav(this);">
             <i class="fa-solid fa-box-open"></i>
             <span>طلباتي</span>
-        </a>
-        <a href="javascript:void(0)" class="nav-item" onclick="navigateTo('page-account', true); setActiveNav(this);">
+        </button>
+        <button type="button" class="nav-item" onclick="navigateTo('page-account', true); setActiveNav(this);">
             <i class="fa-solid fa-user"></i>
             <span>حسابي</span>
-        </a>
+        </button>
     </nav>
 
     <!-- نافذة التنبيهات الجميلة (Toast) -->

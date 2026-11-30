@@ -1880,6 +1880,7 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 #owner-orders-module .order-admin-detail-banner strong{font-size:18px;color:#15264c}
 #owner-orders-module .order-admin-detail-card{margin-bottom:9px;padding:12px;border:1px solid #fff;border-radius:15px;background:#fff;box-shadow:0 3px 8px rgba(20,37,74,.07)}
 #owner-orders-module .order-admin-detail-card h4{margin:0 0 8px;color:#14264d;font-size:14px;font-weight:900}
+#owner-orders-module .order-admin-approve{display:block;width:100%;min-height:44px;margin:10px 0 4px;border:0;border-radius:12px;background:#ef7900;color:#fff;font:900 14px 'Tajawal',sans-serif;cursor:pointer}#owner-orders-module .order-admin-approve:disabled{opacity:.65;cursor:wait}#owner-orders-module #owner-order-approval-status{margin-top:6px;color:#285c3e;font-size:12px;font-weight:800}
 #owner-orders-module .order-admin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 #owner-orders-module .order-admin-detail-field{min-width:0;padding:8px;border-radius:10px;background:#f7f8fb}
 #owner-orders-module .order-admin-detail-field small{display:block;margin-bottom:3px;color:#858c9b;font-size:10px}

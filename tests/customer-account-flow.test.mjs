@@ -97,11 +97,13 @@ test('customer storefront does not show fictional stores, offers, rewards, revie
   assert.match(home, /العروض والنقاط غير مفعّلة/);
   assert.match(home, /إرسال الطلب لا يعني تحصيل الدفع/);
   assert.doesNotMatch(home, /متجر النور|متجر الأناقة|متجر التقنية|page-rewards|page-offers/);
-  assert.match(stores, /لا توجد متاجر موثقة/);
-  for (const view of [storeDetails, storeProducts, storeSearch, storeInfo]) {
-    assert.match(view, /غير (?:متصل|متاح)/);
-    assert.doesNotMatch(view, /مخبز المدينة|مخبز الخير|4\.8|15-25 دقيقة|خبز طازج/);
-  }
+  assert.match(stores, /storesDirectory/);
+  assert.match(stores, /المتاجر النشطة التي لديها منتجات منشورة/);
+  assert.match(storeDetails, /selectedStoreName|openSelectedStoreProducts/);
+  assert.match(storeProducts, /storeProductsGrid|منتجات المتجر/);
+  for (const view of [storeSearch, storeInfo]) assert.match(view, /غير متاح|غير متصل/);
+  for (const view of [stores, storeDetails, storeProducts]) assert.doesNotMatch(view, /مخبز المدينة|مخبز الخير|4\.8|15-25 دقيقة|خبز طازج/);
+  assert.match(html, /madar_public_storefronts/);
   for (const id of ['page-offers','page-live-tracking','page-rewards','page-chat','page-reviews','page-driver-details','page-rate-driver','page-report-issue','page-confirm-receipt','page-thankyou']) {
     const start = html.indexOf(`<div id="${id}"`);
     assert.notEqual(start, -1, `${id} exists`);

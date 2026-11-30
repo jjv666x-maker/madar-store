@@ -100,6 +100,8 @@ body {
 .header-icons button:active {
     transform: scale(0.92);
 }
+.cart-trigger { position: relative; }
+.cart-badge[hidden] { display: none !important; }
 .cart-badge {
     position: absolute;
     top: -4px;
@@ -195,6 +197,14 @@ body {
 .store-card img { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 10px; object-fit: cover; border: 2px solid var(--primary-light); }
 .store-card h4 { font-size: 14px; margin-bottom: 5px; }
 .store-card p { font-size: 11px; color: var(--text-gray); }
+.store-card-icon,.store-detail-icon { width:60px;height:60px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:24px; }
+.store-full-card .store-card-icon { width:100%;height:100px;margin:0;border-radius:0; }
+.stores-view-all { border:0;background:transparent;color:var(--primary);font:inherit;font-size:13px;font-weight:700;cursor:pointer; }
+.store-detail-summary { display:flex;align-items:center;gap:14px;padding:18px;margin-bottom:16px;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.05); }
+.store-detail-summary .store-detail-icon { flex:none;margin:0; }
+.store-detail-summary h3 { margin:0 0 6px;font-size:18px; }
+.store-detail-summary p { margin:0;color:var(--text-gray);font-size:13px; }
+.bottom-cart-badge { top:-5px;right:-5px; }
 
 /* --- شبكة المنتجات --- */
 .products-grid {
@@ -572,6 +582,8 @@ input:checked + .slider:before { transform: translateX(20px); }
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     animation: fadeIn 0.3s ease;
 }
+.cart-item-image-empty { width:70px;height:70px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#f4f4f4;color:#9a9a9a;font-size:22px; }
+.cart-item img { flex:none; }
 .cart-item-info { flex: 1; margin-right: 15px; }
 .cart-item-info h4 { font-size: 15px; margin-bottom: 5px; color: var(--text-dark); }
 .cart-item-info .item-price { color: var(--primary); font-weight: 700; font-size: 15px; }
@@ -775,8 +787,8 @@ window.addEventListener('load', () => {
             <div class="header-top">
                 <div class="logo">MADAR <br><span>مرحباً ماذا تبحث عنه اليوم؟</span></div>
                 <div class="header-icons">
-                    <button onclick="navigateTo('page-account')"><i class="fa-regular fa-bell"></i></button>
-                    <button onclick="navigateTo('page-cart')"><i class="fa-solid fa-cart-shopping"></i></button>
+                    <button type="button" onclick="navigateTo('page-account')" aria-label="حسابي"><i class="fa-regular fa-bell"></i></button>
+                    <button id="headerCartButton" class="cart-trigger" type="button" onclick="navigateTo('page-cart')" aria-label="عربة التسوق، 0 منتجات"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span id="headerCartBadge" class="cart-badge" aria-live="polite" hidden>0</span></button>
                 </div>
             </div>
             <div class="search-bar">
@@ -801,9 +813,9 @@ window.addEventListener('load', () => {
                 <div class="cat-item" data-category="جمال" onclick="selectCategory(this)"><i class="fa-solid fa-spray-can"></i><span>جمال</span></div>
             </div>
 
-            <section class="customer-empty-state" aria-labelledby="customer-stores-title">
-                <h2 id="customer-stores-title">المتاجر</h2>
-                <p>عرض المتاجر ومعلوماتها غير موصول ببيانات موثوقة بعد؛ لذلك لا نعرض أسماء أو تقييمات تجريبية.</p>
+            <section aria-labelledby="customer-stores-title">
+                <div class="section-title"><h2 id="customer-stores-title">متاجر نشطة</h2><button class="stores-view-all" type="button" onclick="navigateTo('page-stores', true); setActiveNav(document.querySelector('#bottomNav button:nth-child(2)'))">عرض الكل</button></div>
+                <div id="homeStoresList" class="stores-scroll" aria-live="polite"><p class="products-empty-state">جار تحميل المتاجر ذات المنتجات المنشورة…</p></div>
             </section>
 
             <!-- منتجات مختارة لك -->
@@ -819,17 +831,17 @@ window.addEventListener('load', () => {
     <!-- ================= 1. صفحة المتاجر الرئيسية ================= -->
     <div id="page-stores" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-home')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>المتاجر</h2><span></span></header>
-        <main class="customer-empty-state"><h3>لا توجد متاجر موثقة للعرض بعد</h3><p>قسم اكتشاف المتاجر وتقييماتها وساعاتها لم يُربط ببيانات المتاجر الحقيقية.</p><button type="button" onclick="navigateTo('page-home')">تصفح المنتجات المنشورة</button></main>
+        <main class="content"><p class="customer-feature-status">تظهر هنا المتاجر النشطة التي لديها منتجات منشورة.</p><div id="storesDirectory" class="stores-grid-full" aria-live="polite"></div></main>
     </div>
 
     <div id="page-store-details" class="page">
         <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>تفاصيل المتجر</h2><span></span></header>
-        <main class="customer-empty-state"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
+        <main class="content"><section class="store-detail-summary"><span class="store-detail-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span><div><h3 id="selectedStoreName">—</h3><p id="selectedStoreMeta">—</p></div></section><button id="selectedStoreProductsButton" class="customer-primary-button" type="button" onclick="openSelectedStoreProducts()">عرض منتجات المتجر</button></main>
     </div>
 
     <div id="page-store-products" class="page">
-        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-stores')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2>منتجات المتجر</h2><span></span></header>
-        <main class="customer-empty-state"><h3>هذا القسم غير متصل بعد</h3><p>لا توجد بيانات موثوقة للمتاجر أو منتجاتها هنا؛ لن نعرض معلومات نموذجية كأنها حقيقية.</p><button type="button" onclick="navigateTo('page-home')">العودة إلى المنتجات المنشورة</button></main>
+        <header class="page-header"><button class="back-btn" type="button" onclick="navigateTo('page-store-details')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h2 id="storeProductsTitle">منتجات المتجر</h2><span></span></header>
+        <main class="content"><div id="storeProductsGrid" class="products-grid" aria-live="polite"></div></main>
     </div>
 
     <div id="page-store-search" class="page">
@@ -917,8 +929,8 @@ window.addEventListener('load', () => {
                 <h3 id="orderAuthHeading">دخول الزبون</h3>
                 <p id="orderAuthStatus">سجّل الدخول بالبريد وكلمة المرور لإرسال طلبك ومتابعته.</p>
                 <label class="customer-field" id="orderSignupNameWrap" hidden>الاسم الكامل<input id="orderSignupName" type="text" autocomplete="name" maxlength="120"></label>
-                <label class="customer-field">البريد الإلكتروني<input id="orderEmail" type="email" autocomplete="email" maxlength="254" required></label>
-                <label class="customer-field">كلمة المرور<input id="orderPassword" type="password" autocomplete="current-password" minlength="8" required></label>
+                <label class="customer-field" id="orderEmailField">البريد الإلكتروني<input id="orderEmail" type="email" autocomplete="email" maxlength="254" required></label>
+                <label class="customer-field" id="orderPasswordField">كلمة المرور<input id="orderPassword" type="password" autocomplete="current-password" minlength="8" required></label>
                 <button class="customer-primary-button" id="orderAuthSubmit" type="button" onclick="submitOrderCustomerAuth()">تسجيل الدخول</button>
                 <button class="customer-secondary-button" id="orderAuthToggle" type="button" onclick="toggleOrderAuthMode()">إنشاء حساب جديد</button>
                 <button class="customer-secondary-button" id="orderAuthSignout" type="button" onclick="signOutOrderCustomer()" hidden>تسجيل الخروج</button>
@@ -2034,8 +2046,9 @@ window.addEventListener('load', () => {
             <span>المتاجر</span>
         </button>
         <button type="button" aria-label="فتح عربة التسوق" class="nav-item add-btn" onclick="navigateTo('page-cart', true)">
-            <div class="plus-circle">
-                <i class="fa-solid fa-cart-shopping"></i>
+            <div class="plus-circle cart-trigger">
+                <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                <span id="bottomCartBadge" class="cart-badge bottom-cart-badge" aria-live="polite" hidden>0</span>
             </div>
         </button>
         <button type="button" class="nav-item" onclick="navigateTo('page-account-orders', true); setActiveNav(this);">
@@ -2170,6 +2183,11 @@ window.addEventListener('load', () => {
         let productsData = [];
         let productsLoaded = false;
         let productsLoadError = false;
+        let productsLoadPromise = null;
+        let storesData = [];
+        let storesLoaded = false;
+        let storesLoadError = false;
+        let selectedStoreId = '';
 
         function escapeHtml(value) {
             return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -2196,6 +2214,117 @@ window.addEventListener('load', () => {
             }
         }
 
+        function storeById(storeId) {
+            return storesData.find(store => store.id === String(storeId)) || null;
+        }
+
+        function renderStoreCard(store, full = false) {
+            const storeId = escapeHtml(store.id);
+            const name = escapeHtml(store.store_name);
+            const category = escapeHtml(store.category || 'متجر');
+            const city = escapeHtml(store.city || '');
+            const count = Number(store.product_count) || 0;
+            const image = store.cover_image_url && /^https?:\/\//i.test(store.cover_image_url)
+                ? `<img loading="lazy" decoding="async" src="${escapeHtml(store.cover_image_url)}" alt="واجهة ${name}" onerror="this.onerror=null;this.remove();">`
+                : `<span class="store-card-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span>`;
+            return full
+                ? `<article class="store-full-card" role="button" tabindex="0" onclick="openStoreDetails('${storeId}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoreDetails('${storeId}');}">${image}<div class="store-info"><h3>${name}</h3><p>${category}${city ? ` · ${city}` : ''}</p><p>${count} منتج منشور</p></div></article>`
+                : `<button class="store-card" type="button" onclick="openStoreDetails('${storeId}')">${image}<h4>${name}</h4><p>${category}${city ? ` · ${city}` : ''}</p></button>`;
+        }
+
+        function renderStoreDirectory() {
+            const home = document.getElementById('homeStoresList');
+            const directory = document.getElementById('storesDirectory');
+            const targets = [home, directory].filter(Boolean);
+            if (!targets.length) return;
+            if (!storesLoaded) {
+                targets.forEach(target => { target.innerHTML = '<p class="products-empty-state">جار تحميل المتاجر ذات المنتجات المنشورة…</p>'; });
+                return;
+            }
+            if (storesLoadError) {
+                targets.forEach(target => { target.innerHTML = '<section class="products-load-state products-load-error" role="alert"><p>تعذر تحميل المتاجر الآن؛ أعد المحاولة.</p><button class="products-retry-button" type="button" onclick="loadPublicStores()">إعادة المحاولة</button></section>'; });
+                return;
+            }
+            if (!storesData.length) {
+                targets.forEach(target => { target.innerHTML = '<p class="products-empty-state" role="status">لا توجد متاجر نشطة لديها منتجات منشورة بعد.</p>'; });
+                return;
+            }
+            if (home) home.innerHTML = storesData.slice(0, 8).map(store => renderStoreCard(store)).join('');
+            if (directory) directory.innerHTML = storesData.map(store => renderStoreCard(store, true)).join('');
+        }
+
+        async function loadPublicStores() {
+            storesLoaded = false;
+            storesLoadError = false;
+            renderStoreDirectory();
+            if (!supabaseClient?.rpc) {
+                storesData = [];
+                storesLoadError = true;
+                storesLoaded = true;
+                renderStoreDirectory();
+                return;
+            }
+            try {
+                const {data, error} = await supabaseClient.rpc('madar_public_storefronts');
+                if (error) throw error;
+                storesData = (Array.isArray(data) ? data : []).map(row => ({
+                    id: String(row.id || ''),
+                    store_name: String(row.store_name || '').trim(),
+                    category: String(row.category || '').trim(),
+                    city: String(row.city || '').trim(),
+                    product_count: Number(row.product_count) || 0,
+                    cover_image_url: String(row.cover_image_url || ''),
+                    product_ids: Array.isArray(row.product_ids) ? row.product_ids.map(String) : []
+                })).filter(store => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(store.id)
+                    && store.store_name && store.product_count > 0 && store.product_ids.length > 0);
+                storesLoaded = true;
+                renderStoreDirectory();
+            } catch (_) {
+                storesData = [];
+                storesLoadError = true;
+                storesLoaded = true;
+                renderStoreDirectory();
+            }
+        }
+
+        function openStoreDetails(storeId) {
+            const store = storeById(storeId);
+            if (!store) return;
+            selectedStoreId = store.id;
+            document.getElementById('selectedStoreName').textContent = store.store_name;
+            document.getElementById('selectedStoreMeta').textContent = [store.category, store.city, `${store.product_count} منتج منشور`].filter(Boolean).join(' · ');
+            navigateTo('page-store-details');
+        }
+
+        async function openSelectedStoreProducts() {
+            const store = storeById(selectedStoreId);
+            if (!store) { navigateTo('page-stores'); return; }
+            document.getElementById('storeProductsTitle').textContent = `منتجات ${store.store_name}`;
+            const grid = document.getElementById('storeProductsGrid');
+            grid.innerHTML = '<p class="products-empty-state" role="status">جار تحميل منتجات المتجر…</p>';
+            navigateTo('page-store-products');
+            if (!productsLoaded) await loadPublishedProducts();
+            if (productsLoadError) {
+                grid.innerHTML = '<section class="products-load-state products-load-error" role="alert"><p>تعذر تحميل منتجات المتجر الآن.</p><button class="products-retry-button" type="button" onclick="openSelectedStoreProducts()">إعادة المحاولة</button></section>';
+                return;
+            }
+            const storeIds = new Set(store.product_ids);
+            const products = productsData.filter(product => storeIds.has(product.id));
+            if (!products.length) {
+                grid.innerHTML = '<p class="products-empty-state" role="status">لا توجد منتجات منشورة مطابقة لهذا المتجر الآن.</p>';
+                return;
+            }
+            grid.innerHTML = products.map(product => {
+                const id = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) ? product.id : '';
+                if (!id) return '';
+                const name = escapeHtml(product.name);
+                const image = product.image && /^https?:\/\//i.test(product.image)
+                    ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.image)}" alt="${name}" onerror="this.onerror=null;this.remove();">`
+                    : '<span class="product-image-fallback" aria-label="لا توجد صورة متاحة"><i class="fa-solid fa-image" aria-hidden="true"></i></span>';
+                return `<div class="product-card" data-name="${name}" onclick="openProductDetails('${id}')">${image}<h4>${name}</h4><div class="price-row"><span class="price">${formatIQD(product.price)}</span></div><div class="rating">${escapeHtml(product.category)}</div></div>`;
+            }).join('');
+        }
+
         function renderProductsLoading() {
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
@@ -2210,34 +2339,39 @@ window.addEventListener('load', () => {
         }
 
         async function loadPublishedProducts() {
+            if (productsLoadPromise) return productsLoadPromise;
             productsLoaded = false;
             productsLoadError = false;
             renderProductsLoading();
-            if (!supabaseClient) {
-                productsLoadError = true;
-                productsLoaded = true;
-                renderProducts([]);
-                restoreCartLocally();
-                return;
-            }
-            try {
-                const { data, error } = await supabaseClient.from('products')
-                    .select('id,name,category,price_iqd,image_url,description')
-                    .eq('is_published', true)
-                    .order('created_at', { ascending: false });
-                if (error) throw error;
-                productsData = (Array.isArray(data) ? data : []).map(mapStoredProduct)
-                    .filter(product => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) && product.name && Number.isFinite(product.price) && product.price > 0 && !isGoogleSearchProductImage(product.image));
-                productsLoaded = true;
-                renderProducts(productsData);
-                restoreCartLocally();
-            } catch (_) {
-                productsData = [];
-                productsLoadError = true;
-                productsLoaded = true;
-                renderProducts([]);
-                restoreCartLocally();
-            }
+            productsLoadPromise = (async () => {
+                if (!supabaseClient) {
+                    productsLoadError = true;
+                    productsLoaded = true;
+                    renderProducts([]);
+                    restoreCartLocally();
+                    return;
+                }
+                try {
+                    const { data, error } = await supabaseClient.from('products')
+                        .select('id,name,category,price_iqd,image_url,description')
+                        .eq('is_published', true)
+                        .order('created_at', { ascending: false });
+                    if (error) throw error;
+                    productsData = (Array.isArray(data) ? data : []).map(mapStoredProduct)
+                        .filter(product => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(product.id) && product.name && Number.isFinite(product.price) && product.price > 0 && !isGoogleSearchProductImage(product.image));
+                    productsLoaded = true;
+                    renderProducts(productsData);
+                    restoreCartLocally();
+                } catch (_) {
+                    productsData = [];
+                    productsLoadError = true;
+                    productsLoaded = true;
+                    renderProducts([]);
+                    restoreCartLocally();
+                }
+            })();
+            try { await productsLoadPromise; }
+            finally { productsLoadPromise = null; }
         }
 
         function retryPublishedProducts() {
@@ -2245,6 +2379,20 @@ window.addEventListener('load', () => {
         }
 
         const CART_STORAGE_KEY = 'madar_store_cart_v1';
+
+        function updateCartBadge() {
+            const count = cart.reduce((total, item) => total + (Number(item.qty) || 0), 0);
+            for (const id of ['headerCartBadge', 'bottomCartBadge']) {
+                const badge = document.getElementById(id);
+                if (!badge) continue;
+                badge.textContent = count > 99 ? '99+' : String(count);
+                badge.hidden = count === 0;
+            }
+            const header = document.getElementById('headerCartButton');
+            if (header) header.setAttribute('aria-label', `عربة التسوق، ${count} منتجات`);
+            const bottom = document.querySelector('#bottomNav .add-btn');
+            if (bottom) bottom.setAttribute('aria-label', `فتح عربة التسوق، ${count} منتجات`);
+        }
 
         function saveCartLocally() {
             try {
@@ -2258,7 +2406,7 @@ window.addEventListener('load', () => {
         function restoreCartLocally() {
             try {
                 const raw = localStorage.getItem(CART_STORAGE_KEY);
-                if (!raw) return;
+                if (!raw) { updateCartBadge(); return; }
                 const saved = JSON.parse(raw);
                 if (!Array.isArray(saved)) throw new Error('Invalid saved cart.');
                 const restored = saved.map(item => {
@@ -2269,14 +2417,17 @@ window.addEventListener('load', () => {
                     const product = productsData.find(candidate => candidate.id === id);
                     const name = product ? product.name : String(item && item.name || '').trim();
                     const price = product ? product.price : Number(item && item.price);
+                    const image = product?.image || String(item && item.image || '');
                     if (!id || !name || !Number.isFinite(price) || price <= 0 || !Number.isInteger(qty) || qty < 1 || qty > 99) return null;
-                    return { productId: id, name, price, qty };
+                    return { productId: id, name, price, image: /^https?:\/\//i.test(image) ? image : '', qty };
                 });
                 if (restored.some(item => !item)) throw new Error('Invalid saved cart item.');
                 cart = restored;
+                updateCartBadge();
             } catch (_) {
                 try { localStorage.removeItem(CART_STORAGE_KEY); } catch (_) {}
                 cart = [];
+                updateCartBadge();
             }
         }
 
@@ -3117,7 +3268,7 @@ window.addEventListener('load', () => {
             // إبقاء سلوك شريط التنقل الحالي كما هو.
             const bottomNav = document.getElementById('bottomNav');
             if (bottomNav) {
-                if (['page-home', 'page-stores', 'page-account', 'page-account-main', 'page-account-orders', 'page-tracking', 'page-sell-start', 'page-manage-store'].includes(pageId)) {
+                if (['page-home', 'page-stores', 'page-store-details', 'page-store-products', 'page-account', 'page-account-main', 'page-account-orders', 'page-tracking', 'page-sell-start', 'page-manage-store'].includes(pageId)) {
                     bottomNav.style.display = 'flex';
                 } else {
                     bottomNav.style.display = 'none';
@@ -3219,35 +3370,45 @@ window.addEventListener('load', () => {
         // إضافة منتج للسلة
         function addToCart(name, price, productId, quantity = 1) {
             if (getPendingRealRequest()) {
-                showToast('هناك محاولة اختبار معلّقة؛ أعد إرسال السلة نفسها أولاً.');
-                return;
+                showToast('هناك محاولة طلب معلّقة؛ أعد إرسال السلة نفسها أولًا.');
+                return false;
             }
-            // التحقق إذا كان المنتج موجوداً مسبقاً في السلة
-            const existingItem = cart.find(item => item.productId === productId);
-
-            if (existingItem) {
-                existingItem.qty += quantity; // زيادة الكمية
-            } else {
-                // إضافة منتج جديد
-                cart.push({ productId: String(productId), name: name, price: Number(price), qty: quantity });
+            const id = String(productId || '');
+            const product = productsData.find(item => item.id === id);
+            const amount = Number(quantity);
+            const unitPrice = Number(product?.price ?? price);
+            const itemName = String(product?.name ?? name ?? '').trim();
+            if (!id || !itemName || !Number.isFinite(unitPrice) || unitPrice <= 0 || !Number.isInteger(amount) || amount < 1 || amount > 99) {
+                showToast('تعذر إضافة المنتج؛ تحقق من توفر المنتج والكمية.');
+                return false;
             }
+            const existingItem = cart.find(item => item.productId === id);
+            if (existingItem && existingItem.qty + amount > 99) {
+                showToast('الكمية تتجاوز الحد المسموح لهذا المنتج.');
+                return false;
+            }
+            if (existingItem) existingItem.qty += amount;
+            else cart.push({ productId: id, name: itemName, price: unitPrice, image: product?.image || '', qty: amount });
 
             const saved = saveCartLocally();
+            updateCartBadge();
             showToast(saved
-                ? 'تمت إضافة المنتج إلى السلة وحفظها على هذا الجهاز.'
+                ? `أُضيف ${itemName} إلى السلة (${cart.reduce((sum, item) => sum + item.qty, 0)}).`
                 : 'أُضيف المنتج الآن، لكن تعذر حفظ السلة على هذا الجهاز.');
+            return true;
         }
 
         // الشراء الفوري
         function buyNow(name, price, productId, quantity = 1) {
-            addToCart(name, price, productId, quantity);
-            navigateTo('page-cart'); // الانتقال المباشر للسلة
+            if (addToCart(name, price, productId, quantity)) navigateTo('page-cart');
         }
 
         // عرض محتويات السلة في صفحة السلة
         function renderCart() {
             const container = document.getElementById('cartItemsContainer');
-            container.innerHTML = ''; // تفريغ الحاوية
+            if (!container) return;
+            updateCartBadge();
+            container.innerHTML = '';
 
             if (cart.length === 0) {
                 container.innerHTML = '<p style="text-align:center; color:#777; margin-top:20px;">سلة التسوق فارغة حالياً</p>';
@@ -3255,27 +3416,30 @@ window.addEventListener('load', () => {
                 return;
             }
 
-            // بناء عناصر السلة ديناميكياً
             cart.forEach((item, index) => {
+                const product = productsData.find(candidate => candidate.id === item.productId);
+                const image = product?.image || item.image || '';
+                const imageMarkup = /^https?:\/\//i.test(image)
+                    ? `<img loading="lazy" decoding="async" src="${escapeHtml(image)}" alt="${escapeHtml(item.name)}">`
+                    : '<span class="cart-item-image-empty" role="img" aria-label="لا توجد صورة متاحة"><i class="fa-solid fa-image" aria-hidden="true"></i></span>';
                 const itemHTML = `
-                    <div class="cart-item">
-                        <img loading="lazy" decoding="async" src="https://placehold.co/80/f0f0f0/999?text=Item" alt="${escapeHtml(item.name)}" style="width:70px; height:70px; border-radius:10px; object-fit:cover;">
+                    <div class="cart-item" data-product-id="${escapeHtml(item.productId)}">
+                        ${imageMarkup}
                         <div class="cart-item-info">
                             <h4>${escapeHtml(item.name)}</h4>
                             <div class="item-price">${formatIQD(item.price)}</div>
                         </div>
-                        <div class="cart-item-qty">
-                            <button onclick="changeCartQty(${index}, -1)">-</button>
+                        <div class="cart-item-qty" aria-label="الكمية ${item.qty}">
+                            <button type="button" aria-label="تقليل الكمية" onclick="changeCartQty(${index}, -1)">-</button>
                             <span>${item.qty}</span>
-                            <button onclick="changeCartQty(${index}, 1)">+</button>
+                            <button type="button" aria-label="زيادة الكمية" onclick="changeCartQty(${index}, 1)">+</button>
                         </div>
-                        <button class="remove-item" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" class="remove-item" aria-label="حذف ${escapeHtml(item.name)} من السلة" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                     </div>
                 `;
-                container.innerHTML += itemHTML;
+                container.insertAdjacentHTML('beforeend', itemHTML);
             });
 
-            // حساب المجموع
             const subTotal = cart.reduce((total, item) => total + (item.price * item.qty), 0);
             updateTotals(subTotal);
         }
@@ -3286,12 +3450,11 @@ window.addEventListener('load', () => {
                 showToast('هناك محاولة طلب معلّقة؛ أعد إرسال السلة نفسها أولًا.');
                 return;
             }
-            cart[index].qty += change;
-            if (cart[index].qty < 1) {
-                cart[index].qty = 1; // عدم السماح بأقل من 1
-            }
+            if (!cart[index]) return;
+            cart[index].qty = Math.max(1, Math.min(99, cart[index].qty + Number(change || 0)));
             if (!saveCartLocally()) showToast('تغيرت الكمية، لكن تعذر حفظ السلة على هذا الجهاز.');
-            renderCart(); // إعادة رسم السلة لتحديث الأسعار
+            updateCartBadge();
+            renderCart();
         }
 
         // إزالة منتج من السلة
@@ -3300,8 +3463,10 @@ window.addEventListener('load', () => {
                 showToast('هناك محاولة طلب معلّقة؛ أعد إرسال السلة نفسها أولًا.');
                 return;
             }
+            if (!cart[index]) return;
             cart.splice(index, 1);
             const saved = saveCartLocally();
+            updateCartBadge();
             showToast(saved
                 ? 'حُذف المنتج وحُفظ التعديل على هذا الجهاز.'
                 : 'حُذف المنتج الآن، لكن تعذر حفظ التعديل على هذا الجهاز.');
@@ -3341,8 +3506,8 @@ window.addEventListener('load', () => {
             if (!card) return;
             const signedIn = Boolean(session?.user && !session.user.is_anonymous);
             document.getElementById('orderAuthStatus').textContent = signedIn ? `مسجل الدخول: ${session.user.email || 'حساب الزبون'}` : 'سجّل الدخول بالبريد وكلمة المرور لإرسال طلبك ومتابعته.';
-            document.getElementById('orderEmail').hidden = signedIn;
-            document.getElementById('orderPassword').hidden = signedIn;
+            document.getElementById('orderEmailField').hidden = signedIn;
+            document.getElementById('orderPasswordField').hidden = signedIn;
             document.getElementById('orderSignupNameWrap').hidden = signedIn || orderAuthMode !== 'signup';
             document.getElementById('orderAuthSubmit').hidden = signedIn;
             document.getElementById('orderAuthToggle').hidden = signedIn;
@@ -3751,7 +3916,10 @@ window.addEventListener('load', () => {
             document.getElementById('bottomNav').style.display = 'none';
             updateCustomerAccountUI(null);
 
+            restoreCartLocally();
+            updateCartBadge();
             loadPublishedProducts();
+            loadPublicStores();
         });
     </script>
 

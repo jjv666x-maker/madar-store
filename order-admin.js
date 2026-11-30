@@ -134,9 +134,31 @@
       <section class="order-admin-detail-card"><h4>التاجر</h4><div class="order-admin-empty">لا يوجد معرّف أو رابط تاجر في مخطط orders الحالي؛ ملف التاجر غير متاح لهذا الطلب.</div></section>
       <section class="order-admin-detail-card"><h4>محتويات الطلب المحفوظة</h4>${renderItems(o.items)}<div class="order-admin-total"><div class="grand"><span>الإجمالي المسجل</span><strong>${esc(money(o.total_price))}</strong></div><p>لا تتوفر حقول منفصلة مؤكدة للخصم أو رسوم التوصيل أو العمولة.</p></div></section>
       <section class="order-admin-detail-card"><h4>التوصيل والتتبع</h4>${map?`<p class="order-admin-map-note">العنوان المسجل ليس تتبعًا مباشرًا للمندوب. <a href="${esc(map)}" target="_blank" rel="noopener noreferrer">فتح عنوان التوصيل على الخريطة</a></p>`:'<div class="order-admin-empty">لا يوجد عنوان محفوظ. بيانات المندوب وموقعه ومراحل التوصيل غير مرتبطة.</div>'}</section>
-      <section class="order-admin-detail-card"><h4>تغيير الحالة والإلغاء والاسترداد</h4><div class="order-admin-empty">غير متاحة الآن: لا يوجد مسار خلفي موثّق لتعديل الحالة وتسجيل السبب أو إبلاغ العميل والتاجر أو معالجة الاسترداد. لم يتغير الطلب.</div></section>
+      <section class="order-admin-detail-card"><h4>موافقة الطلب</h4>${o.status==='بانتظار التأكيد' && /^\d+$/.test(String(o.id)) ? `<p>الطلب محفوظ وينتظر قرار المالك. الاعتماد يغيّر حالته إلى «قيد المعالجة» فقط؛ لا ينفّذ دفعًا أو توصيلًا ولا يرسل إشعارًا.</p><button type="button" class="order-admin-approve" onclick="approveOwnerOrder('${esc(o.id)}')">اعتماد الطلب</button>` : `<div class="order-admin-empty">${esc(statusLabel(o.status))} · لا يوجد إجراء اعتماد لهذا الطلب.</div>`}<div id="owner-order-approval-status" role="status" aria-live="polite"></div></section>
+      <section class="order-admin-detail-card"><h4>الدفع والتوصيل والإشعارات</h4><div class="order-admin-empty">لا يوجد مزوّد دفع أو توصيل أو إشعارات متصل؛ تغيير الحالة لا يعني تحصيلًا أو تسليمًا.</div></section>
       <section class="order-admin-detail-card"><h4>سجل العمليات</h4><div class="order-admin-empty">لا يوجد سجل عمليات منفصل مرتبط بالطلبات في المخطط الحالي.</div></section>`;
     $('order-admin-detail').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  window.approveOwnerOrder=async function(id){
+    const order=state.orders.find(row=>String(row.id)===String(id));
+    if(!order||order.status!=='بانتظار التأكيد'||!/^\d+$/.test(String(id))){setStatus('هذا الطلب غير موجود أو لم يعد ينتظر الاعتماد.',true);return;}
+    const button=$('order-admin-detail-content')?.querySelector('.order-admin-approve');
+    if(button){button.disabled=true;button.textContent='جار الاعتماد…';}
+    try{
+      if(!(await verifyOwner()))throw new Error('owner');
+      if(!supabaseClient?.rpc)throw new Error('rpc');
+      const {data,error}=await supabaseClient.rpc('madar_owner_approve_order',{p_order_id:String(id)});
+      if(error)throw error;
+      if(data!=='قيد المعالجة')throw new Error('unexpected');
+      order.status=data;
+      renderAll();
+      window.openOwnerOrderDetails(id);
+      setStatus(`تم اعتماد الطلب #${order.order_number ?? order.id}؛ حالته الآن قيد المعالجة.`,false);
+    }catch(error){
+      const message=error?.message==='owner'?'تعذر إثبات صلاحية المالك؛ لم يتغير الطلب.':'تعذر اعتماد الطلب؛ لم يُفترض نجاح التغيير.';
+      setStatus(message,true);
+      window.openOwnerOrderDetails(id);
+    }
   };
   window.closeOrderDetails=function(){state.activeId=null;$('order-admin-detail').hidden=true;$('order-admin-reports').hidden=false;$('owner-orders-overview').hidden=false;$('order-admin-list').parentElement.hidden=false;renderAll();};
   window.printActiveOrderInvoice=function(){

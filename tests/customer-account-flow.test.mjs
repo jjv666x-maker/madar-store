@@ -25,6 +25,19 @@ test('customer account is personal and omits seller, fake profile and disconnect
   assert.match(favorites, /حفظ المفضلة ومزامنتها مع حسابك غير متاحين/);
 });
 
+test('customer account shortcuts navigate only to useful customer routes and the journey names real limits', () => {
+  assert.match(account, /class="customer-account-shortcuts"/);
+  assert.match(account, /navigateTo\('page-home'\).*تصفح المتجر/s);
+  assert.match(account, /navigateTo\('page-cart'\).*السلة/s);
+  assert.match(account, /navigateTo\('page-account-orders'\).*طلباتي/s);
+  assert.match(account, /navigateTo\('page-account-profile'\).*بياناتي/s);
+  assert.match(account, /الدفع الإلكتروني وخدمة التوصيل غير مفعّلين/);
+  assert.match(account, /خاص بحسابك/);
+  assert.doesNotMatch(account, /page-sell-start|page-merchant|page-owner|نشر منتج|رصيد|تقييمات حقيقية/);
+  assert.match(html, /#page-account \.customer-shortcut/);
+  assert.match(html, /prefers-reduced-motion:reduce/);
+});
+
 test('address screen does not invent saved addresses or offer fake writes', () => {
   assert.match(addresses, /لا توجد عناوين محفوظة/);
   assert.match(addresses, /حفظه للطلبات القادمة غير متاح/);

@@ -696,6 +696,65 @@ window.addEventListener('load', () => {
 <style>
 .customer-journey-card,.customer-address-unavailable,.customer-profile-card{background:#fff;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 4px 16px rgba(26,40,52,.06)}
 .customer-journey-card h3{margin:0 0 12px;font-size:17px}.customer-journey-card ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.customer-journey-card li{display:flex;align-items:flex-start;gap:11px}.customer-journey-card li>span{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#eef5f2;color:#27735a;font-weight:700}.customer-journey-card li div{display:grid;gap:3px}.customer-journey-card small,.customer-profile-card>p,.customer-address-unavailable p{color:#69757b;line-height:1.6}.customer-address-unavailable{text-align:center;padding:30px 18px}.customer-address-unavailable>i{font-size:27px;color:#27735a}.customer-address-unavailable h3{margin:12px 0 6px}.customer-profile-card{text-align:center}.customer-profile-avatar{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#eef5f2;color:#27735a;font-size:24px;font-weight:700}.customer-profile-card dl{text-align:right;margin:18px 0}.customer-profile-card dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #edf0f1}.customer-profile-card dt{color:#69757b}.customer-profile-card dd{margin:0;overflow-wrap:anywhere}.customer-profile-note{color:#69757b;font-size:13px}
+
+/* تحسين مخطط حساب الزبون: ألوان MADAR ومسارات واضحة للهاتف */
+#page-account .account-page-header{background:#fff;border-top:0;box-shadow:0 3px 14px rgba(31,42,55,.06)}
+#page-account .account-content{padding:14px 14px 108px}
+#page-account .customer-account-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;min-height:112px;padding:17px 16px;border:1px solid #ffe1c5;border-radius:22px;background:linear-gradient(125deg,#fff 8%,#fff8f1 58%,#ffeddc);box-shadow:0 7px 22px rgba(56,42,25,.07);color:#202a33}
+#page-account .customer-account-hero:after{content:"";position:absolute;left:-24px;bottom:-47px;width:120px;height:120px;border-radius:50%;background:rgba(255,107,0,.08);pointer-events:none}
+#page-account .customer-account-avatar{position:relative;z-index:1;width:58px;height:58px;border:3px solid #fff;background:linear-gradient(145deg,#fff,#fff0df);color:var(--primary);box-shadow:0 2px 9px rgba(255,107,0,.16)}
+#page-account .customer-account-identity{position:relative;z-index:1;min-width:0;flex:1}
+#page-account .customer-account-identity h3{margin:7px 0 2px;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+#page-account .customer-account-identity p{margin:0;color:#66717b;font-size:12px;overflow-wrap:anywhere}
+#page-account .account-demo-badge{background:#fff0df;color:#a94b00}
+#page-account .customer-account-profile-action{position:relative;z-index:1;display:flex;align-items:center;gap:6px;padding:9px 10px;border:1px solid #ffd2ad;border-radius:12px;background:#fff;color:#b94f00;font:800 12px 'Tajawal',sans-serif;white-space:nowrap;cursor:pointer}
+#page-account .customer-account-profile-action:focus-visible,#page-account .customer-shortcut:focus-visible,#page-account .account-menu-item:focus-visible{outline:3px solid rgba(255,107,0,.28);outline-offset:2px}
+#page-account .customer-account-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 18px}
+#page-account .customer-shortcut{min-width:0;min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 5px;border:1px solid #edf0f2;border-radius:17px;background:#fff;color:#24313a;font:inherit;text-align:center;box-shadow:0 3px 11px rgba(26,40,52,.045);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+#page-account .customer-shortcut:active{transform:scale(.98)}
+#page-account .customer-shortcut:hover{border-color:#ffd3b2;box-shadow:0 6px 15px rgba(255,107,0,.09)}
+#page-account .customer-shortcut-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--primary-light);color:var(--primary);font-size:17px}
+#page-account .customer-shortcut strong{font-size:13px;line-height:1.25}
+#page-account .customer-shortcut small{color:#78818a;font-size:10px;line-height:1.3}
+#page-account .customer-journey-card{margin:0 0 17px;padding:16px 15px;border:1px solid #edf0f2;border-radius:19px;background:#fff;box-shadow:0 4px 15px rgba(26,40,52,.045)}
+#page-account .customer-section-heading{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+#page-account .customer-section-heading.compact{margin:0 2px 11px}
+#page-account .customer-section-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--primary-light);color:var(--primary);font-size:17px}
+#page-account .customer-section-heading h3{margin:0 0 2px;font-size:16px;font-weight:800}
+#page-account .customer-section-heading p{margin:0;color:#78818a;font-size:11px;line-height:1.4}
+#page-account .customer-journey-steps{gap:0!important}
+#page-account .customer-journey-steps li{position:relative;gap:10px;min-height:66px;padding:0 0 13px}
+#page-account .customer-journey-steps li:not(:last-child):after{content:"";position:absolute;right:16px;top:34px;bottom:0;width:2px;background:#f0e6dc}
+#page-account .customer-step-icon{position:relative;z-index:1;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #ffe0c7;border-radius:11px;background:#fff8f1;color:var(--primary);font-size:14px}
+#page-account .customer-step-copy{min-width:0;flex:1;padding-top:1px}
+#page-account .customer-step-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#page-account .customer-step-heading strong{font-size:12px;line-height:1.45}
+#page-account .customer-step-copy small{display:block;margin-top:3px;color:#77818a;font-size:10.5px;line-height:1.55}
+#page-account .customer-step-state{flex:none;padding:3px 7px;border-radius:20px;background:#edf6f0;color:#28734c;font-size:9px;font-style:normal;font-weight:800;white-space:nowrap}
+#page-account .customer-step-state.partial{background:#fff1d8;color:#946200}
+#page-account .customer-account-section{margin:0 0 15px}
+#page-account .account-menu-list{border-color:#edf0f2;border-radius:17px;box-shadow:0 3px 12px rgba(26,40,52,.04)}
+#page-account .account-menu-item{min-height:70px;padding:12px 13px;border-color:#f0f1f2;transition:background .15s ease}
+#page-account .account-menu-item:hover{background:#fffaf6}
+#page-account .account-menu-icon{width:40px;height:40px;border-radius:12px}
+#page-account .account-menu-text strong{font-size:13px}
+#page-account .account-menu-text small{max-width:260px;font-size:10.5px}
+#page-account .customer-auth-action{cursor:pointer}
+#page-account .customer-auth-action[hidden]{display:none}
+#page-account .customer-auth-action:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding:12px;border-color:#ffd1ad;color:#ba4b00;font-size:14px}
+#page-account .customer-auth-action:not([hidden]):hover{background:#fff7f0}
+#page-account-profile .customer-profile-container{padding:18px 15px 105px}
+#page-account-profile .customer-profile-card{padding:22px 17px;border:1px solid #edf0f2;border-radius:20px;background:#fff;box-shadow:0 5px 18px rgba(26,40,52,.055)}
+#page-account-profile .customer-profile-avatar{border:3px solid #fff2e5;background:var(--primary-light);color:var(--primary);box-shadow:0 3px 10px rgba(255,107,0,.12)}
+#page-account-profile .customer-profile-card h2{font-size:18px}
+#page-account-profile .customer-profile-card .account-menu-item{margin-top:12px;border:1px solid #edf0f2;border-radius:14px;text-align:right}
+#page-account-addresses .address-page-container{padding:16px 15px 105px}
+#page-account-addresses .customer-address-unavailable{border:1px solid #edf0f2;border-radius:19px;background:#fff;box-shadow:0 5px 17px rgba(26,40,52,.05)}
+#page-account-addresses .customer-address-unavailable>i{display:grid;place-items:center;width:54px;height:54px;margin:auto;border-radius:17px;background:var(--primary-light);color:var(--primary)}
+#page-account-addresses .btn-add-new-address{width:100%;margin-top:0;border-radius:14px}
+@media(max-width:360px){#page-account .account-content{padding-left:11px;padding-right:11px}#page-account .customer-account-hero{gap:9px;padding:14px 11px}#page-account .customer-account-avatar{width:49px;height:49px;font-size:21px}#page-account .customer-account-profile-action{padding:8px 7px;font-size:11px}#page-account .customer-account-shortcuts{gap:6px}#page-account .customer-shortcut{min-height:100px;padding:9px 3px}#page-account .customer-step-heading{align-items:flex-start;flex-direction:column;gap:3px}}
+@media(prefers-reduced-motion:reduce){#page-account .customer-shortcut{transition:none}}
+
 </style>
 
 </head>
@@ -915,26 +974,41 @@ window.addEventListener('load', () => {
             <button class="account-header-gear" type="button" onclick="navigateTo('page-account-profile')" aria-label="بيانات الحساب"><i class="fa-solid fa-gear"></i></button>
         </header>
         <main class="content account-content">
-            <section class="account-profile-card" aria-label="حساب الزبون">
-                <div class="account-avatar" id="customer-account-avatar" aria-hidden="true">ز</div>
-                <div><span class="account-demo-badge" id="customer-account-state">حساب الزبون</span><h3 id="customer-account-name" style="margin-top:8px">سجّل الدخول لعرض حسابك</h3><p id="customer-account-email"></p></div>
+            <section class="account-profile-card customer-account-hero" aria-label="حساب الزبون">
+                <div class="account-avatar customer-account-avatar" id="customer-account-avatar" aria-hidden="true">ز</div>
+                <div class="customer-account-identity">
+                    <span class="account-demo-badge" id="customer-account-state">حساب الزبون</span>
+                    <h3 id="customer-account-name">سجّل الدخول لعرض حسابك</h3>
+                    <p id="customer-account-email"></p>
+                </div>
+                <button class="customer-account-profile-action" type="button" onclick="navigateTo('page-account-profile')" aria-label="فتح بيانات الحساب"><i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i><span>بياناتي</span></button>
             </section>
+
+            <nav class="customer-account-shortcuts" aria-label="روابط سريعة للزبون">
+                <button class="customer-shortcut" type="button" onclick="navigateTo('page-home')"><span class="customer-shortcut-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><strong>تصفح المتجر</strong><small>المنتجات المنشورة</small></button>
+                <button class="customer-shortcut" type="button" onclick="navigateTo('page-cart')"><span class="customer-shortcut-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><strong>السلة</strong><small>راجع طلبك</small></button>
+                <button class="customer-shortcut" type="button" onclick="navigateTo('page-account-orders')"><span class="customer-shortcut-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span><strong>طلباتي</strong><small>طلبات حسابك</small></button>
+            </nav>
+
             <section class="customer-journey-card" aria-labelledby="customer-journey-title">
-                <h3 id="customer-journey-title">رحلة الزبون</h3>
-                <ol>
-                    <li><span>1</span><div><strong>تصفّح المنتجات</strong><small>لا يظهر إلا المنتج المنشور بصورته الصالحة.</small></div></li>
-                    <li><span>2</span><div><strong>راجع السلة</strong><small>تحقق من السعر وبيانات المستلم قبل الإرسال.</small></div></li>
-                    <li><span>3</span><div><strong>أرسل الطلب</strong><small>يلزم تسجيل الدخول؛ الدفع الإلكتروني والتوصيل غير مفعّلين.</small></div></li>
-                    <li><span>4</span><div><strong>تابع «طلباتي»</strong><small>تُعرض الطلبات المرتبطة بحسابك فقط.</small></div></li>
+                <div class="customer-section-heading"><span class="customer-section-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span><div><h3 id="customer-journey-title">رحلة الزبون</h3><p>من اختيار المنتج إلى متابعة طلبك</p></div></div>
+                <ol class="customer-journey-steps">
+                    <li><span class="customer-step-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="customer-step-copy"><div class="customer-step-heading"><strong>تصفّح المنتجات المنشورة</strong><em class="customer-step-state">ابدأ هنا</em></div><small>لا يظهر إلا المنتج المنشور ذو الصورة الصالحة؛ قد لا يتوفر منتج حاليًا.</small></div></li>
+                    <li><span class="customer-step-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span><div class="customer-step-copy"><div class="customer-step-heading"><strong>راجع السلة وبيانات الاستلام</strong><em class="customer-step-state">قبل الإرسال</em></div><small>راجع العناصر والأسعار، وأدخل اسم المستلم وهاتفه وعنوانه عند الطلب.</small></div></li>
+                    <li><span class="customer-step-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><div class="customer-step-copy"><div class="customer-step-heading"><strong>أرسل طلبك بحسابك</strong><em class="customer-step-state partial">جزئي</em></div><small>يتطلب تسجيل الدخول؛ الدفع الإلكتروني وخدمة التوصيل غير مفعّلين.</small></div></li>
+                    <li><span class="customer-step-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span><div class="customer-step-copy"><div class="customer-step-heading"><strong>تابع طلبات حسابك</strong><em class="customer-step-state">خاص بحسابك</em></div><small>«طلباتي» تعرض السجلات المرتبطة بحسابك فقط؛ لا يوجد تتبع حي بعد.</small></div></li>
                 </ol>
             </section>
-            <div class="account-menu-list">
-                <button class="account-menu-item" type="button" onclick="navigateTo('page-account-orders')"><span class="account-menu-icon"><i class="fa-solid fa-box-open"></i></span><span class="account-menu-text"><strong>طلباتي</strong><small>طلبات حسابك فقط</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" type="button" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot"></i></span><span class="account-menu-text"><strong>عناوين التوصيل</strong><small>حفظ العناوين غير متاح بعد</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-                <button class="account-menu-item" type="button" onclick="navigateTo('page-account-profile')"><span class="account-menu-icon"><i class="fa-solid fa-user"></i></span><span class="account-menu-text"><strong>بيانات الحساب</strong><small>الاسم والبريد من جلسة MADAR</small></span><i class="fa-solid fa-chevron-left account-chevron"></i></button>
-            </div>
-            <button id="customer-account-login" class="account-logout" type="button" onclick="navigateTo('page-customer-login')"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
-            <button id="customer-account-logout" class="account-logout" type="button" onclick="signOutCustomer()" hidden><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button>
+
+            <section class="customer-account-section" aria-labelledby="customer-account-tools-title">
+                <div class="customer-section-heading compact"><span class="customer-section-icon"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span><div><h3 id="customer-account-tools-title">إدارة حسابك</h3><p>بياناتك والعناوين المستخدمة للطلب</p></div></div>
+                <div class="account-menu-list">
+                    <button class="account-menu-item" type="button" onclick="navigateTo('page-account-addresses')"><span class="account-menu-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span class="account-menu-text"><strong>عناوين الاستلام</strong><small>أدخل العنوان عند الطلب؛ الحفظ للمرات القادمة غير متاح</small></span><i class="fa-solid fa-chevron-left account-chevron" aria-hidden="true"></i></button>
+                    <button class="account-menu-item" type="button" onclick="navigateTo('page-account-profile')"><span class="account-menu-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span><span class="account-menu-text"><strong>بيانات الحساب</strong><small>الاسم والبريد من جلسة MADAR</small></span><i class="fa-solid fa-chevron-left account-chevron" aria-hidden="true"></i></button>
+                </div>
+            </section>
+            <button id="customer-account-login" class="account-logout customer-auth-action" type="button" onclick="navigateTo('page-customer-login')"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> تسجيل الدخول لحسابك</button>
+            <button id="customer-account-logout" class="account-logout customer-auth-action" type="button" onclick="signOutCustomer()" hidden><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> تسجيل الخروج</button>
         </main>
     </div>
 

@@ -2371,3 +2371,27 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 #page-merchant-products .mp-top-product small { color:#888; font-size:9px; }
 @media (max-width:360px) { #page-merchant-products .mp-product-row { gap:5px; padding:9px 7px; } #page-merchant-products .mp-product-row > img { width:45px; height:45px; } #page-merchant-products .mp-quick-links button { font-size:8px; } }
 #page-merchant-products .mp-status-row[hidden] { display:none !important; }
+
+/* حالات تحميل كتالوج الزبون — نطاقها محصور داخل شبكة المنتجات المنشورة. */
+#productsGrid[aria-busy="true"] { cursor: progress; }
+#productsGrid .product-state-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+#productsGrid .product-skeleton { min-width:0; padding:10px; border:1px solid #f0f0f0; border-radius:15px; background:#fff; box-shadow:0 4px 10px rgba(0,0,0,.04); }
+#productsGrid .product-skeleton-image,
+#productsGrid .product-skeleton-line { background:linear-gradient(100deg,#f1f3f6 20%,#e5e9ef 40%,#f1f3f6 60%); background-size:220% 100%; animation:madar-product-shimmer 1.35s ease-in-out infinite; }
+#productsGrid .product-skeleton-image { width:100%; height:120px; margin-bottom:10px; border-radius:10px; }
+#productsGrid .product-skeleton-line { height:12px; margin:8px 0; border-radius:20px; }
+#productsGrid .product-skeleton-name { width:76%; }
+#productsGrid .product-skeleton-price { width:46%; }
+#productsGrid .products-load-state,
+#productsGrid .products-empty-state { grid-column:1/-1; width:100%; }
+#productsGrid .products-load-state { padding:16px; border:1px solid #ffe0c2; border-radius:15px; background:#fff; box-shadow:0 4px 10px rgba(0,0,0,.04); }
+#productsGrid .products-load-heading { display:flex; align-items:center; gap:10px; }
+#productsGrid .products-load-heading h3 { color:#333; font-size:14px; font-weight:800; }
+#productsGrid .products-load-icon { display:grid; width:30px; height:30px; flex:none; place-items:center; border-radius:50%; background:#fff2e7; color:#d85e1c; font-weight:900; }
+#productsGrid .products-load-state p { margin:10px 0 13px; color:#777; font-size:12px; line-height:1.75; }
+#productsGrid .products-retry-button { width:100%; padding:11px 14px; border:0; border-radius:12px; background:var(--primary); color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+#productsGrid .products-retry-button:hover { filter:brightness(.96); }
+#productsGrid .products-retry-button:focus-visible { outline:3px solid #173a80; outline-offset:2px; }
+#productsGrid .products-empty-state { margin:0; padding:17px 12px; border:1px solid #eee; border-radius:13px; background:#fff; color:#777; font-size:13px; line-height:1.7; text-align:center; }
+@keyframes madar-product-shimmer { to { background-position-x:-220%; } }
+@media (prefers-reduced-motion:reduce) { #productsGrid .product-skeleton-image, #productsGrid .product-skeleton-line { animation:none; } }

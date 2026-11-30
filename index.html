@@ -753,7 +753,7 @@ window.addEventListener('load', () => {
                 <a href="#">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
             </div>
             <!-- الحاوية الفارغة التي سيتم تعبئتها برمجياً -->
-            <div class="products-grid" id="productsGrid"></div>
+            <div class="products-grid" id="productsGrid" aria-live="polite" aria-busy="false"></div>
         </main>
     </div>
 
@@ -2551,11 +2551,23 @@ window.addEventListener('load', () => {
             };
         }
 
-        async function loadPublishedProducts() {
+        function renderProductsLoading() {
             const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+            grid.setAttribute('aria-busy', 'true');
+            grid.dataset.state = 'loading';
+            grid.innerHTML = `<span class="product-state-sr" role="status">جار تحميل المنتجات المنشورة…</span>${Array.from({ length: 4 }, () => `
+                <article class="product-skeleton" aria-hidden="true">
+                    <div class="product-skeleton-image"></div>
+                    <div class="product-skeleton-line product-skeleton-name"></div>
+                    <div class="product-skeleton-line product-skeleton-price"></div>
+                </article>`).join('')}`;
+        }
+
+        async function loadPublishedProducts() {
             productsLoaded = false;
             productsLoadError = false;
-            if (grid) grid.innerHTML = '<p style="text-align:center;width:100%;color:#777;grid-column:span 2">جار تحميل المنتجات المحفوظة…</p>';
+            renderProductsLoading();
             if (!supabaseClient) {
                 productsLoadError = true;
                 productsLoaded = true;
@@ -2582,6 +2594,10 @@ window.addEventListener('load', () => {
                 renderProducts([]);
                 restoreCartLocally();
             }
+        }
+
+        function retryPublishedProducts() {
+            return loadPublishedProducts();
         }
 
         const CART_STORAGE_KEY = 'madar_store_cart_v1';
@@ -2627,17 +2643,31 @@ window.addEventListener('load', () => {
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
 
-            grid.innerHTML = ''; // تفريغ الحاوية أولاً
+            grid.innerHTML = '';
+            grid.setAttribute('aria-busy', 'false');
+            delete grid.dataset.state;
+
+            if (!productsLoaded) {
+                renderProductsLoading();
+                return;
+            }
 
             if (productsToRender.length === 0) {
-                const message = productsLoadError
-                    ? 'تعذر تحميل المنتجات المحفوظة؛ تحقق من إعداد قاعدة البيانات والاتصال.'
-                    : !productsLoaded
-                        ? 'جار تحميل المنتجات…'
-                        : productsData.length === 0
-                            ? 'لا توجد منتجات منشورة بعد.'
-                            : 'لا توجد منتجات مطابقة للبحث.';
-                grid.innerHTML = `<p style="text-align:center;width:100%;color:#777;grid-column:span 2">${message}</p>`;
+                if (productsLoadError) {
+                    grid.dataset.state = 'error';
+                    grid.innerHTML = `
+                        <section class="products-load-state products-load-error" role="alert">
+                            <div class="products-load-heading"><span class="products-load-icon" aria-hidden="true">!</span><h3>ما قدرنا نحمّل المنتجات الآن</h3></div>
+                            <p>تحقق من الاتصال ثم أعد المحاولة. لن نعرض بيانات تجريبية مكان المنتجات الحقيقية.</p>
+                            <button class="products-retry-button" type="button" onclick="retryPublishedProducts()">إعادة المحاولة</button>
+                        </section>`;
+                } else {
+                    grid.dataset.state = 'empty';
+                    const message = productsData.length === 0
+                        ? 'لا توجد منتجات منشورة بعد.'
+                        : 'لا توجد منتجات مطابقة للبحث.';
+                    grid.innerHTML = `<p class="products-empty-state" role="status">${message}</p>`;
+                }
                 return;
             }
 

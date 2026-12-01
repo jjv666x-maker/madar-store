@@ -1123,9 +1123,9 @@ window.addEventListener('load', () => {
         <div class="ma-account-scope">
             <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-owner-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>تسجيل الخروج</h2><button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-ellipsis-vertical"></i></button></header>
             <main class="ma-page-body ma-logout-content">
-                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>إجراءات تسجيل الخروج وحذف الحساب غير متاحة في المعاينة ولن تغيّر حساباً حقيقياً.</span></div>
+                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>تسجيل الخروج يُنهي جلسة المالك على هذا الجهاز؛ حذف الحساب غير متاح من هنا.</span></div>
                 <div class="ma-logout-icon"><i class="fa-solid fa-arrow-right-from-bracket"></i></div><h2>هل أنت متأكد من تسجيل الخروج؟</h2><p>يمكنك تسجيل الدخول مجدداً في أي وقت.</p>
-                <button class="ma-primary-button ma-logout-confirm" type="button" onclick="showToast('تسجيل الخروج غير متاح في هذه المعاينة.')">تأكيد الخروج</button><button class="ma-secondary-button" type="button" onclick="navigateTo('page-owner-account')">إلغاء</button>
+                <button class="ma-primary-button ma-logout-confirm" type="button" onclick="logoutMadarOwner()">تأكيد الخروج</button><button class="ma-secondary-button" type="button" onclick="navigateTo('page-owner-account')">إلغاء</button>
                 <section class="ma-danger-zone"><h3><i class="fa-solid fa-trash"></i> حذف الحساب</h3><p>سيتم حذف حسابك وجميع بياناتك بشكل نهائي ولا يمكن استعادتها.</p><button class="ma-delete-button" type="button" onclick="showToast('حذف الحساب غير متاح في هذه المعاينة؛ لم يُحذف أي شيء.')">حذف الحساب</button></section>
             </main>
         </div>
@@ -1448,7 +1448,7 @@ window.addEventListener('load', () => {
                         <div class="role-card-text"><h2 id="role-customer-title">زبون</h2><p>تسوق واطلب</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></div>
                     </div>
-                    <button class="role-btn-action btn-solid" type="button" onclick="navigateTo('page-customer-login')">دخول كزبون</button>
+                    <button class="role-btn-action btn-solid" type="button" onclick="selectMadarRole('customer')">دخول كزبون</button>
                 </section>
 
                 <section class="role-card-item inactive" aria-labelledby="role-merchant-title">
@@ -1456,7 +1456,7 @@ window.addEventListener('load', () => {
                         <div class="role-card-text"><h2 id="role-merchant-title">تاجر</h2><p>بيع منتجاتك</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
                     </div>
-                    <button class="role-btn-action btn-outline" type="button" onclick="navigateTo('page-merchant-login')">دخول كتاجر</button>
+                    <button class="role-btn-action btn-outline" type="button" onclick="selectMadarRole('merchant')">دخول كتاجر</button>
                 </section>
 
                 <section class="role-card-item inactive" aria-labelledby="role-owner-title">
@@ -1464,7 +1464,7 @@ window.addEventListener('load', () => {
                         <div class="role-card-text"><h2 id="role-owner-title">مالك التطبيق</h2><p>إدارة MADAR</p></div>
                         <div class="role-icon-wrapper" aria-hidden="true"><i class="fa-solid fa-crown"></i></div>
                     </div>
-                    <button class="role-btn-action btn-outline" type="button" onclick="navigateTo('page-owner-login')">دخول كمالك</button>
+                    <button class="role-btn-action btn-outline" type="button" onclick="selectMadarRole('owner')">دخول كمالك</button>
                 </section>
             </div>
 
@@ -2061,6 +2061,15 @@ window.addEventListener('load', () => {
         </button>
     </nav>
 
+    <aside id="madar-role-switcher" class="madar-role-switcher" aria-label="التبديل بين حسابات MADAR">
+        <button id="madar-role-switch-button" class="madar-role-switch-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="madar-role-switch-menu" hidden onclick="toggleMadarRoleSwitchMenu()"><i class="fa-solid fa-shuffle" aria-hidden="true"></i><span>تبديل الحساب</span></button>
+        <div id="madar-role-switch-menu" class="madar-role-switch-menu" role="group" aria-label="اختر الحساب" hidden>
+            <button type="button" onclick="switchMadarRole('customer')">الزبون</button>
+            <button type="button" onclick="switchMadarRole('merchant')">التاجر</button>
+            <button type="button" onclick="switchMadarRole('owner')">المالك</button>
+        </div>
+    </aside>
+
     <!-- نافذة التنبيهات الجميلة (Toast) -->
     <div id="toast" class="toast">
         <i class="fa-solid fa-circle-check"></i>
@@ -2069,50 +2078,220 @@ window.addEventListener('load', () => {
 
     <script src="./vendor/supabase-js-2.119.2.js"></script>
     <script>
+        function toggleMadarRoleSwitchMenu() {
+            const button = document.getElementById('madar-role-switch-button');
+            const menu = document.getElementById('madar-role-switch-menu');
+            if (!button || !menu || button.hidden) return;
+            menu.hidden = !menu.hidden;
+            button.setAttribute('aria-expanded', String(!menu.hidden));
+        }
+    </script>
+    <script>
         const SUPABASE_URL = 'https://jkmgdhdqplathbsyxdoz.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_Ib8jBbrHOmSXcknfxt0nZg_5ItLtKPE';
-        const supabaseClient = window.supabase && typeof window.supabase.createClient === 'function'
+        const initialAuthQuery = new URLSearchParams(window.location.search);
+        const ownerRecoveryUrlDetected = Boolean(
+            initialAuthQuery.get('madar_auth_role') === 'owner' ||
+            new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery'
+        );
+        const createMadarAuthClient = (storageKey, detectSessionInUrl) => window.supabase && typeof window.supabase.createClient === 'function'
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
                 auth: {
                     persistSession: true,
                     autoRefreshToken: true,
-                    detectSessionInUrl: true
+                    detectSessionInUrl,
+                    ...(storageKey ? { storageKey } : {})
                 }
             })
             : null;
-        let ownerRecoveryCallbackPending = Boolean(
-            new URLSearchParams(window.location.search).has('code') ||
-            new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery'
-        );
+        // Customer keeps the original SDK storage key for backward compatibility; other roles
+        // get independent SDK-managed sessions so one role's logout cannot erase another's.
+        const roleClients = {
+            customer: createMadarAuthClient(null, !ownerRecoveryUrlDetected),
+            merchant: createMadarAuthClient('madar-store-auth-v1-merchant', false),
+            owner: createMadarAuthClient('madar-store-auth-v1-owner', ownerRecoveryUrlDetected)
+        };
+        let activeMadarRole = 'customer';
+        let supabaseClient = roleClients.customer;
+        function activateMadarRole(role) {
+            if (!Object.prototype.hasOwnProperty.call(roleClients, role) || !roleClients[role]) return false;
+            activeMadarRole = role;
+            supabaseClient = roleClients[role];
+            return true;
+        }
+        async function verifyMadarRoleSession(role, client = roleClients[role]) {
+            if (!client?.auth) return false;
+            try {
+                const { data: auth, error: authError } = await client.auth.getSession();
+                const user = auth?.session?.user;
+                if (authError || !user) return false;
+                if (role === 'customer') return !user.is_anonymous;
+                if (role === 'owner') {
+                    const { data, error } = await client.rpc('madar_is_owner');
+                    return !error && data === true;
+                }
+                if (role === 'merchant') {
+                    const { data, error } = await client.from('madar_merchants').select('id')
+                        .eq('auth_user_id', user.id).eq('status', 'active').maybeSingle();
+                    return !error && Boolean(data?.id);
+                }
+            } catch (_) {}
+            return false;
+        }
+        let legacyRoleMigrationPromise = null;
+        function migrateLegacyRoleSession() {
+            if (legacyRoleMigrationPromise) return legacyRoleMigrationPromise;
+            legacyRoleMigrationPromise = (async () => {
+                const marker = 'madar_role_session_migration_v1';
+                try { if (localStorage.getItem(marker) === 'done') return; } catch (_) {}
+                const legacy = roleClients.customer;
+                if (!legacy?.auth) return;
+                const { data: legacyData, error: legacyError } = await legacy.auth.getSession();
+                if (legacyError) return;
+                const legacySession = legacyData?.session;
+                if (!legacySession?.user || legacySession.user.is_anonymous) {
+                    try { localStorage.setItem(marker, 'done'); } catch (_) {}
+                    return;
+                }
+                let targetRole = null;
+                // Only move a legacy session after the corresponding server-side role check succeeds.
+                const { data: legacyOwner, error: ownerCheckError } = await legacy.rpc('madar_is_owner');
+                if (ownerCheckError) return;
+                if (legacyOwner === true) targetRole = 'owner';
+                else {
+                    const { data: merchant, error: merchantCheckError } = await legacy.from('madar_merchants').select('id')
+                        .eq('auth_user_id', legacySession.user.id).eq('status', 'active').maybeSingle();
+                    if (merchantCheckError) return;
+                    if (merchant?.id) targetRole = 'merchant';
+                }
+                if (!targetRole) {
+                    try { localStorage.setItem(marker, 'done'); } catch (_) {}
+                    return;
+                }
+                const target = roleClients[targetRole];
+                const { data: targetData, error: targetReadError } = await target.auth.getSession();
+                if (targetReadError) return;
+                if (targetData?.session) {
+                    try { localStorage.setItem(marker, 'done'); } catch (_) {}
+                    return;
+                }
+                const { error: setError } = await target.auth.setSession({
+                    access_token: legacySession.access_token,
+                    refresh_token: legacySession.refresh_token
+                });
+                if (setError || !await verifyMadarRoleSession(targetRole, target)) {
+                    await target.auth.signOut({ scope: 'local' });
+                    return;
+                }
+                // The SDK now owns this session in exactly one role store; clear the legacy copy locally.
+                await legacy.auth.signOut({ scope: 'local' });
+                try { localStorage.setItem(marker, 'done'); } catch (_) {}
+            })().catch(() => {});
+            return legacyRoleMigrationPromise;
+        }
+        function roleForMadarPage(pageId) {
+            if (pageId.startsWith('page-owner-')) return 'owner';
+            if (pageId.startsWith('page-merchant-')) return 'merchant';
+            return 'customer';
+        }
+        async function logoutMadarOwner() {
+            const ownerClient = roleClients.owner;
+            if (!ownerClient?.auth) return;
+            const { error } = await ownerClient.auth.signOut({ scope: 'local' });
+            if (error) {
+                showToast('تعذر تسجيل الخروج من حساب المالك الآن.');
+                return;
+            }
+            ownerRoleVerified = false;
+            navigateTo('page-role-selection');
+            showToast('تم تسجيل الخروج من حساب المالك.');
+        }
+        async function selectMadarRole(role) {
+            if (!activateMadarRole(role)) return;
+            const valid = await verifyMadarRoleSession(role);
+            if (role === 'owner') ownerRoleVerified = valid;
+            if (valid) {
+                navigateTo(role === 'customer' ? 'page-home' : role === 'merchant' ? 'page-merchant-products' : 'page-owner-dashboard');
+                if (role === 'merchant') window.merchantProductsShow?.('list');
+                return;
+            }
+            navigateTo(role === 'customer' ? 'page-customer-login' : role === 'merchant' ? 'page-merchant-login' : 'page-owner-login');
+        }
+        async function switchMadarRole(role) {
+            // The floating shortcut is never an authorization path: verify the retained owner session first.
+            if (!await verifyMadarRoleSession('owner', roleClients.owner)) {
+                ownerRoleVerified = false;
+                await refreshMadarRoleSwitcher();
+                return;
+            }
+            const menu = document.getElementById('madar-role-switch-menu');
+            if (menu) menu.hidden = true;
+            const switchButton = document.getElementById('madar-role-switch-button');
+            if (switchButton) switchButton.setAttribute('aria-expanded', 'false');
+            await selectMadarRole(role);
+        }
+        let ownerRecoveryCallbackPending = ownerRecoveryUrlDetected;
         let ownerPasswordRecoveryMode = false;
         let ownerRecoveryVerificationInProgress = false;
         let ownerRoleVerified = false;
         let ownerAccountReturnToDashboard = false;
         let ownerSessionRestorePromise = null;
 
-        if (supabaseClient) {
-            supabaseClient.auth.onAuthStateChange((event, session) => {
-                updateCustomerAccountUI(session || null);
-                if (event !== 'INITIAL_SESSION') ownerSessionRestorePromise = null;
-                if (event === 'SIGNED_OUT') ownerRoleVerified = false;
-                if (event === 'PASSWORD_RECOVERY') {
-                    ownerRecoveryCallbackPending = false;
-                    window.setTimeout(() => verifyOwnerRecoverySession(session), 0);
+        for (const [role, client] of Object.entries(roleClients)) {
+            if (!client?.auth) continue;
+            client.auth.onAuthStateChange((event, session) => {
+                if (role === 'owner') {
+                    ownerSessionRestorePromise = null;
+                    if (event === 'SIGNED_OUT') ownerRoleVerified = false;
+                    if (session?.user) window.setTimeout(async () => {
+                        ownerRoleVerified = await verifyMadarRoleSession('owner', roleClients.owner);
+                        refreshMadarRoleSwitcher();
+                    }, 0);
+                    // Recovery callbacks belong to the owner client even when another role was active.
+                    if (event === 'PASSWORD_RECOVERY') {
+                        activateMadarRole('owner');
+                        ownerRecoveryCallbackPending = false;
+                        window.setTimeout(() => verifyOwnerRecoverySession(session), 0);
+                    }
                 }
+                if (role === activeMadarRole) {
+                    if (role === 'customer') {
+                        updateCustomerAccountUI(session || null);
+                        window.setTimeout(() => updateOrderAuthUI(session || null), 0);
+                    }
+                }
+                window.setTimeout(refreshMadarRoleSwitcher, 0);
             });
+        }
+        async function refreshMadarRoleSwitcher() {
+            const button = document.getElementById('madar-role-switch-button');
+            const menu = document.getElementById('madar-role-switch-menu');
+            if (!button || !menu) return;
+            const pageId = document.querySelector('.page.active')?.id || '';
+            const customerArea = activeMadarRole === 'customer' && !['page-role-selection', 'page-customer-login'].includes(pageId);
+            const merchantArea = activeMadarRole === 'merchant' && pageId.startsWith('page-merchant-') && !['page-merchant-login', 'page-merchant-register', 'page-merchant-register-2'].includes(pageId);
+            const ownerIsVerified = await verifyMadarRoleSession('owner', roleClients.owner);
+            ownerRoleVerified = ownerIsVerified;
+            button.hidden = !(ownerIsVerified && (customerArea || merchantArea));
+            if (button.hidden) menu.hidden = true;
+        }
+        async function migrateAndRestoreOwnerSession() {
+            await migrateLegacyRoleSession();
+            return restoreOwnerSession();
         }
 
         // ================= استعادة جلسة المالك المحفوظة =================
         function restoreOwnerSession() {
             if (ownerSessionRestorePromise) return ownerSessionRestorePromise;
             ownerSessionRestorePromise = (async () => {
-                if (!supabaseClient || !supabaseClient.auth) return 'unavailable';
-                const { data, error } = await supabaseClient.auth.getSession();
+                const ownerClient = roleClients.owner;
+                if (!ownerClient || !ownerClient.auth) return 'unavailable';
+                const { data, error } = await ownerClient.auth.getSession();
                 if (error) return 'unavailable';
                 const session = data && data.session;
                 if (!session || !session.user) return 'signed_out';
                 try {
-                    const { data: isOwner, error: roleError } = await supabaseClient.rpc('madar_is_owner');
+                    const { data: isOwner, error: roleError } = await ownerClient.rpc('madar_is_owner');
                     if (roleError) return 'verification_failed';
                     ownerRoleVerified = isOwner === true;
                     return ownerRoleVerified ? 'owner' : 'not_owner';
@@ -2136,7 +2315,7 @@ window.addEventListener('load', () => {
             if (splash) splash.classList.add('hidden');
             // اظهر اختيار الحساب أولًا؛ تأخر فحص الشبكة لا ينبغي أن يحجب التطبيق.
             navigateTo('page-role-selection');
-            const sessionState = await restoreOwnerSession();
+            const sessionState = await migrateAndRestoreOwnerSession();
             if (ownerRecoveryCallbackPending || ownerPasswordRecoveryMode) {
                 navigateTo('page-owner-login');
                 return;
@@ -2762,7 +2941,7 @@ window.addEventListener('load', () => {
             document.getElementById('owner-login-password').value = '';
             setOwnerLoginStatus('جارٍ طلب رابط استعادة كلمة المرور…');
             try {
-                const redirectTo = window.location.origin + window.location.pathname;
+                const redirectTo = window.location.origin + window.location.pathname + '?madar_auth_role=owner';
                 const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
                 if (error) {
                     const text = String(error.message || '').toLowerCase();
@@ -3235,6 +3414,15 @@ window.addEventListener('load', () => {
         }
 
         function navigateTo(pageId, fromBottomNav = false) {
+            activateMadarRole(roleForMadarPage(pageId));
+            if (activeMadarRole === 'customer') window.setTimeout(async () => {
+                const client = roleClients.customer;
+                const { data } = await client.auth.getSession();
+                if (activeMadarRole === 'customer') {
+                    updateCustomerAccountUI(data?.session || null);
+                    updateOrderAuthUI(data?.session || null);
+                }
+            }, 0);
             // لا تعرض شاشات حساب المالك إلا من مساره بعد التحقق الخادمي من الصلاحية.
             if (pageId === 'page-owner-account' || pageId.startsWith('page-owner-account-')) {
                 if (!ownerRoleVerified || !ownerAccountReturnToDashboard) {
@@ -3305,6 +3493,7 @@ window.addEventListener('load', () => {
                     if (productPanel) productPanel.hidden = true;
                 }
             }
+            window.setTimeout(refreshMadarRoleSwitcher, 0);
         }
 
         // تفعيل شكل زر التنقل السفلي
@@ -3545,7 +3734,7 @@ window.addEventListener('load', () => {
         }
 
         async function signOutOrderCustomer() {
-            const { error } = await supabaseClient.auth.signOut();
+            const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
             if (error) { showToast('تعذر تسجيل الخروج الآن.'); return; }
             await updateOrderAuthUI(null); showToast('تم تسجيل الخروج.');
         }
@@ -3682,7 +3871,7 @@ window.addEventListener('load', () => {
 
         async function signOutCustomer() {
             if (!supabaseClient?.auth) return;
-            const {error} = await supabaseClient.auth.signOut();
+            const {error} = await supabaseClient.auth.signOut({ scope: 'local' });
             if (error) { showToast('تعذّر تسجيل الخروج الآن.'); return; }
             updateCustomerAccountUI(null); navigateTo('page-role-selection');
         }
@@ -4057,12 +4246,12 @@ document.addEventListener('click', function(event) {
         const credentials=identity.includes('@')?{email:identity,password}:{phone:identity,password};
         const {error}=await supabaseClient.auth.signInWithPassword(credentials);if(error)throw error;
         try{await resolveMerchant();navigateTo('page-merchant-products');window.merchantProductsShow('list');}
-        catch(error){if(out)out.textContent=errorText(error);}
+        catch(error){if(error?.message==='unmapped')await supabaseClient.auth.signOut({scope:'local'});if(out)out.textContent=errorText(error);}
       }catch(_){if(out)out.textContent='تعذر تسجيل الدخول بهذه البيانات؛ تحقق من البريد أو رقم الهاتف وكلمة المرور.';}
       finally{if(button)button.disabled=false;}
     };
     window.merchantLogout=async function(){
-      try{if(supabaseClient)await supabaseClient.auth.signOut();}finally{state.merchant=null;state.products=[];navigateTo('page-merchant-login');}
+      try{if(supabaseClient)await supabaseClient.auth.signOut({ scope: 'local' });}finally{state.merchant=null;state.products=[];navigateTo('page-merchant-login');}
     };
     window.addEventListener('focus',()=>{if(document.getElementById('page-merchant-products')?.classList.contains('active'))load();});
 })();

@@ -64,7 +64,7 @@ test('profile shows only authenticated session data and a real sign-out action',
   assert.match(accountJs, /user_metadata\?\.full_name/);
   assert.match(accountJs, /user\?\.email/);
   assert.match(accountJs, /node\.textContent = value/);
-  assert.match(accountJs, /auth\.signOut\(\)/);
+  assert.match(accountJs, /auth\.signOut\(\{\s*scope:\s*'local'\s*\}\)/);
 });
 
 test('customer authentication uses verified email/password service, not unavailable phone OTP', () => {

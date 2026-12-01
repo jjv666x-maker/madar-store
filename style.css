@@ -2396,3 +2396,13 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 #productsGrid .products-empty-state { margin:0; padding:17px 12px; border:1px solid #eee; border-radius:13px; background:#fff; color:#777; font-size:13px; line-height:1.7; text-align:center; }
 @keyframes madar-product-shimmer { to { background-position-x:-220%; } }
 @media (prefers-reduced-motion:reduce) { #productsGrid .product-skeleton-image, #productsGrid .product-skeleton-line { animation:none; } }
+
+/* Floating role switch: rendered only after the owner role is verified server-side. */
+.madar-role-switcher{position:fixed;z-index:1000;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:8px;direction:rtl}
+.madar-role-switcher [hidden]{display:none!important}
+.madar-role-switch-button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:24px;background:#173a73;color:#fff;box-shadow:0 5px 18px rgba(15,42,83,.24);font:800 12px 'Tajawal',sans-serif;cursor:pointer}
+.madar-role-switch-button i{color:#ffd28c}
+.madar-role-switch-menu{display:grid;min-width:150px;overflow:hidden;border:1px solid #e5eaf2;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(15,42,83,.2)}
+.madar-role-switch-menu button{min-height:42px;padding:8px 14px;border:0;border-bottom:1px solid #edf0f5;background:#fff;color:#20395f;text-align:right;font:800 12px 'Tajawal',sans-serif;cursor:pointer}
+.madar-role-switch-menu button:last-child{border-bottom:0}
+.madar-role-switch-menu button:focus-visible,.madar-role-switch-button:focus-visible{outline:3px solid #f58216;outline-offset:2px}

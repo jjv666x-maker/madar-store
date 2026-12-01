@@ -1078,26 +1078,30 @@ window.addEventListener('load', () => {
         </main>
     </div>
 
-    <!-- واجهة حساب المالك: لا تُفتح إلا بعد التحقق من صلاحية المالك -->
+    <!-- ملف حساب المالك: يعرض بيانات جلسة MADAR المحققة فقط -->
     <div id="page-owner-account" class="page">
         <div class="ma-account-scope">
             <header class="ma-header">
                 <button class="ma-header-action" type="button" onclick="closeAccountHome()" aria-label="العودة"><i class="fa-solid fa-arrow-right"></i></button>
                 <h2>حسابي</h2>
-                <button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-gear"></i></button>
+                <span class="ma-header-action" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
             </header>
             <main class="ma-page-body">
-                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>الأسماء والأرقام والعناوين هنا أمثلة للمعاينة فقط؛ لا تمثل بيانات حساب حقيقية ولا تُحفظ.</span></div>
-                <section class="ma-vip-banner">
-                    <div class="ma-vip-avatar"><img src="https://i.pravatar.cc/150?img=11" alt="User"><span class="ma-camera-icon"><i class="fa-solid fa-camera"></i></span></div>
-                    <div class="ma-vip-info"><h2>مصطفى حسن <i class="fa-solid fa-circle-check"></i></h2><span class="ma-vip-badge"><i class="fa-solid fa-crown"></i> عضو مميز</span><p>مزايا أكثر.. تجربة أفضل</p></div>
-                    <button class="ma-vip-details" type="button" onclick="navigateTo('page-owner-account-info')">تفاصيل العضوية</button>
+                <section class="ma-owner-profile-banner" aria-label="ملف حساب المالك">
+                    <div class="ma-owner-avatar">
+                        <img id="owner-account-avatar-main" alt="صورة حساب المالك" hidden>
+                        <span id="owner-account-avatar-main-fallback" class="ma-owner-avatar-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                        <button class="ma-camera-icon" type="button" onclick="chooseOwnerAvatar()" aria-label="رفع صورة الحساب"><i class="fa-solid fa-camera"></i></button>
+                    </div>
+                    <div class="ma-owner-profile-copy">
+                        <span class="ma-owner-role"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> مالك MADAR</span>
+                        <h2 id="owner-account-main-name">جار تحميل بيانات الحساب…</h2>
+                        <p id="owner-account-main-email"></p>
+                    </div>
+                    <button class="ma-owner-edit-link" type="button" onclick="navigateTo('page-owner-account-info')">تعديل بياناتي</button>
                 </section>
-                <section class="ma-stats-grid" aria-label="إحصائيات توضيحية">
-                    <div class="ma-stat-card"><i class="fa-solid fa-wallet"></i><h3>12,500</h3><p>رصيد المحفظة</p></div>
-                    <div class="ma-stat-card"><i class="fa-solid fa-star"></i><h3>125</h3><p>نقطة</p></div>
-                    <div class="ma-stat-card"><i class="fa-solid fa-cart-shopping"></i><h3>48</h3><p>طلب</p></div>
-                </section>
+                <p class="ma-account-load-status" id="owner-account-main-status" role="status" aria-live="polite" hidden></p>
+                <input id="owner-account-avatar-file" class="ma-owner-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" aria-label="اختر صورة الحساب" onchange="uploadOwnerAvatar(event)">
                 <section class="ma-menu-list" aria-label="إعدادات الحساب">
                     <button class="ma-menu-item" type="button" onclick="navigateTo('page-owner-account-info')"><i class="fa-solid fa-user ma-menu-icon"></i><span class="ma-menu-text">معلومات الحساب</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
                     <button class="ma-menu-item" type="button" onclick="navigateTo('page-owner-account-security')"><i class="fa-solid fa-shield-halved ma-menu-icon"></i><span class="ma-menu-text">أمان الحساب</span><i class="fa-solid fa-chevron-left ma-chevron"></i></button>
@@ -1111,17 +1115,34 @@ window.addEventListener('load', () => {
 
     <div id="page-owner-account-info" class="page">
         <div class="ma-account-scope">
-            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-owner-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>معلومات الحساب</h2><button class="ma-header-action" type="button" aria-label="خيارات"><i class="fa-solid fa-ellipsis-vertical"></i></button></header>
+            <header class="ma-header"><button class="ma-header-action" type="button" onclick="navigateTo('page-owner-account')" aria-label="العودة إلى حسابي"><i class="fa-solid fa-arrow-right"></i></button><h2>معلومات الحساب</h2><span class="ma-header-action" aria-hidden="true"><i class="fa-solid fa-user"></i></span></header>
             <main class="ma-page-body">
-                <div class="ma-demo-note"><i class="fa-solid fa-circle-info"></i><span>البيانات في هذه الشاشة أمثلة للمعاينة فقط، ولا تُعدّل أو تُحفظ في حساب حقيقي.</span></div>
-                <section class="ma-profile-card"><div class="ma-avatar-big"><img src="https://i.pravatar.cc/150?img=11" alt="User"><span class="ma-camera-icon"><i class="fa-solid fa-camera"></i></span></div><h2>مصطفى حسن</h2><span class="ma-vip-badge-small"><i class="fa-solid fa-crown"></i> عضو مميز</span></section>
-                <section class="ma-info-section"><h3>البيانات الشخصية</h3>
-                    <div class="ma-info-row"><span class="ma-label">الاسم الكامل</span><span class="ma-value">مصطفى حسن <i class="fa-solid fa-pen ma-edit-icon"></i></span></div>
-                    <div class="ma-info-row"><span class="ma-label">البريد الإلكتروني</span><span class="ma-value">ahmed@example.com <i class="fa-solid fa-pen ma-edit-icon"></i></span></div>
-                    <div class="ma-info-row"><span class="ma-label">رقم الهاتف</span><span class="ma-value">07801234567 <i class="fa-solid fa-pen ma-edit-icon"></i></span></div>
+                <section class="ma-profile-card ma-owner-account-details">
+                    <div class="ma-avatar-big ma-owner-avatar-large">
+                        <img id="owner-account-avatar-detail" alt="صورة حساب المالك" hidden>
+                        <span id="owner-account-avatar-detail-fallback" class="ma-owner-avatar-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                        <button class="ma-camera-icon" type="button" onclick="chooseOwnerAvatar()" aria-label="رفع صورة الحساب"><i class="fa-solid fa-camera"></i></button>
+                    </div>
+                    <h2 id="owner-account-detail-name">جار تحميل بيانات الحساب…</h2>
+                    <span class="ma-owner-role-light">حساب المالك</span>
+                    <button class="ma-owner-upload-button" id="owner-account-avatar-upload" type="button" onclick="chooseOwnerAvatar()"><i class="fa-solid fa-camera" aria-hidden="true"></i> رفع صورة الحساب</button>
                 </section>
-                <section class="ma-info-section"><h3>العنوان الافتراضي</h3><div class="ma-address-box"><i class="fa-solid fa-location-dot"></i><div><p>الموصل - العراق</p><span>حي الوحدة - قرب المستشفى</span></div></div></section>
-                <button class="ma-primary-button" type="button" onclick="showToast('تعديل المعلومات غير متاح في هذه المعاينة.')">تعديل المعلومات</button>
+                <p class="ma-account-load-status" id="owner-account-profile-status" role="status" aria-live="polite" hidden></p>
+                <section class="ma-info-section">
+                    <h3>الاسم في الحساب</h3>
+                    <form id="owner-account-profile-form" class="ma-owner-profile-form" onsubmit="saveOwnerAccountProfile(event)">
+                        <label class="ma-owner-field" for="owner-account-full-name">الاسم الكامل
+                            <input id="owner-account-full-name" name="full_name" type="text" maxlength="80" minlength="2" autocomplete="name" required>
+                        </label>
+                        <button class="ma-primary-button" id="owner-account-save" type="submit">حفظ الاسم</button>
+                    </form>
+                </section>
+                <section class="ma-info-section">
+                    <h3>بيانات الدخول المسجلة</h3>
+                    <div class="ma-info-row"><span class="ma-label">البريد الإلكتروني</span><span class="ma-value" id="owner-account-email">جار التحميل…</span></div>
+                    <div class="ma-info-row" id="owner-account-phone-row" hidden><span class="ma-label">الهاتف المؤكد</span><span class="ma-value" id="owner-account-phone"></span></div>
+                    <p class="ma-owner-auth-note">تغيير البريد أو الهاتف يحتاج تأكيدًا من خدمة الدخول، لذلك لا أعدّلهما من هذه الشاشة.</p>
+                </section>
             </main>
         </div>
     </div>
@@ -3807,6 +3828,7 @@ window.addEventListener('load', () => {
 
             if (fromBottomNav) targetPage.classList.add('bottom-nav-enter');
             targetPage.classList.add('active');
+            if (pageId === 'page-owner-account' || pageId === 'page-owner-account-info') window.loadOwnerAccountProfile?.();
                         if (pageId === 'page-account-addresses') window.loadCustomerAddresses?.();
             if (pageId === 'page-account-favorites') window.loadCustomerFavorites?.();
             if (pageId === 'page-merchant-home') window.loadMerchantHome?.();
@@ -4769,6 +4791,7 @@ document.addEventListener('click', function(event) {
   document.addEventListener('DOMContentLoaded',()=>{window.loadMerchantOrders();window.loadMerchantHome();});
 })();
 </script>
+<script src="owner-account.js"></script>
 
 </body>
 </html>

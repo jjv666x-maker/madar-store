@@ -11,7 +11,12 @@
   ]);
   const statusIcon = value => ({'قيد التحضير':'fa-hourglass-half','قيد المعالجة':'fa-gear','قيد التجهيز':'fa-box','قيد التوصيل':'fa-truck-fast','تم التسليم':'fa-circle-check','ملغى':'fa-circle-xmark','ملغاة':'fa-circle-xmark',processing:'fa-gear',pending:'fa-hourglass-half',preparing:'fa-box',out_for_delivery:'fa-truck-fast',delivered:'fa-circle-check',cancelled:'fa-circle-xmark',canceled:'fa-circle-xmark'})[value] || 'fa-circle-info';
   const statusLabel = value => statusNames.get(String(value || '')) || String(value || 'غير محددة');
-  const state = {orders:[],loaded:false,loading:false,activeId:null};
+  const state = {orders:[],loaded:false,loading:false,activeId:null,activeChip:'all'};
+  const chipForStatus = value => { const s=String(value||''); if(['تم التسليم','delivered','مكتمل','مكتملة','completed'].includes(s)) return 'completed'; if(['ملغى','ملغاة','cancelled','canceled'].includes(s)) return 'cancelled'; return 'active'; };
+  const poPillClass = value => { const s=String(value||''); if(s==='تم التسليم'||s==='delivered') return 'po-green'; if(s==='قيد التوصيل'||s==='out_for_delivery') return 'po-blue'; if(['ملغى','ملغاة','cancelled','canceled'].includes(s)) return 'po-red'; return 'po-orange'; };
+  function poFormatDate(v){ const d=new Date(v); if(!Number.isFinite(d.getTime())) return '—'; const pad=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} - ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+  function updateChipCounts(){ if(!state.loaded) return; const counts={all:state.orders.length,active:0,completed:0,cancelled:0}; state.orders.forEach(o=>{ counts[chipForStatus(o.status)]++; }); document.querySelectorAll('.po-chip').forEach(btn=>{ const span=btn.querySelector('span'); const key=btn.dataset?.poChip; if(span&&counts[key]!=null) span.textContent=`(${counts[key]})`; }); }
+  window.setOwnerOrderChip=function(chip,btn){ state.activeChip=['all','active','completed','cancelled'].includes(chip)?chip:'all'; document.querySelectorAll('.po-chip').forEach(b=>b.classList.toggle('active',b.dataset?.poChip===state.activeChip)); renderAll(); };
 
   function setStatus(message, error=false){const el=$('owner-orders-status');if(!el)return;el.textContent=message||'';el.classList.toggle('is-error',error);el.hidden=!message;}
   async function verifyOwner(){
@@ -74,7 +79,8 @@
     const from=$('order-admin-date-from')?.value||'',to=$('order-admin-date-to')?.value||'';
     return state.orders.filter(o=>{
       const hay=`${o.order_number||''} ${o.customer_name||''} ${o.customer_phone||''}`.toLocaleLowerCase('ar'),day=dateOnly(o.created_at);
-      return (!q||hay.includes(q))&&(status==='all'||String(o.status||'')===status)&&(!from||day>=from)&&(!to||day<=to);
+      const chipOk=state.activeChip==='all'||chipForStatus(o.status)===state.activeChip;
+      return chipOk&&(!q||hay.includes(q))&&(status==='all'||String(o.status||'')===status)&&(!from||day>=from)&&(!to||day<=to);
     });
   }
   function populateStatusFilter(){
@@ -101,12 +107,12 @@
     $('order-admin-report-metrics').innerHTML=[metric('fa-bag-shopping','الطلبات المصفّاة',rows.length,'orange'),metric('fa-filter','حالات ظاهرة',groups.size,'blue')].join('');
     $('order-admin-report-summary').textContent=rows.length?`ملخص السجلات المطابقة للفلاتر: ${rows.length} طلب. التاجر والخصومات ورسوم التوصيل والعمولات والاستردادات غير متاحة في مخطط الطلبات الحالي.`:'لا توجد سجلات مطابقة للتقرير.';
   }
-  function renderAll(){const rows=visibleOrders();renderMetrics(rows);renderChart(rows);renderReports(rows);renderRows(rows);}
+  function renderAll(){const rows=visibleOrders();renderMetrics(rows);renderChart(rows);renderReports(rows);renderRows(rows);updateChipCounts();}
   function formatDate(v){const d=new Date(v);return Number.isFinite(d.getTime())?d.toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):'—';}
   function renderRows(rows){
     $('order-admin-result-count').textContent=String(rows.length);
     if(!rows.length){$('order-admin-list').innerHTML=`<div class="order-admin-empty">${state.loaded?(state.orders.length?'لا توجد نتائج مطابقة للفلاتر.':'لا توجد طلبات محفوظة حتى الآن.'):'لا توجد بيانات للعرض.'}</div>`;return;}
-    $('order-admin-list').innerHTML=rows.map(o=>`<article class="order-admin-row order-admin-row-readonly"><span class="order-admin-thumb"><i class="fa-solid fa-bag-shopping"></i></span><div class="order-admin-row-main"><button type="button" onclick="openOwnerOrderDetails('${esc(o.id)}')">#${esc(o.order_number ?? o.id)}</button><span>${esc(o.customer_name||'اسم العميل غير محفوظ')}</span><small>${esc(formatDate(o.created_at))}</small></div><strong class="order-admin-row-price">${esc(money(o.total_price))}</strong><span class="order-admin-row-status"><i class="fa-solid ${statusIcon(String(o.status||''))}"></i>${esc(statusLabel(o.status))}</span><button type="button" class="order-admin-open" onclick="openOwnerOrderDetails('${esc(o.id)}')">تفاصيل الطلب</button></article>`).join('');
+    $('order-admin-list').innerHTML=rows.map(o=>`<article class="po-card"><div class="po-thumb"><i class="fa-solid fa-bag-shopping"></i></div><div class="po-info"><div class="po-top"><span class="po-status-pill ${poPillClass(String(o.status||''))}">${esc(statusLabel(o.status))}</span><strong class="po-num">#${esc(o.order_number ?? o.id)}</strong></div><div class="po-date" dir="ltr">${esc(poFormatDate(o.created_at))}</div><div class="po-bottom"><button type="button" class="po-details" onclick="openOwnerOrderDetails('${esc(o.id)}')">تفاصيل الطلب</button><strong class="po-price">${esc(money(o.total_price))}</strong></div></div></article>`).join('');
   }
   function parseItems(value){
     let items=value; if(typeof items==='string'){try{items=JSON.parse(items);}catch(_){return null;}}

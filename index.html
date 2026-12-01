@@ -677,7 +677,7 @@ body:has(#page-merchant-orders.active) #merchantNav button.active{color:#f58216;
 
 /* Customer Stores visuals are isolated in style.css. */
 </style>
-    <link rel="stylesheet" href="./style.css?v=merchant-products-20261130-1">
+    <link rel="stylesheet" href="./style.css?v=merchant-products-20261130-orders-20261201-1">
     <meta name="theme-color" content="#ff6b00">
     <meta name="application-name" content="مدار متجر">
     <link rel="manifest" href="./manifest.webmanifest">
@@ -1738,56 +1738,71 @@ window.addEventListener('load', () => {
                     <dialog id="merchant-admin-detail" class="merchant-admin-dialog"><div id="merchant-admin-detail-body"></div><button type="button" class="merchant-admin-outline" onclick="document.getElementById('merchant-admin-detail').close()">إغلاق</button></dialog>
                 </section>
                 <section id="owner-orders-module" class="owner-orders-module orders-v2" dir="rtl" hidden aria-labelledby="owner-orders-admin-title">
-                    <header class="orders-v2-header">
-                        <button type="button" class="orders-v2-icon-button" onclick="closeOwnerOrders()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-right"></i></button>
-                        <div><h2 id="owner-orders-admin-title">الطلبات</h2><p>السجلات المحفوظة في قاعدة MADAR</p></div>
-                        <button type="button" class="orders-v2-icon-button" onclick="loadOwnerOrders()" aria-label="تحديث الطلبات"><i class="fa-solid fa-rotate"></i></button>
+                    <header class="po-head">
+                        <button type="button" class="po-back" onclick="closeOwnerOrders()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-right"></i></button>
+                        <h2 id="owner-orders-admin-title">طلباتي</h2>
+                        <span class="po-head-spacer" aria-hidden="true"></span>
                     </header>
-                    <div id="owner-orders-status" class="orders-v2-status" role="status" aria-live="polite"></div>
-                    <p class="orders-v2-notice"><i class="fa-solid fa-shield-halved"></i><span>يعرض هذا القسم سجلات قاعدة البيانات بعد التحقق من صلاحية المالك. لا تتوفر هنا تعديلات للطلب أو إلغاؤه أو تتبعه مباشرة.</span></p>
-
-                    <section id="owner-orders-overview" class="orders-v2-overview" aria-labelledby="owner-orders-stats-title">
-                        <div class="orders-v2-hero">
-                            <span class="orders-v2-hero-icon"><i class="fa-solid fa-cart-shopping"></i></span>
-                            <div><strong id="order-admin-total-orders">—</strong><h3 id="owner-orders-stats-title">إجمالي الطلبات</h3><p>حسب السجلات المقروءة فعليًا</p></div>
-                            <span class="orders-v2-hero-mark"><i class="fa-solid fa-chart-line"></i></span>
+                    <div id="owner-orders-status" class="po-status" role="status" aria-live="polite"></div>
+                    <section id="order-admin-list-section">
+                        <div class="po-chips" role="group" aria-label="تصفية الطلبات">
+                            <button type="button" class="po-chip active" data-po-chip="all" onclick="setOwnerOrderChip('all',this)">الكل <span>(156)</span></button>
+                            <button type="button" class="po-chip" data-po-chip="active" onclick="setOwnerOrderChip('active',this)">جاري <span>(48)</span></button>
+                            <button type="button" class="po-chip" data-po-chip="completed" onclick="setOwnerOrderChip('completed',this)">مكتملة <span>(92)</span></button>
+                            <button type="button" class="po-chip" data-po-chip="cancelled" onclick="setOwnerOrderChip('cancelled',this)">ملغاة <span>(16)</span></button>
                         </div>
-                        <div id="order-admin-metrics" class="order-admin-metrics"></div>
-                        <section class="orders-v2-card"><div class="orders-v2-card-heading"><h3>حركة الطلبات</h3><span>آخر ستة أشهر · بيانات فعلية فقط</span></div><div id="order-admin-chart" class="order-admin-chart"></div></section>
-                        <h3 class="orders-v2-section-title">أدوات سريعة</h3>
-                        <div class="orders-v2-shortcuts">
-                            <button type="button" onclick="document.getElementById('order-admin-reports').scrollIntoView({behavior:'smooth',block:'start'})"><i class="fa-solid fa-chart-pie"></i><span>إحصائيات</span></button>
-                            <button type="button" onclick="document.getElementById('order-admin-search').focus();document.getElementById('order-admin-search').scrollIntoView({behavior:'smooth',block:'center'})"><i class="fa-solid fa-magnifying-glass"></i><span>بحث متقدم</span></button>
-                            <button type="button" onclick="exportOwnerOrders()"><i class="fa-solid fa-file-csv"></i><span>تصدير CSV</span></button>
-                            <button type="button" onclick="printOwnerOrderReport()"><i class="fa-solid fa-print"></i><span>طباعة التقرير</span></button>
+                        <label class="po-search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input id="order-admin-search" type="search" placeholder="البحث برقم الطلب أو اسم العميل..." autocomplete="off" aria-label="البحث برقم الطلب أو اسم العميل">
+                        </label>
+                        <div id="order-admin-list" class="po-list">
+                            <article class="po-card">
+                                <div class="po-thumb"><img src="images/account-mask.jpg" alt="كمامة طبية"></div>
+                                <div class="po-info">
+                                    <div class="po-top"><span class="po-status-pill po-green">تم التسليم</span><strong class="po-num">#10045</strong></div>
+                                    <div class="po-date" dir="ltr">2026/11/21 - 14:30</div>
+                                    <div class="po-bottom"><button type="button" class="po-details" onclick="openOwnerOrderDetails('10045')">تفاصيل الطلب</button><strong class="po-price">62,000 د.ع</strong></div>
+                                </div>
+                            </article>
+                            <article class="po-card">
+                                <div class="po-thumb"><img src="images/account-sanitizer.jpg" alt="معقم يدين"></div>
+                                <div class="po-info">
+                                    <div class="po-top"><span class="po-status-pill po-blue">قيد التوصيل</span><strong class="po-num">#10044</strong></div>
+                                    <div class="po-date" dir="ltr">2026/11/20 - 12:10</div>
+                                    <div class="po-bottom"><button type="button" class="po-details" onclick="openOwnerOrderDetails('10044')">تفاصيل الطلب</button><strong class="po-price">48,000 د.ع</strong></div>
+                                </div>
+                            </article>
+                            <article class="po-card">
+                                <div class="po-thumb"><img src="images/account-gloves.jpg" alt="قفازات طبية"></div>
+                                <div class="po-info">
+                                    <div class="po-top"><span class="po-status-pill po-orange">قيد المعالجة</span><strong class="po-num">#10043</strong></div>
+                                    <div class="po-date" dir="ltr">2026/11/19 - 16:45</div>
+                                    <div class="po-bottom"><button type="button" class="po-details" onclick="openOwnerOrderDetails('10043')">تفاصيل الطلب</button><strong class="po-price">32,000 د.ع</strong></div>
+                                </div>
+                            </article>
                         </div>
-                        <button class="orders-v2-view-all" type="button" onclick="document.getElementById('order-admin-list-section').scrollIntoView({behavior:'smooth',block:'start'})"><i class="fa-solid fa-list-ul"></i> عرض جميع الطلبات</button>
                     </section>
-
-                    <section id="order-admin-list-section" class="order-admin-list-section" aria-labelledby="order-admin-list-title">
-                        <div class="orders-v2-section-heading"><h3 id="order-admin-list-title">سجل الطلبات</h3><span id="order-admin-result-count">—</span></div>
-                        <label class="orders-v2-search"><i class="fa-solid fa-magnifying-glass"></i><input id="order-admin-search" type="search" placeholder="ابحث برقم الطلب أو اسم العميل" autocomplete="off"></label>
-                        <div class="orders-v2-filters">
-                            <select id="order-admin-status-filter" aria-label="تصفية حسب حالة الطلب"><option value="all">كل الحالات المحفوظة</option></select>
-                            <select id="order-admin-merchant-filter" aria-label="تصفية حسب التاجر غير متاح" disabled title="لا يوجد ربط تاجر موثق في جدول الطلبات الحالي"><option value="all">التاجر غير مرتبط</option></select>
-                            <label>من <input id="order-admin-date-from" type="date" aria-label="من تاريخ"></label>
-                            <label>إلى <input id="order-admin-date-to" type="date" aria-label="إلى تاريخ"></label>
-                        </div>
-                        <div class="orders-v2-tools"><button class="orders-v2-outline" type="button" onclick="exportOwnerOrders()"><i class="fa-solid fa-file-csv"></i> تصدير CSV لـ Excel</button><button class="orders-v2-outline" type="button" onclick="printOwnerOrderReport()"><i class="fa-solid fa-print"></i> طباعة التقرير</button></div>
-                        <div id="order-admin-list" class="order-admin-list"></div>
-                    </section>
-
                     <section id="order-admin-detail" class="order-admin-detail" hidden aria-labelledby="order-admin-detail-title">
                         <div class="orders-v2-detail-toolbar"><button type="button" class="orders-v2-outline" onclick="closeOrderDetails()"><i class="fa-solid fa-arrow-right"></i> العودة إلى القائمة</button><button type="button" class="orders-v2-outline" onclick="printActiveOrderInvoice()"><i class="fa-solid fa-print"></i> طباعة ملخص الطلب</button></div>
                         <div id="order-admin-detail-content"></div>
                     </section>
-                    <section id="order-admin-reports" class="order-admin-reports" aria-labelledby="order-admin-reports-title">
-                        <div class="orders-v2-section-heading"><h3 id="order-admin-reports-title">تقارير الطلبات</h3><span>من السجلات المحفوظة</span></div>
-                        <div id="order-admin-report-metrics" class="order-admin-metrics"></div>
-                        <div id="order-admin-report-summary" class="orders-v2-card"></div>
-                    </section>
+                    <div class="po-hidden" hidden>
+                        <section id="owner-orders-overview"></section>
+                        <div id="order-admin-metrics"></div>
+                        <div id="order-admin-chart"></div>
+                        <div id="order-admin-total-orders">—</div>
+                        <div id="order-admin-result-count">—</div>
+                        <section id="order-admin-reports">
+                            <div id="order-admin-report-metrics"></div>
+                            <div id="order-admin-report-summary"></div>
+                        </section>
+                        <select id="order-admin-status-filter" aria-label="تصفية حسب حالة الطلب"><option value="all">كل الحالات المحفوظة</option></select>
+                        <select id="order-admin-merchant-filter" aria-label="تصفية حسب التاجر غير متاح" disabled title="لا يوجد ربط تاجر موثق في جدول الطلبات الحالي"><option value="all">التاجر غير مرتبط</option></select>
+                        <input id="order-admin-date-from" type="date" aria-label="من تاريخ">
+                        <input id="order-admin-date-to" type="date" aria-label="إلى تاريخ">
+                    </div>
                 </section>
-                <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
+<section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
                     <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
                     <div class="owner-notifications-toolbar"><p class="owner-notifications-demo-note" id="owner-notifications-status" role="status" aria-live="polite">تُحدّث المؤشرات عند فتح الصفحة أو تحديثها؛ لا توجد إشعارات دفع/فورية مفعّلة.</p><button type="button" class="owner-notifications-refresh" onclick="loadOwnerNotifications()" aria-label="تحديث التنبيهات"><i class="fa-solid fa-rotate" aria-hidden="true"></i> تحديث</button></div>
                     <div class="owner-notification-filters" role="group" aria-label="تصفية التنبيهات">
@@ -4552,7 +4567,7 @@ document.addEventListener('click', function(event) {
 });
 </script>
     <script src="./merchant-admin.js?v=20261128-traders-refresh-1" defer></script>
-    <script src="./order-admin.js?v=20261128-order-admin-2" defer></script>
+    <script src="./order-admin.js?v=20261201-orders-design-1" defer></script>
     <script src="./reports-admin.js?v=20261128-reports-admin-1" defer></script>
 
 <script>

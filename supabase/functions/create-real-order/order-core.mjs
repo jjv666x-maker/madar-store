@@ -75,3 +75,40 @@ export function validateDeliveryDetails(input) {
   if (address.length < 5 || address.length > 500) throw new Error('عنوان التوصيل غير صالح.');
   return { name, phone, address };
 }
+
+// --- Inventory ledger (seven-system #2) — append-only movement model ---
+export const INVENTORY_MOVEMENT_TYPES = ['RESTOCK', 'RESERVE', 'RELEASE', 'FULFILL', 'RETURN', 'ADJUST'];
+export const RESERVE_TTL_MINUTES = 30;
+
+export function inventoryAvailableFromBuckets(buckets) {
+  const pick = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const b = buckets || {};
+  return Math.max(0, pick(b.onHand) - pick(b.reserved) - pick(b.damaged) - pick(b.safety));
+}
+
+export function availableFromMovements(movements) {
+  const rows = Array.isArray(movements) ? movements : [];
+  let onHand = 0, reserved = 0, damaged = 0, safety = 0, quarantine = 0;
+  for (const row of rows) {
+    const qty = Number(row && row.qty) || 0;
+    const type = String((row && row.type) || '').toUpperCase();
+    if (!INVENTORY_MOVEMENT_TYPES.includes(type)) throw new Error('نوع حركة المخزون غير صالح.');
+    if (type === 'RESTOCK') onHand += qty;
+    else if (type === 'RESERVE') reserved += qty;
+    else if (type === 'RELEASE') reserved -= qty;
+    else if (type === 'FULFILL') reserved -= qty;
+    else if (type === 'RETURN') quarantine += qty;
+    else if (type === 'ADJUST') onHand += qty;
+    if (row && row.damaged) damaged += qty;
+  }
+  reserved = Math.max(0, reserved);
+  return { available: inventoryAvailableFromBuckets({ onHand, reserved, damaged, safety }), onHand, reserved, quarantine };
+}
+
+export function validateReservation(available, qty, requestId) {
+  if (!Number.isSafeInteger(available) || available < 0) throw new Error('المتاح غير صالح.');
+  if (!Number.isSafeInteger(qty) || qty < 1 || qty > 99) throw new Error('الكمية غير صالحة.');
+  if (typeof requestId !== 'string' || !UUID_RE.test(requestId)) throw new Error('معرّف الطلب غير صالح.');
+  if (qty > available) throw new Error('الكمية المطلوبة غير متوفرة.');
+  return { ok: true, ttlMinutes: RESERVE_TTL_MINUTES, requestId: requestId.toLowerCase() };
+}

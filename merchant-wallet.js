@@ -31,6 +31,40 @@
     return String(value || 'غير محددة');
   }
 
+  function calculateMerchantHealth(orders) {
+    const rows = Array.isArray(orders) ? orders : [];
+    const total = rows.length;
+    if (total < 5) return { score: null, band: null, total, reason: 'بيانات غير كافية؛ يلزم 5 طلبات حقيقية على الأقل.' };
+    let cancelled = 0, delivered = 0, late = 0, withTracking = 0, trackedTotal = 0;
+    for (const order of rows) {
+      const s = String(order && order.status || '');
+      if (s === 'ملغي' || s === 'مرفوض') cancelled++;
+      if (s === 'تم التوصيل' || s === 'مكتمل') delivered++;
+      if (order && order.late_shipment === true) late++;
+      if (order && order.has_tracking !== undefined) { trackedTotal++; if (order.has_tracking === true) withTracking++; }
+    }
+    const odr = (cancelled / total) * 100;
+    const lateRate = (late / total) * 100;
+    const trackingRate = trackedTotal ? (withTracking / trackedTotal) * 100 : null;
+    let score = 1000;
+    score -= Math.max(0, (odr - 1)) * 120;
+    score -= Math.max(0, (lateRate - 4)) * 80;
+    score -= Math.max(0, (100 - (trackingRate == null ? 100 : trackingRate)) - 5) * 5;
+    score = Math.round(Math.max(0, Math.min(1000, score)));
+    const band = score >= 800 ? 'صحي' : score >= 400 ? 'جيد' : score >= 100 ? 'خطر' : 'غير صحي';
+    const sanction = band === 'صحي' ? 'ظهور أولاً' : band === 'جيد' ? 'طبيعي' : band === 'خطر' ? 'تحذير وتقليل ظهور' : 'إيقاف مؤقت ومراجعة';
+    return { score, band, sanction, total, cancelled, delivered, odr, lateRate, trackingRate };
+  }
+
+  function applySevenSystems(documentRef, orders, commissionPercent) {
+    if (!documentRef) return;
+    const health = calculateMerchantHealth(orders);
+    setText(documentRef, 'merchant-health-score', health.score == null ? 'غير متاح — لا توجد بيانات كافية' : `${health.score} / 1000`);
+    setText(documentRef, 'merchant-health-band', health.score == null ? (health.reason || 'غير متاح') : `${health.band} — ${health.sanction} · ODR ${health.odr.toFixed(1)}% · شحن متأخر ${health.lateRate.toFixed(1)}%${health.trackingRate == null ? ' · تتبع غير متاح' : ` · تتبع ${health.trackingRate.toFixed(1)}%`}`);
+    setText(documentRef, 'merchant-protect-note', 'MADAR Protect — ضمان الدفع معطل حتى تتوفر بوابة دفع حقيقية؛ لا تُحجز أموال ولا تُطلق ولا تُخصم فعليًا.');
+    setText(documentRef, 'merchant-ledger-note', 'الدفتر المالي وسجل حركات المخزون (RESTOCK/RESERVE/RELEASE/FULFILL/RETURN) محضّران في المستودع فقط؛ لا يعملان حيًا حتى يُطبق الترحيل وتُعاد نشر دالة الطلب.');
+  }
+
   function calculateMerchantWallet(orders, commissionPercent) {
     const rows = Array.isArray(orders) ? orders : [];
     let gross = 0;
@@ -85,6 +119,7 @@
     if (list) list.innerHTML = summary.entries.map(order => transactionHtml(order, summary.commissionPercent)).join('');
     const empty = documentRef?.getElementById('merchant-wallet-empty');
     if (empty) empty.hidden = summary.entries.length > 0;
+    applySevenSystems(documentRef, Array.isArray(summary.entries) ? summary.entries : [], summary.commissionPercent);
   }
 
   function applyEmpty(documentRef) {
@@ -97,6 +132,7 @@
     if (list) list.innerHTML = '';
     const empty = documentRef?.getElementById('merchant-wallet-empty');
     if (empty) empty.hidden = false;
+    applySevenSystems(documentRef, [], null);
   }
 
   function setStatus(documentRef, text, error = false) {
@@ -157,6 +193,6 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { calculateMerchantWallet, formatMoney, loadMerchantWallet };
+    module.exports = { calculateMerchantWallet, calculateMerchantHealth, formatMoney, loadMerchantWallet };
   }
 })(typeof window !== 'undefined' ? window : globalThis);

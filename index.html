@@ -2004,6 +2004,9 @@ window.addEventListener('load', () => {
         <div id="merchant-wallet-list" aria-live="polite"></div>
         <p id="merchant-wallet-empty" class="merchant-page-note" hidden>لا توجد طلبات مسجلة لمتجرك بعد.</p>
         <p class="merchant-page-note">لا يمثل الصافي التقديري رصيدًا قابلًا للسحب؛ التسوية والدفع غير مفعّلين.</p>
+        <section class="merchant-wallet-card"><i class="fa-solid fa-gauge-high merchant-wallet-bg"></i><h3>صحة المتجر</h3><strong id="merchant-health-score">غير متاح — لا توجد بيانات كافية</strong><p id="merchant-health-band" style="margin:8px 0 0;font-size:12px;line-height:1.6">تُحسب من طلباتك الحقيقية فقط عند توفر 5 طلبات على الأقل.</p></section>
+        <p id="merchant-protect-note" class="merchant-page-note">MADAR Protect — ضمان الدفع معطل حتى تتوفر بوابة دفع حقيقية؛ لا تُحجز أموال ولا تُطلق ولا تُخصم فعليًا.</p>
+        <p id="merchant-ledger-note" class="merchant-page-note">الدفتر المالي وسجل حركات المخزون محضّران في المستودع فقط؛ لا يعملان حيًا حتى يُطبق الترحيل وتُعاد نشر دالة الطلب.</p>
     </div>
 
     <div id="page-merchant-account" class="page merchant-ui merchant-dashboard-page">
@@ -4853,7 +4856,8 @@ document.addEventListener('click', function(event) {
 })();
 </script>
 <script src="merchant-account.js"></script>
-<script src="merchant-wallet.js?v=20261201-wallet-1"></script>
+<script src="madar-systems.js?v=20261201-seven-1"></script>
+    <script src="merchant-wallet.js?v=20261201-wallet-1"></script>
 <script src="owner-account.js"></script>
 
 </body>

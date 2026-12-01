@@ -1900,13 +1900,22 @@ window.addEventListener('load', () => {
 
     <div id="page-merchant-home" class="page merchant-ui merchant-dashboard-page">
         <header class="merchant-app-header"><button type="button" aria-label="عودة لاختيار الحساب" onclick="navigateTo('page-role-selection')"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><h2>لوحة متجري</h2><i class="fa-solid fa-store" aria-hidden="true"></i></header>
-        <p id="merchant-home-status" class="merchant-page-note" role="status" aria-live="polite">سجّل الدخول بحساب تاجر نشط لعرض بيانات متجرك.</p>
-        <section class="merchant-store-mini" id="merchant-home-profile" hidden><div><h3 id="merchant-home-store-name">—</h3><span id="merchant-home-store-status" class="merchant-status">—</span></div></section>
-        <div class="merchant-stats-row" id="merchant-home-metrics"><div><i class="fa-solid fa-cart-shopping"></i><strong id="merchant-home-order-count">—</strong><span>طلبات تخص منتجات متجرك</span></div><div><i class="fa-solid fa-box"></i><strong id="merchant-home-product-count">—</strong><span>منتجاتك المسجلة</span></div><div><i class="fa-solid fa-clock"></i><strong id="merchant-home-pending-count">—</strong><span>بانتظارك</span></div></div>
-        <div class="merchant-alert"><i class="fa-solid fa-circle-info"></i><span>الدفع والتوصيل غير مفعّلين؛ لا توجد أرباح أو تتبّع محسوب هنا.</span></div>
-        <div class="merchant-section-heading"><h3>الإجراءات</h3></div>
-        <button class="merchant-primary-button merchant-wide-button" type="button" onclick="navigateTo('page-merchant-products')"><i class="fa-solid fa-box"></i> إدارة منتجاتي</button>
-        <button class="merchant-primary-button merchant-wide-button" type="button" onclick="navigateTo('page-merchant-orders')"><i class="fa-solid fa-clipboard-list"></i> طلبات منتجاتي</button>
+        <p id="merchant-home-status" class="merchant-page-note" role="status" aria-live="polite">سجّل الدخول بحساب تاجر نشط لعرض ملخص متجرك.</p>
+        <section class="merchant-store-mini merchant-home-store" id="merchant-home-profile" hidden><span class="merchant-home-store-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span><div class="merchant-home-store-copy"><span class="merchant-home-kicker">متجرك على MADAR</span><h3 id="merchant-home-store-name">—</h3><span id="merchant-home-store-status" class="merchant-status">—</span></div></section>
+        <section class="merchant-home-summary" aria-labelledby="merchant-home-summary-title">
+            <div class="merchant-home-section-title"><div><span class="merchant-home-kicker">نظرة سريعة</span><h3 id="merchant-home-summary-title">ملخص المتجر</h3></div><span class="merchant-home-summary-note">أرقام من سجلات متجرك</span></div>
+            <div class="merchant-stats-row" id="merchant-home-metrics">
+                <article class="merchant-home-metric"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><strong id="merchant-home-order-count">—</strong><span>كل الطلبات</span><small>التي تضم منتجات منشورة من متجرك</small></article>
+                <article class="merchant-home-metric"><i class="fa-solid fa-box" aria-hidden="true"></i><strong id="merchant-home-product-count">—</strong><span>المنتجات المسجّلة</span><small>بجميع حالات النشر</small></article>
+                <article class="merchant-home-metric"><i class="fa-solid fa-clock" aria-hidden="true"></i><strong id="merchant-home-pending-count">—</strong><span>بانتظار تأكيدك</span><small>طلبات تحتاج مراجعتك</small></article>
+            </div>
+        </section>
+        <div class="merchant-alert merchant-home-limits"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>الدفع والتوصيل غير مفعّلين؛ لذلك لا تُعرض أرباح أو حالة توصيل.</span></div>
+        <section class="merchant-home-actions" aria-labelledby="merchant-home-actions-title">
+            <div class="merchant-home-section-title"><div><span class="merchant-home-kicker">خطوتك التالية</span><h3 id="merchant-home-actions-title">إدارة متجرك</h3></div></div>
+            <button class="merchant-primary-button merchant-wide-button merchant-home-action" type="button" onclick="navigateTo('page-merchant-products')"><i class="fa-solid fa-box" aria-hidden="true"></i><span><strong>إدارة المنتجات</strong><small>أضف منتجاتك وراجع حالتها</small></span><i class="fa-solid fa-chevron-left merchant-home-action-arrow" aria-hidden="true"></i></button>
+            <button class="merchant-primary-button merchant-wide-button merchant-home-action" type="button" onclick="navigateTo('page-merchant-orders')"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span><strong>مراجعة الطلبات</strong><small>افتح طلبات متجرك وحدّث الحالات المتاحة</small></span><i class="fa-solid fa-chevron-left merchant-home-action-arrow" aria-hidden="true"></i></button>
+        </section>
     </div>
 
     <div id="page-merchant-products" class="page merchant-ui merchant-dashboard-page mp-app" dir="rtl">

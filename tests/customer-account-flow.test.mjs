@@ -132,12 +132,11 @@ test('customer Stores keeps its bottom-nav item active across all three routes',
   assert.match(nav, /حسابي/);
 });
 
-test('customer Stores redesign leaves customer and merchant page markup identical to base', async () => {
+test('customer Stores changes leave the merchant product page markup identical to base', async () => {
   const { execFileSync } = await import('node:child_process');
   const original = execFileSync('git', ['show', 'HEAD:index.html'], { encoding: 'utf8' });
   for (const [startId, endId] of [
-    ['page-merchant-products', 'page-merchant-orders'],
-    ['page-merchant-home', 'page-merchant-orders']
+    ['page-merchant-products', 'page-merchant-orders']
   ]) {
     const currentSection = section(startId, endId);
     const extract = source => {

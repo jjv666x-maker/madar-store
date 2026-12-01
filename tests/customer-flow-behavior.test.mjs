@@ -104,11 +104,13 @@ test('signed-in checkout hides stale email/password labels',async()=>{
   const ctx=vm.createContext({document:{getElementById:k=>nodes.get(k)||null},orderAuthMode:'signin'});
   vm.runInContext(sliceBetween(html,'async function updateOrderAuthUI(session) {','async function submitOrderCustomerAuth()'),ctx);
   await vm.runInContext(`updateOrderAuthUI({user:{email:'buyer@example.test',is_anonymous:false,user_metadata:{full_name:'Buyer'}}})`,ctx);
+  assert.equal(nodes.get('orderEmailAuthCard').hidden,true);
   assert.equal(nodes.get('orderEmailField').hidden,true);
   assert.equal(nodes.get('orderPasswordField').hidden,true);
   assert.equal(nodes.get('orderAuthSignout').hidden,false);
   assert.equal(nodes.get('customerOrderName').value,'Buyer');
   await vm.runInContext('updateOrderAuthUI(null)',ctx);
+  assert.equal(nodes.get('orderEmailAuthCard').hidden,false);
   assert.equal(nodes.get('orderEmailField').hidden,false);
   assert.equal(nodes.get('orderPasswordField').hidden,false);
 });

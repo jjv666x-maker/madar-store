@@ -3694,6 +3694,9 @@ window.addEventListener('load', () => {
             const card = document.getElementById('orderEmailAuthCard');
             if (!card) return;
             const signedIn = Boolean(session?.user && !session.user.is_anonymous);
+            // Checkout should show authentication only when it is needed; keep the session and
+            // receiving form intact for signed-in customers.
+            card.hidden = signedIn;
             document.getElementById('orderAuthStatus').textContent = signedIn ? `مسجل الدخول: ${session.user.email || 'حساب الزبون'}` : 'سجّل الدخول بالبريد وكلمة المرور لإرسال طلبك ومتابعته.';
             document.getElementById('orderEmailField').hidden = signedIn;
             document.getElementById('orderPasswordField').hidden = signedIn;

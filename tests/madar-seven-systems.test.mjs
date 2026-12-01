@@ -95,6 +95,6 @@ test('migration covers ledger, ratings and audit without live claims', () => {
   for (const table of ['madar_inventory_movements', 'madar_financial_ledger_entries', 'madar_order_ratings', 'madar_audit_log']) {
     assert.ok(migration.includes(table), table);
   }
-  assert.match(migration, /prepared only, NOT applied/i);
+  assert.match(migration, /APPLIED to live Supabase/i);
   assert.ok(migration.includes("escrow_status"));
 });

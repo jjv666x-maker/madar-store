@@ -1,7 +1,7 @@
--- MADAR seven systems — prepared only, NOT applied to live Supabase yet.
--- Apply manually in Supabase dashboard SQL editor after review, then redeploy
--- the create-real-order Edge Function. Until then the UI shows honest disabled
--- states and no money movement is claimed.
+-- MADAR seven systems — APPLIED to live Supabase on 2026-12-01.
+-- Fixed order_id type to bigint to match public.orders.id (was uuid, caused
+-- FK error 42804). Until gateway exists the UI shows honest disabled states and
+-- no money movement is claimed.
 begin;
 
 -- 1/2 Escrow: order-level payment state (payment gateway not configured).
@@ -37,7 +37,7 @@ create unique index if not exists madar_inventory_movements_reserve_idempotent_i
 -- 7 Financial ledger: append-only (no delete policy).
 create table if not exists public.madar_financial_ledger_entries (
   id uuid primary key default gen_random_uuid(),
-  order_id uuid references public.orders (id) on delete restrict,
+  order_id bigint references public.orders (id) on delete restrict,
   merchant_id uuid references public.madar_merchants (id) on delete restrict,
   entry_type text not null check (entry_type in ('capture','escrow_hold','fee','payout','refund')),
   amount numeric(14,2) not null check (amount >= 0),
@@ -51,7 +51,7 @@ create index if not exists madar_financial_ledger_order_idx
 -- 5 Ratings: one per delivered real order, multi-dimension (single score column now).
 create table if not exists public.madar_order_ratings (
   id uuid primary key default gen_random_uuid(),
-  order_id uuid not null unique references public.orders (id) on delete restrict,
+  order_id bigint not null unique references public.orders (id) on delete restrict,
   customer_id uuid not null references auth.users (id) on delete restrict,
   merchant_id uuid not null references public.madar_merchants (id) on delete restrict,
   score integer not null check (score between 1 and 5),

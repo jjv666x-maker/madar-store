@@ -29,11 +29,22 @@ export function priceToMinorUnits(value) {
   return cents;
 }
 
-export function buildOrderSnapshot(items, productsById) {
+export function buildOrderSnapshot(items, productsById, stockByMerchantProductId = new Map()) {
   let total = 0n;
+  const stockMap = new Map(
+    [...stockByMerchantProductId.entries()].map(([id, value]) => [String(id).toLowerCase(), value])
+  );
   const snapshot = items.map(({ product_id, qty }) => {
     const product = productsById.get(product_id);
     if (!product || product.is_published !== true) throw new Error('منتج غير متاح للطلب.');
+    const merchantProductId = typeof product.merchant_product_id === 'string'
+      ? product.merchant_product_id.toLowerCase()
+      : '';
+    if (merchantProductId && stockMap.has(merchantProductId)) {
+      const stock = stockMap.get(merchantProductId);
+      if (!Number.isSafeInteger(stock) || stock < 0) throw new Error('كمية المخزون غير صالحة.');
+      if (qty > stock) throw new Error(`الكمية المطلوبة غير متوفرة للمنتج «${String(product.name || 'غير المسمى')}».`);
+    }
     const unit = priceToMinorUnits(product.price_iqd);
     const line = unit * BigInt(qty);
     total += line;

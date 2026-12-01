@@ -60,14 +60,25 @@ Deno.serve(async (req: Request) => {
 
   const ids = items.map((item) => item.product_id);
   const { data: products, error: productsError } = await db.from('products')
-    .select('id,name,price_iqd,is_published')
+    .select('id,name,price_iqd,is_published,merchant_product_id')
     .in('id', ids)
     .eq('is_published', true);
   if (productsError) return json({ error: 'تعذر التحقق من المنتجات والأسعار.' }, 503);
   const productsById = new Map((products || []).map((product) => [String(product.id).toLowerCase(), product]));
+  const merchantProductIds = [...new Set((products || [])
+    .map((product) => product.merchant_product_id)
+    .filter((value): value is string => typeof value === 'string' && value.length > 0))];
+  let stockByMerchantProductId = new Map();
+  if (merchantProductIds.length) {
+    const { data: merchantProducts, error: stockError } = await db.from('madar_merchant_products')
+      .select('id,stock')
+      .in('id', merchantProductIds);
+    if (stockError) return json({ error: 'تعذر التحقق من المخزون.' }, 503);
+    stockByMerchantProductId = new Map((merchantProducts || []).map((product) => [String(product.id).toLowerCase(), Number(product.stock)]));
+  }
 
   let snapshot;
-  try { snapshot = buildOrderSnapshot(items, productsById); }
+  try { snapshot = buildOrderSnapshot(items, productsById, stockByMerchantProductId); }
   catch (error) { return json({ error: error instanceof Error ? error.message : 'أحد المنتجات لم يعد متاحًا.' }, 409); }
 
   const orderNumber = `MD-${crypto.randomUUID().replaceAll('-', '').slice(0, 20).toUpperCase()}`;

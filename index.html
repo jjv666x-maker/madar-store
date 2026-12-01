@@ -1966,8 +1966,8 @@ window.addEventListener('load', () => {
         <!-- 5. التصنيفات مشتقة من سجلات منتجات المتجر، ولا تنشئ تصنيفات جديدة. -->
         <section class="mp-view" data-mp-view="categories" hidden aria-label="إدارة التصنيفات"><header class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إدارة التصنيفات</h3><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></header><button class="mp-primary mp-wide-action" type="button" disabled title="إضافة التصنيفات غير متاحة حاليًا"><i class="fa-solid fa-plus"></i> إضافة تصنيف جديد</button><p class="mp-limitation">تُعرض التصنيفات المسجلة على منتجات متجرك فقط؛ إضافة تصنيف مستقل غير موصولة.</p><div id="mp-category-list"></div><p id="mp-category-empty" class="mp-empty" hidden>لا توجد تصنيفات مسجلة على منتجات متجرك بعد.</p></section>
 
-        <!-- 6. المخزون المقروء من المنتجات؛ لا يوجد تعديل مخزون موصول. -->
-        <section class="mp-view" data-mp-view="stock" hidden aria-label="إدارة المخزون"><header class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إدارة المخزون</h3><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></header><div class="mp-warning"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>بيانات المخزون</strong><small>الكميات المعروضة هي المسجلة على منتجات متجرك. حدّ تنبيه المخزون المنخفض غير مهيأ.</small></div></div><div id="mp-stock-list"></div><p id="mp-stock-empty" class="mp-empty" hidden>لا توجد منتجات مسجلة لعرض مخزونها.</p><section class="mp-form-card mp-stock-form"><h4><i class="fa-solid fa-boxes-stacked"></i> تحديث المخزون</h4><div class="mp-form-group"><label for="mp-stock-product">المنتج</label><select id="mp-stock-product" disabled><option>تحديث المخزون غير متاح حاليًا</option></select></div><div class="mp-form-group"><label for="mp-stock-value">الكمية</label><input id="mp-stock-value" type="number" disabled placeholder="غير متاح"></div><button class="mp-primary mp-save" type="button" disabled>تحديث المخزون</button><small class="mp-limitation">لا يوجد إجراء حفظ مخزون موصول؛ لن تتغير بيانات المنتجات من هذه الشاشة.</small></section></section>
+        <!-- 6. المخزون المقروء من منتجات المتجر ويُحدّث في السجل المرتبط بالمتجر فقط. -->
+        <section class="mp-view" data-mp-view="stock" hidden aria-label="إدارة المخزون"><header class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>إدارة المخزون</h3><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></header><div class="mp-warning"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>بيانات المخزون</strong><small>الكميات المعروضة ونفاد الكمية من سجلات منتجات متجرك. حدّ تنبيه المخزون المنخفض غير مهيأ.</small></div></div><div id="mp-stock-list"></div><p id="mp-stock-empty" class="mp-empty" hidden>لا توجد منتجات مسجلة لعرض مخزونها.</p><section class="mp-form-card mp-stock-form"><h4><i class="fa-solid fa-boxes-stacked"></i> تحديث المخزون</h4><div class="mp-form-group"><label for="mp-stock-product">المنتج</label><select id="mp-stock-product"><option value="">اختر منتجًا</option></select></div><div class="mp-form-group"><label for="mp-stock-value">الكمية</label><input id="mp-stock-value" type="number" min="0" step="1" inputmode="numeric" placeholder="الكمية الجديدة"></div><button class="mp-primary mp-save" type="button" onclick="saveMerchantStock(this)">حفظ تحديث المخزون</button><p id="mp-stock-feedback" class="mp-feedback" role="status" aria-live="polite"></p><small class="mp-limitation">يُحفظ المخزون في سجل المنتج المرتبط بمتجرك فقط؛ لا يتغير السعر أو حالة النشر.</small></section></section>
 
         <!-- 7. حالات المنتجات الحقيقية، دون تبديل حالة غير مصرح به. -->
         <section class="mp-view" data-mp-view="status" hidden aria-label="حالة المنتجات"><header class="mp-subhead"><button type="button" onclick="merchantProductsShow('list')" aria-label="رجوع"><i class="fa-solid fa-arrow-right"></i></button><h3>حالة المنتجات</h3><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></header><div class="mp-tabs mp-status-tabs" role="tablist" aria-label="تصفية حالة المنتجات"><button class="active" type="button" data-mp-filter="all" onclick="merchantProductsSetStatusFilter('all',this)">الكل</button><button type="button" data-mp-filter="approved" onclick="merchantProductsSetStatusFilter('approved',this)">مقبول</button><button type="button" data-mp-filter="pending" onclick="merchantProductsSetStatusFilter('pending',this)">معلق</button><button type="button" data-mp-filter="rejected" onclick="merchantProductsSetStatusFilter('rejected',this)">مرفوض</button></div><div id="mp-status-list"></div><p id="mp-status-empty" class="mp-empty" hidden>لا توجد منتجات بهذه الحالة.</p><p class="mp-limitation">حالات المنتج تأتي من سجلات MADAR؛ لا يمكن تغييرها من شاشة الحالة.</p></section>
@@ -1990,20 +1990,20 @@ window.addEventListener('load', () => {
                 <p>المستلم: <strong id="merchant-order-detail-customer">—</strong></p><p>الهاتف: <a id="merchant-order-detail-phone" href="#">—</a></p><p>عنوان التوصيل: <span id="merchant-order-detail-address">—</span></p>
                 <div id="merchant-order-detail-items"></div><p><strong>الإجمالي المسجل: <span id="merchant-order-detail-total">—</span></strong></p>
                 <p class="mo-callout">تحديث الحالة يُحفظ في سجل الطلب. التوصيل والتتبع والدفع غير مرتبطين.</p>
-                <div class="mo-action-buttons"><button id="merchant-order-accept" class="mo-primary" type="button" onclick="updateMerchantOrderStatus('قيد المعالجة')">قبول الطلب</button><button id="merchant-order-prepare" class="mo-primary" type="button" onclick="updateMerchantOrderStatus('قيد التجهيز')">بدء التجهيز</button></div>
-                <button type="button" class="mo-secondary" onclick="closeMerchantOrderDetail()">العودة للقائمة</button>
+                <div class="mo-action-buttons"><button id="merchant-order-accept" class="mo-primary" type="button" onclick="updateMerchantOrderStatus('قيد المعالجة')">قبول الطلب</button><button id="merchant-order-prepare" class="mo-primary" type="button" onclick="updateMerchantOrderStatus('قيد التجهيز')">بدء التجهيز</button><button type="button" class="mo-secondary" onclick="printMerchantActiveOrderInvoice()"><i class="fa-solid fa-print" aria-hidden="true"></i> طباعة فاتورة الطلب</button><button type="button" class="mo-secondary" onclick="closeMerchantOrderDetail()">العودة للقائمة</button></div>
             </section>
         </main>
     </div>
 
     <div id="page-merchant-wallet" class="page merchant-ui merchant-dashboard-page">
         <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2>المحفظة</h2><i class="fa-regular fa-bell"></i></header>
-        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info"></i> الرصيد والمبيعات والمعاملات أدناه أمثلة فقط؛ لا توجد محفظة تاجر مربوطة.</div>
-        <section class="merchant-wallet-card"><i class="fa-solid fa-wallet merchant-wallet-bg"></i><h3>رصيد نموذجي</h3><strong>850,000 <small>د.ع</small></strong><button type="button" onclick="showToast('السحب غير مربوط؛ لم يُنشأ طلب سحب.')"><i class="fa-solid fa-money-bill-transfer"></i> طلب سحب المستحقات — معاينة</button></section>
-        <div class="merchant-wallet-stats"><article><i class="fa-solid fa-sack-dollar"></i><small>إجمالي مبيعات نموذجية</small><strong>3,010,000 د.ع</strong></article><article><i class="fa-solid fa-circle-check"></i><small>مستحقات توضيحية</small><strong>2,160,000 د.ع</strong></article></div>
-        <div class="merchant-section-heading"><h3>سجل معاملات نموذجي</h3><span>أمثلة</span></div>
-        <div class="merchant-transaction"><span class="icon green"><i class="fa-solid fa-cart-shopping"></i></span><div><strong>مبيعات منتجات نموذجية</strong><small>2026/11/20</small></div><b class="positive">+760,000</b></div>
-        <div class="merchant-transaction"><span class="icon red"><i class="fa-solid fa-percent"></i></span><div><strong>عمولة توضيحية</strong><small>2026/11/19</small></div><b class="negative">-150,000</b></div>
+        <p id="merchant-wallet-status" class="merchant-page-note" role="status" aria-live="polite">جار تحميل ماليتك من سجلات متجرك وطلباته…</p>
+        <section class="merchant-wallet-card"><i class="fa-solid fa-wallet merchant-wallet-bg"></i><h3>قيمة الطلبات المسجلة قبل التسوية</h3><strong><span id="merchant-wallet-gross">—</span> <small>د.ع</small></strong><p id="merchant-wallet-order-count" style="margin:0 0 14px;font-size:12px;line-height:1.6">—</p><button type="button" disabled title="السحب والتسوية غير مفعّلين بعد"><i class="fa-solid fa-money-bill-transfer"></i> طلب سحب — غير متاح</button></section>
+        <div class="merchant-wallet-stats"><article><i class="fa-solid fa-percent"></i><small>عمولة تقديرية</small><strong id="merchant-wallet-commission">—</strong></article><article><i class="fa-solid fa-circle-check"></i><small>صافي تقديري قبل التسوية</small><strong id="merchant-wallet-net">—</strong></article></div>
+        <div class="merchant-section-heading"><h3>سجل مالي من الطلبات</h3><span id="merchant-wallet-commission-label">العمولة غير محددة</span></div>
+        <div id="merchant-wallet-list" aria-live="polite"></div>
+        <p id="merchant-wallet-empty" class="merchant-page-note" hidden>لا توجد طلبات مسجلة لمتجرك بعد.</p>
+        <p class="merchant-page-note">لا يمثل الصافي التقديري رصيدًا قابلًا للسحب؛ التسوية والدفع غير مفعّلين.</p>
     </div>
 
     <div id="page-merchant-account" class="page merchant-ui merchant-dashboard-page">
@@ -3842,6 +3842,7 @@ window.addEventListener('load', () => {
             if (pageId === 'page-account-favorites') window.loadCustomerFavorites?.();
             if (pageId === 'page-merchant-home') window.loadMerchantHome?.();
             if (pageId === 'page-merchant-orders') window.loadMerchantOrders?.();
+            if (pageId === 'page-merchant-wallet') window.loadMerchantWallet?.(roleClients.merchant);
             if (pageId === 'page-merchant-account') window.loadMerchantAccountProfile?.(roleClients.merchant);
             window.scrollTo(0, 0);
 
@@ -4612,9 +4613,44 @@ document.addEventListener('click', function(event) {
     }
     function renderStock() {
       const out=document.getElementById('mp-stock-list'), empty=document.getElementById('mp-stock-empty'); if(!out)return;
-      out.innerHTML=state.products.map(p=>`<article class="mp-stock"><span>${esc(p.name||'اسم غير متاح')}</span><strong>${p.stock==null?'الكمية غير متاحة':`${Number(p.stock).toLocaleString('en-US')} قطعة`}</strong></article>`).join('');
+      out.innerHTML=state.products.map(p=>{
+        const stock=p.stock==null?null:Number(p.stock);
+        const outOfStock=stock===0;
+        const stockText=p.stock==null?'الكمية غير متاحة':outOfStock?'نفد المخزون':`${stock.toLocaleString('en-US')} قطعة`;
+        return `<article class="mp-stock${outOfStock?' is-out':''}"><span>${esc(p.name||'اسم غير متاح')}</span><strong>${stockText}</strong></article>`;
+      }).join('');
       if(empty)empty.hidden=state.products.length>0;
+      const select=document.getElementById('mp-stock-product'), value=document.getElementById('mp-stock-value');
+      if(select&&value){
+        const selectedId=select.value;
+        select.innerHTML='<option value="">اختر منتجًا</option>'+state.products.map(p=>`<option value="${esc(p.id)}" ${String(p.id)===selectedId?'selected':''}>${esc(p.name||'اسم غير متاح')}</option>`).join('');
+        select.onchange=()=>{const selected=productById(select.value);value.value=selected?.stock==null?'':String(selected.stock);};
+        const selected=productById(select.value);
+        if(selected&&document.activeElement?.id!=='mp-stock-value')value.value=selected.stock==null?'':String(selected.stock);
+        select.disabled=!state.products.length;
+        value.disabled=!state.products.length;
+      }
     }
+    window.saveMerchantStock=async function(button){
+      if(state.loading)return;
+      const select=document.getElementById('mp-stock-product'), input=document.getElementById('mp-stock-value');
+      const product=productById(select?.value), value=Number(input?.value);
+      if(!product){status('اختر منتجًا من متجرك أولاً.',true,'mp-stock-feedback');return;}
+      if(!Number.isInteger(value)||value<0||value>999999){status('أدخل كمية صحيحة بين 0 و999,999.',true,'mp-stock-feedback');return;}
+      state.loading=true; if(button)button.disabled=true;
+      status('جار حفظ تحديث المخزون…',false,'mp-stock-feedback');
+      try{
+        const {data,error}=await supabaseClient.rpc('madar_update_my_merchant_stock',{p_product_id:product.id,p_stock:value});
+        if(error)throw error;
+        if(Number(data)!==value)throw new Error('stock mismatch');
+        product.stock=value; renderStock();
+        status(`حُدّث مخزون ${product.name||'المنتج'} إلى ${value.toLocaleString('en-US')} قطعة.`,false,'mp-stock-feedback');
+      }catch(_){
+        status('تعذّر حفظ تحديث المخزون؛ قد لا يكون ترحيل المخزون المنشور مفعّلًا بعد أو أن المنتج لا يخص متجرك.',true,'mp-stock-feedback');
+      }finally{
+        state.loading=false; if(button)button.disabled=false;
+      }
+    };
     function renderStatus() {
       const out=document.getElementById('mp-status-list'), empty=document.getElementById('mp-status-empty'); if(!out)return;
       const rows=filteredProducts(state.statusFilter||'all');
@@ -4764,6 +4800,21 @@ document.addEventListener('click', function(event) {
     detail.scrollIntoView({behavior:'smooth',block:'start'});
   }
   window.closeMerchantOrderDetail=function(){selected=null;document.getElementById('merchant-order-detail').hidden=true;};
+  function printDocument(title,body){return `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>${safe(title)}</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#18233d}h1{font-size:22px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border:1px solid #ccd2dd;text-align:right}article,dl{margin:8px 0;padding:8px;border:1px solid #ddd}dt{font-weight:bold}dd{margin:2px 0 8px}@media print{body{padding:8px}}</style><h1>${safe(title)}</h1>${body}</html>`;}
+  function printFrame(html){
+    const frame=document.createElement('iframe');frame.setAttribute('title','معاينة الطباعة');frame.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(frame);
+    let printed=false;const print=()=>{if(printed)return;printed=true;try{frame.contentWindow.focus();frame.contentWindow.print();}catch(_){msg('تعذرت الطباعة في هذا المتصفح.',true);}setTimeout(()=>frame.remove(),1000);};
+    frame.onload=print;const doc=frame.contentDocument;doc.open();doc.write(html);doc.close();
+    if(doc.readyState==='complete')setTimeout(print,0);
+  }
+  function printMerchantOrderInvoice(){
+    if(!selected){msg('اختر طلبًا أولاً لطباعة فاتورته.',true);return;}
+    const items=Array.isArray(selected.items)?selected.items:[];
+    const table=items.length?`<table><thead><tr><th>المنتج</th><th>الكمية</th><th>إجمالي السطر</th></tr></thead><tbody>${items.map(item=>`<tr><td>${safe(item.name||'منتج')}</td><td>${safe(Number(item.qty||0).toLocaleString('en-US'))}</td><td>${safe(money(item.line_total))}</td></tr>`).join('')}</tbody></table>`:'<p>لا توجد بنود مسجلة في هذا الطلب.</p>';
+    const html=printDocument(`فاتورة طلب #${selected.order_number||selected.id}`,`<p>الحالة: ${safe(statusLabel(selected.status))}</p><p>التاريخ: ${safe(new Date(selected.created_at).toLocaleString('ar-IQ'))}</p><p>المستلم: ${safe(selected.customer_name||'—')} · ${safe(selected.customer_phone||'—')}</p><p>عنوان التوصيل: ${safe(selected.customer_address||'—')}</p>${table}<h2>الإجمالي المسجل: ${safe(money(selected.merchant_total))}</h2><p>الدفع والتوصيل غير مفعّلين ضمن هذا المستند.</p>`);
+    printFrame(html);
+  }
+  window.printMerchantActiveOrderInvoice=printMerchantOrderInvoice;
   window.renderMerchantOrders=render;
   window.loadMerchantOrders=async function(){
     if(loading)return;loading=true;msg('جار تحميل طلبات منتجات متجرك…');
@@ -4802,6 +4853,7 @@ document.addEventListener('click', function(event) {
 })();
 </script>
 <script src="merchant-account.js"></script>
+<script src="merchant-wallet.js?v=20261201-wallet-1"></script>
 <script src="owner-account.js"></script>
 
 </body>

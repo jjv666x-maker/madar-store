@@ -2317,7 +2317,8 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 #page-merchant-products .mp-category span { display:flex; align-items:center; gap:15px; }
 #page-merchant-products .mp-category span i { color:#777; font-size:20px; }
 #page-merchant-products .mp-category > i { color:#ccc; }
-#page-merchant-products .mp-stock strong { color:var(--mp-red); }
+#page-merchant-products .mp-stock strong { color:var(--mp-green); }
+#page-merchant-products .mp-stock.is-out strong { color:var(--mp-red); }
 #page-merchant-products .mp-warning { display:flex; align-items:flex-start; gap:15px; margin:15px; padding:15px; border:1px solid #ffeeba; border-radius:12px; background:var(--mp-yellow-light); color:#856404; }
 #page-merchant-products .mp-warning > i { font-size:24px; }
 #page-merchant-products .mp-warning div { display:flex; flex-direction:column; gap:3px; }

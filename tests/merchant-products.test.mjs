@@ -6,6 +6,7 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const style = await readFile(new URL('../style.css', import.meta.url), 'utf8');
 const admin = await readFile(new URL('../merchant-admin.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../supabase/migrations/20261130110000_merchant_product_workflow.sql', import.meta.url), 'utf8');
+const stockMigration = await readFile(new URL('../supabase/migrations/20261201120000_merchant_stock_update.sql', import.meta.url), 'utf8');
 const start = html.indexOf('<div id="page-merchant-products"');
 const end = html.indexOf('<div id="page-merchant-orders"', start);
 const products = html.slice(start, end);
@@ -37,10 +38,9 @@ test('screens navigate through records loaded from the authenticated merchant sc
   assert.doesNotMatch(merchantModule, /product-placeholder|via\.placeholder|540,000|كمامات طبية عالية الجودة/);
 });
 
-test('unsupported edit, delete, stock, category and sales actions cannot mutate production records', () => {
+test('unsupported edit, delete, category and sales actions cannot mutate production records', () => {
   assert.match(products, /data-mp-view="edit"/);
   assert.match(merchantModule, /تعديل المنتج غير مدعوم حاليًا/);
-  assert.match(products, /data-mp-view="stock"[\s\S]*?disabled/);
   assert.match(products, /disabled title="إضافة التصنيفات غير متاحة حاليًا"[^]*?إضافة تصنيف جديد/);
   assert.match(merchantModule, /إيقاف مؤقت/);
   assert.match(merchantModule, /تعديل المنتج غير مدعوم حاليًا/);
@@ -48,6 +48,25 @@ test('unsupported edit, delete, stock, category and sales actions cannot mutate 
   assert.match(merchantModule, /حذف المنتج غير متاح/);
   assert.equal((merchantModule.match(/from\('madar_merchant_products'\)\.insert\(row\)/g)||[]).length,1);
   assert.doesNotMatch(merchantModule, /from\('madar_merchant_products'\)\.(update|delete)\(/);
+});
+
+test('stock view marks zero stock as out and saves only through the scoped merchant stock RPC', () => {
+  assert.match(products, /id=\"mp-stock-product\"/);
+  assert.match(products, /id=\"mp-stock-value\"/);
+  assert.match(products, /onclick=\"saveMerchantStock\(this\)\"/);
+  assert.match(merchantModule, /rpc\('madar_update_my_merchant_stock'/);
+  assert.match(merchantModule, /p_product_id:product\.id,p_stock:value/);
+  assert.match(merchantModule, /Number\(data\)!==value/);
+  assert.match(merchantModule, /نفد المخزون/);
+  assert.match(style, /#page-merchant-products \.mp-stock\.is-out strong/);
+  assert.match(stockMigration, /create or replace function public\.madar_update_my_merchant_stock/);
+  assert.match(stockMigration, /m\.auth_user_id = current_user_id/);
+  assert.match(stockMigration, /m\.status = 'active'/);
+  assert.match(stockMigration, /p_stock < 0 or p_stock > 999999/);
+  assert.match(stockMigration, /revoke all on function public\.madar_update_my_merchant_stock\(uuid, integer\) from public, anon/);
+  assert.match(stockMigration, /grant execute on function public\.madar_update_my_merchant_stock\(uuid, integer\) to authenticated/);
+  assert.doesNotMatch(stockMigration, /update public\.products/);
+  assert.doesNotMatch(merchantModule, /from\('madar_merchant_products'\)\.update\(/);
 });
 
 test('merchant product styles are scoped; other routes remain present', () => {

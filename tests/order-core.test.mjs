@@ -24,6 +24,17 @@ test('calculates snapshot prices from product rows using integer minor units', (
   assert.equal(result.total_price, '31000.40');
 });
 
+test('linked merchant stock rejects out-of-stock and over-quantity order items', () => {
+  const product = { id: id1, name: 'A', price_iqd: '15000.00', is_published: true, merchant_product_id: id1 };
+  const stock = new Map([[id1.toUpperCase(), 2]]);
+  assert.throws(
+    () => buildOrderSnapshot([{ product_id: id1, qty: 3 }], new Map([[id1, product]]), stock),
+    /الكمية المطلوبة غير متوفرة/
+  );
+  assert.equal(buildOrderSnapshot([{ product_id: id1, qty: 2 }], new Map([[id1, product]]), stock).total_price, '30000.00');
+  assert.equal(buildOrderSnapshot([{ product_id: id1, qty: 1 }], new Map([[id1, { ...product, merchant_product_id: null }]])).total_price, '15000.00');
+});
+
 test('rejects unpublished/missing products and invalid prices', () => {
   assert.throws(() => buildOrderSnapshot([{ product_id: id1, qty: 1 }], new Map([[id1, { name: 'A', price_iqd: '1.00', is_published: false }]])));
   assert.throws(() => priceToMinorUnits('1.001'));

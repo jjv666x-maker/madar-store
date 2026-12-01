@@ -68,7 +68,16 @@ test('role UI restoration preserves established customer and merchant card patte
   assert.match(behavior,/mo-order-thumb/);
 });
 
- test('merchant section route remains in the established navigation',()=>{
+ test('merchant order detail prints a real invoice from the selected scoped order',()=>{
+  assert.match(page,/طباعة فاتورة الطلب/);
+  assert.match(behavior,/printMerchantActiveOrderInvoice/);
+  assert.match(behavior,/فاتورة طلب/);
+  assert.match(behavior,/selected\.merchant_total/);
+  assert.match(behavior,/selected\.customer_address/);
+  assert.match(behavior,/الدفع والتوصيل غير مفعّلين/);
+});
+
+test('merchant section route remains in the established navigation',()=>{
   const nav=html.match(/<nav class="merchant-bottom-nav" id="merchantNav"[\s\S]*?<\/nav>/)?.[0]||'';
   assert.equal([...nav.matchAll(/data-merchant-page=/g)].length,5);
   for(const id of ['page-merchant-home','page-merchant-products','page-merchant-orders','page-merchant-wallet','page-merchant-account']) assert.ok(html.includes(`id="${id}"`));

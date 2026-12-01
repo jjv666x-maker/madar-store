@@ -132,19 +132,20 @@ test('customer Stores keeps its bottom-nav item active across all three routes',
   assert.match(nav, /حسابي/);
 });
 
-test('customer Stores changes leave the merchant product page markup identical to base', async () => {
+test('customer Stores changes leave the merchant product page markup identical to base, except the authorized stock update', async () => {
   const { execFileSync } = await import('node:child_process');
   const original = execFileSync('git', ['show', 'HEAD:index.html'], { encoding: 'utf8' });
   for (const [startId, endId] of [
     ['page-merchant-products', 'page-merchant-orders']
   ]) {
-    const currentSection = section(startId, endId);
     const extract = source => {
       const start = source.indexOf(`<div id="${startId}"`);
       const end = source.indexOf(`<div id="${endId}"`, start);
       assert.ok(start >= 0 && end > start, `${startId} source section exists`);
       return source.slice(start, end);
     };
-    assert.equal(currentSection, extract(original), `${startId} unchanged`);
+    const withoutStock = markup => markup.replace(/<!-- 6\. المخزون[\s\S]*?<section class="mp-view" data-mp-view="stock"[\s\S]*?<\/section>\s*<\/section>/, '<stock-section/>');
+    assert.equal(withoutStock(section(startId, endId)), withoutStock(extract(original)), `${startId} unchanged outside stock update`);
+    assert.match(section(startId, endId), /onclick="saveMerchantStock\(this\)"/);
   }
 });

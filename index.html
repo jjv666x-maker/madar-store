@@ -751,6 +751,73 @@ body:has(#page-merchant-orders.active) #merchantNav button.active{color:#f58216;
 .customer-store-link{border:0;background:transparent;color:var(--primary);font:800 12px 'Cairo',sans-serif;cursor:pointer}
 .customer-store-list-launch:focus-visible,.customer-store-list-open:focus-visible,.customer-store-product-open:focus-visible,.btn-add-floating:focus-visible,.customer-stores-header button:focus-visible{outline:3px solid rgba(243,112,33,.35);outline-offset:2px}
 .floating-cart-btn{bottom:88px;max-width:calc(100vw - 36px);white-space:nowrap}
+/* Complete the supplied storefront visual rules, scoped to the customer Stores screens. */
+.customer-stores-page{min-height:100vh;padding-bottom:92px;background:#f4f7f9;color:#1a2235}
+.customer-stores-page .app-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.customer-stores-page .search-container{padding:15px}
+.customer-stores-page .search-bar{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #eee;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.02)}
+.customer-stores-page .search-bar i{color:#999}
+.customer-stores-page .main-categories-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:0 15px 20px}
+.customer-stores-page .main-category-card{position:relative;display:flex;height:180px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:15px;border-radius:20px;cursor:pointer}
+.customer-stores-page .main-category-card>img,.customer-stores-page .main-category-card>.customer-store-image-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.customer-stores-page .main-category-card .overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(243,112,33,.48),rgba(26,34,53,.88))}
+.customer-stores-page .main-category-card .content{position:relative;z-index:2;display:flex;width:100%;height:100%;flex-direction:column;justify-content:space-between;color:#fff;text-align:right}
+.customer-stores-page .main-category-card h3{font-size:18px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+.customer-stores-page .main-category-card .store-info-mini{margin-top:auto}
+.customer-stores-page .main-category-card .store-info-mini h4{margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.4}
+.customer-stores-page .main-category-card .rating-time{margin:0 0 7px;font-size:10px;line-height:1.4;opacity:.94}
+.customer-stores-page .main-category-card .btn-view-store{display:flex;align-items:center;gap:6px;width:max-content;min-height:30px;padding:6px 11px;border:0;border-radius:8px;background:#fff;color:#f37021;font:800 11px 'Cairo',sans-serif;cursor:pointer}
+.customer-stores-page .category-tabs-scroll{display:flex;gap:10px;overflow-x:auto;padding:15px;background:#fff;scrollbar-width:none}
+.customer-stores-page .category-tabs-scroll::-webkit-scrollbar{display:none}
+.customer-stores-page .category-tabs-scroll .cat-tab{display:flex;min-width:70px;flex:none;flex-direction:column;align-items:center;gap:8px;border:0;background:transparent;color:#777;font:700 12px 'Cairo',sans-serif;cursor:pointer}
+.customer-stores-page .category-tabs-scroll .icon-box{display:flex;width:50px;height:50px;align-items:center;justify-content:center;border-radius:15px;background:#f4f7f9;color:#777;font-size:21px;transition:.2s}
+.customer-stores-page .category-tabs-scroll .cat-tab.active .icon-box{background:#f37021;color:#fff;box-shadow:0 4px 10px rgba(243,112,33,.26)}
+.customer-stores-page .category-tabs-scroll .cat-tab.active>span:last-child{color:#f37021}
+.customer-stores-page .customer-store-list{display:flex;flex-direction:column;gap:10px}
+.customer-stores-page .store-list-item{margin:0;overflow:hidden;border:1px solid #eee;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.customer-stores-page .customer-store-list-open{display:flex;width:100%;min-height:108px;align-items:center;gap:13px;padding:13px;border:0;background:#fff;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.customer-stores-page .customer-store-list-open>img,.customer-stores-page .customer-store-list-open>.customer-store-image-fallback{width:80px;height:80px;flex:none;object-fit:cover;border-radius:12px}
+.customer-stores-page .customer-store-list-open .store-list-info{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start;gap:4px}
+.customer-stores-page .customer-store-list-open .store-list-info strong{font-size:15px;font-weight:800}
+.customer-stores-page .customer-store-list-open .store-list-info .rating,.customer-stores-page .customer-store-list-open .store-list-info .delivery{color:#777;font-size:11px}
+.customer-stores-page .btn-view-store-outline{width:max-content;padding:6px 13px;border:1px solid #f37021;border-radius:10px;background:#fff;color:#f37021;font:800 12px 'Cairo',sans-serif}
+.customer-stores-page .customer-store-cover{position:relative;height:200px;width:100%;overflow:hidden;background:linear-gradient(135deg,#fff0e3,#e8edf0)}
+.customer-stores-page .customer-store-cover>img{width:100%;height:100%;object-fit:cover}
+.customer-stores-page .customer-store-cover>img[hidden]{display:none!important}
+.customer-stores-page .customer-store-header-info{position:relative;min-height:143px;margin-top:-30px;padding:20px 15px 15px;border-radius:20px 20px 0 0;background:#fff;text-align:center}
+.customer-stores-page .customer-store-logo{position:absolute;top:-40px;right:50%;display:grid;width:80px;height:80px;place-items:center;padding:5px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.1);transform:translateX(50%)}
+.customer-stores-page .customer-store-header-info h2{display:flex;justify-content:center;margin:40px 0 5px;font-size:20px;font-weight:900}
+.customer-stores-page .customer-store-header-info .desc{margin:8px 0 13px;color:#777;font-size:13px}
+.customer-stores-page .customer-store-meta-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.customer-stores-page .meta-tag{display:flex;align-items:center;gap:5px;padding:8px 12px;border-radius:12px;background:#f4f7f9;color:#1a2235;font-size:12px;font-weight:700}
+.customer-stores-page .meta-tag i{color:#f37021}
+.customer-stores-page .store-tabs{display:flex;gap:0;padding:0 15px;border-bottom:1px solid #eee;background:#fff}
+.customer-stores-page .store-tabs .store-tab{flex:1;min-width:85px;padding:14px 4px;border:0;border-bottom:2px solid transparent;background:#fff;color:#777;font:800 13px 'Cairo',sans-serif;text-align:center;white-space:nowrap;cursor:pointer}
+.customer-stores-page .store-tabs .store-tab.active{border-bottom-color:#f37021;color:#f37021}
+.customer-stores-page .store-tabs .store-tab:disabled{color:#a8adb4;cursor:not-allowed}
+.customer-stores-page .store-products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:15px;background:#f8f9fa}
+.customer-stores-page .store-product-card{position:relative;display:flex;min-width:0;min-height:204px;flex-direction:column;padding:10px;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.customer-stores-page .store-product-card img{width:100%;height:110px;margin-bottom:10px;object-fit:contain}
+.customer-stores-page .store-product-card h4{margin:0 0 5px;font-size:13px;font-weight:800;text-align:right;line-height:1.5}
+.customer-stores-page .store-product-price-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto}
+.customer-stores-page .store-product-price{color:#1a2235;font-size:14px;font-weight:900}
+.customer-stores-page .btn-add-floating{display:flex;width:30px;height:30px;flex:none;align-items:center;justify-content:center;border:0;border-radius:50%;background:#f37021;color:#fff;box-shadow:0 2px 5px rgba(243,112,33,.3);cursor:pointer}
+.customer-stores-page .floating-cart-btn{position:fixed;bottom:88px;left:50%;z-index:120;display:flex;max-width:calc(100vw - 36px);align-items:center;gap:10px;padding:12px 25px;border:0;border-radius:30px;background:#f37021;color:#fff;box-shadow:0 4px 15px rgba(243,112,33,.4);font:800 14px 'Cairo',sans-serif;white-space:nowrap;transform:translateX(-50%);cursor:pointer}
+.customer-stores-page .store-top-header{display:flex;align-items:center;justify-content:space-between;padding:15px;border-bottom:1px solid #eee;background:#fff}
+.customer-stores-page .customer-store-top-header .right{display:flex;align-items:center;gap:12px}
+.customer-stores-page .customer-store-top-header .info h3{font-size:16px;font-weight:800}
+.customer-stores-page .customer-store-top-header .info p{color:#777;font-size:12px}
+.customer-stores-page .customer-store-search-tabs{display:flex;gap:10px;padding:0 15px 15px}
+.customer-stores-page .customer-store-search-tabs .search-tab{flex:1;padding:10px;border:1px solid #eee;border-radius:10px;background:#fff;color:#777;font:800 12px 'Cairo',sans-serif;cursor:pointer}
+.customer-stores-page .customer-store-search-tabs .search-tab.active{border-color:#f37021;background:#f37021;color:#fff}
+.customer-stores-page .customer-store-search-results{display:grid;gap:13px}
+.customer-stores-page .customer-store-search-group>h3{margin:0 0 9px;font-size:15px}
+.customer-stores-page .customer-store-info-content{padding:15px;background:#f8f9fa}
+.customer-stores-page .customer-store-info-content .info-card{margin-bottom:15px;padding:15px;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.customer-stores-page .customer-store-info-content .info-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px;font-weight:600}
+.customer-stores-page .customer-store-info-content .info-row span:first-child{color:#777}
+.customer-stores-page .customer-store-info-content .info-row span:last-child{color:#1a2235;font-weight:800;text-align:left}
+.customer-stores-page .customer-store-info-content .btn-contact-store{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:12px;border:1px solid #f37021;border-radius:12px;background:#fff;color:#f37021;font:800 14px 'Cairo',sans-serif}
 @media(max-width:380px){.customer-store-category-card{height:168px}.customer-store-category-card h3{font-size:17px}.customer-store-products-grid{gap:10px;padding:12px}.customer-store-list-open{gap:9px;padding:10px}.customer-store-list-open>img,.customer-store-list-open>.customer-store-image-fallback{width:68px;height:68px}.customer-store-tabs .store-tab{min-width:78px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.customer-stores-page .page,.customer-store-category-card{animation:none;transition:none}}
 </style>

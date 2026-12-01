@@ -835,7 +835,7 @@ window.addEventListener('load', () => {
         <header class="app-header">
             <button class="header-icon" type="button" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
             <h2>المتاجر</h2>
-            <button class="header-icon" type="button" onclick="navigateTo('page-cart')" aria-label="فتح السلة"><i class="fa-solid fa-cart-shopping"></i></button>
+            <span class="header-rtl-badge" dir="ltr" aria-label="اتجاه الواجهة من اليمين لليسار">RTL</span>
         </header>
         <div class="search-container">
             <button class="search-box customer-store-search-launch" type="button" onclick="openStoreSearch()" aria-label="البحث عن المتاجر والمنتجات">
@@ -2537,7 +2537,8 @@ window.addEventListener('load', () => {
             const name = escapeHtml(store.store_name);
             const city = escapeHtml(store.city || '');
             const count = Number(store.product_count) || 0;
-            return `<button class="store-card-large" type="button" onclick="openStoreDetails('${storeId}')">${storeImageMarkup(store)}<span class="overlay"></span><span class="content"><span class="store-category-title">${category}</span><span class="info"><strong>${name}</strong><span class="details">${city ? `<span><i class="fa-solid fa-location-dot"></i> ${city}</span>` : ''}<span><i class="fa-solid fa-box-open"></i> ${count} منتج منشور</span></span><span class="btn-view">عرض المتجر <i class="fa-solid fa-arrow-left"></i></span></span></span></button>`;
+            const meta = `${city ? `<span class="store-card-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${city}</span>` : ''}<span class="store-card-meta-item"><i class="fa-solid fa-box-open" aria-hidden="true"></i> ${count} منتج منشور</span>`;
+            return `<button class="store-card-large" type="button" onclick="openStoreDetails('${storeId}')"><span class="store-card-logo">${storeImageMarkup(store, 'store-card-logo-img')}</span><span class="store-card-name">${name}</span><span class="store-card-category"><i class="fa-solid fa-store" aria-hidden="true"></i> ${category}</span><span class="store-card-meta">${meta}</span><span class="store-card-view">عرض المتجر</span></button>`;
         }
 
         function storeDirectoryMessage() {
@@ -2551,7 +2552,7 @@ window.addEventListener('load', () => {
             if (!tabs) return;
             storeCategoryOptions = ['الكل', ...new Set(storesData.map(store => store.category).filter(Boolean))];
             if (!storesLoaded || storesLoadError || !storesData.length) { tabs.innerHTML = ''; return; }
-            tabs.innerHTML = storeCategoryOptions.map((category, index) => `<button type="button" class="cat-tab${category === selectedStoreCategory ? ' active' : ''}" onclick="selectStoreCategory(${index})"><span class="icon-box"><i class="fa-solid ${index === 0 ? 'fa-border-all' : 'fa-store'}" aria-hidden="true"></i></span><span>${escapeHtml(category)}</span></button>`).join('');
+            tabs.innerHTML = storeCategoryOptions.map((category, index) => `<button type="button" class="cat-tab${category === selectedStoreCategory ? ' active' : ''}" onclick="selectStoreCategory(${index})"><span>${escapeHtml(category)}</span></button>`).join('');
         }
 
         function selectStoreCategory(index) {

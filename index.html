@@ -1998,10 +1998,9 @@ window.addEventListener('load', () => {
     </div>
 
     <div id="page-merchant-account" class="page merchant-ui merchant-dashboard-page">
-        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2>حسابي</h2><i class="fa-solid fa-gear"></i></header>
-        <div class="merchant-demo-note merchant-page-note"><i class="fa-solid fa-circle-info"></i> معلومات المتجر والتقييم هنا نموذجية، وليست ملف تاجر حقيقي.</div>
-        <section class="merchant-profile-card"><img src="https://via.placeholder.com/100/eee/999?text=Store" alt="صورة متجر نموذجية"><h2>صيدلية مدار الطبية <i class="fa-solid fa-circle-check"></i></h2><span class="merchant-status">متجر نموذجي</span><p><i class="fa-solid fa-star"></i> 4.8 — تقييم توضيحي</p></section>
-        <div class="merchant-settings-list"><div><span><i class="fa-solid fa-store"></i> بيانات المتجر</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-solid fa-user"></i> بياناتي الشخصية</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-regular fa-clock"></i> ساعات العمل والتوصيل</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-regular fa-bell"></i> إعدادات الإشعارات</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-solid fa-shield-halved"></i> الأمان وكلمة المرور</span><i class="fa-solid fa-chevron-left"></i></div><div><span><i class="fa-solid fa-headset"></i> الدعم والمساعدة</span><i class="fa-solid fa-chevron-left"></i></div></div>
+        <header class="merchant-app-header"><button type="button" onclick="navigateTo('page-merchant-home')" aria-label="عودة"><i class="fa-solid fa-arrow-right"></i></button><h2>حسابي</h2><i class="fa-solid fa-gear" aria-hidden="true"></i></header>
+        <p id="merchant-profile-status" class="merchant-page-note" role="status" aria-live="polite">سجّل الدخول بحساب التاجر المرتبط لعرض ملف المتجر.</p>
+        <div id="merchant-real-profile-content"></div>
         <button class="merchant-logout-button" type="button" onclick="merchantLogout()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button>
     </div>
 
@@ -3833,6 +3832,7 @@ window.addEventListener('load', () => {
             if (pageId === 'page-account-favorites') window.loadCustomerFavorites?.();
             if (pageId === 'page-merchant-home') window.loadMerchantHome?.();
             if (pageId === 'page-merchant-orders') window.loadMerchantOrders?.();
+            if (pageId === 'page-merchant-account') window.loadMerchantAccountProfile?.(roleClients.merchant);
             window.scrollTo(0, 0);
 
             // إبقاء سلوك شريط التنقل الحالي كما هو.
@@ -4791,6 +4791,7 @@ document.addEventListener('click', function(event) {
   document.addEventListener('DOMContentLoaded',()=>{window.loadMerchantOrders();window.loadMerchantHome();});
 })();
 </script>
+<script src="merchant-account.js"></script>
 <script src="owner-account.js"></script>
 
 </body>

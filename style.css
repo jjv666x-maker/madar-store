@@ -2609,3 +2609,50 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
 .ma-account-scope .ma-owner-profile-form .ma-primary-button{width:100%;min-height:44px;margin:0}
 .ma-account-scope .ma-owner-auth-note{margin:10px 0 0;color:var(--ma-muted);font-size:11px;line-height:1.6}
 @media(max-width:390px){.ma-account-scope .ma-owner-profile-banner{gap:8px;padding:15px 10px}.ma-account-scope .ma-owner-avatar{flex-basis:58px;width:58px;height:58px}.ma-account-scope .ma-owner-profile-copy h2{font-size:14px}.ma-account-scope .ma-owner-edit-link{padding:7px;font-size:10px}}
+
+/* Scoped cart usability: keep the checkout controls clear and responsive. */
+body:has(#page-cart.active) .madar-role-switcher { display:none !important; }
+#page-cart .cart-item {
+    display:grid;
+    grid-template-columns:64px minmax(0,1fr) auto 34px;
+    align-items:center;
+    gap:8px;
+}
+#page-cart .cart-item > img,
+#page-cart .cart-item > .cart-item-image-empty { width:64px; height:64px; margin:0; border-radius:12px; }
+#page-cart .cart-item-info { min-width:0; margin:0; }
+#page-cart .cart-item-info h4 { overflow-wrap:anywhere; }
+#page-cart .cart-item-qty { gap:4px; padding:4px 6px; }
+#page-cart .cart-item-qty button,
+#page-cart .remove-item {
+    display:grid;
+    width:34px;
+    height:34px;
+    place-items:center;
+    margin:0;
+    border-radius:50%;
+    touch-action:manipulation;
+}
+#page-cart .cart-item-qty button:focus-visible,
+#page-cart .remove-item:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
+
+/* The active-store fallback is a logo mark, matching the circular uploaded logos. */
+#page-home .store-card > .customer-store-image-fallback {
+    width:60px;
+    height:60px;
+    flex:0 0 60px;
+    margin:0 auto 10px;
+    border:2px solid var(--primary-light);
+    border-radius:50%;
+    background:var(--primary-light);
+    color:var(--primary);
+    font-size:24px;
+}
+@media (max-width:380px) {
+    #page-cart .cart-item { grid-template-columns:54px minmax(0,1fr) auto 30px; gap:6px; padding:11px 9px; }
+    #page-cart .cart-item > img,
+    #page-cart .cart-item > .cart-item-image-empty { width:54px; height:54px; }
+    #page-cart .cart-item-qty { gap:2px; padding:3px 4px; }
+    #page-cart .cart-item-qty button,
+    #page-cart .remove-item { width:30px; height:30px; }
+}

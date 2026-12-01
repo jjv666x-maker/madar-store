@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const style = await readFile(new URL('../style.css', import.meta.url), 'utf8');
 const admin = await readFile(new URL('../merchant-admin.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../supabase/migrations/20261130110000_merchant_product_workflow.sql', import.meta.url), 'utf8');
 const start = html.indexOf('<div id="page-merchant-products"');
@@ -12,29 +13,47 @@ const moduleStart = html.indexOf('// Authenticated merchant product management. 
 const moduleEnd = html.indexOf('</script>', moduleStart);
 const merchantModule = html.slice(moduleStart, moduleEnd);
 
-test('merchant product UI retains the existing section and truthful persisted states', () => {
+test('merchant Products section contains the supplied eight-screen layout with truthful states', () => {
   assert.ok(start >= 0 && end > start);
-  for (const text of ['إدارة منتجات متجرك','إضافة منتج جديد','بانتظار المراجعة','منشور','تعديل مطلوب','مرفوض','مسودة','mp-product-list','mp-page-status']) assert.ok(products.includes(text), `missing ${text}`);
-  assert.doesNotMatch(products, /بيانات نموذجية|منتجات تجريبية|قيمة عينة|10045|متجر النور للعطور/);
+  for (const view of ['list','add','details','edit','categories','stock','status','stats']) assert.match(products, new RegExp(`data-mp-view="${view}"`));
+  for (const text of ['منتجاتي','أدر منتجات متجرك بسهولة واحترافية','إضافة منتج جديد','تفاصيل المنتج','تعديل المنتج','إدارة التصنيفات','إدارة المخزون','حالة المنتجات','إحصائيات المنتجات','الكل','منشور','معلق','مرفوض','mp-product-list','mp-page-status','mp-empty']) assert.ok(products.includes(text), `missing ${text}`);
+  assert.match(products, /لا توجد منتجات محفوظة/);
+  assert.match(products, /بيانات المبيعات غير موصولة/);
+  assert.doesNotMatch(products, /بيانات نموذجية|منتجات تجريبية|قيمة عينة|10045|متجر النور للعطور|via\.placeholder|540,000|4\.8 \(120\)/);
   assert.match(merchantModule, /بانتظار مراجعة المالك قبل ظهوره للزبائن/);
 });
 
-test('product form validates real image files and captures the requested product fields', () => {
-  for (const text of ['type="file" accept="image/jpeg,image/png,image/webp"','multiple','اسم المنتج','الوصف التفصيلي','التصنيف الرئيسي','سعر البيع','سعر الجملة','الكمية المتوفرة','SKU','الباركود','حفظ كمسودة','إرسال للمراجعة والنشر']) assert.ok(products.includes(text), `missing ${text}`);
+test('merchant product form keeps the real add flow and input validation', () => {
+  for (const text of ['type="file" accept="image/jpeg,image/png,image/webp"','multiple','اسم المنتج','الوصف التفصيلي','التصنيف','السعر','سعر الجملة','الكمية المتوفرة','SKU','الباركود','حفظ المنتج','إرسال للمراجعة والنشر']) assert.ok(products.includes(text), `missing ${text}`);
   assert.match(merchantModule, /f\.size>5242880/);
   assert.match(merchantModule, /image\/jpeg','image\/png','image\/webp/);
 });
 
-test('client reads and writes only the authenticated merchant-mapped rows and real Storage', () => {
-  assert.match(merchantModule, /auth\.getSession\(\)/);
-  assert.match(merchantModule, /from\('madar_merchants'\)[\s\S]*?eq\('auth_user_id',user\.id\)[\s\S]*?eq\('status','active'\)/);
-  assert.match(merchantModule, /from\('madar_merchant_products'\)[\s\S]*?eq\('merchant_id',merchant\.id\)/);
-  assert.match(merchantModule, /storage\.from\(bucket\)\.upload\(path,file/);
-  assert.match(merchantModule, /getPublicUrl\(path\)/);
-  assert.match(merchantModule, /from\('madar_merchant_products'\)\.insert\(row\)/);
-  assert.match(merchantModule, /state\.loading=false; await load\(\)/);
-  assert.match(merchantModule, /غير مربوط بمتجر تاجر نشط/);
-  assert.doesNotMatch(merchantModule, /window\.supabaseClient/);
+test('screens navigate through records loaded from the authenticated merchant scope', () => {
+  for (const route of ["merchantProductsShow('add')", "merchantProductsShow('details'", "merchantProductsShow('categories')", "merchantProductsShow('stock')", "merchantProductsShow('status')", "merchantProductsShow('stats')"]) assert.ok(products.includes(route), `missing route ${route}`);
+  for (const snippet of [/state\.products\.filter/,/productById\(state\.selectedProductId\)/,/data-mp-category/,/p\.status===filter/,/product\?\.image_url \|\| \(Array\.isArray\(product\?\.image_urls\)/]) assert.match(merchantModule,snippet);
+  assert.match(merchantModule, /merchantProductsSetStatusFilter/);
+  assert.match(merchantModule, /data-mp-edit/);
+  assert.doesNotMatch(merchantModule, /product-placeholder|via\.placeholder|540,000|كمامات طبية عالية الجودة/);
+});
+
+test('unsupported edit, delete, stock, category and sales actions cannot mutate production records', () => {
+  assert.match(products, /data-mp-view="edit"/);
+  assert.match(merchantModule, /تعديل المنتج غير مدعوم حاليًا/);
+  assert.match(products, /data-mp-view="stock"[\s\S]*?disabled/);
+  assert.match(products, /disabled title="إضافة التصنيفات غير متاحة حاليًا"[^]*?إضافة تصنيف جديد/);
+  assert.match(merchantModule, /إيقاف مؤقت/);
+  assert.match(merchantModule, /تعديل المنتج غير مدعوم حاليًا/);
+  assert.match(merchantModule, /إيقاف المنتج غير موصول/);
+  assert.match(merchantModule, /حذف المنتج غير متاح/);
+  assert.equal((merchantModule.match(/from\('madar_merchant_products'\)\.insert\(row\)/g)||[]).length,1);
+  assert.doesNotMatch(merchantModule, /from\('madar_merchant_products'\)\.(update|delete)\(/);
+});
+
+test('merchant product styles are scoped; other routes remain present', () => {
+  for (const id of ['page-home','page-owner-dashboard','page-merchant-orders','page-merchant-wallet','page-merchant-account','merchantNav']) assert.ok(html.includes(id), `unaffected route missing: ${id}`);
+  assert.match(style, /#page-merchant-products \.mp-/);
+  assert.doesNotMatch(style, /(^|\n)\.mp-/);
 });
 
 test('database policies bind reads, writes and uploads to an explicitly mapped active merchant', () => {

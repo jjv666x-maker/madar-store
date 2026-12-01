@@ -1633,7 +1633,7 @@ window.addEventListener('load', () => {
                 <div class="owner-dashboard-status"><span>MADAR Store</span><span aria-label="لوحة MADAR"><i class="fa-solid fa-store"></i></span></div>
                 <div class="owner-dashboard-toolbar">
                     <button class="owner-avatar" type="button" onclick="openOwnerAccount()" aria-label="حساب المالك"><i class="fa-solid fa-user"></i></button>
-                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="فتح التنبيهات"><i class="fa-solid fa-bell"></i></button>
+                    <button class="owner-notification" type="button" onclick="openOwnerNotifications()" aria-label="فتح التنبيهات"><i class="fa-solid fa-bell" aria-hidden="true"></i><span class="owner-notification-badge" id="owner-notification-badge" hidden></span></button>
                     <div class="owner-dashboard-greeting"><h1>أهلاً بك، مالك MADAR</h1><p>إدارة المتاجر والطلبات المسجلة</p></div>
                 </div>
                 <label class="owner-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><input id="owner-dashboard-query" type="search" placeholder="بحث في أقسام اللوحة" aria-label="بحث في أقسام لوحة المالك" oninput="filterOwnerDashboard(this.value)"><button type="button" onclick="filterOwnerDashboard(document.getElementById('owner-dashboard-query').value)" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></label>
@@ -1759,15 +1759,15 @@ window.addEventListener('load', () => {
                 </section>
                 <section id="owner-notifications-view" class="owner-notifications-view" aria-labelledby="owner-notifications-title" hidden>
                     <div class="owner-notifications-pagebar"><h2 id="owner-notifications-title">التنبيهات</h2><button class="owner-notifications-back" type="button" id="owner-notifications-back" hidden onclick="closeOwnerNotifications()" aria-label="العودة إلى لوحة المالك"><i class="fa-solid fa-arrow-left"></i></button></div>
-                    <p class="owner-notifications-demo-note">تظهر التنبيهات عند توصيل مصدر أحداث موثوق.</p>
+                    <div class="owner-notifications-toolbar"><p class="owner-notifications-demo-note" id="owner-notifications-status" role="status" aria-live="polite">تُحدّث المؤشرات عند فتح الصفحة أو تحديثها؛ لا توجد إشعارات دفع/فورية مفعّلة.</p><button type="button" class="owner-notifications-refresh" onclick="loadOwnerNotifications()" aria-label="تحديث التنبيهات"><i class="fa-solid fa-rotate" aria-hidden="true"></i> تحديث</button></div>
                     <div class="owner-notification-filters" role="group" aria-label="تصفية التنبيهات">
                         <button type="button" class="active" data-notification-filter="all" onclick="filterOwnerNotifications('all',this)">الكل</button>
                         <button type="button" data-notification-filter="order" onclick="filterOwnerNotifications('order',this)">طلبات</button>
                         <button type="button" data-notification-filter="merchant" onclick="filterOwnerNotifications('merchant',this)">تجار</button>
                         <button type="button" data-notification-filter="report" onclick="filterOwnerNotifications('report',this)">بلاغات</button>
                     </div>
-                    <div class="owner-notification-list" id="owner-notification-list"><p class="owner-notifications-empty">التنبيهات غير مرتبطة بمصدر أحداث حقيقي بعد.</p></div>
-                    <p class="owner-notifications-empty" id="owner-notifications-empty" hidden>لا توجد تنبيهات من مصدر موصول.</p>
+                    <div class="owner-notification-list" id="owner-notification-list"><p class="owner-notifications-empty">جار تحميل المؤشرات من السجلات المحفوظة…</p></div>
+                    <p class="owner-notifications-empty" id="owner-notifications-empty" hidden>لا توجد عناصر مطابقة لهذا التصنيف.</p>
                 </section>
                 <div class="owner-dashboard-main-content" id="owner-dashboard-main-content">
                     <div class="owner-dashboard-demo-banner" role="note"><i class="fa-solid fa-circle-info"></i><div><strong>بيانات موثوقة فقط</strong><span>تظهر السجلات المسجلة في قاعدة MADAR. لا يوجد مزود دفع أو توصيل أو مصدر بلاغات متصل بعد.</span></div></div>
@@ -3023,12 +3023,19 @@ window.addEventListener('load', () => {
             try {
                 const { data, error } = await supabaseClient.from('products')
                     .select('id,name,category,price_iqd,image_url,description,is_published,created_at')
+                    .is('merchant_product_id', null)
                     .order('created_at', { ascending: false });
                 if (error) throw error;
                 const rows = Array.isArray(data) ? data : [];
                 document.getElementById('owner-products-count').textContent = `${rows.length} منتج`;
                 document.getElementById('owner-products-list').innerHTML = rows.length
-                    ? rows.map(row => `<article><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.category)} · ${formatIQD(row.price_iqd)}</span><small>${row.is_published ? 'منشور في المتجر' : 'مسودة محفوظة'}</small></article>`).join('')
+                    ? rows.map(row => {
+                        let imageUrl = '';
+                        try { const parsed = new URL(String(row.image_url || '')); if (parsed.protocol === 'https:' || parsed.protocol === 'http:') imageUrl = parsed.href; } catch (_) {}
+                        const image = imageUrl ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(row.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
+                        const published = row.is_published ? 'منشور في المتجر' : 'مسودة محفوظة';
+                        return `<article class="owner-product-list-card"><div class="owner-product-list-media">${image}<span class="owner-product-image-fallback" ${imageUrl ? 'hidden' : ''}><i class="fa-solid fa-cube" aria-hidden="true"></i><small>لا توجد صورة محفوظة</small></span></div><div class="owner-product-list-main"><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.category || '—')} · ${formatIQD(row.price_iqd)}</span><small><i class="fa-solid ${row.is_published ? 'fa-circle-check' : 'fa-file-lines'}" aria-hidden="true"></i> ${published}</small></div><details class="owner-product-list-details"><summary><i class="fa-solid fa-circle-info" aria-hidden="true"></i> التفاصيل</summary><p>${escapeHtml(row.description || 'لا يوجد وصف محفوظ لهذا المنتج.')}</p><small>الفئة: ${escapeHtml(row.category || '—')} · الحالة: ${published}</small></details></article>`;
+                    }).join('')
                     : '<p>لا توجد منتجات محفوظة بعد.</p>';
                 status.textContent = '';
             } catch (_) {
@@ -3494,6 +3501,92 @@ window.addEventListener('load', () => {
             document.getElementById('owner-reports').scrollIntoView({behavior:'smooth', block:'start'});
         }
 
+        const ownerNotificationCounts = { orders:null, applications:null, products:null, merchants:null };
+        let ownerNotificationsLoading = false;
+
+        async function readOwnerCount(table, statusColumn, statusValue) {
+            try {
+                let query = supabaseClient.from(table).select('id', { count:'exact', head:true });
+                if (Array.isArray(statusValue)) query = query.in(statusColumn, statusValue);
+                else query = query.eq(statusColumn, statusValue);
+                const { count, error } = await query;
+                if (error || count === null || !Number.isFinite(Number(count))) return null;
+                return Number(count);
+            } catch (_) { return null; }
+        }
+
+        function ownerNotificationCard(kind, icon, title, detail, button, target, count) {
+            const countText = Number.isFinite(count) ? `<b class="owner-notification-count">${count.toLocaleString('en-US')}</b>` : '';
+            return `<article class="owner-notification-item" data-kind="${kind}"><i class="fa-solid ${icon}" aria-hidden="true"></i><div><strong>${title}${countText}</strong><span>${detail}</span></div><button type="button" onclick="openOwnerNotificationTarget('${target}')">${button}</button></article>`;
+        }
+
+        async function readOwnerMerchantActivity() {
+            try {
+                const { data, error } = await supabaseClient.from('madar_merchant_activity')
+                    .select('entity_type,entity_id,action,previous_status,new_status,occurred_at')
+                    .order('occurred_at', { ascending:false }).limit(8);
+                if (error || !Array.isArray(data)) return null;
+                return data;
+            } catch (_) { return null; }
+        }
+
+        function renderOwnerMerchantActivity(rows) {
+            if (rows === null) return `<article class="owner-notification-item" data-kind="merchant"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><div><strong>سجل إجراءات التجار</strong><span>تعذرت قراءة سجل النشاطات المحفوظة.</span></div><button type="button" onclick="openOwnerNotificationTarget('merchant')">فتح التجار</button></article>`;
+            if (!rows.length) return '';
+            const entityNames = { merchant:'تاجر', application:'طلب انضمام', product:'منتج' };
+            const actionNames = { created:'إنشاء', updated:'تعديل', deleted:'حذف' };
+            return `<section class="owner-notification-activity" data-kind="merchant"><h3><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> آخر إجراءات التجار المسجلة</h3>${rows.map(row => {
+                const target = row.entity_type === 'application' ? 'activity-application' : row.entity_type === 'product' ? 'activity-product' : 'activity-merchant';
+                const recordId = row.action === 'deleted' ? '' : escapeHtml(row.entity_id || '');
+                const timestamp = row.occurred_at && Number.isFinite(new Date(row.occurred_at).getTime()) ? new Date(row.occurred_at).toLocaleString('ar-IQ') : 'وقت غير متاح';
+                const change = [row.previous_status, row.new_status].filter(Boolean).map(escapeHtml).join(' ← ');
+                return `<article><div><strong>${escapeHtml(actionNames[row.action] || 'تغيير')} ${escapeHtml(entityNames[row.entity_type] || 'سجل')}</strong><span>${change || 'تغيير مسجل في قاعدة البيانات'} · ${escapeHtml(timestamp)}</span></div><button type="button" onclick="openOwnerNotificationTarget('${target}','${recordId}')">فتح التفاصيل</button></article>`;
+            }).join('')}</section>`;
+        }
+
+        async function loadOwnerNotifications() {
+            const list = document.getElementById('owner-notification-list');
+            const status = document.getElementById('owner-notifications-status');
+            if (!list || ownerNotificationsLoading) return;
+            ownerNotificationsLoading = true;
+            list.innerHTML = '<p class="owner-notifications-empty">جار قراءة مؤشرات المالك…</p>';
+            if (!await verifyOwnerForProductAccess()) {
+                Object.keys(ownerNotificationCounts).forEach(key => ownerNotificationCounts[key] = null);
+                list.innerHTML = '<p class="owner-notifications-empty is-error">تعذر التحقق من صلاحية المالك؛ لم تُعرض مؤشرات.</p>';
+                const badge = document.getElementById('owner-notification-badge'); if (badge) badge.hidden = true;
+                ownerNotificationsLoading = false;
+                return;
+            }
+            const [orders, applications, products, merchants, activity] = await Promise.all([
+                readOwnerCount('orders','status','بانتظار التأكيد'),
+                readOwnerCount('madar_merchant_applications','status','pending'),
+                readOwnerCount('madar_merchant_products','status','pending'),
+                readOwnerCount('madar_merchants','status',['pending','paused','suspended']),
+                readOwnerMerchantActivity()
+            ]);
+            Object.assign(ownerNotificationCounts, {orders, applications, products, merchants});
+            const cards = [];
+            if (orders === null) cards.push(ownerNotificationCard('order','fa-bag-shopping','الطلبات','تعذرت قراءة حالة الطلبات؛ افتح القسم لتحديثه.','فتح الطلبات','order',null));
+            else if (orders) cards.push(ownerNotificationCard('order','fa-bag-shopping','طلبات بانتظار تأكيد المالك',`${orders} سجلًا محفوظًا بحالة «بانتظار التأكيد».`,'مراجعة الطلبات','order',orders));
+            if (applications === null) cards.push(ownerNotificationCard('merchant','fa-clipboard-check','طلبات الانضمام','تعذرت قراءة سجل طلبات التجار.','فتح الطلبات','application',null));
+            else if (applications) cards.push(ownerNotificationCard('merchant','fa-clipboard-check','طلبات انضمام قيد المراجعة',`${applications} طلبًا محفوظًا بحالة pending.`,'مراجعة الطلبات','application',applications));
+            if (products === null) cards.push(ownerNotificationCard('merchant','fa-cubes','منتجات التجار','تعذرت قراءة المنتجات المقدمة للمراجعة.','فتح المنتجات','product',null));
+            else if (products) cards.push(ownerNotificationCard('merchant','fa-cubes','منتجات بانتظار مراجعة المالك',`${products} منتجًا محفوظًا بحالة pending.`,'مراجعة المنتجات','product',products));
+            if (merchants === null) cards.push(ownerNotificationCard('merchant','fa-store','حالات المتاجر','تعذرت قراءة حالات المتاجر.','فتح التجار','merchant',null));
+            else if (merchants) cards.push(ownerNotificationCard('merchant','fa-store','متاجر بانتظار التفعيل أو موقوفة',`${merchants} متجرًا محفوظًا بهذه الحالات؛ راجع بياناته قبل أي إجراء.`,'فتح التجار','merchant',merchants));
+            cards.push(...[renderOwnerMerchantActivity(activity)].filter(Boolean));
+            cards.push(ownerNotificationCard('report','fa-flag','البلاغات','مصدر البلاغات غير موصول في النظام الحالي؛ لا يمكن حساب عددها أو عرض سجلاتها.','حالة البلاغات','report',null));
+            const anyFailure = [orders,applications,products,merchants].some(value => value === null);
+            const total = anyFailure ? null : orders + applications + products + merchants;
+            const badge = document.getElementById('owner-notification-badge');
+            if (badge) { badge.hidden = total === null || total === 0; badge.textContent = total === null || total === 0 ? '' : String(total); badge.setAttribute('aria-label', `${total} عناصر تحتاج مراجعة`); }
+            list.innerHTML = cards.length ? cards.join('') : '<p class="owner-notifications-empty">لا توجد عناصر تتطلب إجراءً في مصادر البيانات المتاحة.</p>';
+            if (status) status.textContent = `${anyFailure ? 'تعذر قراءة بعض المصادر؛ الأعداد غير المكتملة مخفية.' : 'المؤشرات من السجلات الحية المتاحة.'}${activity === null ? ' تعذر قراءة بعض سجل تغييرات التجار.' : ''} البلاغات غير موصولة، ولا توجد إشعارات دفع/فورية؛ اضغط «تحديث» لإعادة القراءة.`;
+            document.getElementById('owner-notifications-empty').hidden = true;
+            document.querySelectorAll('.owner-notification-filters button').forEach(button => button.classList.toggle('active', button.dataset.notificationFilter === 'all'));
+            ownerNotificationsLoading = false;
+        }
+
         function openOwnerNotifications() {
             document.getElementById('page-owner-dashboard').classList.add('owner-notification-screen');
             document.getElementById('owner-dashboard-main-content').hidden = true;
@@ -3502,8 +3595,8 @@ window.addEventListener('load', () => {
             document.getElementById('owner-dashboard-query').value = '';
             document.getElementById('owner-search-status').textContent = '';
             filterOwnerDashboard('');
-            document.querySelectorAll('.owner-notification-filters button').forEach(button => button.classList.toggle('active', button.dataset.notificationFilter === 'all'));
             document.getElementById('owner-dashboard-top').scrollIntoView({behavior:'smooth', block:'start'});
+            loadOwnerNotifications();
         }
 
         function closeOwnerNotifications() {
@@ -3521,7 +3614,7 @@ window.addEventListener('load', () => {
             document.querySelectorAll('.owner-notification-filters button').forEach(item => item.classList.remove('active'));
             button.classList.add('active');
             let shown = 0;
-            document.querySelectorAll('.owner-notification-item').forEach(item => {
+            document.querySelectorAll('.owner-notification-item,.owner-notification-activity').forEach(item => {
                 const match = kind === 'all' || item.dataset.kind === kind;
                 item.hidden = !match;
                 if (match) shown++;
@@ -3529,12 +3622,27 @@ window.addEventListener('load', () => {
             document.getElementById('owner-notifications-empty').hidden = shown !== 0;
         }
 
-        function openOwnerNotificationTarget(kind) {
+        async function openOwnerNotificationTarget(kind, recordId = '') {
             closeOwnerNotifications();
-            if (kind === 'report') openOwnerReportDetails();
-            else if (kind === 'order') openOwnerOrders();
-            else if (kind === 'merchant') openOwnerMerchants();
-            else openOwnerMerchants();
+            if (kind === 'report') { openOwnerReportDetails(); return; }
+            if (kind === 'order') {
+                await openOwnerOrders();
+                const filter = document.getElementById('order-admin-status-filter');
+                if (filter && [...filter.options].some(option => option.value === 'بانتظار التأكيد')) {
+                    filter.value = 'بانتظار التأكيد'; filter.dispatchEvent(new Event('change', {bubbles:true}));
+                }
+                return;
+            }
+            await openOwnerMerchants();
+            const activityKind = kind.startsWith('activity-') ? kind.slice('activity-'.length) : '';
+            const tab = kind === 'application' || activityKind === 'application' ? 'applications' : kind === 'product' || activityKind === 'product' ? 'products' : 'merchants';
+            if (typeof showMerchantTab === 'function') showMerchantTab(tab);
+            if (recordId && activityKind === 'application' && typeof showApplicationDetails === 'function') showApplicationDetails(recordId);
+            else if (recordId && activityKind === 'product' && typeof showMerchantProductDetails === 'function') showMerchantProductDetails(recordId);
+            else if (recordId && activityKind === 'merchant' && typeof showMerchantDetails === 'function') showMerchantDetails(recordId);
+            const filterId = kind === 'application' ? 'merchant-app-filter' : kind === 'product' ? 'merchant-product-filter' : '';
+            const filter = filterId && document.getElementById(filterId);
+            if (filter && [...filter.options].some(option => option.value === 'pending')) { filter.value = 'pending'; filter.dispatchEvent(new Event('change', {bubbles:true})); }
         }
 
         async function openOwnerAccount() {
@@ -3746,10 +3854,11 @@ window.addEventListener('load', () => {
                 loadCustomerOrderDetails();
             }
             if (pageId === 'page-owner-dashboard') {
-                if (ownerRoleVerified) loadOwnerProductsPanel();
+                if (ownerRoleVerified) { loadOwnerProductsPanel(); loadOwnerNotifications(); }
                 else {
                     const productPanel = document.getElementById('owner-product-management');
                     if (productPanel) productPanel.hidden = true;
+                    const badge = document.getElementById('owner-notification-badge'); if (badge) badge.hidden = true;
                 }
             }
             window.setTimeout(refreshMadarRoleSwitcher, 0);

@@ -2515,3 +2515,66 @@ body.owner-dashboard-mode { width:100vw; max-width:none; margin:0; overflow-x:hi
     .customer-stores-v2 .store-category-title { font-size: 17px; }
     .customer-stores-v2 .store-card-large .details { font-size: 9px; }
 }
+
+/* Owner product review and platform catalog: scoped visual polish, real record imagery/details. */
+#page-owner-dashboard .owner-notification { position:relative; }
+#page-owner-dashboard .owner-notification-badge { position:absolute; top:-5px; right:-5px; min-width:20px; height:20px; display:grid; place-items:center; padding:0 5px; border:2px solid #fff; border-radius:999px; background:#c83d35; color:#fff; font:900 10px/1 'Tajawal',sans-serif; }
+#page-owner-dashboard .owner-notification-badge[hidden] { display:none !important; }
+#page-owner-dashboard .owner-product-list-card { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:center; gap:10px; padding:11px; border:1px solid #e3e8f1; border-radius:16px; background:#fff; box-shadow:0 3px 10px rgba(17,34,67,.07); }
+#page-owner-dashboard .owner-product-list-media { width:64px; height:64px; display:grid; place-items:center; overflow:hidden; border:1px solid #e8edf4; border-radius:14px; background:#f4f7fb; }
+#page-owner-dashboard .owner-product-list-media img { width:100%; height:100%; object-fit:contain; background:#fff; }
+#page-owner-dashboard .owner-product-image-fallback { display:flex; flex-direction:column; align-items:center; gap:3px; color:#728096; font-size:19px; }
+#page-owner-dashboard .owner-product-image-fallback[hidden] { display:none !important; }
+#page-owner-dashboard .owner-product-image-fallback small { font-size:8px; font-weight:700; }
+#page-owner-dashboard .owner-product-list-main { min-width:0; display:grid; gap:3px; }
+#page-owner-dashboard .owner-product-list-main strong { color:#152746; font-size:14px; font-weight:900; overflow-wrap:anywhere; }
+#page-owner-dashboard .owner-product-list-main span { color:#667287; font-size:11px; }
+#page-owner-dashboard .owner-product-list-main small { color:#58745f; font-size:10px; font-weight:800; }
+#page-owner-dashboard .owner-product-list-details { grid-column:1/-1; padding-top:7px; border-top:1px solid #edf0f5; color:#526077; font-size:11px; }
+#page-owner-dashboard .owner-product-list-details summary { width:max-content; color:#a95e1c; font-weight:900; cursor:pointer; }
+#page-owner-dashboard .owner-product-list-details p { margin:7px 0; line-height:1.65; overflow-wrap:anywhere; }
+#page-owner-dashboard .owner-product-list-details small { color:#778196; }
+#page-owner-dashboard .owner-notifications-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; }
+#page-owner-dashboard .owner-notifications-demo-note { margin:0; color:#687489; font-size:11px; line-height:1.55; }
+#page-owner-dashboard .owner-notifications-refresh { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:36px; flex:0 0 auto; padding:6px 11px; border:1px solid #e7a265; border-radius:11px; background:#fff; color:#b45f19; font:900 11px 'Tajawal',sans-serif; cursor:pointer; }
+#page-owner-dashboard .owner-notification-count { display:inline-grid; min-width:22px; height:22px; place-items:center; margin-inline-start:7px; padding:0 6px; border-radius:999px; background:#fff0df; color:#b95d12; font-size:11px; vertical-align:middle; }
+#page-owner-dashboard .owner-notification-item[data-kind="report"]>i { background:#64748b; }
+#page-owner-dashboard .owner-notification-item>button:hover,#page-owner-dashboard .owner-notifications-refresh:hover { background:#fff4e9; }
+#page-owner-dashboard .owner-notification-item>button:focus-visible,#page-owner-dashboard .owner-notifications-refresh:focus-visible { outline:3px solid #f5b26d; outline-offset:2px; }
+.owner-merchants-module .merchant-admin-product-preview { position:relative; width:52px; height:52px; display:grid; place-items:center; overflow:hidden; padding:0; border:1px solid #e1e8f0; border-radius:15px; background:#f4f8fc; color:#2677ad; cursor:pointer; }
+.owner-merchants-module .merchant-admin-product-preview img { display:block; width:100%; height:100%; object-fit:contain; background:#fff; }
+.owner-merchants-module .merchant-admin-product-preview img[hidden] { display:none; }
+.owner-merchants-module .merchant-admin-product-placeholder { width:100%; height:100%; display:grid; place-items:center; color:#277cb8; background:linear-gradient(145deg,#e7f4fc,#f3f8fc); font-size:21px; }
+.owner-merchants-module .merchant-admin-product-placeholder[hidden] { display:none; }
+.owner-merchants-module .merchant-admin-product-row { grid-template-columns:52px minmax(0,1fr) auto; gap:9px; padding:12px; border-color:#e3e9f1; border-radius:17px; box-shadow:0 4px 12px rgba(24,42,72,.07); }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-main b { color:#172b4d; font-size:13px; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-main>span { font-size:10px; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-main small { font-size:11px; font-weight:800; color:#48566d; }
+.owner-merchants-module .merchant-admin-product-details { grid-column:2/-1; justify-self:start; min-height:32px; border-color:#dbe4ee; background:#f8fafc; color:#41536c; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-actions { grid-column:2/-1; display:flex; flex-wrap:wrap; gap:7px; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-actions button { min-height:36px; padding:6px 12px; font-size:11px; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-actions .merchant-product-approve { border-color:#b9e3c6; background:#edf8f0; color:#277543; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-actions .merchant-product-reject { border-color:#f1c4c4; background:#fff3f2; color:#b63c3c; }
+.owner-merchants-module .merchant-admin-product-row .merchant-admin-row-actions .merchant-product-changes { border-color:#d2dced; background:#f3f6fb; color:#526581; }
+.owner-merchants-module .merchant-admin-product-row button:focus-visible { outline:3px solid #f4b36d; outline-offset:2px; }
+.owner-merchants-module .merchant-admin-detail-head .merchant-admin-detail-product-image { width:72px; height:72px; object-fit:contain; border:1px solid #e4e9f1; border-radius:16px; background:#fff; }
+.owner-merchants-module .merchant-admin-detail-head .merchant-admin-product-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:#e8f4fb; color:#2677ad; }
+.owner-merchants-module .merchant-admin-product-preview:hover { border-color:#f0ae70; box-shadow:0 0 0 3px #fff3e7; }
+@media(max-width:480px) {
+  #page-owner-dashboard .owner-notifications-toolbar { align-items:flex-start; }
+  #page-owner-dashboard .owner-product-list-card { grid-template-columns:56px minmax(0,1fr); }
+  #page-owner-dashboard .owner-product-list-media { width:56px; height:56px; }
+  .owner-merchants-module .merchant-admin-product-row { grid-template-columns:48px minmax(0,1fr) auto; gap:7px; }
+  .owner-merchants-module .merchant-admin-product-preview { width:48px; height:48px; }
+  .owner-merchants-module .merchant-admin-product-row .merchant-admin-row-actions button { min-height:34px; padding:5px 9px; }
+}
+#page-owner-dashboard .owner-notification-activity { display:grid; gap:8px; margin-top:4px; }
+#page-owner-dashboard .owner-notification-activity h3 { margin:0 2px 2px; color:#34425b; font-size:12px; font-weight:900; }
+#page-owner-dashboard .owner-notification-activity h3 i { margin-inline-end:5px; color:#8390a4; }
+#page-owner-dashboard .owner-notification-activity article { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid #e5e9f0; border-radius:13px; background:#f9fafc; }
+#page-owner-dashboard .owner-notification-activity article div { min-width:0; }
+#page-owner-dashboard .owner-notification-activity article strong,#page-owner-dashboard .owner-notification-activity article span { display:block; }
+#page-owner-dashboard .owner-notification-activity article strong { color:#263751; font-size:11px; font-weight:900; }
+#page-owner-dashboard .owner-notification-activity article span { margin-top:3px; color:#747f91; font-size:10px; line-height:1.45; overflow-wrap:anywhere; }
+#page-owner-dashboard .owner-notification-activity article button { min-height:32px; flex:0 0 auto; padding:5px 9px; border:1px solid #d9e0e9; border-radius:9px; background:#fff; color:#495a72; font:800 10px 'Tajawal',sans-serif; cursor:pointer; }
+#page-owner-dashboard .owner-notification-activity[hidden] { display:none !important; }

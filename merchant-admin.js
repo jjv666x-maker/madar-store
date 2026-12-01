@@ -34,6 +34,7 @@
     document.querySelector('.owner-dashboard-demo-banner').hidden=true;
     if($('owner-orders-module'))$('owner-orders-module').hidden=true;
     $('owner-merchants-module').hidden=false;
+    document.querySelector('.owner-dashboard-page')?.classList.add('owner-merchants-open');
     document.querySelectorAll('.owner-dashboard-nav button').forEach(b=>b.classList.toggle('active',b.dataset.ownerSection==='owner-requests'));
     showMerchantTab('overview');
     await window.loadOwnerMerchants();
@@ -43,6 +44,7 @@
   };
   window.closeOwnerMerchants = function() {
     $('owner-merchants-module').hidden=true;
+    document.querySelector('.owner-dashboard-page')?.classList.remove('owner-merchants-open');
     document.querySelector('.owner-dashboard-header').hidden=false;
     $('owner-dashboard-main-content').hidden=false;
     document.querySelector('.owner-dashboard-demo-banner').hidden=false;
@@ -116,7 +118,16 @@
     const maxSales=Math.max(1,...rows.map(([,v])=>v.sales)),maxMerchants=Math.max(1,...rows.map(([,v])=>v.merchants));
     box.innerHTML=`<div class="merchant-admin-bars">${rows.map(([month,v])=>`<div class="merchant-admin-bar-item" title="${esc(month)} · ${esc(iqd(v.sales))} · ${esc(v.merchants)} تاجر جديد"><div class="merchant-admin-bar-pair"><i class="merchant-sales-bar" style="--bar-height:${Math.max(5,Math.round(v.sales/maxSales*100))}%"></i><i class="merchant-count-bar" style="--bar-height:${Math.max(5,Math.round(v.merchants/maxMerchants*100))}%"></i></div><span>${esc(month)}</span></div>`).join('')}</div><div class="merchant-admin-chart-legend"><span><i class="merchant-sales-dot"></i>المبيعات المسجلة</span><span><i class="merchant-count-dot"></i>تجار جدد</span></div><small class="merchant-admin-chart-caption">المبيعات من فترات التسوية فقط؛ الارتفاع النسبي لكل لون مستقل.</small>`;
   }
-  function renderActivity(){const el=$('merchant-admin-activity');el.innerHTML=state.activity.length?state.activity.map(x=>`<article class="merchant-admin-activity-row"><i class="fa-solid fa-clock-rotate-left"></i><span>${esc(x.entity_type==='merchant'?'تاجر':x.entity_type==='application'?'طلب انضمام':'منتج')} · ${esc(statusText(x.new_status||x.previous_status))}</span><time>${esc(new Date(x.occurred_at).toLocaleString('ar-IQ'))}</time></article>`).join(''):`<div class="merchant-admin-empty">${state.dataAvailable?'لا توجد نشاطات محفوظة بعد.':'تعذر تحميل النشاطات الآن.'}</div>`;}
+  function renderActivity(){
+    const el=$('merchant-admin-activity');
+    if(state.activity.length){
+      el.className='merchant-admin-activity-list';
+      el.innerHTML=state.activity.map(x=>`<article class="merchant-admin-activity-row"><i class="fa-solid fa-clock-rotate-left"></i><span>${esc(x.entity_type==='merchant'?'تاجر':x.entity_type==='application'?'طلب انضمام':'منتج')} · ${esc(statusText(x.new_status||x.previous_status))}</span><time>${esc(new Date(x.occurred_at).toLocaleString('ar-IQ'))}</time></article>`).join('');
+      return;
+    }
+    el.className='merchant-admin-empty';
+    el.innerHTML=state.dataAvailable?'لا توجد نشاطات محفوظة بعد.':'تعذر تحميل النشاطات الآن.';
+  }
   function noRows(text){return `<div class="merchant-admin-empty"><i class="fa-regular fa-folder-open"></i><span>${esc(text)}</span></div>`;}
   window.renderMerchantRows=function(){
     const host=$('merchant-admin-list'); if(!host)return;

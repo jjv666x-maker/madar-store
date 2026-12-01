@@ -2689,3 +2689,19 @@ body:has(#page-cart.active) .madar-role-switcher { display:none !important; }
   #page-merchant-home .merchant-home-metric small { font-size:8px; }
   #page-merchant-home .merchant-home-summary-note { max-width:110px; }
 }
+
+/* Owner merchant dashboard: prevent repeated heading and compact empty space; keep phone activity readable. */
+.owner-merchants-module .merchant-admin-activity-list{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.owner-merchants-module{min-height:0;overflow-x:clip;padding-bottom:16px}
+.owner-dashboard-page.owner-merchants-open{padding-bottom:74px}
+.owner-dashboard-page.owner-merchants-open .owner-dashboard-content{padding-bottom:24px}
+.owner-merchants-module .merchant-admin-hero>div{min-width:0}
+.owner-merchants-module .merchant-admin-hero h1{font-size:19px;line-height:1.3}
+.owner-merchants-module .merchant-admin-hero p{font-size:12px;line-height:1.5}
+.owner-merchants-module .merchant-admin-card-heading{align-items:flex-start;flex-wrap:wrap}
+.owner-merchants-module .merchant-admin-card-heading span{max-width:100%;font-size:11px;line-height:1.45;text-align:start}
+.owner-merchants-module .merchant-admin-activity-row{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;column-gap:9px;row-gap:3px;padding:10px 4px}
+.owner-merchants-module .merchant-admin-activity-row>i{grid-column:1;grid-row:1 / span 2;margin-top:3px;font-size:13px}
+.owner-merchants-module .merchant-admin-activity-row span{grid-column:2;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.owner-merchants-module .merchant-admin-activity-row time{grid-column:2;min-width:0;font-size:11px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){.owner-merchants-module{padding-inline:7px}.owner-merchants-module .merchant-admin-tabs button{min-height:46px;white-space:normal;flex-wrap:wrap;justify-content:center;gap:2px;font-size:9px}.owner-merchants-module .merchant-admin-card{padding:11px}.owner-merchants-module .merchant-admin-activity-row{grid-template-columns:20px minmax(0,1fr);column-gap:7px}}

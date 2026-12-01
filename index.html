@@ -675,151 +675,7 @@ body:has(#page-merchant-orders.active) #merchantNav button.active{color:#f58216;
 .customer-empty-state p{margin:0 auto 14px;max-width:560px;color:#687386;font-size:14px}
 .customer-empty-state button{border:0;border-radius:10px;padding:10px 16px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
 
-/* Customer Stores: supplied screens, scoped so the rest of MADAR stays unchanged. */
-.customer-stores-page{padding-bottom:92px;background:var(--bg-color)}
-.customer-stores-header{position:sticky;top:0;z-index:100;gap:12px}
-.customer-stores-header>button{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:12px;background:#f4f7f9;color:var(--text-dark);font-size:17px;cursor:pointer}
-.customer-stores-header h2{flex:1;text-align:center;font-size:18px}
-.customer-stores-header>span{width:38px}
-.customer-stores-search-launch{width:100%;border:1px solid #eee;color:#8a929b;text-align:right;cursor:pointer}
-.customer-stores-search-launch span{flex:1}
-.customer-stores-main{padding:10px 15px 24px}
-.customer-stores-main>.section-title{margin:3px 0 12px}
-.customer-stores-count{color:#7b8490;font-size:12px;font-weight:700}
-.customer-store-list-launch{display:flex;align-items:center;gap:7px;margin:0 15px 13px;padding:9px 12px;border:1px solid #f2c7a8;border-radius:10px;background:#fff;color:var(--primary);font:800 12px 'Cairo',sans-serif;cursor:pointer}
-.customer-store-category-grid{padding:0 15px 20px}
-.customer-store-category-card{height:180px;padding:15px;border-radius:20px}
-.customer-store-category-card>img,.customer-store-category-card>.customer-store-image-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.customer-store-category-card .overlay{background:linear-gradient(to bottom,rgba(243,112,33,.48),rgba(26,34,53,.86))}
-.customer-store-category-card .content{width:100%;text-align:right}
-.customer-store-category-card h3{font-size:18px}
-.customer-store-category-card .store-info-mini h4{font-size:14px;line-height:1.4}
-.customer-store-category-card .rating-time{margin:0 0 8px;font-size:10px}
-.customer-store-category-card .btn-view-store{min-height:30px;padding:6px 11px}
-.customer-store-image-fallback{display:grid;place-items:center;background:linear-gradient(135deg,#fff1e6,#f5e7da);color:var(--primary);font-size:34px}
-.customer-store-category-grid>.products-empty-state,.customer-store-list>.products-empty-state{grid-column:1/-1}
-.customer-store-list{display:flex;flex-direction:column;gap:10px}
-.customer-store-list-item{margin:0;padding:0;overflow:hidden}
-.customer-store-list-open{width:100%;min-height:108px;display:flex;align-items:center;gap:13px;padding:13px;border:0;background:#fff;color:inherit;font:inherit;text-align:right;cursor:pointer}
-.customer-store-list-open>img,.customer-store-list-open>.customer-store-image-fallback{width:80px;height:80px;flex:none;border-radius:12px;object-fit:cover}
-.customer-store-list-open .store-list-info{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px}
-.customer-store-list-open .store-list-info strong{font-size:15px;font-weight:800}
-.customer-store-list-open .store-list-info .rating,.customer-store-list-open .store-list-info .delivery{font-size:11px;color:var(--text-gray)}
-.customer-store-list-open .btn-view-store-outline{display:inline-flex;align-items:center;gap:5px;margin-top:3px}
-.customer-store-cover{height:200px;overflow:hidden;background:linear-gradient(135deg,#fff0e3,#e8edf0)}
-.customer-store-cover>img{display:block;width:100%;height:100%;object-fit:cover}
-.customer-store-cover>img[hidden]{display:none}
-.customer-store-cover .store-cover-back{z-index:2;display:grid;place-items:center;width:38px;height:38px}
-.customer-store-header-info{min-height:143px;padding:20px 15px 15px}
-.customer-store-logo{display:grid;place-items:center;color:var(--primary);font-size:28px}
-.customer-store-header-info h2{overflow-wrap:anywhere}
-.customer-store-category-label{margin:0;color:#717b86;font-size:13px;font-weight:700}
-.customer-store-header-info .desc{margin:8px 0 13px}
-.customer-store-meta-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.customer-store-tabs{overflow-x:auto;scrollbar-width:none;gap:0}
-.customer-store-tabs::-webkit-scrollbar{display:none}
-.customer-store-tabs .store-tab{min-width:92px;border:0;border-bottom:2px solid transparent;background:#fff;font:800 13px 'Cairo',sans-serif;white-space:nowrap}
-.customer-store-tabs .store-tab.active{border-bottom-color:var(--primary)}
-.customer-store-tabs .store-tab:disabled{color:#a8adb4;cursor:not-allowed}
-.customer-store-products-grid{min-height:100px;align-items:stretch}
-.customer-store-products-grid>.products-empty-state,.customer-store-products-grid>.products-load-state{grid-column:1/-1}
-.customer-live-store-product{min-width:0;min-height:204px}
-.customer-store-product-open{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:8px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:right;cursor:pointer}
-.customer-store-product-open>img{width:100%;height:110px;object-fit:contain}
-.customer-store-product-open>.customer-product-image-fallback{height:110px;display:grid;place-items:center;background:#f5f6f7;border-radius:10px;color:#9aa1aa;font-size:28px}
-.customer-store-product-open h4{font-size:13px;line-height:1.5}
-.customer-store-top-header{gap:10px}
-.customer-store-top-header .right{min-width:0;flex:1;display:flex;align-items:center;gap:12px}
-.customer-store-top-logo{width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff1e5;color:var(--primary);font-size:21px}
-.customer-store-top-header .info{min-width:0}
-.customer-store-top-header .info h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.customer-store-top-header .info p{line-height:1.6}
-.customer-store-search-field{width:100%}
-.customer-store-search-field input{min-width:0;width:100%;background:transparent}
-.customer-store-search-tabs{padding-top:0}
-.customer-store-search-tabs .search-tab{border:1px solid #eee;font:800 12px 'Cairo',sans-serif}
-.customer-store-search-tabs .search-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.customer-store-search-results{display:grid;gap:13px}
-.customer-store-search-group>h3{margin:0 0 9px;font-size:15px}
-.customer-store-info-cover{height:150px}
-.customer-store-info-heading{padding-top:50px}
-.customer-store-info-content{padding:15px;background:#f8f9fa}
-.customer-store-info-panel[hidden]{display:none!important}
-.customer-store-info-panel .info-row{gap:10px;line-height:1.5}
-.customer-store-info-panel .info-row span:last-child{text-align:left;overflow-wrap:anywhere}
-.customer-store-info-content .btn-contact-store{font:800 14px 'Cairo',sans-serif}
-.customer-store-link{border:0;background:transparent;color:var(--primary);font:800 12px 'Cairo',sans-serif;cursor:pointer}
-.customer-store-list-launch:focus-visible,.customer-store-list-open:focus-visible,.customer-store-product-open:focus-visible,.btn-add-floating:focus-visible,.customer-stores-header button:focus-visible{outline:3px solid rgba(243,112,33,.35);outline-offset:2px}
-.floating-cart-btn{bottom:88px;max-width:calc(100vw - 36px);white-space:nowrap}
-/* Complete the supplied storefront visual rules, scoped to the customer Stores screens. */
-.customer-stores-page{min-height:100vh;padding-bottom:92px;background:#f4f7f9;color:#1a2235}
-.customer-stores-page .app-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.customer-stores-page .search-container{padding:15px}
-.customer-stores-page .search-bar{display:flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #eee;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.02)}
-.customer-stores-page .search-bar i{color:#999}
-.customer-stores-page .main-categories-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:0 15px 20px}
-.customer-stores-page .main-category-card{position:relative;display:flex;height:180px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:15px;border-radius:20px;cursor:pointer}
-.customer-stores-page .main-category-card>img,.customer-stores-page .main-category-card>.customer-store-image-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.customer-stores-page .main-category-card .overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(243,112,33,.48),rgba(26,34,53,.88))}
-.customer-stores-page .main-category-card .content{position:relative;z-index:2;display:flex;width:100%;height:100%;flex-direction:column;justify-content:space-between;color:#fff;text-align:right}
-.customer-stores-page .main-category-card h3{font-size:18px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.25)}
-.customer-stores-page .main-category-card .store-info-mini{margin-top:auto}
-.customer-stores-page .main-category-card .store-info-mini h4{margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.4}
-.customer-stores-page .main-category-card .rating-time{margin:0 0 7px;font-size:10px;line-height:1.4;opacity:.94}
-.customer-stores-page .main-category-card .btn-view-store{display:flex;align-items:center;gap:6px;width:max-content;min-height:30px;padding:6px 11px;border:0;border-radius:8px;background:#fff;color:#f37021;font:800 11px 'Cairo',sans-serif;cursor:pointer}
-.customer-stores-page .category-tabs-scroll{display:flex;gap:10px;overflow-x:auto;padding:15px;background:#fff;scrollbar-width:none}
-.customer-stores-page .category-tabs-scroll::-webkit-scrollbar{display:none}
-.customer-stores-page .category-tabs-scroll .cat-tab{display:flex;min-width:70px;flex:none;flex-direction:column;align-items:center;gap:8px;border:0;background:transparent;color:#777;font:700 12px 'Cairo',sans-serif;cursor:pointer}
-.customer-stores-page .category-tabs-scroll .icon-box{display:flex;width:50px;height:50px;align-items:center;justify-content:center;border-radius:15px;background:#f4f7f9;color:#777;font-size:21px;transition:.2s}
-.customer-stores-page .category-tabs-scroll .cat-tab.active .icon-box{background:#f37021;color:#fff;box-shadow:0 4px 10px rgba(243,112,33,.26)}
-.customer-stores-page .category-tabs-scroll .cat-tab.active>span:last-child{color:#f37021}
-.customer-stores-page .customer-store-list{display:flex;flex-direction:column;gap:10px}
-.customer-stores-page .store-list-item{margin:0;overflow:hidden;border:1px solid #eee;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-.customer-stores-page .customer-store-list-open{display:flex;width:100%;min-height:108px;align-items:center;gap:13px;padding:13px;border:0;background:#fff;color:inherit;font:inherit;text-align:right;cursor:pointer}
-.customer-stores-page .customer-store-list-open>img,.customer-stores-page .customer-store-list-open>.customer-store-image-fallback{width:80px;height:80px;flex:none;object-fit:cover;border-radius:12px}
-.customer-stores-page .customer-store-list-open .store-list-info{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start;gap:4px}
-.customer-stores-page .customer-store-list-open .store-list-info strong{font-size:15px;font-weight:800}
-.customer-stores-page .customer-store-list-open .store-list-info .rating,.customer-stores-page .customer-store-list-open .store-list-info .delivery{color:#777;font-size:11px}
-.customer-stores-page .btn-view-store-outline{width:max-content;padding:6px 13px;border:1px solid #f37021;border-radius:10px;background:#fff;color:#f37021;font:800 12px 'Cairo',sans-serif}
-.customer-stores-page .customer-store-cover{position:relative;height:200px;width:100%;overflow:hidden;background:linear-gradient(135deg,#fff0e3,#e8edf0)}
-.customer-stores-page .customer-store-cover>img{width:100%;height:100%;object-fit:cover}
-.customer-stores-page .customer-store-cover>img[hidden]{display:none!important}
-.customer-stores-page .customer-store-header-info{position:relative;min-height:143px;margin-top:-30px;padding:20px 15px 15px;border-radius:20px 20px 0 0;background:#fff;text-align:center}
-.customer-stores-page .customer-store-logo{position:absolute;top:-40px;right:50%;display:grid;width:80px;height:80px;place-items:center;padding:5px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.1);transform:translateX(50%)}
-.customer-stores-page .customer-store-header-info h2{display:flex;justify-content:center;margin:40px 0 5px;font-size:20px;font-weight:900}
-.customer-stores-page .customer-store-header-info .desc{margin:8px 0 13px;color:#777;font-size:13px}
-.customer-stores-page .customer-store-meta-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.customer-stores-page .meta-tag{display:flex;align-items:center;gap:5px;padding:8px 12px;border-radius:12px;background:#f4f7f9;color:#1a2235;font-size:12px;font-weight:700}
-.customer-stores-page .meta-tag i{color:#f37021}
-.customer-stores-page .store-tabs{display:flex;gap:0;padding:0 15px;border-bottom:1px solid #eee;background:#fff}
-.customer-stores-page .store-tabs .store-tab{flex:1;min-width:85px;padding:14px 4px;border:0;border-bottom:2px solid transparent;background:#fff;color:#777;font:800 13px 'Cairo',sans-serif;text-align:center;white-space:nowrap;cursor:pointer}
-.customer-stores-page .store-tabs .store-tab.active{border-bottom-color:#f37021;color:#f37021}
-.customer-stores-page .store-tabs .store-tab:disabled{color:#a8adb4;cursor:not-allowed}
-.customer-stores-page .store-products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:15px;background:#f8f9fa}
-.customer-stores-page .store-product-card{position:relative;display:flex;min-width:0;min-height:204px;flex-direction:column;padding:10px;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-.customer-stores-page .store-product-card img{width:100%;height:110px;margin-bottom:10px;object-fit:contain}
-.customer-stores-page .store-product-card h4{margin:0 0 5px;font-size:13px;font-weight:800;text-align:right;line-height:1.5}
-.customer-stores-page .store-product-price-row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto}
-.customer-stores-page .store-product-price{color:#1a2235;font-size:14px;font-weight:900}
-.customer-stores-page .btn-add-floating{display:flex;width:30px;height:30px;flex:none;align-items:center;justify-content:center;border:0;border-radius:50%;background:#f37021;color:#fff;box-shadow:0 2px 5px rgba(243,112,33,.3);cursor:pointer}
-.customer-stores-page .floating-cart-btn{position:fixed;bottom:88px;left:50%;z-index:120;display:flex;max-width:calc(100vw - 36px);align-items:center;gap:10px;padding:12px 25px;border:0;border-radius:30px;background:#f37021;color:#fff;box-shadow:0 4px 15px rgba(243,112,33,.4);font:800 14px 'Cairo',sans-serif;white-space:nowrap;transform:translateX(-50%);cursor:pointer}
-.customer-stores-page .store-top-header{display:flex;align-items:center;justify-content:space-between;padding:15px;border-bottom:1px solid #eee;background:#fff}
-.customer-stores-page .customer-store-top-header .right{display:flex;align-items:center;gap:12px}
-.customer-stores-page .customer-store-top-header .info h3{font-size:16px;font-weight:800}
-.customer-stores-page .customer-store-top-header .info p{color:#777;font-size:12px}
-.customer-stores-page .customer-store-search-tabs{display:flex;gap:10px;padding:0 15px 15px}
-.customer-stores-page .customer-store-search-tabs .search-tab{flex:1;padding:10px;border:1px solid #eee;border-radius:10px;background:#fff;color:#777;font:800 12px 'Cairo',sans-serif;cursor:pointer}
-.customer-stores-page .customer-store-search-tabs .search-tab.active{border-color:#f37021;background:#f37021;color:#fff}
-.customer-stores-page .customer-store-search-results{display:grid;gap:13px}
-.customer-stores-page .customer-store-search-group>h3{margin:0 0 9px;font-size:15px}
-.customer-stores-page .customer-store-info-content{padding:15px;background:#f8f9fa}
-.customer-stores-page .customer-store-info-content .info-card{margin-bottom:15px;padding:15px;border-radius:15px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.03)}
-.customer-stores-page .customer-store-info-content .info-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px;font-weight:600}
-.customer-stores-page .customer-store-info-content .info-row span:first-child{color:#777}
-.customer-stores-page .customer-store-info-content .info-row span:last-child{color:#1a2235;font-weight:800;text-align:left}
-.customer-stores-page .customer-store-info-content .btn-contact-store{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:12px;border:1px solid #f37021;border-radius:12px;background:#fff;color:#f37021;font:800 14px 'Cairo',sans-serif}
-@media(max-width:380px){.customer-store-category-card{height:168px}.customer-store-category-card h3{font-size:17px}.customer-store-products-grid{gap:10px;padding:12px}.customer-store-list-open{gap:9px;padding:10px}.customer-store-list-open>img,.customer-store-list-open>.customer-store-image-fallback{width:68px;height:68px}.customer-store-tabs .store-tab{min-width:78px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.customer-stores-page .page,.customer-store-category-card{animation:none;transition:none}}
+/* Customer Stores visuals are isolated in style.css. */
 </style>
     <link rel="stylesheet" href="./style.css?v=merchant-products-20261130-1">
     <meta name="theme-color" content="#ff6b00">
@@ -960,7 +816,7 @@ window.addEventListener('load', () => {
             </div>
 
             <section aria-labelledby="customer-stores-title">
-                <div class="section-title"><h2 id="customer-stores-title">متاجر نشطة</h2><button class="stores-view-all" type="button" onclick="navigateTo('page-stores', true); setActiveNav(document.querySelector('#bottomNav button:nth-child(2)'))">عرض الكل</button></div>
+                <div class="section-title"><h2 id="customer-stores-title">متاجر نشطة</h2><button class="stores-view-all" type="button" onclick="navigateTo('page-stores-main', true)">عرض الكل</button></div>
                 <div id="homeStoresList" class="stores-scroll" aria-live="polite"><p class="products-empty-state">جار تحميل المتاجر ذات المنتجات المنشورة…</p></div>
             </section>
 
@@ -974,106 +830,78 @@ window.addEventListener('load', () => {
         </main>
     </div>
 
-    <!-- ================= قسم المتاجر للزبون: التصميم الجديد المدمج ================= -->
-    <div id="page-stores" class="page customer-stores-page">
-        <header class="app-header customer-stores-header">
-            <button type="button" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
+    <!-- ================= متاجر الزبون: الواجهة المستبدلة ================= -->
+    <div id="page-stores-main" class="page customer-stores-v2 customer-store-directory">
+        <header class="app-header">
+            <button class="header-icon" type="button" onclick="navigateTo('page-home')" aria-label="العودة للرئيسية"><i class="fa-solid fa-arrow-right"></i></button>
             <h2>المتاجر</h2>
-            <button type="button" onclick="navigateTo('page-cart')" aria-label="فتح السلة"><i class="fa-solid fa-cart-shopping"></i></button>
+            <button class="header-icon" type="button" onclick="navigateTo('page-cart')" aria-label="فتح السلة"><i class="fa-solid fa-cart-shopping"></i></button>
         </header>
         <div class="search-container">
-            <button class="search-bar customer-stores-search-launch" type="button" onclick="openStoreSearch()">
+            <button class="search-box customer-store-search-launch" type="button" onclick="openStoreSearch()" aria-label="البحث عن المتاجر والمنتجات">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <span>اكتشف المتاجر والمنتجات المنشورة</span>
+                <input type="text" placeholder="اكتشف أفضل المتاجر القريبة منك" readonly tabindex="-1">
             </button>
         </div>
-        <div id="storeCategoryTabs" class="category-tabs-scroll" aria-label="تصنيفات المتاجر"></div>
-        <main class="customer-stores-main">
-            <div class="section-title"><h2>متاجر نشطة</h2><span id="storeDirectoryCount" class="customer-stores-count"></span></div>
-            <button class="customer-store-link customer-store-list-launch" type="button" onclick="openStoreList()">عرض قائمة المتاجر <i class="fa-solid fa-arrow-left"></i></button>
-            <div id="storesDirectory" class="main-categories-grid customer-store-category-grid" aria-live="polite"></div>
-        </main>
+        <div id="storeCategoryTabs" class="categories-scroll" aria-label="تصنيفات المتاجر"></div>
+        <div class="section-header">
+            <h3>متاجر نشطة</h3>
+            <button class="section-view-all" type="button" onclick="selectStoreCategory(0)">عرض الكل <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <div id="storesDirectory" class="main-stores-grid" aria-live="polite" aria-busy="false"></div>
     </div>
 
-    <div id="page-stores-list" class="page customer-stores-page">
-        <header class="app-header customer-stores-header"><button type="button" onclick="navigateTo('page-stores')" aria-label="العودة إلى المتاجر"><i class="fa-solid fa-arrow-right"></i></button><h2>قائمة المتاجر</h2><button type="button" onclick="openStoreSearch()" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></header>
-        <div id="storeListCategoryTabs" class="category-tabs-scroll" aria-label="تصنيفات المتاجر"></div>
-        <main class="customer-stores-main"><div class="section-title"><h2>المتاجر المنشورة</h2><span id="storeListCount" class="customer-stores-count"></span></div><div id="storesList" class="customer-store-list" aria-live="polite"></div></main>
-    </div>
-
-    <div id="page-store-details" class="page customer-stores-page">
-        <div class="store-cover customer-store-cover">
+    <div id="page-store-details" class="page customer-stores-v2 customer-store-details">
+        <div class="store-cover">
             <img id="selectedStoreCover" alt="واجهة المتجر" hidden>
-            <div class="store-cover-back" onclick="navigateTo('page-stores')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-stores');}" aria-label="العودة إلى المتاجر"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="back-btn" role="button" tabindex="0" onclick="navigateTo('page-stores-main')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-stores-main');}" aria-label="العودة إلى المتاجر"><i class="fa-solid fa-arrow-right"></i></div>
         </div>
-        <section class="store-header-info customer-store-header-info">
-            <div class="store-logo-overlap customer-store-logo" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+        <section class="store-info-header">
+            <div class="store-logo" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
             <h2 id="selectedStoreName">—</h2>
-            <p id="selectedStoreCategory" class="customer-store-category-label"></p>
-            <p id="selectedStoreMeta" class="desc"></p>
-            <div class="store-meta-tags" id="selectedStoreMetaTags"></div>
+            <div id="selectedStoreMeta" class="store-subtitle"></div>
+            <p class="store-description">تعرض هذه الصفحة بيانات المتجر ومنتجاته المنشورة فقط.</p>
+            <div id="selectedStoreMetaTags" class="store-tags"></div>
         </section>
-        <div class="store-tabs customer-store-tabs" role="tablist" aria-label="تفاصيل المتجر">
-            <button class="store-tab active" type="button" role="tab" aria-selected="true" onclick="showStoreDetailsTab('products',this)">المنتجات</button>
-            <button class="store-tab" type="button" role="tab" aria-selected="false" onclick="navigateTo('page-store-info')">المعلومات</button>
-            <button class="store-tab customer-store-unavailable-tab" type="button" disabled aria-disabled="true" title="لا توجد تقييمات موصولة ببيانات المتجر">التقييمات غير متاحة</button>
+        <div class="tabs-nav" role="tablist" aria-label="تفاصيل المتجر">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" onclick="showStoreDetailsTab('products',this)">المنتجات</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="showStoreDetailsTab('info',this)">المعلومات</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="showStoreDetailsTab('reviews',this)">التقييمات</button>
         </div>
-        <main class="customer-stores-main">
-            <div class="section-title"><h2>منتجات المتجر المنشورة</h2><button type="button" class="customer-store-link" onclick="openSelectedStoreProducts()">عرض المنتجات <i class="fa-solid fa-arrow-left"></i></button></div>
-            <div id="storeDetailProductsGrid" class="store-products-grid customer-store-products-grid" aria-live="polite"></div>
-        </main>
-        <button class="floating-cart-btn" type="button" onclick="navigateTo('page-cart')"><i class="fa-solid fa-cart-shopping"></i> عرض السلة (<span id="storeDetailCartCount">0</span>)</button>
+        <section class="store-detail-panel" data-store-detail-panel="products" aria-label="المنتجات المنشورة">
+            <div id="storeDetailProductsGrid" class="products-grid customer-store-products-grid" aria-live="polite"></div>
+        </section>
+        <section class="store-detail-panel store-information-panel" data-store-detail-panel="info" hidden>
+            <h3>معلومات المتجر</h3>
+            <div class="info-line"><span>التصنيف</span><strong id="selectedStoreCategory">—</strong></div>
+            <div class="info-line"><span>المدينة</span><strong id="selectedStoreCity">لم تُحدد</strong></div>
+            <div class="info-line"><span>المنتجات المنشورة</span><strong id="selectedStoreProductCount">—</strong></div>
+            <p>لا توجد أوقات عمل أو نبذة إضافية منشورة لهذا المتجر.</p>
+        </section>
+        <section class="store-detail-panel store-information-panel" data-store-detail-panel="reviews" hidden>
+            <p role="status">التقييمات غير متاحة؛ لا توجد تقييمات موصولة ببيانات المتجر.</p>
+        </section>
+        <button class="floating-cart" type="button" onclick="navigateTo('page-cart')"><i class="fa-solid fa-cart-shopping"></i> عرض السلة (<span id="storeDetailCartCount">0</span>)</button>
     </div>
 
-    <div id="page-store-products" class="page customer-stores-page">
-        <header class="app-header customer-stores-header">
-            <button type="button" onclick="navigateTo('page-store-details')" aria-label="العودة إلى المتجر"><i class="fa-solid fa-arrow-right"></i></button>
-            <h2 id="storeProductsTitle">منتجات المتجر</h2>
-            <button type="button" onclick="shareSelectedStore()" aria-label="مشاركة المتجر"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
+    <div id="page-search" class="page customer-stores-v2 customer-store-search-page">
+        <header class="app-header">
+            <button class="header-icon" type="button" onclick="navigateTo('page-stores-main')" aria-label="العودة إلى المتاجر"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>نتائج البحث</h2>
+            <span class="header-spacer" aria-hidden="true"></span>
         </header>
-        <section class="store-top-header customer-store-top-header">
-            <div class="right">
-                <span class="customer-store-top-logo" aria-hidden="true"><i class="fa-solid fa-store"></i></span>
-                <div class="info"><h3 id="storeProductsStoreName">—</h3><p id="storeProductsStoreMeta"></p></div>
-            </div>
-        </section>
-        <div id="storeProductCategoryTabs" class="store-tabs customer-store-tabs" aria-label="تصنيف المنتجات"></div>
-        <main class="customer-stores-main"><div id="storeProductsGrid" class="store-products-grid customer-store-products-grid" aria-live="polite"></div></main>
-        <button class="floating-cart-btn" type="button" onclick="navigateTo('page-cart')"><i class="fa-solid fa-cart-shopping"></i> عرض السلة (<span id="storeProductsCartCount">0</span>)</button>
-    </div>
-
-    <div id="page-store-search" class="page customer-stores-page">
-        <header class="app-header customer-stores-header"><button type="button" onclick="navigateTo('page-stores')" aria-label="العودة إلى المتاجر"><i class="fa-solid fa-arrow-right"></i></button><h2>بحث المتاجر والمنتجات</h2><span></span></header>
-        <div class="search-container"><label class="search-bar customer-store-search-field"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="storeSearchInput" type="search" placeholder="ابحث عن متجر أو منتج منشور" oninput="renderStoreSearchResults()"></label></div>
+        <div class="search-container">
+            <label class="search-box customer-store-search-field">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="storeSearchInput" type="search" placeholder="ابحث عن متجر أو منتج منشور" oninput="renderStoreSearchResults()">
+            </label>
+        </div>
         <div class="search-tabs customer-store-search-tabs" role="tablist" aria-label="نوع نتائج البحث">
-            <button type="button" class="search-tab active" data-search-mode="all" onclick="setStoreSearchMode('all',this)">الكل</button>
-            <button type="button" class="search-tab" data-search-mode="stores" onclick="setStoreSearchMode('stores',this)">المتاجر</button>
-            <button type="button" class="search-tab" data-search-mode="products" onclick="setStoreSearchMode('products',this)">المنتجات</button>
+            <button type="button" class="search-tab active" data-search-mode="all" aria-selected="true" onclick="setStoreSearchMode('all',this)">الكل</button>
+            <button type="button" class="search-tab" data-search-mode="stores" aria-selected="false" onclick="setStoreSearchMode('stores',this)">المتاجر</button>
+            <button type="button" class="search-tab" data-search-mode="products" aria-selected="false" onclick="setStoreSearchMode('products',this)">المنتجات</button>
         </div>
-        <main class="customer-stores-main"><div id="storeSearchResults" class="customer-store-search-results" aria-live="polite"></div></main>
-    </div>
-
-    <div id="page-store-info" class="page customer-stores-page">
-        <div class="store-cover customer-store-cover customer-store-info-cover">
-            <img id="storeInfoCover" alt="واجهة المتجر" hidden>
-            <div class="store-cover-back" onclick="navigateTo('page-store-details')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('page-store-details');}" aria-label="العودة إلى المتجر"><i class="fa-solid fa-arrow-right"></i></div>
-        </div>
-        <section class="store-header-info customer-store-header-info customer-store-info-heading">
-            <div class="store-logo-overlap customer-store-logo" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
-            <h2 id="storeInfoName">—</h2>
-            <p id="storeInfoCategory" class="customer-store-category-label"></p>
-        </section>
-        <div class="store-tabs customer-store-tabs" role="tablist" aria-label="معلومات المتجر">
-            <button type="button" class="store-tab active" aria-selected="true" onclick="showStoreInfoTab('about',this)">نبذة عنا</button>
-            <button type="button" class="store-tab" aria-selected="false" onclick="showStoreInfoTab('location',this)">موقعنا</button>
-            <button type="button" class="store-tab" aria-selected="false" onclick="showStoreInfoTab('hours',this)">أوقات العمل</button>
-        </div>
-        <main class="store-info-content customer-store-info-content">
-            <section class="info-card customer-store-info-panel" data-store-info-panel="about"><h3>عن المتجر</h3><p id="storeInfoAbout">لا توجد نبذة منشورة لهذا المتجر.</p><div class="info-row"><span>الفئة</span><span id="storeInfoAboutCategory">—</span></div><div class="info-row"><span>المنتجات المنشورة</span><span id="storeInfoProductCount">—</span></div></section>
-            <section class="info-card customer-store-info-panel" data-store-info-panel="location" hidden><h3>موقع المتجر</h3><p id="storeInfoCity">لم يحدد المتجر مدينة في بياناته المنشورة.</p></section>
-            <section class="info-card customer-store-info-panel" data-store-info-panel="hours" hidden><h3>أوقات العمل</h3><p>لم تُضف أوقات عمل موثقة لهذا المتجر.</p></section>
-            <button class="btn-contact-store" type="button" onclick="shareSelectedStore()"><i class="fa-solid fa-arrow-up-from-bracket"></i> مشاركة المتجر</button>
-        </main>
+        <main class="customer-store-search-results" id="storeSearchResults" aria-live="polite"></main>
     </div>
 
     <div id="page-product" class="page">
@@ -2293,7 +2121,7 @@ window.addEventListener('load', () => {
             <i class="fa-solid fa-house"></i>
             <span>الرئيسية</span>
         </button>
-        <button type="button" class="nav-item" onclick="navigateTo('page-stores', true); setActiveNav(this);">
+        <button type="button" class="nav-item" onclick="navigateTo('page-stores-main', true); setActiveNav(this);">
             <i class="fa-solid fa-store"></i>
             <span>المتاجر</span>
         </button>
@@ -2680,7 +2508,7 @@ window.addEventListener('load', () => {
             const name = escapeHtml(store.store_name);
             const city = escapeHtml(store.city || '');
             const count = Number(store.product_count) || 0;
-            return `<article class="main-category-card customer-store-category-card">${storeImageMarkup(store)}<div class="overlay"></div><div class="content"><h3>${category}</h3><div class="store-info-mini"><h4>${name}</h4><div class="rating-time"><span>${city ? `${city} · ` : ''}${count} منتج منشور</span></div><button class="btn-view-store" type="button" onclick="openStoreDetails('${storeId}')">عرض المتجر <i class="fa-solid fa-arrow-left"></i></button></div></div></article>`;
+            return `<button class="store-card-large" type="button" onclick="openStoreDetails('${storeId}')">${storeImageMarkup(store)}<span class="overlay"></span><span class="content"><span class="store-category-title">${category}</span><span class="info"><strong>${name}</strong><span class="details">${city ? `<span><i class="fa-solid fa-location-dot"></i> ${city}</span>` : ''}<span><i class="fa-solid fa-box-open"></i> ${count} منتج منشور</span></span><span class="btn-view">عرض المتجر <i class="fa-solid fa-arrow-left"></i></span></span></span></button>`;
         }
 
         function storeDirectoryMessage() {
@@ -2705,42 +2533,10 @@ window.addEventListener('load', () => {
             renderStoreDirectory();
         }
 
-        function renderStoreListCategoryTabs() {
-            const tabs = document.getElementById('storeListCategoryTabs');
-            if (!tabs) return;
-            const categories = ['الكل', ...new Set(storesData.map(store => store.category).filter(Boolean))];
-            tabs.innerHTML = storesLoaded && !storesLoadError ? categories.map((category,index)=>`<button type="button" class="cat-tab${category===selectedStoreCategory?' active':''}" onclick="selectStoreListCategory(${index})"><span class="icon-box"><i class="fa-solid ${index===0?'fa-border-all':'fa-store'}" aria-hidden="true"></i></span><span>${escapeHtml(category)}</span></button>`).join('') : '';
-        }
-
-        function selectStoreListCategory(index) {
-            const categories = ['الكل', ...new Set(storesData.map(store => store.category).filter(Boolean))];
-            if (!categories[Number(index)]) return;
-            selectedStoreCategory = categories[Number(index)];
-            renderStoreListDirectory();
-        }
-
-        function renderStoreListItem(store) {
-            const id = escapeHtml(store.id);
-            const name = escapeHtml(store.store_name);
-            const details = [store.category || 'متجر', store.city || '', `${Number(store.product_count)||0} منتج منشور`].filter(Boolean).map(escapeHtml);
-            return `<article class="store-list-item customer-store-list-item"><button type="button" class="customer-store-list-open" onclick="openStoreDetails('${id}')">${storeImageMarkup(store)}<span class="store-list-info"><strong>${name}</strong><span class="rating">${details.slice(0,2).join(' · ')}</span><span class="delivery">${details[2]||''}</span><span class="btn-view-store-outline">عرض المتجر <i class="fa-solid fa-arrow-left"></i></span></span></button></article>`;
-        }
-
-        function renderStoreListDirectory() {
-            const list = document.getElementById('storesList');
-            const count = document.getElementById('storeListCount');
-            if (!list) return;
-            renderStoreListCategoryTabs();
-            if (!storesLoaded || storesLoadError) { list.innerHTML = storeDirectoryMessage(); if(count) count.textContent=''; return; }
-            const rows = selectedStoreCategory === 'الكل' ? storesData : storesData.filter(store=>store.category===selectedStoreCategory);
-            list.innerHTML = rows.length ? rows.map(renderStoreListItem).join('') : '<p class="products-empty-state" role="status">لا توجد متاجر منشورة ضمن هذا التصنيف.</p>';
-            if (count) count.textContent = `${rows.length} متجر`;
-        }
-
         function openStoreList() {
-            navigateTo('page-stores-list');
-            if (!storesLoaded && !storesLoadError) loadPublicStores();
-            else renderStoreListDirectory();
+            selectedStoreCategory = 'الكل';
+            navigateTo('page-stores-main');
+            renderStoreDirectory();
         }
 
         function renderStoreDirectory() {
@@ -2766,8 +2562,7 @@ window.addEventListener('load', () => {
                 : '<p class="products-empty-state" role="status">لا توجد متاجر منشورة ضمن هذا التصنيف.</p>';
             if (count) count.textContent = `${filteredStores.length} متجر`;
             if (categoryTabs && !storesData.length) categoryTabs.innerHTML = '';
-            if (document.getElementById('page-store-search')?.classList.contains('active')) renderStoreSearchResults();
-            if (document.getElementById('page-stores-list')?.classList.contains('active')) renderStoreListDirectory();
+            if (document.getElementById('page-search')?.classList.contains('active')) renderStoreSearchResults();
         }
 
         async function loadPublicStores() {
@@ -2859,61 +2654,33 @@ window.addEventListener('load', () => {
             selectedStoreId = store.id;
             const name = document.getElementById('selectedStoreName');
             const category = document.getElementById('selectedStoreCategory');
+            const city = document.getElementById('selectedStoreCity');
+            const count = document.getElementById('selectedStoreProductCount');
             const meta = document.getElementById('selectedStoreMeta');
             const cover = document.getElementById('selectedStoreCover');
             const tags = document.getElementById('selectedStoreMetaTags');
             if (name) name.textContent = store.store_name;
-            if (category) category.textContent = store.category || 'متجر';
-            if (meta) meta.textContent = store.city || 'لم يحدد المتجر مدينة في بياناته المنشورة.';
+            if (category) category.textContent = store.category || 'غير محدد';
+            if (city) city.textContent = store.city || 'لم يحدد المتجر مدينة في بياناته المنشورة.';
+            if (count) count.textContent = String(Number(store.product_count) || 0);
+            if (meta) meta.textContent = store.category || 'متجر';
             if (cover) {
                 cover.hidden = !(/^https?:\/\//i.test(store.cover_image_url || ''));
                 if (!cover.hidden) cover.src = store.cover_image_url;
             }
-            if (tags) tags.innerHTML = `<span class="meta-tag"><i class="fa-solid fa-box-open" aria-hidden="true"></i>${Number(store.product_count) || 0} منتج منشور</span>${store.category ? `<span class="meta-tag"><i class="fa-solid fa-tag" aria-hidden="true"></i>${escapeHtml(store.category)}</span>` : ''}`;
+            if (tags) tags.innerHTML = `${store.city ? `<span class="store-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${escapeHtml(store.city)}</span>` : ''}<span class="store-tag"><i class="fa-solid fa-box-open" aria-hidden="true"></i>${Number(store.product_count) || 0} منتج منشور</span>`;
+            const productsTab = document.querySelector('#page-store-details .tab-btn');
+            if (productsTab) showStoreDetailsTab('products', productsTab);
             updateStoreCartCounts();
             navigateTo('page-store-details');
             renderStoreDetailProducts();
         }
 
-        function renderStoreProductCategories(products) {
-            const tabs = document.getElementById('storeProductCategoryTabs');
-            if (!tabs) return;
-            const categories = [...new Set(products.map(product => product.category).filter(Boolean))];
-            const options = ['الكل', ...categories];
-            if (!options.includes(selectedStoreProductCategory)) selectedStoreProductCategory = 'الكل';
-            tabs.dataset.categories = JSON.stringify(options);
-            tabs.innerHTML = options.map((category, index) => `<button type="button" class="store-tab${category === selectedStoreProductCategory ? ' active' : ''}" aria-selected="${category === selectedStoreProductCategory}" onclick="selectStoreProductCategory(${index})">${escapeHtml(category)}</button>`).join('');
-        }
-
-        function selectStoreProductCategory(index) {
-            const tabs = document.getElementById('storeProductCategoryTabs');
-            let categories = [];
-            try { categories = JSON.parse(tabs?.dataset.categories || '[]'); } catch (_) {}
-            if (!categories[Number(index)]) return;
-            selectedStoreProductCategory = categories[Number(index)];
-            openSelectedStoreProducts();
-        }
-
         async function openSelectedStoreProducts() {
             const store = storeById(selectedStoreId);
-            if (!store) { navigateTo('page-stores'); return; }
-            const products = storeProductsFor(store);
-            const title = document.getElementById('storeProductsTitle');
-            const name = document.getElementById('storeProductsStoreName');
-            const meta = document.getElementById('storeProductsStoreMeta');
-            if (title) title.textContent = `منتجات ${store.store_name}`;
-            if (name) name.textContent = store.store_name;
-            if (meta) meta.textContent = [store.category, store.city, `${Number(store.product_count) || 0} منتج منشور`].filter(Boolean).join(' · ');
-            navigateTo('page-store-products');
-            const grid = document.getElementById('storeProductsGrid');
-            if (grid) grid.innerHTML = '<p class="products-empty-state" role="status">جار تحميل منتجات المتجر المنشورة…</p>';
-            if (!productsLoaded && !productsLoadError) await loadPublishedProducts();
-            const currentProducts = storeProductsFor(store);
-            renderStoreProductCategories(currentProducts);
-            const filtered = selectedStoreProductCategory === 'الكل'
-                ? currentProducts
-                : currentProducts.filter(product => product.category === selectedStoreProductCategory);
-            renderStoreProductGrid(grid, filtered);
+            if (!store) { navigateTo('page-stores-main'); return; }
+            navigateTo('page-store-details');
+            await renderStoreDetailProducts();
             updateStoreCartCounts();
         }
 
@@ -2924,48 +2691,21 @@ window.addEventListener('load', () => {
         }
 
         function showStoreDetailsTab(tab, button) {
-            if (tab === 'info') { navigateTo('page-store-info'); return; }
-            document.querySelectorAll('#page-store-details .store-tabs .store-tab').forEach(item => {
-                if (!item.disabled) { item.classList.toggle('active', item === button); item.setAttribute('aria-selected', String(item === button)); }
+            if (!['products', 'info', 'reviews'].includes(tab)) return;
+            document.querySelectorAll('#page-store-details .tab-btn').forEach(item => {
+                const active = item === button;
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-selected', String(active));
             });
-        }
-
-        function showStoreInfoTab(tab, button) {
-            selectedStoreInfoTab = tab;
-            document.querySelectorAll('#page-store-info .store-tabs .store-tab').forEach(item => {
-                item.classList.toggle('active', item === button);
-                item.setAttribute('aria-selected', String(item === button));
+            document.querySelectorAll('#page-store-details [data-store-detail-panel]').forEach(panel => {
+                panel.hidden = panel.dataset.storeDetailPanel !== tab;
             });
-            document.querySelectorAll('#page-store-info [data-store-info-panel]').forEach(panel => {
-                panel.hidden = panel.dataset.storeInfoPanel !== selectedStoreInfoTab;
-            });
-        }
-
-        function populateStoreInfo() {
-            const store = storeById(selectedStoreId);
-            if (!store) { navigateTo('page-stores'); return; }
-            const name = document.getElementById('storeInfoName');
-            const category = document.getElementById('storeInfoCategory');
-            const aboutCategory = document.getElementById('storeInfoAboutCategory');
-            const count = document.getElementById('storeInfoProductCount');
-            const city = document.getElementById('storeInfoCity');
-            const cover = document.getElementById('storeInfoCover');
-            if (name) name.textContent = store.store_name;
-            if (category) category.textContent = store.category || 'متجر';
-            if (aboutCategory) aboutCategory.textContent = store.category || 'غير مضافة';
-            if (count) count.textContent = `${Number(store.product_count) || 0}`;
-            if (city) city.textContent = store.city || 'لم يحدد المتجر مدينة في بياناته المنشورة.';
-            if (cover) {
-                cover.hidden = !(/^https?:\/\//i.test(store.cover_image_url || ''));
-                if (!cover.hidden) cover.src = store.cover_image_url;
-            }
-            showStoreInfoTab(selectedStoreInfoTab, document.querySelector(`#page-store-info .store-tab[onclick*="${selectedStoreInfoTab}"]`) || document.querySelector('#page-store-info .store-tab'));
         }
 
         function openStoreSearch() {
             storeSearchMode = 'all';
-            document.querySelectorAll('#page-store-search .search-tab').forEach((tab,index)=>{tab.classList.toggle('active',index===0);tab.setAttribute('aria-selected',String(index===0));});
-            navigateTo('page-store-search');
+            document.querySelectorAll('#page-search .search-tab').forEach((tab,index)=>{tab.classList.toggle('active',index===0);tab.setAttribute('aria-selected',String(index===0));});
+            navigateTo('page-search');
             const input = document.getElementById('storeSearchInput');
             if (input) { input.value = ''; input.focus?.(); }
             renderStoreSearchResults();
@@ -2974,7 +2714,7 @@ window.addEventListener('load', () => {
         function setStoreSearchMode(mode, button) {
             if (!['all','stores','products'].includes(mode)) return;
             storeSearchMode = mode;
-            document.querySelectorAll('#page-store-search .search-tab').forEach(tab=>{const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
+            document.querySelectorAll('#page-search .search-tab').forEach(tab=>{const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
             renderStoreSearchResults();
         }
 
@@ -2990,7 +2730,7 @@ window.addEventListener('load', () => {
                     storeSearchLoadPromise = Promise.all([
                         needsStores && !storesLoaded ? loadPublicStores() : Promise.resolve(),
                         needsProducts && !productsLoaded && !productsLoadError ? loadPublishedProducts() : Promise.resolve()
-                    ]).finally(() => { storeSearchLoadPromise = null; if (document.getElementById('page-store-search')?.classList.contains('active')) renderStoreSearchResults(); });
+                    ]).finally(() => { storeSearchLoadPromise = null; if (document.getElementById('page-search')?.classList.contains('active')) renderStoreSearchResults(); });
                 }
                 return;
             }
@@ -3959,9 +3699,7 @@ window.addEventListener('load', () => {
 
             if (fromBottomNav) targetPage.classList.add('bottom-nav-enter');
             targetPage.classList.add('active');
-            if (pageId === 'page-store-info' && typeof populateStoreInfo === 'function') populateStoreInfo();
-            if (pageId === 'page-stores-list' && typeof renderStoreListDirectory === 'function') renderStoreListDirectory();
-            if (pageId === 'page-account-addresses') window.loadCustomerAddresses?.();
+                        if (pageId === 'page-account-addresses') window.loadCustomerAddresses?.();
             if (pageId === 'page-account-favorites') window.loadCustomerFavorites?.();
             if (pageId === 'page-merchant-home') window.loadMerchantHome?.();
             if (pageId === 'page-merchant-orders') window.loadMerchantOrders?.();
@@ -3970,10 +3708,17 @@ window.addEventListener('load', () => {
             // إبقاء سلوك شريط التنقل الحالي كما هو.
             const bottomNav = document.getElementById('bottomNav');
             if (bottomNav) {
-                if (['page-home', 'page-stores', 'page-stores-list', 'page-store-details', 'page-store-products', 'page-store-search', 'page-store-info', 'page-account', 'page-account-main', 'page-account-orders', 'page-tracking', 'page-sell-start', 'page-manage-store'].includes(pageId)) {
+                const customerStorePages = ['page-stores-main', 'page-store-details', 'page-search'];
+                const isStorePage = customerStorePages.includes(pageId);
+                bottomNav.classList.toggle('store-context', isStorePage);
+                if (['page-home', ...customerStorePages, 'page-account', 'page-account-main', 'page-account-orders', 'page-tracking', 'page-sell-start', 'page-manage-store'].includes(pageId)) {
                     bottomNav.style.display = 'flex';
                 } else {
                     bottomNav.style.display = 'none';
+                }
+                if (isStorePage) {
+                    bottomNav.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                    bottomNav.querySelector('.nav-item:nth-child(2)')?.classList.add('active');
                 }
             }
 

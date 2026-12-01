@@ -85,49 +85,68 @@ test('customer order tab opens authenticated My Orders and offers sign-in when l
   assert.match(html, /addEventListener\('click', \(\) => navigateTo\('page-customer-login'\)\)/);
 });
 
-test('customer Stores fully replaces the old design with live-data screens and working store routes', () => {
-  const home = section('page-home', 'page-stores');
-  const stores = section('page-stores', 'page-stores-list');
-  const storeList = section('page-stores-list', 'page-store-details');
-  const storeDetails = section('page-store-details', 'page-store-products');
-  const storeProducts = section('page-store-products', 'page-store-search');
-  const storeSearch = section('page-store-search', 'page-store-info');
-  const storeInfo = section('page-store-info', 'page-product');
-  const order = section('page-tracking', 'page-account-main');
-  assert.match(home, /المتاجر موصولة|المتاجر/);
+test('customer Stores exposes only the requested three live-data pages and scoped design', async () => {
+  const home = section('page-home', 'page-stores-main');
+  const stores = section('page-stores-main', 'page-store-details');
+  const details = section('page-store-details', 'page-search');
+  const search = section('page-search', 'page-product');
   assert.match(home, /العروض والنقاط غير مفعّلة/);
   assert.match(home, /إرسال الطلب لا يعني تحصيل الدفع/);
-  assert.doesNotMatch(home, /متجر النور|متجر الأناقة|متجر التقنية|page-rewards|page-offers/);
-  assert.equal((html.match(/id="page-stores"/g) || []).length, 1);
-  assert.doesNotMatch(html, /id="page-stores-main"|Bakery|Fruits|صيدلية الدواء|مخبز المدينة|متجر الفواكه الطازجة|خبز عادي طازج|4\.8 \(320 تقييم\)|15-25 دقيقة/);
-  assert.match(stores, /customer-store-category-grid/);
-  assert.match(stores, /openStoreSearch\(\)/);
-  assert.match(stores, /openStoreList\(\)/);
-  assert.match(storeList, /storeListCategoryTabs|storesList/);
-  assert.match(html, /function renderStoreListDirectory\(\)/);
-  assert.match(html, /function renderStoreListItem\(store\)/);
-  assert.match(storeDetails, /selectedStoreName|storeDetailProductsGrid/);
-  assert.match(storeDetails, /openSelectedStoreProducts/);
-  assert.match(storeDetails, /navigateTo\('page-cart'\)/);
-  assert.match(storeProducts, /storeProductCategoryTabs|storeProductsGrid/);
-  assert.match(storeProducts, /storeProductsGrid/);
-  assert.match(html, /function addStoreProductToCart\(productId\)/);
-  assert.match(html, /onclick=\"openProductDetails\('/);
-  assert.match(storeSearch, /storeSearchInput/);
-  assert.match(storeSearch, /setStoreSearchMode/);
-  assert.match(storeInfo, /storeInfoCity|storeInfoProductCount/);
-  assert.match(storeInfo, /showStoreInfoTab/);
-  assert.match(storeInfo, /لم تُضف أوقات عمل موثقة/);
-  assert.match(html, /madar_public_storefronts/);
+  for (const id of ['page-stores-main', 'page-store-details', 'page-search']) {
+    assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, `${id} exists once`);
+  }
+  assert.doesNotMatch(html, /id="page-stores"|id="page-stores-list"|id="page-store-products"|id="page-store-search"|id="page-store-info"/);
+  assert.match(stores, /storeCategoryTabs/);
+  assert.match(stores, /storesDirectory/);
+  assert.match(html, /function renderStoreCategoryCard\(store\)/);
+  assert.match(html, /class=\"store-card-large\"/);
+  assert.match(details, /selectedStoreName/);
+  assert.match(details, /selectedStoreCover/);
+  assert.match(details, /storeDetailProductsGrid/);
+  assert.match(details, /data-store-detail-panel="products"/);
+  assert.match(details, /data-store-detail-panel="info"/);
+  assert.match(details, /data-store-detail-panel="reviews"/);
+  assert.match(details, /عرض السلة/);
+  assert.match(search, /storeSearchInput/);
+  assert.match(search, /storeSearchResults/);
+  assert.match(html, /supabaseClient\.rpc\('madar_public_storefronts'\)/);
   assert.match(html, /productsData\.filter\(product => storeIds\.has\(product\.id\)\)/);
   assert.match(html, /addToCart\(product\.name, product\.price, product\.id, 1\)/);
-  for (const id of ['page-offers','page-live-tracking','page-rewards','page-chat','page-reviews','page-driver-details','page-rate-driver','page-report-issue','page-confirm-receipt','page-thankyou']) {
-    const start = html.indexOf(`<div id="${id}"`);
-    assert.notEqual(start, -1, `${id} exists`);
-    const next = html.indexOf('<div id="page-', start + 1);
-    const page = html.slice(start, next < 0 ? undefined : next);
-    assert.match(page, /القسم غير مفعّل/);
-    assert.doesNotMatch(page, /1250 نقطة|خصم 10%|1,246 تقييم|خالد|سائق توضيحي|12 دقيقة|توصيل مجاني/);
+  for (const page of [stores, details, search]) {
+    assert.doesNotMatch(page, /Bakery|Fruits|مخبز المدينة|متجر الفواكه الطازجة|صيدلية الدواء|خبز عادي طازج|540,000 د\.ع|4\.8 \(320 تقييم\)|15-25 دقيقة/);
   }
-  assert.match(order, /التوصيل والتتبع المباشر غير متصلين/);
+  const css = await readFile(new URL('../style.css', import.meta.url), 'utf8');
+  assert.match(css, /\.customer-stores-v2 \.store-card-large/);
+  assert.match(css, /#bottomNav\.store-context \.add-btn\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(css, /\.store-card-v2\s*\{|\.store-header-cover\s*\{|\.store-info-card\s*\{/);
+});
+
+test('customer Stores keeps its bottom-nav item active across all three routes', () => {
+  assert.match(html, /const customerStorePages = \['page-stores-main', 'page-store-details', 'page-search'\]/);
+  assert.match(html, /bottomNav\.classList\.toggle\('store-context', isStorePage\)/);
+  assert.match(html, /bottomNav\.querySelectorAll\('\.nav-item'\)[\s\S]*?bottomNav\.querySelector\('\.nav-item:nth-child\(2\)'\)\?\.classList\.add\('active'\)/);
+  const nav = html.slice(html.indexOf('<nav class="bottom-nav"'), html.indexOf('</nav>', html.indexOf('<nav class="bottom-nav"')) + 6);
+  assert.match(nav, /الرئيسية/);
+  assert.match(nav, /المتاجر/);
+  assert.match(nav, /طلباتي/);
+  assert.match(nav, /حسابي/);
+});
+
+test('customer Stores redesign leaves owner and merchant page markup identical to base', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const original = execFileSync('git', ['show', 'HEAD:index.html'], { encoding: 'utf8' });
+  for (const [startId, endId] of [
+    ['page-owner-dashboard', 'page-merchant-login'],
+    ['page-merchant-products', 'page-merchant-orders'],
+    ['page-merchant-home', 'page-merchant-orders']
+  ]) {
+    const currentSection = section(startId, endId);
+    const extract = source => {
+      const start = source.indexOf(`<div id="${startId}"`);
+      const end = source.indexOf(`<div id="${endId}"`, start);
+      assert.ok(start >= 0 && end > start, `${startId} source section exists`);
+      return source.slice(start, end);
+    };
+    assert.equal(currentSection, extract(original), `${startId} unchanged`);
+  }
 });

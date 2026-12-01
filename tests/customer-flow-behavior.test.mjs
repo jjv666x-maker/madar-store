@@ -15,7 +15,7 @@ function sliceBetween(source, start, end) {
   assert.ok(from >= 0 && to > from, `source block exists: ${start}`);
   return source.slice(from, to);
 }
-function element() { return { innerHTML: '', textContent: '', hidden: true, attrs: {}, setAttribute(k,v){this.attrs[k]=v;}, insertAdjacentHTML(_where,html){this.innerHTML+=html;}, scrollIntoView(){}, classList:{toggle(){}} }; }
+function element() { return { innerHTML: '', textContent: '', hidden: true, attrs: {}, dataset:{}, setAttribute(k,v){this.attrs[k]=v;}, insertAdjacentHTML(_where,html){this.innerHTML+=html;}, scrollIntoView(){}, classList:{toggle(){}} }; }
 
 function cartHarness() {
   const elements = new Map(['headerCartBadge','bottomCartBadge','headerCartButton','cartItemsContainer','subTotal','totalAmount'].map(key=>[key,element()]));
@@ -59,26 +59,33 @@ test('cart add, quantity, remove, persistent photo and both badges work with loc
 });
 
 test('customer store cards, details and product route use the public store response and real catalog image',async()=>{
-  const els=new Map(['homeStoresList','storesDirectory','selectedStoreName','selectedStoreMeta','storeProductsTitle','storeProductsGrid'].map(k=>[k,element()]));
+  const els=new Map(['homeStoresList','storesDirectory','storeDirectoryCount','storeCategoryTabs','storeListCategoryTabs','storesList','storeListCount','selectedStoreName','selectedStoreCategory','selectedStoreMeta','selectedStoreCover','selectedStoreMetaTags','storeDetailProductsGrid','storeDetailCartCount','storeProductsTitle','storeProductsStoreName','storeProductsStoreMeta','storeProductCategoryTabs','storeProductsGrid','storeProductsCartCount'].map(k=>[k,element()]));
   const routes=[];
+  const calls=[];
   const ctx=vm.createContext({
-    storesData:[],storesLoaded:false,storesLoadError:false,selectedStoreId:'',productsLoaded:true,productsLoadError:false,
+    storesData:[],storesLoaded:false,storesLoadError:false,selectedStoreId:'',selectedStoreCategory:'الكل',selectedStoreProductCategory:'الكل',storeSearchMode:'all',selectedStoreInfoTab:'about',cart:[],productsLoaded:true,productsLoadError:false,
     productsData:[{id,name:'Kitr',category:'Gh',price:2000,image:'https://img.example/kitr.webp'}],
     document:{getElementById:k=>els.get(k)||null},
     supabaseClient:{rpc:async name=>({data:[{id,store_name:'متجر حقيقي',category:'عناية',city:'الموصل',product_count:1,cover_image_url:'https://img.example/store.webp',product_ids:[id]}],error:null})},
     escapeHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'),
-    navigateTo:r=>routes.push(r),formatIQD:n=>`${n} د.ع`,console
+    navigateTo:r=>routes.push(r),addToCart:(...args)=>{calls.push(args);return true;},formatIQD:n=>`${n} د.ع`,console
   });
   vm.runInContext(sliceBetween(html,'function storeById(storeId) {','function renderProductsLoading()'),ctx);
   await vm.runInContext('loadPublicStores()',ctx);
   assert.match(els.get('homeStoresList').innerHTML,/متجر حقيقي/);
   assert.match(els.get('storesDirectory').innerHTML,/1 منتج منشور/);
+  vm.runInContext('renderStoreListDirectory()',ctx);
+  assert.match(els.get('storesList').innerHTML,/متجر حقيقي/);
+  assert.match(els.get('storesList').innerHTML,/openStoreDetails/);
   vm.runInContext(`openStoreDetails('${id}')`,ctx);
   assert.equal(els.get('selectedStoreName').textContent,'متجر حقيقي');
   await vm.runInContext('openSelectedStoreProducts()',ctx);
   assert.deepEqual(routes,['page-store-details','page-store-products']);
   assert.match(els.get('storeProductsGrid').innerHTML,/src="https:\/\/img\.example\/kitr\.webp"/);
   assert.match(els.get('storeProductsGrid').innerHTML,/openProductDetails/);
+  assert.match(els.get('storeProductsGrid').innerHTML,/addStoreProductToCart/);
+  assert.equal(vm.runInContext(`addStoreProductToCart('${id}')`,ctx),true);
+  assert.deepEqual(calls, [['Kitr',2000,id,1]]);
 });
 
 test('order submission stays authenticated/idempotent; owner approval is narrow and merchant view is scoped',()=>{

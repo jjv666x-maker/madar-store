@@ -85,9 +85,10 @@ test('customer order tab opens authenticated My Orders and offers sign-in when l
   assert.match(html, /addEventListener\('click', \(\) => navigateTo\('page-customer-login'\)\)/);
 });
 
-test('customer storefront does not show fictional stores, offers, rewards, reviews, or delivery data as live', () => {
+test('customer Stores fully replaces the old design with live-data screens and working store routes', () => {
   const home = section('page-home', 'page-stores');
-  const stores = section('page-stores', 'page-store-details');
+  const stores = section('page-stores', 'page-stores-list');
+  const storeList = section('page-stores-list', 'page-store-details');
   const storeDetails = section('page-store-details', 'page-store-products');
   const storeProducts = section('page-store-products', 'page-store-search');
   const storeSearch = section('page-store-search', 'page-store-info');
@@ -97,13 +98,29 @@ test('customer storefront does not show fictional stores, offers, rewards, revie
   assert.match(home, /العروض والنقاط غير مفعّلة/);
   assert.match(home, /إرسال الطلب لا يعني تحصيل الدفع/);
   assert.doesNotMatch(home, /متجر النور|متجر الأناقة|متجر التقنية|page-rewards|page-offers/);
-  assert.match(stores, /storesDirectory/);
-  assert.match(stores, /المتاجر النشطة التي لديها منتجات منشورة/);
-  assert.match(storeDetails, /selectedStoreName|openSelectedStoreProducts/);
-  assert.match(storeProducts, /storeProductsGrid|منتجات المتجر/);
-  for (const view of [storeSearch, storeInfo]) assert.match(view, /غير متاح|غير متصل/);
-  for (const view of [stores, storeDetails, storeProducts]) assert.doesNotMatch(view, /مخبز المدينة|مخبز الخير|4\.8|15-25 دقيقة|خبز طازج/);
+  assert.equal((html.match(/id="page-stores"/g) || []).length, 1);
+  assert.doesNotMatch(html, /id="page-stores-main"|Bakery|Fruits|صيدلية الدواء|مخبز المدينة|متجر الفواكه الطازجة|خبز عادي طازج|4\.8 \(320 تقييم\)|15-25 دقيقة/);
+  assert.match(stores, /customer-store-category-grid/);
+  assert.match(stores, /openStoreSearch\(\)/);
+  assert.match(stores, /openStoreList\(\)/);
+  assert.match(storeList, /storeListCategoryTabs|storesList/);
+  assert.match(html, /function renderStoreListDirectory\(\)/);
+  assert.match(html, /function renderStoreListItem\(store\)/);
+  assert.match(storeDetails, /selectedStoreName|storeDetailProductsGrid/);
+  assert.match(storeDetails, /openSelectedStoreProducts/);
+  assert.match(storeDetails, /navigateTo\('page-cart'\)/);
+  assert.match(storeProducts, /storeProductCategoryTabs|storeProductsGrid/);
+  assert.match(storeProducts, /storeProductsGrid/);
+  assert.match(html, /function addStoreProductToCart\(productId\)/);
+  assert.match(html, /onclick=\"openProductDetails\('/);
+  assert.match(storeSearch, /storeSearchInput/);
+  assert.match(storeSearch, /setStoreSearchMode/);
+  assert.match(storeInfo, /storeInfoCity|storeInfoProductCount/);
+  assert.match(storeInfo, /showStoreInfoTab/);
+  assert.match(storeInfo, /لم تُضف أوقات عمل موثقة/);
   assert.match(html, /madar_public_storefronts/);
+  assert.match(html, /productsData\.filter\(product => storeIds\.has\(product\.id\)\)/);
+  assert.match(html, /addToCart\(product\.name, product\.price, product\.id, 1\)/);
   for (const id of ['page-offers','page-live-tracking','page-rewards','page-chat','page-reviews','page-driver-details','page-rate-driver','page-report-issue','page-confirm-receipt','page-thankyou']) {
     const start = html.indexOf(`<div id="${id}"`);
     assert.notEqual(start, -1, `${id} exists`);

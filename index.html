@@ -2937,7 +2937,7 @@ window.addEventListener('load', () => {
             }
             if (filterRow) {
                 const city = store && store.city ? String(store.city).trim() : '';
-                filterRow.hidden = !city;
+                filterRow.hidden = !city || city === 'غير محدد';
                 if (cityLabel && city) cityLabel.textContent = 'كل المدن · ' + city;
             }
         }

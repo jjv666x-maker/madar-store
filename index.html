@@ -174,6 +174,42 @@ body {
 .cat-item.active i { color: white; }
 .cat-item.active span { color: white; }
 
+/* --- تصميم الزبون V3: دوائر الفئات والأقسام (إضافة فقط، نفس ألوان مدار) --- */
+.madar-circular-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.madar-circular-row::-webkit-scrollbar{display:none}
+.madar-circular-row .cat-item{flex:0 0 64px;min-width:0;background:transparent;box-shadow:none;padding:0;border-radius:0;position:relative;text-align:center}
+.madar-circular-row .cat-item .ringwrap{width:62px;height:62px;margin:0 auto;border-radius:50%;padding:3px;background:linear-gradient(180deg,#7ac74f 0%,#2b7de9 100%);position:relative;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:.3s}
+.madar-circular-row .cat-item .ring{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--primary);font-size:22px}
+.madar-circular-row .cat-item i{font-size:22px;color:var(--primary);margin:0;display:block}
+.madar-circular-row .cat-item span{display:block;margin-top:5px;font-size:11px;font-weight:700;color:var(--text-dark);white-space:nowrap}
+.madar-circular-row .cat-item.active{background:transparent;transform:none;color:var(--text-dark)}
+.madar-circular-row .cat-item.active .ring{background:var(--primary);color:#fff}
+.madar-circular-row .cat-item.active i,.madar-circular-row .cat-item.active span{color:var(--primary)}
+.madar-circular-row .cat-item.first .ringwrap{background:#fff;border:2.5px dashed #ff9800;padding:3px}
+.madar-circular-row .cat-item .plus-badge{position:absolute;bottom:0;left:0;width:22px;height:22px;border-radius:50%;background:#2b7de9;color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;line-height:1;margin:0}
+.madar-promo[hidden]{display:none!important}
+.madar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.madar-tile{border:0;background:#fff;border-radius:15px;padding:12px 4px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04);cursor:pointer;font-family:inherit}
+.madar-tile i{font-size:22px;color:var(--primary);display:block;margin-bottom:6px}
+.madar-tile span{font-size:11px;font-weight:700;color:var(--text-dark);line-height:1.3;display:block}
+#productsGrid{scroll-margin-top:12px}
+/* --- تصميم الزبون V3: صفحة المتجر (تُظهر فقط مع بيانات حقيقية) --- */
+.madar-store-stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+.madar-stat{text-align:center}
+.madar-stat strong{display:block;font-size:18px;color:var(--text-dark)}
+.madar-stat span{font-size:11px;color:#888}
+.madar-verified{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;margin:8px auto}
+.madar-call{display:inline-flex;align-items:center;gap:7px;background:var(--primary);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px auto;box-shadow:0 4px 12px rgba(255,152,0,.35)}
+.madar-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.madar-pair .b{border:1.5px solid #ffe0b2;background:#fff7ed;color:var(--primary);border-radius:12px;padding:11px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.madar-pair .b[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.madar-filterrow{display:flex;gap:8px;padding:8px 14px;color:#666;font-size:13px}
+.madar-chips{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none}
+.madar-chips::-webkit-scrollbar{display:none}
+.madar-chip{flex:0 0 auto;border:1.5px solid #eee;background:#fff;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:12px;font-weight:700;color:var(--text-dark);cursor:pointer}
+.madar-chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.madar-rel{display:block;font-size:11px;color:#999;margin-top:3px}
+
 /* --- المتاجر المميزة (أفقي) --- */
 .stores-scroll {
     display: flex;
@@ -802,17 +838,31 @@ window.addEventListener('load', () => {
         <main class="content">
             <p style="margin:0 0 14px;color:#7a4b00;background:#fff4d6;border-radius:10px;padding:10px 12px;text-align:center;font-size:13px;">الكتالوج يعرض البيانات المنشورة الصالحة فقط؛ إرسال الطلب لا يعني تحصيل الدفع أو توفر التوصيل.</p>
             <p class="customer-feature-status" role="note">العروض والنقاط غير مفعّلة حاليًا؛ لن تظهر أرصدة أو خصومات غير حقيقية.</p>
-            <!-- الفئات -->
-            <div class="section-title">
-                <h2>الفئات</h2>
-                <a href="#">عرض الكل <i class="fa-solid fa-chevron-left"></i></a>
+            <!-- تصميم الزبون V3: دوائر الفئات مرة واحدة (إضافة فقط) -->
+            <div class="madar-circular-row" aria-label="تصنيفات دائرية">
+                <div class="cat-item madar-circuit first active" data-category="الكل" onclick="selectCategory(this)"><span class="ringwrap"><span class="ring"><i class="fa-solid fa-border-all"></i></span><span class="plus-badge" aria-hidden="true">+</span></span><span>الكل</span></div>
+                <div class="cat-item madar-circuit" data-category="إلكترونيات" onclick="selectCategory(this)"><span class="ringwrap"><span class="ring"><i class="fa-solid fa-laptop"></i></span></span><span>إلكترونيات</span></div>
+                <div class="cat-item madar-circuit" data-category="ملابس" onclick="selectCategory(this)"><span class="ringwrap"><span class="ring"><i class="fa-solid fa-shirt"></i></span></span><span>ملابس</span></div>
+                <div class="cat-item madar-circuit" data-category="بيت وحديقة" onclick="selectCategory(this)"><span class="ringwrap"><span class="ring"><i class="fa-solid fa-leaf"></i></span></span><span>بيت وحديقة</span></div>
+                <div class="cat-item madar-circuit" data-category="جمال" onclick="selectCategory(this)"><span class="ringwrap"><span class="ring"><i class="fa-solid fa-spray-can"></i></span></span><span>جمال</span></div>
             </div>
-            <div class="categories">
-                <div class="cat-item active" data-category="الكل" onclick="selectCategory(this)"><i class="fa-solid fa-border-all"></i><span>الكل</span></div>
-                <div class="cat-item" data-category="إلكترونيات" onclick="selectCategory(this)"><i class="fa-solid fa-laptop"></i><span>إلكترونيات</span></div>
-                <div class="cat-item" data-category="ملابس" onclick="selectCategory(this)"><i class="fa-solid fa-shirt"></i><span>ملابس</span></div>
-                <div class="cat-item" data-category="بيت وحديقة" onclick="selectCategory(this)"><i class="fa-solid fa-leaf"></i><span>بيت وحديقة</span></div>
-                <div class="cat-item" data-category="جمال" onclick="selectCategory(this)"><i class="fa-solid fa-spray-can"></i><span>جمال</span></div>
+            <!-- خانة عروض مدار الحقيقية فقط: مخفية حتى توجد بيانات حقيقية؛ لا تُعرض عروض مختلقة -->
+            <div class="madar-promo" id="madarPromoSlot" hidden aria-label="عروض مدار الحقيقية"></div>
+            <!-- الأقسام: 8 بنود مميزة مرة واحدة -->
+            <div class="section-title">
+                <h2>الأقسام</h2>
+                <button type="button" class="stores-view-all" onclick="openMadarSection('all')">عرض الكل <i class="fa-solid fa-chevron-left"></i></button>
+            </div>
+            <div class="madar-grid">
+                <button type="button" class="madar-tile" onclick="openMadarSection('stores')"><i class="fa-solid fa-store"></i><span>المتاجر</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('cars')"><i class="fa-solid fa-car"></i><span>سيارات ومركبات</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('motorcycles')"><i class="fa-solid fa-motorcycle"></i><span>دراجات نارية</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('realestate')"><i class="fa-solid fa-building"></i><span>عقارات للبيع</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('phones')"><i class="fa-solid fa-mobile-screen"></i><span>هواتف</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('fashion')"><i class="fa-solid fa-person-dress"></i><span>أزياء</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('beauty')"><i class="fa-solid fa-wand-magic-sparkles"></i><span>تجميل</span></button>
+                <button type="button" class="madar-tile" onclick="openMadarSection('furniture')"><i class="fa-solid fa-couch"></i><span>أثاث</span></button>
+            </div>
             </div>
 
             <section aria-labelledby="customer-stores-title">
@@ -861,6 +911,13 @@ window.addEventListener('load', () => {
             <h2 id="selectedStoreName">—</h2>
             <div id="selectedStoreMeta" class="store-subtitle"></div>
             <p class="store-description">تعرض هذه الصفحة بيانات المتجر ومنتجاته المنشورة فقط.</p>
+            <div id="storeCardStats" class="madar-store-stats" hidden></div>
+            <div id="storeCardVerified" class="madar-verified" hidden></div>
+            <button id="storeCardCall" class="madar-call" type="button" hidden><i class="fa-solid fa-phone"></i> اتصال</button>
+            <div class="madar-pair" id="storeCardActions">
+                <button class="b" id="storeCardFollow" type="button" onclick="toggleFollowSelectedStore()" aria-pressed="false"><i class="fa-solid fa-user-plus"></i> تابع</button>
+                <button class="b" type="button" onclick="shareSelectedStore()"><i class="fa-solid fa-share-nodes"></i> شارك</button>
+            </div>
             <div id="selectedStoreMetaTags" class="store-tags"></div>
         </section>
         <div class="tabs-nav" role="tablist" aria-label="تفاصيل المتجر">
@@ -868,6 +925,10 @@ window.addEventListener('load', () => {
             <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="showStoreDetailsTab('info',this)">المعلومات</button>
             <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="showStoreDetailsTab('reviews',this)">التقييمات</button>
         </div>
+                <div id="storeCardFilterRow" class="madar-filterrow" hidden>
+            <span class="city"><i class="fa-solid fa-location-dot"></i> <span id="storeCardCityLabel"></span></span>
+        </div>
+        <div id="storeProductChips" class="madar-chips" aria-label="تصنيفات منتجات المتجر"></div>
         <section class="store-detail-panel" data-store-detail-panel="products" aria-label="المنتجات المنشورة">
             <div id="storeDetailProductsGrid" class="products-grid customer-store-products-grid" aria-live="polite"></div>
         </section>
@@ -2515,7 +2576,8 @@ window.addEventListener('load', () => {
                 category: String(row.category || ''),
                 price: Number(row.price_iqd),
                 image: row.image_url || '',
-                description: String(row.description || '')
+                description: String(row.description || ''),
+                created_at: row.created_at || ''
             };
         }
 
@@ -2670,7 +2732,8 @@ window.addEventListener('load', () => {
             const image = product.image && /^https?:\/\//i.test(product.image)
                 ? `<img loading="lazy" decoding="async" src="${escapeHtml(product.image)}" alt="${name}" onerror="this.onerror=null;this.remove();">`
                 : '<span class="customer-product-image-fallback" aria-label="لا توجد صورة للمنتج"><i class="fa-solid fa-image" aria-hidden="true"></i></span>';
-            return `<article class="store-product-card customer-live-store-product" data-name="${name}"><button class="customer-store-product-open" type="button" onclick="openProductDetails('${id}')" aria-label="عرض ${name}">${image}<h4>${name}</h4></button><div class="store-product-price-row"><span class="store-product-price">${formatIQD(product.price)}</span><button class="btn-add-floating" type="button" onclick="addStoreProductToCart('${id}')" aria-label="إضافة ${name} إلى السلة"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div></article>`;
+            const relativeTime = typeof formatStoreRelativeTime === 'function' ? formatStoreRelativeTime(product.created_at) : '';
+            return `<article class="store-product-card customer-live-store-product" data-name="${name}"><button class="customer-store-product-open" type="button" onclick="openProductDetails('${id}')" aria-label="عرض ${name}">${image}<h4>${name}</h4>${relativeTime ? `<span class="madar-rel">${relativeTime}</span>` : ''}</button><div class="store-product-price-row"><span class="store-product-price">${formatIQD(product.price)}</span><button class="btn-add-floating" type="button" onclick="addStoreProductToCart('${id}')" aria-label="إضافة ${name} إلى السلة"><i class="fa-solid fa-plus" aria-hidden="true"></i></button></div></article>`;
         }
 
         function renderStoreProductGrid(grid, products, retryAction = 'openSelectedStoreProducts()') {
@@ -2689,7 +2752,12 @@ window.addEventListener('load', () => {
         async function renderStoreDetailProducts() {
             const grid = document.getElementById('storeDetailProductsGrid');
             if (!productsLoaded && !productsLoadError) await loadPublishedProducts();
-            renderStoreProductGrid(grid, storeProductsFor(storeById(selectedStoreId)), 'retryStoreDetailProducts()');
+            const storeProducts = storeProductsFor(storeById(selectedStoreId));
+            if (typeof renderStoreProductChips === 'function') renderStoreProductChips(storeProducts);
+            const filteredProducts = selectedStoreProductCategory === 'الكل'
+                ? storeProducts
+                : storeProducts.filter(product => String(product.category || '') === selectedStoreProductCategory);
+            renderStoreProductGrid(grid, filteredProducts, 'retryStoreDetailProducts()');
         }
 
         async function retryStoreDetailProducts() {
@@ -2728,6 +2796,9 @@ window.addEventListener('load', () => {
             if (tags) tags.innerHTML = `${store.city ? `<span class="store-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${escapeHtml(store.city)}</span>` : ''}<span class="store-tag"><i class="fa-solid fa-box-open" aria-hidden="true"></i>${Number(store.product_count) || 0} منتج منشور</span>`;
             const productsTab = document.querySelector('#page-store-details .tab-btn');
             if (productsTab) showStoreDetailsTab('products', productsTab);
+            selectedStoreProductCategory = 'الكل';
+            if (typeof updateStoreCardRealData === 'function') updateStoreCardRealData(store);
+            if (typeof updateStoreFollowButton === 'function') updateStoreFollowButton();
             updateStoreCartCounts();
             navigateTo('page-store-details');
             renderStoreDetailProducts();
@@ -2812,6 +2883,111 @@ window.addEventListener('load', () => {
             } catch (error) { if (error?.name !== 'AbortError') showToast('تعذّرت مشاركة المتجر الآن.'); }
         }
 
+        // --- تصميم الزبون V3: دوائر/أقسام الرئيسية وربط البيانات الحقيقية فقط ---
+        const MADAR_FOLLOW_KEY = 'madar_followed_stores_v1';
+        function getFollowedStoreIds() {
+            try { const raw = localStorage.getItem(MADAR_FOLLOW_KEY); const parsed = JSON.parse(raw || '[]'); return Array.isArray(parsed) ? parsed.map(String) : []; } catch (_) { return []; }
+        }
+        function updateStoreFollowButton() {
+            const btn = document.getElementById('storeCardFollow');
+            if (!btn) return;
+            const following = getFollowedStoreIds().includes(String(selectedStoreId));
+            btn.setAttribute('aria-pressed', String(following));
+            btn.innerHTML = following ? '<i class="fa-solid fa-user-check"></i> تابعه' : '<i class="fa-solid fa-user-plus"></i> تابع';
+        }
+        function toggleFollowSelectedStore() {
+            const store = storeById(selectedStoreId);
+            if (!store) { showToast('تعذّر تحديد المتجر للمتابعة.'); return; }
+            const ids = getFollowedStoreIds();
+            const id = String(store.id);
+            const idx = ids.indexOf(id);
+            if (idx >= 0) ids.splice(idx, 1); else ids.push(id);
+            try { localStorage.setItem(MADAR_FOLLOW_KEY, JSON.stringify(ids)); } catch (_) {}
+            updateStoreFollowButton();
+            showToast(idx >= 0 ? 'ألغيت متابعة هذا المتجر.' : 'أنت تتابع هذا المتجر الآن.');
+        }
+        function updateStoreCardRealData(store) {
+            const stats = document.getElementById('storeCardStats');
+            const verified = document.getElementById('storeCardVerified');
+            const call = document.getElementById('storeCardCall');
+            const filterRow = document.getElementById('storeCardFilterRow');
+            const cityLabel = document.getElementById('storeCardCityLabel');
+            if (stats) {
+                const rating = Number(store && (store.rating_avg ?? store.rating));
+                const reviewCount = Number(store && (store.review_count ?? store.reviews_count));
+                const views = Number(store && (store.views_count ?? store.views));
+                const followers = Number(store && (store.followers_count ?? store.followers));
+                const parts = [];
+                if (Number.isFinite(rating) && rating > 0) parts.push(`<div class="madar-stat"><strong>⭐ ${rating.toFixed(1)}</strong><span>${Number.isFinite(reviewCount) && reviewCount > 0 ? reviewCount + ' تقييم' : 'تقييم'}</span></div>`);
+                if (Number.isFinite(views) && views > 0) parts.push(`<div class="madar-stat"><strong>${views}</strong><span>مشاهدة</span></div>`);
+                if (Number.isFinite(followers) && followers > 0) parts.push(`<div class="madar-stat"><strong>${followers}</strong><span>متابع</span></div>`);
+                stats.innerHTML = parts.join('');
+                stats.hidden = parts.length === 0;
+            }
+            if (verified) {
+                const isVerified = !!(store && (store.is_verified || store.verified));
+                verified.hidden = !isVerified;
+                verified.innerHTML = isVerified ? '<i class="fa-solid fa-circle-check"></i> متجر موثّق' : '';
+            }
+            if (call) {
+                const phone = store && (store.phone || store.phone_number);
+                const hasPhone = typeof phone === 'string' && phone.trim().length >= 7;
+                call.hidden = !hasPhone;
+                if (hasPhone) call.onclick = () => { window.location.href = 'tel:' + phone.replace(/[^+0-9]/g, ''); };
+            }
+            if (filterRow) {
+                const city = store && store.city ? String(store.city).trim() : '';
+                filterRow.hidden = !city;
+                if (cityLabel && city) cityLabel.textContent = 'كل المدن · ' + city;
+            }
+        }
+        function formatStoreRelativeTime(value) {
+            if (!value) return '';
+            const t = new Date(value).getTime();
+            if (!Number.isFinite(t)) return '';
+            const diff = Date.now() - t;
+            if (diff < 0) return '';
+            const mins = Math.floor(diff / 60000);
+            if (mins < 60) return mins <= 0 ? 'الآن' : 'منذ ' + mins + ' دقيقة';
+            const hours = Math.floor(mins / 60);
+            if (hours < 24) return 'منذ ' + hours + ' ساعة';
+            const days = Math.floor(hours / 24);
+            if (days < 7) return 'منذ ' + days + ' يوم';
+            try { return new Date(t).toLocaleDateString('ar-IQ', { year: 'numeric', month: 'numeric', day: 'numeric' }); } catch (_) { return ''; }
+        }
+        function renderStoreProductChips(products) {
+            const wrap = document.getElementById('storeProductChips');
+            if (!wrap) return;
+            const cats = ['الكل', ...new Set((products || []).map(p => String(p.category || '')).filter(Boolean))];
+            if (!cats.includes(selectedStoreProductCategory)) selectedStoreProductCategory = 'الكل';
+            wrap.innerHTML = cats.map(cat => `<button type="button" class="madar-chip${cat === selectedStoreProductCategory ? ' active' : ''}" onclick="selectStoreProductChip('${escapeHtml(cat)}')">${escapeHtml(cat)}</button>`).join('');
+        }
+        function selectStoreProductChip(category) {
+            selectedStoreProductCategory = String(category || 'الكل');
+            renderStoreDetailProducts();
+        }
+        function openMadarSection(section) {
+            const mapping = { 'stores': null, 'all': 'الكل', 'phones': 'إلكترونيات', 'fashion': 'ملابس', 'beauty': 'جمال', 'furniture': 'بيت وحديقة' };
+            const keywords = { 'cars': ['سيارة', 'سيارات', 'مركبة'], 'motorcycles': ['دراجة', 'موتور'], 'realestate': ['عقار', 'شقة', 'أرض'] };
+            const searchInput = document.getElementById('searchInput');
+            if (section === 'stores') { navigateTo('page-stores-main', true); renderStoreDirectory(); return; }
+            navigateTo('page-home');
+            if (searchInput) searchInput.value = '';
+            if (keywords[section]) {
+                document.querySelectorAll('.madar-circular-row .cat-item').forEach(item => item.classList.toggle('active', item.getAttribute('data-category') === 'الكل'));
+                currentCategory = 'الكل';
+                const keys = keywords[section];
+                const filtered = productsData.filter(product => keys.some(k => [product.name, product.category, product.description].some(v => String(v || '').includes(k))));
+                renderProducts(filtered);
+            } else {
+                const category = mapping[section] || 'الكل';
+                const target = document.querySelector(`.madar-circular-row .cat-item[data-category="${category}"]`) || document.querySelector('.madar-circular-row .cat-item');
+                if (target) selectCategory(target); else { currentCategory = category; renderProducts(productsData); }
+            }
+            const grid = document.getElementById('productsGrid');
+            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function renderProductsLoading() {
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
@@ -2840,7 +3016,7 @@ window.addEventListener('load', () => {
                 }
                 try {
                     const { data, error } = await supabaseClient.from('products')
-                        .select('id,name,category,price_iqd,image_url,description')
+                        .select('id,name,category,price_iqd,image_url,description,created_at')
                         .eq('is_published', true)
                         .order('created_at', { ascending: false });
                     if (error) throw error;
